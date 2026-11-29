@@ -6897,6 +6897,17 @@
       .creneau[data-offerte] { cursor: pointer; }
       /* S1481 · note 364 ③ — Blood Altar : MAKE YOUR CHOICE + la barre de temps */
       /* S1486 · 364 ② — la chaîne de jets (Razor Loop) */
+      /* S1870 · note 632 ③ a — « à chaque relance de Razor Loop, je vois le total de mes coups monter, et ma main ne le
+         cache jamais » : MESURÉ dans THE PIT (main de 7, 1920 et 2560) la main, au repos comme survolée, passait SUR
+         la boîte (LOOP ROLL recouvert). Pendant une question la main monte à 301 (`lanterne-question`), et au survol d'une
+         carte à --z-zoom (340) : la boîte passe juste au-dessus, dans le même contexte d'empilement que la main — le zoom
+         d'une carte vit à la racine (`#zoom-coin`, 340), au-dessus de tout ce contexte : elle ne le couvre pas. Geste court,
+         jeté quand la scène de combat sera refaite sur la maquette (632 ②). */
+      .chaine-jets { position: relative; z-index: calc(var(--z-zoom) + 1); }
+      /* même geste : `.nouvelle-table .cj-titre` (la carte jouée par un autre, S1294) prenait aussi le titre de la boîte
+         et le jetait en `absolute` au coin haut-gauche de l'écran (« CROZE — RAZO » sous le badge, ses captures) ;
+         le nom de la capacité est déjà dans le bac (WINDOW OPENED BY) : il ne s'écrit pas deux fois. */
+      .nouvelle-table .chaine-jets .cj-titre { display: none; }
       .chaine-jets { margin: 8px auto; padding: 10px 14px; max-width: 520px; background: rgba(12,9,7,.92);
                      border: 1px solid var(--stock); border-radius: 6px; }
       .chaine-jets .cj-titre { font-family: var(--display); font-weight: 800; letter-spacing: .06em;
@@ -6914,6 +6925,7 @@
       .chaine-jets .cj-de { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
                             border: 2px solid var(--stock); border-radius: 6px; font-weight: 800; font-size: 16px; }
       .chaine-jets .cj-total { font-family: var(--display); font-weight: 800; font-size: 28px; color: var(--stock); margin-top: 6px; }
+      .chaine-jets .cj-pourquoi { font-size: 13px; font-weight: 600; opacity: .85; margin-top: 2px; }
       /* S1484 · 363 ② — le tablier du grade, en fin de partie */
       .fin-gp-tablier { height: 56px; width: auto; align-self: center; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
       .rps-choisis { font-family: var(--display); font-weight: 800; font-size: 22px;
@@ -16753,7 +16765,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CktlIR6s.js"></script>
+    <script type="module" crossorigin src="./assets/index-DXPm9rOP.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
@@ -16765,6 +16777,6 @@
     -->
     <div id="composition">
       <div id="app"></div>
-    </div>
+    </div>
   </body>
 </html>

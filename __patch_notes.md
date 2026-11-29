@@ -1,7 +1,12 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 29 Nov 2026
+- **02:05** — Razor Loop: when the total is not the sum of the hits shown, the box says why under the total (e.g. "9 − 1 Mimic = 8" against a monster that takes less damage).
+- **00:10** — Razor Loop (THE PIT): the box with your loop roll and your damage total now stays on top of your hand — even when you hover a card, the total stays readable.
+
 ## 28 Nov 2026
+- **22:00** — Gear that asks you to pick a die size (d4 to d20) now shows one button per die; gear whose cost is your Action says so on its price line.
 - **20:10** — Waiting for another player: when someone has to discard down to their hand limit, the others now see who they are waiting for ("… is choosing… a discard", with the time left).
 - **20:10** — Death window: as soon as a card you played has removed the lethal hit (a heal, a cancelled or reduced hit), the button says you are saved instead of ACCEPT DEATH.
 - **16:24** — Death window: when a hit is about to kill you, ONE window opens with everything that can save you — your Reaction, your cards and your Signature — playable in the order you want; ACCEPT DEATH is written once.
