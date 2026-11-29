@@ -16488,6 +16488,46 @@
       .pit-pied-chaine .ppc-verdict.blesse { color: #ff5a4a; }
       .pit-pied-chaine .ppc-total { color: #f3c969; font-size: 26px; }
       .pit-pied-chaine .ppc-pourquoi { font: italic 400 16px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; }
+      /* S1882 · 633 ② (b) — UNE boîte, SOUS l'anneau (planche `scene_combat_v2_a.jpg`). Mesuré au S1881 à 1850 × 1043 :
+         l'anneau finissait à y 676, la main commence à 831, la boîte (357 px) était levée SUR l'anneau, à gauche.
+         L'anneau remonte et se resserre (les médaillons À CHEVAL sur sa ligne, le nom et les PV à leur droite) ; la
+         boîte se centre dessous, à la largeur de l'anneau, basse : la question à gauche, le coin à droite. */
+      .nouvelle-table .ntt-table.ntt-cb2.pit-v2 .pit-arene { height: 566px; margin: 0 0 4px; }
+      .ntt-table.pit-v2 .pit-anneau { top: 8%; bottom: 8%; left: 9%; right: 9%; }
+      .ntt-table.pit-v2 .pit-siege { display: grid; grid-template-columns: auto auto; column-gap: 12px; row-gap: 2px;
+        align-items: center; align-content: center; justify-items: start; width: auto; }
+      .ntt-table.pit-v2 .pit-siege > .pit-medaillon { grid-column: 1; grid-row: 1 / span 6; }
+      .ntt-table.pit-v2 .pit-siege > :not(.pit-medaillon) { grid-column: 2; }
+      .ntt-table.pit-v2 .pit-arene.pit-a-ordre .pit-face { top: 4px; }
+      /* le médaillon sur l'axe de l'anneau, le nom et les PV à sa droite (planche A) */
+      .ntt-table.pit-v2 .pit-moi { transform: translateX(-46px); }
+      .ntt-table.pit-v2 .pit-face > .pit-siege:only-child { transform: translateX(calc(50% - 46px)); }
+      .nouvelle-table .ntt-table.pit-v2 .les-choix.est-question { width: 82%; max-width: 1320px; margin: 0 auto; box-sizing: border-box;
+        padding: 12px 22px 4px; margin-top: 0; border-width: 20px; border-image: url(/art/ui/dicebox/tapis_cadre_noir.webp) 44 fill / 20px stretch; }
+      .ntt-table.pit-v2 .les-choix.est-question .decision > button { justify-self: start; }
+      .ntt-table.pit-v2 .les-choix.est-question > .choix-titre { position: absolute; top: -24px; left: 34px; margin: 0; z-index: 2; }
+      .ntt-table.pit-v2 .les-choix.est-question .decision { display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 28px; row-gap: 2px; align-items: center; align-content: center; }
+      .ntt-table.pit-v2 .les-choix.est-question .decision > * { grid-column: 1; min-width: 0; margin-top: 0; margin-bottom: 0; }
+      .ntt-table.pit-v2 .les-choix.est-question .decision > .q-coin { grid-column: 2; grid-row: 1 / span 12; align-self: center; }
+      .ntt-table.pit-v2 .les-choix.est-question .decision > h3 { font-size: 30px; line-height: 1.1; }
+      /* S1882 · 633 ② (d) — au-delà de douze cartes : les onglets de la main, juste au-dessus d'elle (planches `_b`, `_c`) */
+      .main-basse.mb-a-onglets .mb-onglets { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
+        display: flex; align-items: center; gap: 12px; padding: 0 0 6px; white-space: nowrap; z-index: 5; }
+      .mb-onglets .mb-onglet { display: inline-flex; align-items: baseline; gap: 12px; padding: 7px 16px; cursor: pointer;
+        font: 600 18px/1 'Bebas Neue', 'Oswald', sans-serif; letter-spacing: .12em; color: #e8dcc4;
+        background: rgba(10, 8, 6, .9); border: 1px solid rgba(232, 220, 196, .7); border-radius: 2px; }
+      .mb-onglets .mb-onglet > b { color: #e9c46a; font-weight: 600; }
+      .mb-onglets .mb-onglet.ouvert { background: #efe6d2; color: #14110e; border-color: #efe6d2; }
+      .mb-onglets .mb-onglet.ouvert > b { color: #14110e; }
+      .mb-onglets .mb-onglet:disabled { opacity: .4; cursor: default; }
+      .mb-onglets .mb-pages { margin-left: 30px; font: 600 18px/1 'Bebas Neue', 'Oswald', sans-serif; letter-spacing: .12em; color: #a9a194; }
+      .mb-onglets .mb-page { width: 38px; height: 34px; cursor: pointer; font: 700 22px/1 sans-serif; color: #e8dcc4;
+        background: rgba(10, 8, 6, .9); border: 1px solid rgba(232, 220, 196, .7); }
+      .mb-onglets .mb-page:disabled { opacity: .35; cursor: default; }
+      .nouvelle-table .main-basse.survol-borne .handslot:hover,
+      .nouvelle-table .main-basse.survol-borne .handslot:focus-within {
+        transform: translateY(calc(-1 * var(--plonge-borne, 0px))) rotate(0deg) scale(1); }
       .ntt-cibles.pit-droite > .pit-regard, .ntt-cibles.pit-droite > * { min-height: 0; flex: 0 1 auto; }
       /* … et il TIENT sans défiler : le portrait, les lignes et les cases de son inventaire se resserrent, dans ce panneau seul. */
       .pit-regard { gap: 4px; padding: 8px 12px; }
@@ -16830,7 +16870,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DDzhrKbX.js"></script>
+    <script type="module" crossorigin src="./assets/index-iZfDq9wU.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
