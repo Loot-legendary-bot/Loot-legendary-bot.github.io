@@ -15574,6 +15574,17 @@
       .fen-provoque-nom { font-family: var(--display); font-weight: 800; letter-spacing: .06em; font-size: calc(15px * var(--lisible, 1)); }
       .fen-provoque-carte { flex: none; width: 180px; }
       .fen-provoque-carte img { width: 100%; height: auto; display: block; }
+      /* S1881 · note 636 ① — LA BOÎTE DE LA TABLE PREND LA FORME DE LA PLANCHE A (`scene_combat_v2_a.jpg`) : la vignette
+         (la carte jouée et son joueur) à GAUCHE, la question et le coin à DROITE — basse et large. Empilée, la carte
+         jouée rétrécissait à ~36 % pour tenir sous la main (S1879) : de côté, elle se lit entière. */
+      .les-choix.est-question .decision:has(> .fen-provoque) { display: grid; grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 26px; row-gap: 0; align-items: start; align-content: start; }
+      .les-choix.est-question .decision:has(> .fen-provoque) > * { grid-column: 2; min-width: 0; }
+      .les-choix.est-question .decision:has(> .fen-provoque) > .fen-provoque { grid-column: 1; grid-row: 1 / span 12;
+        align-self: start; margin: 0; }
+      .les-choix.est-question .decision:has(> .fen-provoque) > .q-coin { justify-self: end; }
+      .les-choix.est-question .decision:has(> .fen-provoque) > h3 { margin-top: 0; }
+      .nouvelle-table .ntt-question-cadre:has(.les-choix.est-question .decision > .fen-provoque) { flex-basis: 1140px; }
       /* S1472 · 361 ① — l'emplacement RÉSERVÉ au-dessus du cimetière, et le dock des bandeaux posé dessus.
          Vide sans timer ; rien ne se pose plus par-dessus la scène. */
       html.table-v2 .nouvelle-table .tv2-chronos { flex: 0 0 auto; height: 84px; }
@@ -16468,6 +16479,11 @@
       .ntt-table.pit-v2 .pit-bac.pit-avec-chaine .pit-pied .pit-nombre { display: none; }
       .pit-pied-chaine { flex: 1 1 auto; display: flex; align-items: baseline; justify-content: space-between; gap: 18px; min-width: 0;
         font: 700 30px var(--display), sans-serif; letter-spacing: .05em; color: #f0ece2; white-space: nowrap; }
+      /* S1880 · 633 ② (a) — le calcul nommé et le total des passes coupaient le total à droite (vu à 1920 et 2560) :
+         le pied passe à la ligne, jamais rogné ; le pied du bac grandit avec lui. */
+      .ntt-table.pit-v2 .pit-bac.pit-avec-chaine .pit-pied { height: auto; min-height: 56px; }
+      .pit-pied-chaine { flex-wrap: wrap; justify-content: center; row-gap: 0; white-space: normal; }
+      .pit-pied-chaine > * { white-space: nowrap; }
       .pit-pied-chaine .ppc-verdict { margin-left: 14px; color: #f3c969; }
       .pit-pied-chaine .ppc-verdict.blesse { color: #ff5a4a; }
       .pit-pied-chaine .ppc-total { color: #f3c969; font-size: 26px; }
@@ -16814,7 +16830,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-NedjiqHh.js"></script>
+    <script type="module" crossorigin src="./assets/index-DA8IWMRH.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

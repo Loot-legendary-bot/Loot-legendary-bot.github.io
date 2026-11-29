@@ -1,7 +1,7 @@
 sound_id,bus,fichier,event,hint_croze,gain_db,boucle,duree_s,lufs_i,crete_dbtp,fichier_source,lieu
 beneath_the_stone,MUSIC,music/beneath_the_stone.ogg,PHASE_TODO,,0,TODO_BOUCLE,141,-16.0,-4.3,Beneath_the_Stone.mp3,DONJON
 bones_in_the_wall,MUSIC,music/bones_in_the_wall.ogg,PHASE_TODO,,0,TODO_BOUCLE,155,-16.0,-4.8,Bones_in_the_Wall.mp3,DONJON
-concrete_falls,MUSIC,music/concrete_falls.ogg,PHASE_TODO,,0,TODO_BOUCLE,58,-16.1,-4.4,Concrete_Falls.mp3,DONJON
+concrete_falls,MUSIC,music/concrete_falls.ogg,PHASE_TODO,,0,TODO_BOUCLE,58,-16.1,-4.4,Concrete_Falls.mp3,COMBAT
 echoes_in_the_static,MUSIC,music/echoes_in_the_static.ogg,PHASE_TODO,,0,TODO_BOUCLE,49,-16.0,-4.7,Echoes_in_the_Static.mp3,DONJON
 menu_home_1,MUSIC,music/menu_home_1.ogg,PHASE_TODO,TITRE Peaceful Dungeon - LA MUSIQUE DU HOME (note 108),-4.1,TODO_BOUCLE,189,-11.9,0.4,,HOME
 midnight_shadows,MUSIC,music/midnight_shadows.ogg,PHASE_TODO,,-3.9,TODO_BOUCLE,198,-12.1,-0.4,,DONJON
@@ -10,11 +10,11 @@ neon_dungeon,MUSIC,music/neon_dungeon.ogg,PHASE_TODO,,0,TODO_BOUCLE,143,-16.1,-4
 neon_dungeon_party,MUSIC,music/neon_dungeon_party.ogg,PHASE_TODO,,-3.8,TODO_BOUCLE,168,-12.2,1.0,,DONJON
 quest_for_the_lost_star,MUSIC,music/quest_for_the_lost_star.ogg,PHASE_TODO,,-3.4,TODO_BOUCLE,168,-12.6,-0.1,,DONJON
 shadowed_path,MUSIC,music/shadowed_path.ogg,PHASE_TODO,,-3.3,TODO_BOUCLE,88,-12.7,-1.5,,DONJON
-the_iron_golems_fall,MUSIC,music/the_iron_golems_fall.ogg,PHASE_TODO,,0,TODO_BOUCLE,208,-16.0,-1.1,The_Iron_Golem_s_Fall.mp3,DONJON
-the_whispering_floorboards__a,MUSIC,music/the_whispering_floorboards__a.ogg,PHASE_TODO,,0,TODO_BOUCLE,450,-16.0,-1.6,The_Whispering_Floorboards.mp3,DONJON
-the_whispering_floorboards__b,MUSIC,music/the_whispering_floorboards__b.ogg,PHASE_TODO,,0,TODO_BOUCLE,124,-16.0,-2.7,The_Whispering_Floorboards_2.mp3,DONJON
+the_iron_golems_fall,MUSIC,music/the_iron_golems_fall.ogg,PHASE_TODO,,0,TODO_BOUCLE,208,-16.0,-1.1,The_Iron_Golem_s_Fall.mp3,COMBAT
+the_whispering_floorboards__a,MUSIC,music/the_whispering_floorboards__a.ogg,PHASE_TODO,desactivee (Croze 29/11),0,TODO_BOUCLE,450,-16.0,-1.6,The_Whispering_Floorboards.mp3,INACTIVE
+the_whispering_floorboards__b,MUSIC,music/the_whispering_floorboards__b.ogg,PHASE_TODO,,0,TODO_BOUCLE,124,-16.0,-2.7,The_Whispering_Floorboards_2.mp3,HORS_RUINS
 warmth_in_the_rain__a,MUSIC,music/warmth_in_the_rain__a.ogg,PHASE_TODO,,0,TODO_BOUCLE,274,-16.0,-2.7,Warmth_in_the_Rain.mp3,DONJON
-warmth_in_the_rain__b,MUSIC,music/warmth_in_the_rain__b.ogg,PHASE_TODO,,0,TODO_BOUCLE,262,-16.0,-2.5,Warmth_in_the_Rain_2.mp3,DONJON
+warmth_in_the_rain__b,MUSIC,music/warmth_in_the_rain__b.ogg,PHASE_TODO,DUEL FINAL - tourne avec la synchro (636 4),0,TODO_BOUCLE,262,-16.0,-2.5,Warmth_in_the_Rain_2.mp3,DUEL
 amb_atmosphere_01,AMBIENT,ambient/amb_atmosphere_01.ogg,PHASE_TODO,,0,TODO_BOUCLE,26,-20.0,-7.8,11325622-atmosphere-sound-effect-239969.mp3,
 amb_demon_drone_01,AMBIENT,ambient/amb_demon_drone_01.ogg,PHASE_TODO,,0,TODO_BOUCLE,42,-20.0,-3.9,alesiadavina-lurking-demon-ambience-dark-cinematic-horror-drone-543201.mp3,
 amb_dungeon_air_01,AMBIENT,ambient/amb_dungeon_air_01.ogg,PHASE_TODO,,0,TODO_BOUCLE,152,-20.1,-1.5,freesound_community-dungeon-air-6983.mp3,
@@ -91,15 +91,15 @@ tile_move_door_03,SFX,sfx/tile_move_door_03.ogg,MOB_FLED,TILE_MOVE,0,non,2,-17.4
 tile_move_door_04,SFX,sfx/tile_move_door_04.ogg,PLAYER_RESPAWNED,TILE_MOVE,0,non,3,-14.9,-0.8,audiopapkin-old-creaking-wooden-door-004-raw-recording-TILE_MOVE508599.mp3,
 tile_move_door_05,SFX,sfx/tile_move_door_05.ogg,ABILITY_SWAP_TILES,TILE_MOVE,0,non,3,-14.1,-0.8,audiopapkin-old-creaking-wooden-door-005-raw-recording-TILE_MOVE508601.mp3,
 ui_tonal_fountain_01,SFX,sfx/ui_tonal_fountain_01.ogg,EXPLORE_HEAL,,0,non,4,-9.4,-0.8,11325622-tonal-fountain-sound-effect-241390.mp3,
-dark_sun,MUSIC,music/dark_sun.ogg,PHASE_TODO,,0,TODO_BOUCLE,98,-16.0,-4.1,dark sun.mp3,DONJON
+dark_sun,MUSIC,music/dark_sun.ogg,PHASE_TODO,,0,TODO_BOUCLE,98,-16.0,-4.1,dark sun.mp3,COMBAT
 dungeon_crawler_drake,MUSIC,music/dungeon_crawler_drake.ogg,PHASE_TODO,,0,TODO_BOUCLE,177,-16.0,-5.1,Dungeon Crawler drake.mp3,DONJON
 dungeon_crozer,MUSIC,music/dungeon_crozer.ogg,PHASE_TODO,,0,TODO_BOUCLE,213,-16.0,-5.1,Dungeon Crozer.mp3,DONJON
-echoes_in_the_static__b,MUSIC,music/echoes_in_the_static__b.ogg,PHASE_TODO,,0,TODO_BOUCLE,153,-16.0,-3.2,Echoes in the Static.mp3,DONJON
-moonlit_wardens,MUSIC,music/moonlit_wardens.ogg,PHASE_TODO,,0,TODO_BOUCLE,158,-15.9,-2.8,Moonlit Wardens.mp3,DONJON
-quest_for_the_lost_star__b,MUSIC,music/quest_for_the_lost_star__b.ogg,PHASE_TODO,,0,TODO_BOUCLE,168,-16.0,-2.2,Quest for the Lost Star.mp3,DONJON
-the_obsidian_drake,MUSIC,music/the_obsidian_drake.ogg,PHASE_TODO,,0,TODO_BOUCLE,179,-16.0,-4.0,The Obsidian Drake.mp3,DONJON
+echoes_in_the_static__b,MUSIC,music/echoes_in_the_static__b.ogg,PHASE_TODO,,0,TODO_BOUCLE,153,-16.0,-3.2,Echoes in the Static.mp3,HORS_RUINS
+moonlit_wardens,MUSIC,music/moonlit_wardens.ogg,PHASE_TODO,,0,TODO_BOUCLE,158,-15.9,-2.8,Moonlit Wardens.mp3,HORS_RUINS
+quest_for_the_lost_star__b,MUSIC,music/quest_for_the_lost_star__b.ogg,PHASE_TODO,,0,TODO_BOUCLE,168,-16.0,-2.2,Quest for the Lost Star.mp3,HORS_RUINS
+the_obsidian_drake,MUSIC,music/the_obsidian_drake.ogg,PHASE_TODO,,0,TODO_BOUCLE,179,-16.0,-4.0,The Obsidian Drake.mp3,HORS_RUINS
 plumbing_the_depths,MUSIC,music/Plumbing the Depths.mp3,PHASE_TODO,,0,TODO_BOUCLE,,,,Plumbing the Depths.mp3,DONJON
-sombra_humida,MUSIC,music/sombra_humida.mp3,PHASE_TODO,,0,TODO_BOUCLE,,,,Sombra Humida.mp3,DONJON
+sombra_humida,MUSIC,music/sombra_humida.mp3,PHASE_TODO,,0,TODO_BOUCLE,,,,Sombra Humida.mp3,HORS_RUINS
 the_boss_s_dancefloor,MUSIC,music/the_boss_s_dancefloor.mp3,PHASE_TODO,BOSS FIGHT (note 471),0,TODO_BOUCLE,,,,The Boss's Dancefloor.mp3,BOSS
 jingle_quete_reussie_toi,SFX,sfx/jingle_quete_reussie_toi.ogg,QUEST_COMPLETED:playerId=@moi,note 469 (4) lot 2 - ma quete accomplie (arpege montant),-3,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
 jingle_quete_reussie_adversaire,SFX,sfx/jingle_quete_reussie_adversaire.ogg,QUEST_COMPLETED:playerId=@autre,note 469 (4) lot 2 - la quete d un autre (descente mineure),-4,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
@@ -107,7 +107,11 @@ amb_donjon_profond,AMBIENT,ambient/amb_donjon_profond.ogg,PHASE_TODO,note 469 (4
 sfx_donjon_chaines,SFX,sfx/sfx_donjon_chaines.ogg,STINGER,note 469 (4) lot 2 - chaines au loin - au hasard toutes les 40-90 s hors fenetre,-6,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
 sfx_donjon_pierre_qui_glisse,SFX,sfx/sfx_donjon_pierre_qui_glisse.ogg,STINGER,note 469 (4) lot 2 - dalle de pierre qui frotte - au hasard toutes les 40-90 s hors fenetre,-6,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
 sfx_donjon_gemissement_lointain,SFX,sfx/sfx_donjon_gemissement_lointain.ogg,STINGER,note 469 (4) lot 2 - gemissement derriere les murs - au hasard toutes les 40-90 s hors fenetre,-6,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
-calm_explore_05,MUSIC,music/calm_explore_05.mp3,PHASE_TODO,CALM Caravanserail (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_001750_33e05d77-cb51-4c7b-bae6-1bfea630e5b4.mp3,DONJON
-calm_explore_06,MUSIC,music/calm_explore_06.mp3,PHASE_TODO,CALM Sous le sable (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002206_6cc4d4c9-fcb5-4822-b9f0-1f2b8f2ebab6.mp3,DONJON
-calm_explore_07,MUSIC,music/calm_explore_07.mp3,PHASE_TODO,CALM La table du marchand (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002426_bb3480d7-83b0-491f-93c1-83b1fffbde59.mp3,DONJON
-calm_explore_08,MUSIC,music/calm_explore_08.mp3,PHASE_TODO,CALM Caravane (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002425_2b58c252-a00e-4172-91c7-4715a9bbdaaf.mp3,DONJON
+calm_explore_05,MUSIC,music/calm_explore_05.mp3,PHASE_TODO,CALM Caravanserail (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_001750_33e05d77-cb51-4c7b-bae6-1bfea630e5b4.mp3,HORS_RUINS
+calm_explore_06,MUSIC,music/calm_explore_06.mp3,PHASE_TODO,CALM Sous le sable (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002206_6cc4d4c9-fcb5-4822-b9f0-1f2b8f2ebab6.mp3,HORS_RUINS
+calm_explore_08,MUSIC,music/calm_explore_08.mp3,PHASE_TODO,CALM Caravane (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002425_2b58c252-a00e-4172-91c7-4715a9bbdaaf.mp3,HORS_RUINS
+slashers_theme,MUSIC,music/slashers_theme.mp3,PHASE_TODO,,0,TODO_BOUCLE,,,,Slasher's Theme.mp3,DONJON
+down_we_go_room_by_room,MUSIC,music/down_we_go_room_by_room.mp3,PHASE_TODO,BOSS - tourne avec la synchro (636 4),0,TODO_BOUCLE,,,,Down We Go - Room by Room (audio_v1).mp3,BOSS
+draculas_discotheque,MUSIC,music/draculas_discotheque.mp3,PHASE_TODO,BOSS - tourne avec la synchro (636 4),0,TODO_BOUCLE,,,,Dracula's Discotheque.mp3,BOSS
+the_boss_s_dancefloor_2,MUSIC,music/the_boss_s_dancefloor_2.mp3,PHASE_TODO,BOSS - tourne avec la synchro (636 4),0,TODO_BOUCLE,,,,The Boss's Dancefloor 2.mp3,BOSS
+le_masque_du_pouvoir,MUSIC,music/le_masque_du_pouvoir.mp3,PHASE_TODO,,0,TODO_BOUCLE,,,,Le Masque du Pouvoir.mp3,DUEL
