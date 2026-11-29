@@ -2,6 +2,7 @@
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
 ## 29 Nov 2026
+- **08:10** — Music: four new calm exploration tracks join the dungeon playlist ("Caravanserai", "Beneath the Sand", "The Merchant's Table", "Caravan").
 - **02:05** — Razor Loop: when the total is not the sum of the hits shown, the box says why under the total (e.g. "9 − 1 Mimic = 8" against a monster that takes less damage).
 - **00:10** — Razor Loop (THE PIT): the box with your loop roll and your damage total now stays on top of your hand — even when you hover a card, the total stays readable.
 

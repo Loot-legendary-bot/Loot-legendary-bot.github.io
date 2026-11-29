@@ -107,3 +107,7 @@ amb_donjon_profond,AMBIENT,ambient/amb_donjon_profond.ogg,PHASE_TODO,note 469 (4
 sfx_donjon_chaines,SFX,sfx/sfx_donjon_chaines.ogg,STINGER,note 469 (4) lot 2 - chaines au loin - au hasard toutes les 40-90 s hors fenetre,-6,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
 sfx_donjon_pierre_qui_glisse,SFX,sfx/sfx_donjon_pierre_qui_glisse.ogg,STINGER,note 469 (4) lot 2 - dalle de pierre qui frotte - au hasard toutes les 40-90 s hors fenetre,-6,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
 sfx_donjon_gemissement_lointain,SFX,sfx/sfx_donjon_gemissement_lointain.ogg,STINGER,note 469 (4) lot 2 - gemissement derriere les murs - au hasard toutes les 40-90 s hors fenetre,-6,non,,,,maquette_lot2_des_quetes_donjon_1.zip,
+calm_explore_05,MUSIC,music/calm_explore_05.mp3,PHASE_TODO,CALM Caravanserail (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_001750_33e05d77-cb51-4c7b-bae6-1bfea630e5b4.mp3,DONJON
+calm_explore_06,MUSIC,music/calm_explore_06.mp3,PHASE_TODO,CALM Sous le sable (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002206_6cc4d4c9-fcb5-4822-b9f0-1f2b8f2ebab6.mp3,DONJON
+calm_explore_07,MUSIC,music/calm_explore_07.mp3,PHASE_TODO,CALM La table du marchand (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002426_bb3480d7-83b0-491f-93c1-83b1fffbde59.mp3,DONJON
+calm_explore_08,MUSIC,music/calm_explore_08.mp3,PHASE_TODO,CALM Caravane (MUSIQUE 4 - note 631 5),0,non,180,,,hf_20261109_002425_2b58c252-a00e-4172-91c7-4715a9bbdaaf.mp3,DONJON
