@@ -2,6 +2,7 @@
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
 ## 29 Nov 2026
+- **18:20** — The YOU ARE ASKED box is never cut off any more, and PLAY NOTHING now sits inside it, next to the timer and PAUSE (same corner for NO REACTION, ACCEPT DEATH and DON'T ROLL).
 - **14:21** — Card update (v230): “Ketchup” Boots can now be used — once per dungeon turn, as your Action, you pick a die (d4 to d20); The Tamarin’s Ruins Terror now reads “In Ruins: +1d20 DEX, +20 MAX HP.”
 - **09:44** — Music: four new calm exploration tracks join the dungeon playlist ("Caravanserai", "Beneath the Sand", "The Merchant's Table", "Caravan").
 - **02:05** — Razor Loop: when the total is not the sum of the hits shown, the box says why under the total (e.g. "9 − 1 Mimic = 8" against a monster that takes less damage).

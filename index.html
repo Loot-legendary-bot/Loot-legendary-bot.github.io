@@ -6840,7 +6840,10 @@
       /* S1812 · note 614 ⑤ — la question monte au-dessus de ce que la main occupe (`main.ts::écarteLaQuestion`) :
          rien ne la recouvre, ni une carte levée, ni la Signature, ni l'onglet HAND. */
       .les-choix.est-question.q-levee, .pit-reponse.q-levee { position: relative; translate: 0 calc(-1 * var(--q-leve, 0px)); z-index: 70; }
-      .les-choix.est-question.q-pleine { max-height: var(--q-max, none) !important; }
+      /* S1879 · note 635 ① (b) — « une question n'est JAMAIS coupée ni défilée » : la boîte (aussi un `.ntt-sous-tuile`,
+         plafonné à 210 / 330 / 470 / 220 px selon la scène) garde sa hauteur entière ; ce qui rétrécit, c'est sa
+         vignette (`main.ts::écarteLaQuestion`). */
+      .nouvelle-table .les-choix.est-question, .les-choix.est-question { max-height: none !important; overflow: visible !important; }
       .les-choix.est-question > .choix-titre, .les-choix.a-toi.est-question > .choix-titre {
         position: absolute; left: -4px; top: 2px; z-index: 2; isolation: isolate;
         padding: 8px 26px 6px; color: #f4ecda; font-size: 24px; letter-spacing: .18em;
@@ -6857,8 +6860,13 @@
       .les-choix.est-question .decision { display: flex; flex-wrap: wrap; align-items: center; }
       .les-choix.est-question .decision > * { flex: 1 0 100%; }
       .les-choix.est-question .decision > button { flex: 0 0 auto; }
+      /* S1879 · note 635 ① (a) — LE COIN (planche A, `scene_combat_v2_a.jpg`) : à droite, le temps et PAUSE sur une ligne,
+         et dessous LA sortie, le bouton plein clair, de la même largeur. */
+      .les-choix.est-question .decision > .q-coin { order: 99; flex: 0 0 auto; margin: 6px 0 0 auto; display: flex;
+        flex-direction: column; align-items: stretch; gap: 8px; }
       .les-choix.est-question .decision > .reb { order: 99; display: flex; justify-content: flex-end; align-items: center;
         gap: 10px; margin-top: 6px; }
+      .les-choix.est-question .q-coin > .reb { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin: 0; flex-wrap: nowrap; }
       .les-choix.est-question .decision > .fen-cause { font-family: var(--display); font-weight: 700; font-size: 15px;
         letter-spacing: .16em; color: #9a9287; margin: 4px 0 2px; }
       .les-choix.est-question .decision > h3 { font-family: var(--display); font-weight: 800; font-size: 52px;
@@ -7027,12 +7035,17 @@
       /* S1865 · note 630 ② — le bouton pour laisser passer (NO REACTION · PLAY NOTHING · ACCEPT DEATH · ROLL THE DIE) :
          gros, UNE place fixe pour toutes les fenêtres de réponse, colonne de droite au-dessus de DUNGEON · LOG, hors
          des infos du combat. */
-      #passer-place-fixe-hote .passer-place-fixe { position: fixed !important; right: 48px; bottom: 168px; z-index: 9500;
-        min-width: 380px; min-height: 64px; padding: 12px 28px !important; font-size: 22px !important; font-weight: 700;
-        letter-spacing: .06em; opacity: 1 !important; background: #2a1c08 !important; color: #ffe7b0 !important;
-        border: 3px solid #ffcf6b !important; box-shadow: 0 0 22px rgba(0,0,0,.85), 0 0 12px rgba(255,207,107,.35); }
-      #passer-place-fixe-hote .passer-place-fixe.fen-mort-accepter { background: #5a0006 !important; color: #fff !important;
-        border-color: #ff3b3b !important; }
+      /* S1879 · note 635 ① (a) — la place fixe hors de la boîte (S1865) est retirée. LA SORTIE (PLAY NOTHING · NO REACTION ·
+         « You played X — nothing more? » · ACCEPT DEATH · DON'T ROLL · ROLL THE DIE) est le bouton PLEIN CLAIR du coin de
+         la boîte (planche A : « DON'T ROLL »), dans les polices du jeu. */
+      .q-coin > .q-sortie, .pit-reponse > .q-sortie { min-height: 46px; padding: 8px 26px !important; border-radius: 2px;
+        background: #ece3d2 !important; color: #1b1510 !important; border: 0 !important; box-shadow: 0 2px 8px rgb(0 0 0 / .5);
+        font-family: var(--display) !important; font-weight: 800; font-size: 20px !important; letter-spacing: .14em;
+        text-transform: uppercase; white-space: nowrap; opacity: 1 !important; cursor: pointer; }
+      .q-coin > .q-sortie:hover:not(:disabled), .pit-reponse > .q-sortie:hover:not(:disabled) { background: #fff8ea !important; }
+      .q-coin > .q-sortie.fen-mort-accepter { background: #8a0d0d !important; color: #fff !important; }
+      .q-coin > .q-sortie.fen-mort-accepter.fen-mort-accepter-second { background: transparent !important; color: #ff8a8a !important;
+        box-shadow: inset 0 0 0 2px #8a0d0d; font-size: 15px !important; }
       /* S1690 · note 512 ④ — « 5 / 6 SELECTED » en gros, vert quand le compte y est. */
       .compte-selection { font-size: 22px; font-weight: 700; letter-spacing: .04em; color: #ffcf6b; margin: 8px 0 6px; }
       .compte-selection.juste { color: #6be38a; }
@@ -16801,7 +16814,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-sWLR_nCH.js"></script>
+    <script type="module" crossorigin src="./assets/index-NedjiqHh.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
