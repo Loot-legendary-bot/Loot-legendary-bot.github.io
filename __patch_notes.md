@@ -2,7 +2,8 @@
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
 ## 30 Nov 2026
-- **17:30** — Dying in a fight: CHOOSE A CURSE now sits above everything on the screen (the side tabs and panels no longer pass over its edge), and its CHOOSE buttons work as before.
+- **17:33** — Top bar: the closer framing of The Rogue, The Dredger, The Poisoner and The Whiff is softer and better centred, and The Necromancer's face is a little larger in its round portrait.
+- **16:50** — Dying in a fight: CHOOSE A CURSE now sits above everything on the screen (the side tabs and panels no longer pass over its edge), and its CHOOSE buttons work as before.
 - **16:22** — The new combat screen (THE PIT v2: the ring, the dice tray, ONE box under the ring, your hand) is now everyone's combat screen. The old ones stay in OPTIONS › DEVELOPER › COMBAT SCREEN.
 - **16:22** — Watching another player's fight against mobs: you now see the same ring and dice tray, with no answer box; the left tab opens the sheet of the player you watch, the right tabs open the other fighters and the LOG. Your hand stays yours.
 - **16:22** — The Mailman: Walking Cure — when you enter a new tile, heal 3 HP; Used to Run now flees on a 4. The Wizard: Ice Block needs 25+. The Rogue: DEX 4, AGI 4; Shortcut — discard 1, your next Exploration roll gets +2. Their character sheets are updated to match.
