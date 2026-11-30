@@ -2,6 +2,8 @@
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
 ## 30 Nov 2026
+- **20:30** — Final Duel (new combat screen): when your rival rolls, the top of the dice tray now names the action and who it is for ("WEAPON ATTACK — THE GREEN → YOU") from the moment the die lands in the tray; it used to stay blank.
+- **20:02** — Final Duel: before the first duel, a "FINAL DUEL — READY?" box lets you arrange your equipment freely (your sheet stays open on the left); click READY and every duel of the series starts with that equipment. Nothing else can be played while it waits.
 - **17:33** — Top bar: the closer framing of The Rogue, The Dredger, The Poisoner and The Whiff is softer and better centred, and The Necromancer's face is a little larger in its round portrait.
 - **16:50** — Dying in a fight: CHOOSE A CURSE now sits above everything on the screen (the side tabs and panels no longer pass over its edge), and its CHOOSE buttons work as before.
 - **16:22** — The new combat screen (THE PIT v2: the ring, the dice tray, ONE box under the ring, your hand) is now everyone's combat screen. The old ones stay in OPTIONS › DEVELOPER › COMBAT SCREEN.
