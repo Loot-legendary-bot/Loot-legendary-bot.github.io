@@ -2,6 +2,7 @@
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
 ## 30 Nov 2026
+- **10:30** — Caltrops: played on a player who flees you with a card (Powder of Perlinpinpin), it now cancels the flight — they stay in the fight on their tile (the Rare also deals its damage). A pending hit now waits for the flight to resolve.
 - **08:15** — New combat screen (THE PIT v2), Final Duel: the ⚔ FINAL DUEL banner now sits on the top line, so the ring and the END TURN box stay in the same place as in any fight and your hand no longer covers END TURN.
 - **07:42** — “Ketchup” Boots: the HP you lose to your die now drop as soon as it lands, before you pick your tile, and the tile choice reads in English ("6 tiles drawn — pick the one you land on").
 - **07:42** — Gorma Juice: right after you roll a die (exploration, chest, casino, tile, trap, check — not Collapse), the game now offers it to you before the result applies; it used to be offered almost never.
