@@ -4246,6 +4246,10 @@
        * panneau : sans elle, ses 672 px naturels repoussaient les fiches à
        * `y 739` dans une fenêtre de 1 080.
        */
+      /* S1884 · note 638 ⑥ — la question du mort, SURCOUCHE prioritaire : au centre, au-dessus de tout (combat, anneau, panneau du spectateur). */
+      .les-choix.question-malediction { position: fixed !important; left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important;
+        transform: translate(-50%, -50%) !important; z-index: 9400 !important; width: min(1100px, 92vw) !important; max-width: none !important;
+        max-height: 88vh !important; overflow: auto !important; margin: 0 !important; box-shadow: 0 0 0 100vmax rgba(0,0,0,.62), 0 18px 60px rgba(0,0,0,.8); }
       .les-choix.sur-autres { order: -1; z-index: 6;
                               margin: 0; overflow: auto;
                               max-height: calc(var(--uvh) * 45);
@@ -7038,11 +7042,11 @@
       /* S1879 · note 635 ① (a) — la place fixe hors de la boîte (S1865) est retirée. LA SORTIE (PLAY NOTHING · NO REACTION ·
          « You played X — nothing more? » · ACCEPT DEATH · DON'T ROLL · ROLL THE DIE) est le bouton PLEIN CLAIR du coin de
          la boîte (planche A : « DON'T ROLL »), dans les polices du jeu. */
-      .q-coin > .q-sortie, .pit-reponse > .q-sortie { min-height: 46px; padding: 8px 26px !important; border-radius: 2px;
+      .q-coin > .q-sortie, .pit-reponse > .q-sortie, .pit-r-coin > .q-sortie { min-height: 46px; padding: 8px 26px !important; border-radius: 2px;
         background: #ece3d2 !important; color: #1b1510 !important; border: 0 !important; box-shadow: 0 2px 8px rgb(0 0 0 / .5);
         font-family: var(--display) !important; font-weight: 800; font-size: 20px !important; letter-spacing: .14em;
         text-transform: uppercase; white-space: nowrap; opacity: 1 !important; cursor: pointer; }
-      .q-coin > .q-sortie:hover:not(:disabled), .pit-reponse > .q-sortie:hover:not(:disabled) { background: #fff8ea !important; }
+      .q-coin > .q-sortie:hover:not(:disabled), .pit-reponse > .q-sortie:hover:not(:disabled), .pit-r-coin > .q-sortie:hover:not(:disabled) { background: #fff8ea !important; }
       .q-coin > .q-sortie.fen-mort-accepter { background: #8a0d0d !important; color: #fff !important; }
       .q-coin > .q-sortie.fen-mort-accepter.fen-mort-accepter-second { background: transparent !important; color: #ff8a8a !important;
         box-shadow: inset 0 0 0 2px #8a0d0d; font-size: 15px !important; }
@@ -16511,6 +16515,20 @@
       .ntt-table.pit-v2 .les-choix.est-question .decision > * { grid-column: 1; min-width: 0; margin-top: 0; margin-bottom: 0; }
       .ntt-table.pit-v2 .les-choix.est-question .decision > .q-coin { grid-column: 2; grid-row: 1 / span 12; align-self: center; }
       .ntt-table.pit-v2 .les-choix.est-question .decision > h3 { font-size: 30px; line-height: 1.1; }
+      /* S1886 · 638 ③ (i) — « END TURN, PLAY NOTHING, ACCEPT DEATH : c'est toujours le même bouton, au même endroit, avec le
+         temps et PAUSE dans le même coin. » Mesuré : à MON tour de combat sans question, le rail `cf-dues` (`centreDuCombat`)
+         courait sur toute la largeur et posait END TURN collé à GAUCHE. Dans la v2 il prend la boîte de la question (82 %,
+         centrée sous l'anneau, même cadre) et END TURN prend le coin et la forme de la sortie (`q-sortie`) : en bas à droite. */
+      .nouvelle-table .ntt-table.pit-v2 .ntt-axe > .cf-dues { width: 82%; max-width: 1320px; margin: 0 auto; box-sizing: border-box;
+        padding: 10px 22px; border-style: solid; border-width: 20px; border-image: url(/art/ui/dicebox/tapis_cadre_noir.webp) 44 fill / 20px stretch; }
+      .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail { padding: 0; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; row-gap: 4px;
+        align-items: center; min-height: 46px; }
+      .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > * { grid-column: 1; }
+      .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible { grid-column: 2; grid-row: 1 / span 12; justify-self: end; min-width: 400px; min-height: 46px;
+        padding: 8px 26px !important; border-radius: 2px; font-family: var(--display) !important; font-weight: 800; font-size: 20px !important;
+        letter-spacing: .14em; white-space: nowrap; }
+      .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible.fin-de-tour-prete { background: #ece3d2 !important; color: #1b1510 !important;
+        border: 0 !important; box-shadow: 0 2px 8px rgb(0 0 0 / .5); }
       /* S1882 · 633 ② (d) — au-delà de douze cartes : les onglets de la main, juste au-dessus d'elle (planches `_b`, `_c`) */
       .main-basse.mb-a-onglets .mb-onglets { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
         display: flex; align-items: center; gap: 12px; padding: 0 0 6px; white-space: nowrap; z-index: 5; }
@@ -16525,6 +16543,29 @@
       .mb-onglets .mb-page { width: 38px; height: 34px; cursor: pointer; font: 700 22px/1 sans-serif; color: #e8dcc4;
         background: rgba(10, 8, 6, .9); border: 1px solid rgba(232, 220, 196, .7); }
       .mb-onglets .mb-page:disabled { opacity: .35; cursor: default; }
+      /* S1883 · 633 ② (d) — la RANGÉE PLATE (planche `_c`) : cartes entières, à plat, côte à côte ; au survol la carte
+         grandit sur place, bornée sous la question (`--zoom-survol`, `caleLaMain`) ; ‹ › aux deux bords de la rangée. */
+      .nouvelle-table .main-basse.mb-a-onglets:not(.hd-rangee) .hand > .handslot,
+      .nouvelle-table .main-basse.mb-a-onglets.hd-partielle:not(.hd-rangee) .hand > .handslot:not(:has(.card.jouable)) {
+        --pousse: 0px; transform: none; }
+      /* la carte seule fait la rangée : ce qui vit sous elle (sa portée, ses cibles) pend sous le bord de l'écran,
+         comme sous l'éventail ; l'œil de sourdine reste dans SON coin */
+      .main-basse.mb-a-onglets .hand > .handslot { position: relative; }
+      .main-basse.mb-a-onglets .hand > .handslot > .card.carte-sig { min-height: 0; overflow: hidden; }
+      .main-basse.mb-a-onglets .hand > .handslot > .card.carte-sig .cs-face { zoom: .78; }
+      /* les onglets se posent JUSTE au-dessus des cartes : le creux du haut de la bande (26 px) rendu à la boîte */
+      .nouvelle-table .main-basse.mb-a-onglets { padding-top: 0; }
+      .main-basse.mb-a-onglets .hand > .handslot > :not(.card):not(.oeil) { position: absolute; top: calc(100% + 48px); left: 0; right: 0; }
+      .nouvelle-table .main-basse.mb-a-onglets:not(.hd-rangee) .hand > .handslot:hover,
+      .nouvelle-table .main-basse.mb-a-onglets:not(.hd-rangee) .hand > .handslot:focus-within {
+        z-index: 50 !important; transform: scale(var(--zoom-survol, 1.5)); }
+      .main-basse.mb-a-onglets > .mb-page { position: absolute; z-index: 6; pointer-events: auto;
+        bottom: calc(var(--mb-mi, 110px) - 30px); width: 40px; height: 60px; cursor: pointer;
+        font: 700 26px/1 sans-serif; color: #e8dcc4; background: rgba(10, 8, 6, .9); border: 1px solid rgba(232, 220, 196, .7); }
+      .main-basse.mb-a-onglets > .mb-page:disabled { opacity: .35; cursor: default; }
+      .main-basse.mb-a-onglets > .mb-page-avant { left: calc(var(--mb-g, 0px) - 50px); }
+      .main-basse.mb-a-onglets > .mb-page-apres { left: calc(var(--mb-d, 0px) + 10px); }
+      .main-basse.mb-a-onglets.hd-rangee > .mb-page { display: none; }
       .nouvelle-table .main-basse.survol-borne .handslot:hover,
       .nouvelle-table .main-basse.survol-borne .handslot:focus-within {
         transform: translateY(calc(-1 * var(--plonge-borne, 0px))) rotate(0deg) scale(1); }
@@ -16790,6 +16831,22 @@
       .pit-reponse { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: nowrap; margin-top: 6px; }
       .pit-reponse .reb { display: flex; align-items: center; gap: 8px; margin: 0; flex-wrap: nowrap; }
       .pit-reponse .reb .reb-tx { display: none; }
+      /* S1883 · 633 ② (b) — dans la scène refaite, la ligne devient LA boîte de la planche B (`main.ts::réponseDansLaFosse`) */
+      .pit-reponse.pit-reponse-boite { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 28px; align-items: center; justify-content: stretch; width: 82%; max-width: 1320px; margin: 30px auto 0;
+        box-sizing: border-box; padding: 26px 22px 8px; border: 20px solid transparent;
+        border-image: url(/art/ui/dicebox/tapis_cadre_noir.webp) 44 fill / 20px stretch; }
+      .pit-reponse-boite > .pit-r-ruban { position: absolute; top: -24px; left: 34px; z-index: 2; isolation: isolate;
+        padding: 8px 26px 6px; color: #f4ecda; font: 800 24px var(--display), sans-serif; letter-spacing: .18em;
+        transform: rotate(-2.5deg); text-shadow: 0 1px 2px rgb(0 0 0 / .6); }
+      .pit-reponse-boite > .pit-r-ruban::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #9e1b16;
+        -webkit-mask: url(/art/hud/controls/button_solid.png) center / 100% 100% no-repeat;
+                mask: url(/art/hud/controls/button_solid.png) center / 100% 100% no-repeat; }
+      .pit-reponse-boite > .pit-r-phrase { font: 600 24px var(--display), sans-serif; letter-spacing: .06em; color: #e9c46a;
+        padding: 8px 16px; border: 1px dashed rgba(233, 196, 106, .5); min-width: 0; }
+      .pit-reponse-boite > .pit-r-coin { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
+      .pit-reponse-boite > .pit-r-coin > .reb { justify-content: flex-end; }
+      .pit-reponse-boite .reb .reb-tx { display: inline; }
       /* l'anneau grandit pour que le bac tienne ENTRE le médaillon du mob (en haut) et le mien (en bas) */
       .ntt-cb2.pit .pit-arene { height: 720px; }
       /* S1764 · note 579 ⑧ — le mot d'une ligne sans nombre (KILL, STEAL, THEY FLEE…), à la place du nombre */
@@ -16870,7 +16927,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-iZfDq9wU.js"></script>
+    <script type="module" crossorigin src="./assets/index-CTdg23Rk.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

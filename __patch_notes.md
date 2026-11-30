@@ -1,6 +1,18 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 30 Nov 2026
+- **06:15** — New combat screen (OPTIONS › DEVELOPER › COMBAT SCREEN › THE PIT v2): on your combat turn, END TURN now sits in the same box under the ring, in the same bottom-right corner as PLAY NOTHING, ACCEPT DEATH and DON'T ROLL, with the reason beside it ("No skill is playable this turn…") — no longer alone at the left edge.
+- **05:50** — Top bar: The Rogue, The Dredger, The Poisoner and The Whiff are framed closer, so every face fills its round portrait like the others.
+- **05:30** — On your turn, when you have no Action left, the MOVE line stays in place, greyed, and says "no Action left".
+- **05:20** — Arcane Missiles (and any skill whose discard is optional): the discard box now says what discarding gives ("If you discard — Discard 1: add your WIS to the dmg, then you are Stunned.") and its button reads "NO — DON'T DISCARD" until you pick a card, then "YES — DISCARD 1".
+- **04:40** — A card or Signature you play while a question is open now says why it waits: "QUEUED — waiting for THE ROBERT to answer" (or "waiting for your answer"), and the line goes away when it resolves.
+- **04:05** — LICK THE FLOOR on Run 2: the line now shows the Collapse die you will take (e.g. "then take 1d6 Collapse damage") even on turns where the Upkeep rolls no Collapse — it used to promise only the card.
+- **02:50** — Dying in a fight: CHOOSE A CURSE now opens in the middle of the screen, whole and readable; the "YOU ARE DEAD — YOU WATCH" panel only appears once you have chosen.
+- **02:30** — Character select: the tag on a taken character now shows the name of the player who took it (it said "BOT 1" for a human player).
+- **02:30** — In a fight, the "X's turn" line now names the player who acts (the one marked ACTS NOW), not the player whose dungeon turn it is.
+- **02:30** — Spectating: click the portrait of the player you watch to open their character sheet full screen (click or Esc to close).
+
 ## 29 Nov 2026
 - **20:30** — When another player makes a play, the YOU ARE ASKED box shows their card full size on the left, with the question, the timer and PLAY NOTHING on the right.
 - **20:45** — Boss fights and the Final Duel: every player now hears the same track at the same moment, as soon as the fight starts — even players who are not in it. Boss fights rotate four tracks ("The Boss's Dancefloor", "Down We Go, Room by Room", "Dracula's Discotheque", "The Boss's Dancefloor 2").
