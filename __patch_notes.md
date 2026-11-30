@@ -2,11 +2,12 @@
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
 ## 30 Nov 2026
-- **16:00** — The new combat screen (THE PIT v2: the ring, the dice tray, ONE box under the ring, your hand) is now everyone's combat screen. The old ones stay in OPTIONS › DEVELOPER › COMBAT SCREEN.
-- **16:00** — Watching another player's fight against mobs: you now see the same ring and dice tray, with no answer box; the left tab opens the sheet of the player you watch, the right tabs open the other fighters and the LOG. Your hand stays yours.
-- **16:00** — The Mailman: Walking Cure — when you enter a new tile, heal 3 HP; Used to Run now flees on a 4. The Wizard: Ice Block needs 25+. The Rogue: DEX 4, AGI 4; Shortcut — discard 1, your next Exploration roll gets +2. Their character sheets are updated to match.
-- **16:00** — On your turn, when MOVE is not offered but you still have an Action, the MOVE line stays greyed and says why: "locked on this tile: break the lock first" or "no tile left to go to".
-- **16:00** — The Poisoner (Venom) and every "permanently" stat gain now carry into the Final Duel — they used to vanish when it opened.
+- **17:30** — Dying in a fight: CHOOSE A CURSE now sits above everything on the screen (the side tabs and panels no longer pass over its edge), and its CHOOSE buttons work as before.
+- **16:22** — The new combat screen (THE PIT v2: the ring, the dice tray, ONE box under the ring, your hand) is now everyone's combat screen. The old ones stay in OPTIONS › DEVELOPER › COMBAT SCREEN.
+- **16:22** — Watching another player's fight against mobs: you now see the same ring and dice tray, with no answer box; the left tab opens the sheet of the player you watch, the right tabs open the other fighters and the LOG. Your hand stays yours.
+- **16:22** — The Mailman: Walking Cure — when you enter a new tile, heal 3 HP; Used to Run now flees on a 4. The Wizard: Ice Block needs 25+. The Rogue: DEX 4, AGI 4; Shortcut — discard 1, your next Exploration roll gets +2. Their character sheets are updated to match.
+- **16:22** — On your turn, when MOVE is not offered but you still have an Action, the MOVE line stays greyed and says why: "locked on this tile: break the lock first" or "no tile left to go to".
+- **16:22** — The Poisoner (Venom) and every "permanently" stat gain now carry into the Final Duel — they used to vanish when it opened.
 - **10:30** — Caltrops: played on a player who flees you with a card (Powder of Perlinpinpin), it now cancels the flight — they stay in the fight on their tile (the Rare also deals its damage). A pending hit now waits for the flight to resolve.
 - **08:15** — New combat screen (THE PIT v2), Final Duel: the ⚔ FINAL DUEL banner now sits on the top line, so the ring and the END TURN box stay in the same place as in any fight and your hand no longer covers END TURN.
 - **07:42** — “Ketchup” Boots: the HP you lose to your die now drop as soon as it lands, before you pick your tile, and the tile choice reads in English ("6 tiles drawn — pick the one you land on").
