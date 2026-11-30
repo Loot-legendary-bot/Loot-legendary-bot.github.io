@@ -2,6 +2,9 @@
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
 ## 30 Nov 2026
+- **08:15** — New combat screen (THE PIT v2), Final Duel: the ⚔ FINAL DUEL banner now sits on the top line, so the ring and the END TURN box stay in the same place as in any fight and your hand no longer covers END TURN.
+- **07:42** — “Ketchup” Boots: the HP you lose to your die now drop as soon as it lands, before you pick your tile, and the tile choice reads in English ("6 tiles drawn — pick the one you land on").
+- **07:42** — Gorma Juice: right after you roll a die (exploration, chest, casino, tile, trap, check — not Collapse), the game now offers it to you before the result applies; it used to be offered almost never.
 - **06:15** — New combat screen (OPTIONS › DEVELOPER › COMBAT SCREEN › THE PIT v2): on your combat turn, END TURN now sits in the same box under the ring, in the same bottom-right corner as PLAY NOTHING, ACCEPT DEATH and DON'T ROLL, with the reason beside it ("No skill is playable this turn…") — no longer alone at the left edge.
 - **05:50** — Top bar: The Rogue, The Dredger, The Poisoner and The Whiff are framed closer, so every face fills its round portrait like the others.
 - **05:30** — On your turn, when you have no Action left, the MOVE line stays in place, greyed, and says "no Action left".
