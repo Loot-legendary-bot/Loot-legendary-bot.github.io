@@ -1,9 +1,13 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 1 Dec 2026
+
+- **00:10** — New combat screen, watching: when you watch other players fight a mob, the top of the screen now says who you are watching ("SPECTATING — YOU ARE WATCHING THE VAMPIRE"), as it already did for a PvP fight; the COMBAT title no longer slides under your quest tags.
+
 ## 30 Nov 2026
-- **22:30** — New combat screen, watching: a PvP fight between two other players, and the fight you watch after dying (once you have chosen your curse) or while FOLLOWING someone, now show the same ring and dice tray as your own fights — the player you watch at the bottom, their opponents in front, their name on the left tab (it opens their sheet), the others and LOG on the right, no answer box.
-- **21:45** — Bots: The Robert keeps Fake Unlucky for his own 1d4 (Dents du Bonheur, Bald-Jitsu) instead of wasting it on the first die.
+- **22:09** — New combat screen, watching: a PvP fight between two other players, and the fight you watch after dying (once you have chosen your curse) or while FOLLOWING someone, now show the same ring and dice tray as your own fights — the player you watch at the bottom, their opponents in front, their name on the left tab (it opens their sheet), the others and LOG on the right, no answer box.
+- **22:09** — Bots: The Robert keeps Fake Unlucky for his own 1d4 (Dents du Bonheur, Bald-Jitsu) instead of wasting it on the first die.
 - **20:30** — Final Duel (new combat screen): when your rival rolls, the top of the dice tray now names the action and who it is for ("WEAPON ATTACK — THE GREEN → YOU") from the moment the die lands in the tray; it used to stay blank.
 - **20:02** — Final Duel: before the first duel, a "FINAL DUEL — READY?" box lets you arrange your equipment freely (your sheet stays open on the left); click READY and every duel of the series starts with that equipment. Nothing else can be played while it waits.
 - **17:33** — Top bar: the closer framing of The Rogue, The Dredger, The Poisoner and The Whiff is softer and better centred, and The Necromancer's face is a little larger in its round portrait.
