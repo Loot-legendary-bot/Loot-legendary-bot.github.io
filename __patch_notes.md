@@ -3,7 +3,19 @@
 
 ## 1 Dec 2026
 
-- **00:10** — New combat screen, watching: when you watch other players fight a mob, the top of the screen now says who you are watching ("SPECTATING — YOU ARE WATCHING THE VAMPIRE"), as it already did for a PvP fight; the COMBAT title no longer slides under your quest tags.
+- **10:45** — A question no longer shows up before what causes it: the empty "YOU ARE ASKED — the scene is still playing" bar no longer appears during the descent, the first roll and the opening of the fight — only once the last scene before your question has started. And The Third Eye's prediction now recalls, on its own line, the hit it is about ("SHIV STRIKE · 8 DMG").
+- **10:00** — Entering the Ruins: the music now switches at once to a Ruins track, the old one fading out under the new one (no hard cut, no silence).
+- **10:00** — The Arena and The Nexus Gate (Ruins): once their boss (Gladiator, Frost Wyvern) is dead, entering the tile no longer plays the boss animation.
+- **08:30** — New **AUTO PASS** button, bottom right next to DUNGEON · LOG · FOLLOW · OPTIONS, at the same place in and out of combat. Turn it on and what the others play no longer stops you; you are still asked when you, your gear or your tile are targeted, in your own combat and on your own turn. Lit in amber while it is on; click again to turn it off. (STOP ASKING ME, for one combat, is still there.)
+- **08:30** — Dying on dungeon turns 1 to 3: you come back with nothing — what you carried stays on your corpse on that tile, and anyone (you included) can loot it. Run 2 has no Ruins tiles before turn 10.
+- **06:30** — Gear that can’t be equipped now says why on the card (not your combat turn, no slot for it on your sheet, reserved for another character…) instead of a bare "cannot equip".
+- **03:55** — Skills that discard: Shield Bash now asks plainly "NO — DON’T DISCARD" or "YES — DISCARD 3" and says what the discard gives (Stun on 3+), instead of two unreadable OPTION buttons; All-in now asks you to confirm before throwing away your whole hand.
+- **03:55** — Team games (2 vs 2, 2 vs 2 vs 2): at the trade with your partner before Run 2, the first player now sees the TRADE WITH YOUR PARTNER box like everyone else, and END TURN is no longer offered while the trade is open (it used to lose your discarded cards and your first turn).
+- **02:50** — New combat screen: when anyone plays a card in a fight — you, another player or a bot — the card now appears in the ring, left of the dice tray: its face, its name, and who played it on whom ("THE ARISTOCRAT → GLADIATOR"). It stays until the next card is played.
+- **02:50** — MOVE twice in a turn: the second MOVE button could stay silently dead after the first one; it now clicks every time you still have an Action.
+- **02:50** — Salomon Book now has its card picture everywhere (hand, loot, inventory).
+- **02:50** — YOU ARE LOOKING AT: a mob's card now shrinks to fit the panel instead of being cut at the bottom.
+- **00:07** — New combat screen, watching: when you watch other players fight a mob, the top of the screen now says who you are watching ("SPECTATING — YOU ARE WATCHING THE VAMPIRE"), as it already did for a PvP fight; the COMBAT title no longer slides under your quest tags.
 
 ## 30 Nov 2026
 - **22:09** — New combat screen, watching: a PvP fight between two other players, and the fight you watch after dying (once you have chosen your curse) or while FOLLOWING someone, now show the same ring and dice tray as your own fights — the player you watch at the bottom, their opponents in front, their name on the left tab (it opens their sheet), the others and LOG on the right, no answer box.

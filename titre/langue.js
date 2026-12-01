@@ -1062,6 +1062,10 @@
     [new RegExp("^« (.+?) » est une consommable, elle ne s'équipe pas$"), "« $1 » is a consumable, it can’t be equipped"],
     [new RegExp("^« (.+?) » ne déclare aucune école : « (.+?) » range son équipement par piles d'école, pas par emplacements, et une pièce sans école n'a aucune pile où aller$"), "« $1 » declares no school: « $2 » stores Gear by school piles, not by slots, and a piece with no school has no pile to go to"],
     [new RegExp("^« (.+?) » ne porte aucun équipement — sa main, elle, reste entière$"), "« $1 » wears no Gear — their hand, though, stays whole"],
+    /* S1897 - note 641 (7) a : chaque refus d'equiper dit SA raison (le bandeau de la carte ecrit la phrase du moteur). */
+    [new RegExp("^« (.+?) » se pose sur un autre joueur, jamais sur soi$"), "« $1 » goes on another player, never on yourself"],
+    [new RegExp("^s'équiper de « (.+?) » ferait tomber son porteur à 0 PV — interdit$"), "equipping « $1 » would drop its bearer to 0 HP — forbidden"],
+    [new RegExp("^(⊘ )?plus en donjon$"), "$1no longer in the dungeon"],
     [new RegExp("^Annonce secrète — (-?\\d+) à (-?\\d+)$"), "Secret call — $1 to $2"],
     [new RegExp("^Pierre-feuille-ciseaux, offert — manche (\\d+) · vous pouvez décliner$"), "Rock-paper-scissors, offered — round $1 · you may decline"],
     [new RegExp("^Pierre-feuille-ciseaux — manche (\\d+)$"), "Rock-paper-scissors — round $1"],

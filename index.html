@@ -15416,6 +15416,16 @@
       @keyframes tv2-suivi { 0%, 100% { box-shadow: 0 0 6px 1px rgba(233, 228, 216, .35); }
         50% { box-shadow: 0 0 16px 4px rgba(233, 228, 216, .7); } }
       @media (prefers-reduced-motion: reduce) { .tv2-vue-suivre.on { animation: none; } }
+      /* S1898 · note 641 ⑧ — AUTO PASS : une colonne À GAUCHE des quatre vues, sur leurs deux rangées (même place en
+         combat et hors combat ; au-dessus, il mordait sur le bac des dés) ; allumé = plein, ambre, il luit. */
+      .tv2-vues:has(.tv2-vue-autopass) { grid-template-columns: repeat(3, 70px); }
+      .tv2-vue-autopass { grid-column: 1; grid-row: 1 / span 2; height: auto; text-align: center; }
+      .tv2-vue-autopass .tv2-vue-nom { white-space: normal; line-height: 1.15; }
+      .tv2-vue-autopass.on { color: #1a1206; background: #e0a83a; border-color: #f3c76a;
+        box-shadow: 0 0 12px 2px rgba(224, 168, 58, .55); animation: tv2-autopass 2s ease-in-out infinite; }
+      @keyframes tv2-autopass { 0%, 100% { box-shadow: 0 0 6px 1px rgba(224, 168, 58, .35); }
+        50% { box-shadow: 0 0 16px 4px rgba(224, 168, 58, .75); } }
+      @media (prefers-reduced-motion: reduce) { .tv2-vue-autopass.on { animation: none; } }
       /* S1435 · note 282 ③ — END TURN, posé quand tout est résolu : grand, tampon encré,
          pulsé doucement. « Quand je le vois, il est impossible à rater. » */
       button.fin-de-tour-prete { font-size: calc(18px * var(--lisible, 1)) !important; letter-spacing: .16em;
@@ -16589,6 +16599,14 @@
       .pit-regard .pit-regard-carte { width: 100%; cursor: zoom-in; border-radius: 10px; overflow: hidden;
         box-shadow: 0 6px 18px rgba(0,0,0,.6); }
       .pit-regard .pit-regard-carte img { width: 100%; height: auto; display: block; }
+      /* S1895 · note 641 ⑤ — « quand je regarde un mob, sa carte est entière à l'écran » (capture 3 : le bas du Wall
+         Snake sortait du panneau). La carte RÉTRÉCIT dans la hauteur du panneau (la colonne est une grille étirée,
+         donc définie) au lieu de déborder : entière, centrée, jamais coupée. */
+      .ntt-cibles.pit-droite > .pit-regard:has(> .pit-regard-carte) { overflow-y: hidden; }
+      .pit-regard .pit-regard-carte { flex: 0 1 auto; min-height: 0; display: flex; justify-content: center;
+        overflow: visible; box-shadow: none; border-radius: 0; }
+      .pit-regard .pit-regard-carte img { width: auto; max-width: 100%; max-height: 100%; height: auto; object-fit: contain;
+        border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.6); }
       .pit-regard .pit-regard-detail.cache { display: none; }
       .pit-onglets-mobs { display: flex; gap: 4px; padding: 0 2px; flex-wrap: wrap; }
       .pit-onglets-mobs .pit-onglet-mob { flex: 1 1 0; min-width: 0; padding: 6px 8px; border: 1px solid #4a3f33;
@@ -16716,6 +16734,18 @@
       /* S1772 · note 583 ② — « dans THE PIT, la flèche du coup passe à côté du bac, jamais dessus » : le bac a grandi
          (508 px), la flèche était restée à 210 px du centre et traversait son bord gauche. Elle court à 28 px de ce bord. */
       .pit-fleche { left: calc(50% - 254px - 28px); }
+      /* S1895 · note 641 ② — la carte jouée dans ce combat : dans l'anneau, à gauche du bac et de la flèche ; sa face,
+         son nom, QUI → SUR QUI. Elle reste jusqu'à la suivante ; une neuve entre en grand puis se pose. */
+      .pit-jouee { position: absolute; left: calc(50% - 254px - 28px - 34px - 170px); top: 50%; transform: translateY(-50%);
+        width: 170px; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 6px 8px;
+        background: rgb(12 9 7 / .88); border: 2px solid var(--siege, #e9e1cf); border-radius: 8px;
+        box-shadow: 0 8px 22px rgba(0,0,0,.7); pointer-events: auto; }
+      .pit-jouee-mot { font: 700 12px var(--display), sans-serif; letter-spacing: .16em; color: #a9a194; }
+      .pit-jouee img { width: 150px; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 6px; display: block; }
+      .pit-jouee-nom { font: 800 17px var(--display), sans-serif; letter-spacing: .03em; color: #f3ecda; text-align: center; line-height: 1.1; }
+      .pit-jouee-qui { font: 700 13px var(--display), sans-serif; letter-spacing: .06em; color: var(--siege, #e9e1cf); text-align: center; line-height: 1.15; }
+      .pit-jouee.neuve { animation: pit-jouee-entre 600ms ease-out both; }
+      @keyframes pit-jouee-entre { from { opacity: 0; scale: 1.5; } to { opacity: 1; scale: 1; } }
       /* S1772 · note 583 ⑤ — THE PIT P3 : plusieurs combattants. En bas, moi et mon coéquipier ; en face, les autres ;
          sous chaque siège sa barre et ses pastilles ; la frise ORDER en haut ; la flèche à la couleur de qui frappe. */
       .pit-bas { position: absolute; left: 0; right: 0; bottom: 4px; display: flex; justify-content: center; gap: 36px; }
@@ -16934,7 +16964,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Bz3sH4oX.js"></script>
+    <script type="module" crossorigin src="./assets/index-CejDWbnQ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
