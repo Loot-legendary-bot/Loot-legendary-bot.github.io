@@ -3412,6 +3412,10 @@
       .dicelayer .aj { text-align: center; margin-bottom: 22px; }
       .dicelayer .aj-titre { font-family: var(--display); font-weight: 800; font-size: 40px;
         line-height: 1.05; letter-spacing: .04em; text-transform: uppercase; color: var(--stock); }
+      /* S1906 · 643 ② — à qui est la balle de la roulette : « YOUR BALL 2/3 — THE PRICE OF YOUR BET » */
+      .dicelayer .aj-balle { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: 30px;
+        line-height: 1.1; letter-spacing: .04em; text-transform: uppercase; color: var(--stock); }
+      .dicelayer .aj-balle .aj-balle-pari { opacity: .75; font-weight: 600; }
       .dicelayer .aj-formule { margin-top: 12px; font-family: var(--display); font-size: 32px;
         line-height: 1.1; color: var(--stock); display: grid; }
       .dicelayer .aj-formule > span { grid-area: 1 / 1; transition: opacity .2s ease; }
@@ -7153,6 +7157,16 @@
       .pause-de-table-tx { font-size: 18px; opacity: .85; letter-spacing: .04em; }
       .pause-de-table-bouton { font-size: 24px; padding: 12px 36px; }
       @keyframes pause-de-table-pulse { 50% { opacity: .55; } }
+      /* S1904 · note 644 ① — Rainboots : le choix du Move (piocher, ou une tuile révélée). */
+      .choix-du-move { position: fixed; inset: 0; z-index: 2147482000; display: flex; flex-direction: column;
+                       align-items: center; justify-content: center; gap: 16px;
+                       background: rgba(0,0,0,.9); color: #fff; font-family: var(--display); }
+      .choix-du-move-titre { font-size: 48px; font-weight: 900; letter-spacing: .14em; }
+      .choix-du-move-tx { font-size: 18px; opacity: .9; letter-spacing: .03em; }
+      .choix-du-move .tuiles-tirees { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+                                      align-items: center; max-width: 92vw; max-height: 70vh; overflow: auto; }
+      .choix-du-move-pioche { font-size: 22px; padding: 14px 28px; align-self: center; }
+      .choix-du-move-annuler { font-size: 15px; padding: 6px 20px; opacity: .8; }
       /* S1470 · 355 ① — le timer GLOBAL de fin de tour : gros, au centre haut, il pope à l'apparition. */
       .fin-de-tour-global { position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
                      z-index: var(--z-couloir); padding: 10px 26px; background: rgba(0,0,0,.9);
@@ -16535,6 +16549,19 @@
       .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail { padding: 0; overflow: visible; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; row-gap: 4px;
         align-items: center; min-height: 46px; }
       .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > * { grid-column: 1; }
+      /* S1906 · 645 ② V1 — mes sorts dans la boîte, à mon coup : une rangée de quatre, END TURN à droite (planche C) */
+      .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .sl-boutons.pit-sorts-boite { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px; }
+      .pit-sorts-boite .sl-sort { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; min-width: 0;
+        padding: 8px 12px; }
+      /* la planche C : « 1 WEAPON ATTACK » puis « 5 DMG » — pas d'icône dans la boîte (elles restent sur la fiche) */
+      .pit-sorts-boite .sl-sort .sl-ico { display: none; }
+      .pit-sorts-boite .sl-sort .sl-corps { min-width: 0; max-width: 100%; }
+      /* un sort éteint se dit par son gris et sa bulle au survol : pas de phrase sous chaque bouton (LE MINIMUM) */
+      .pit-sorts-boite .sl-sort .sl-sous.refus { display: none; }
+      .pit-sorts-boite .sl-sort .sl-nom { font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1.05; letter-spacing: .05em;
+        text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+      .pit-sorts-boite .sl-sort .sl-chiffre { display: flex; align-items: baseline; gap: 6px; margin: 0; }
       .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible { grid-column: 2; grid-row: 1 / span 12; justify-self: end; min-width: 400px; min-height: 46px;
         padding: 8px 26px !important; border-radius: 2px; font-family: var(--display) !important; font-weight: 800; font-size: 20px !important;
         letter-spacing: .14em; white-space: nowrap; }
@@ -16964,7 +16991,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BuRyS-dM.js"></script>
+    <script type="module" crossorigin src="./assets/index-CFRRFzIR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

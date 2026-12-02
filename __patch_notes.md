@@ -1,6 +1,18 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 2 Dec 2026
+
+- **06:30** — **The Whiff, Drunken Bet**: the "choose a number" box now says what x costs — "x = how many SPECTRAL ROULETTE you roll on yourself first, before your opponent — the price of your bet".
+- **06:30** — A question asked while scenes are still playing (Grave Step when a player dies, for example) no longer waits behind them until its time runs out: past half of your answer time, the box and its buttons appear, scenes or not.
+- **06:30** — In combat, a hit stopped by a card (Umbrella…) no longer says "10 TO THE GREEN" in the dice tray: it says "BLOCKED — UMBRELLA".
+- **06:30** — Engine update: when another player acts while the game is asking you about one of your dice (Lucky Thief's Gloves on a 1…) or about a card just played, your question comes back instead of being lost.
+
+- **04:50** — **Combat**: on your move, your four spells are now in the box under the dice tray, right next to END TURN ("1 WEAPON ATTACK · 1–6 DAMAGE" …) — click one without opening MY SHEET.
+- **04:40** — **The Whiff, Drunken Bet**: every Spectral Roulette ball now says whose it is — "YOUR BALL 2/3 — THE PRICE OF YOUR BET" for the balls you roll on yourself first, then "THEIR BALL 1/3 — YOUR BET" for your opponent's (their balls were not shown at all before). The game log no longer calls the price of your own bet a "FORCED REACTION".
+- **02:10** — **Flying Crabs Swarm** at the Collapse: when another player equips or unequips gear while the game is asking you about your Collapse damage, your question now stays open (with its full timer) — you can still play the crabs and choose who takes the damage.
+- **00:55** — **Rainboots** now work: when you wear them, MOVE (and USE on the boots in your inventory) opens a choice — draw a Tile as usual, or land directly on any revealed Tile (with who stands there shown on its card). CANCEL closes the choice without spending anything.
+
 ## 1 Dec 2026
 
 - **10:45** — A question no longer shows up before what causes it: the empty "YOU ARE ASKED — the scene is still playing" bar no longer appears during the descent, the first roll and the opening of the fight — only once the last scene before your question has started. And The Third Eye's prediction now recalls, on its own line, the hit it is about ("SHIV STRIKE · 8 DMG").
