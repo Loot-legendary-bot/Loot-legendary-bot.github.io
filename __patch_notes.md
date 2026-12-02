@@ -3,10 +3,18 @@
 
 ## 2 Dec 2026
 
-- **06:30** — **The Whiff, Drunken Bet**: the "choose a number" box now says what x costs — "x = how many SPECTRAL ROULETTE you roll on yourself first, before your opponent — the price of your bet".
-- **06:30** — A question asked while scenes are still playing (Grave Step when a player dies, for example) no longer waits behind them until its time runs out: past half of your answer time, the box and its buttons appear, scenes or not.
-- **06:30** — In combat, a hit stopped by a card (Umbrella…) no longer says "10 TO THE GREEN" in the dice tray: it says "BLOCKED — UMBRELLA".
-- **06:30** — Engine update: when another player acts while the game is asking you about one of your dice (Lucky Thief's Gloves on a 1…) or about a card just played, your question comes back instead of being lost.
+- **15:20** — **The Whiff, Drunken Bet**: after CONFIRM you now stay in the combat scene while the balls roll (the duel no longer vanished behind a wall at once). The dice tray names each ball as it falls — "YOUR BALL 1/3 — THE PRICE OF YOUR BET", then your opponent's — and when a 1 comes out it says who takes the damage: "THEIR BALL 1/3 — THE MAILMAN TAKES 99", before the death and before the end screen.
+- **15:20** — **The Whiff**: the seventh pile exists — "ALL SCHOOLS". Gear that gives a bonus in all six schools (Salomon Book) goes there; gear without a declared school now goes on the pile of the school its bonus is in (Khan Spectral Blade → FROST, Bloody Star → CHAOS…). Engine update included.
+- **12:20** — In combat, the "COMBAT · PvP · ROUND 2" title no longer slides under your quest plates (top left): it moves right of them.
+- **11:40** — In combat, when a stunned fighter loses their turn, the dice tray now says it — "STUNNED · THE MANBEARPIG LOSES THIS TURN" — instead of keeping the previous die under an empty banner.
+- **10:55** — In combat, a card played during one round (Umbrella…) no longer stays shown as "PLAYED" in the next round.
+- **10:30** — In combat, when the game asks you to answer an opponent's spell (Branch Slam…), the dice tray now shows THAT spell — "THE GREEN → YOU · BRANCH SLAM" — and no longer your previous hit and its die.
+- **09:20** — Engine update: when someone plays Cold Invitation and you answer with Le Croissant, it is now YOU who enters the fight against the Frost Wyvern, alone, on your tile.
+- **08:20** — In combat, a **weapon attack** stopped by a card (Umbrella…) now also says "BLOCKED — UMBRELLA" in the dice tray, instead of the damage it would have dealt.
+- **06:15** — **The Whiff, Drunken Bet**: the "choose a number" box now says what x costs — "x = how many SPECTRAL ROULETTE you roll on yourself first, before your opponent — the price of your bet".
+- **06:15** — A question asked while scenes are still playing (Grave Step when a player dies, for example) no longer waits behind them until its time runs out: past half of your answer time, the box and its buttons appear, scenes or not.
+- **06:15** — In combat, a hit stopped by a card (Umbrella…) no longer says "10 TO THE GREEN" in the dice tray: it says "BLOCKED — UMBRELLA".
+- **06:15** — Engine update: when another player acts while the game is asking you about one of your dice (Lucky Thief's Gloves on a 1…) or about a card just played, your question comes back instead of being lost.
 
 - **04:50** — **Combat**: on your move, your four spells are now in the box under the dice tray, right next to END TURN ("1 WEAPON ATTACK · 1–6 DAMAGE" …) — click one without opening MY SHEET.
 - **04:40** — **The Whiff, Drunken Bet**: every Spectral Roulette ball now says whose it is — "YOUR BALL 2/3 — THE PRICE OF YOUR BET" for the balls you roll on yourself first, then "THEIR BALL 1/3 — YOUR BET" for your opponent's (their balls were not shown at all before). The game log no longer calls the price of your own bet a "FORCED REACTION".
