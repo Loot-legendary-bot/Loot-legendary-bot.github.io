@@ -3,6 +3,10 @@
 
 ## 2 Dec 2026
 
+- **20:45** — **The Whiff, Drunken Bet**: when a ball kills, the loser's HP bar now drops to 0 with the big "−99", then the death, then the end screen — the "−99" no longer appears on top of the end screen.
+- **20:10** — **New data (v234)**: The Robert plays as his sheet says (Cake), The Green too (Serotiny); The ManBearPig starts at 80 HP and 7 STR, The Wizard at 35 HP — and the four character sheets you see in game are the new ones.
+- **19:15** — In combat, the top of your sheet is now a **banner**: your character's face, their name in big letters and your HP on it; ⤢ opens your full sheet. Watching another player's fight, their sheet gets the same banner.
+- **19:15** — Engine update: when a Seal of Unbinding you played is wiped by another window opening on top, the question comes back to you with the Seal still in hand — play it again and the card does nothing.
 - **16:05** — Stats now show only the number and its name — "6 STR" — everywhere (your sheet, other players' sheets, in the dungeon and in combat). The detail ("+2 · base 4", "+3 temporary", "wore off", "floored at 0") moved to the tooltip: hover the stat to read it.
 - **15:20** — **The Whiff, Drunken Bet**: after CONFIRM you now stay in the combat scene while the balls roll (the duel no longer vanished behind a wall at once). The dice tray names each ball as it falls — "YOUR BALL 1/3 — THE PRICE OF YOUR BET", then your opponent's — and when a 1 comes out it says who takes the damage: "THEIR BALL 1/3 — THE MAILMAN TAKES 99", before the death and before the end screen.
 - **15:20** — **The Whiff**: the seventh pile exists — "ALL SCHOOLS". Gear that gives a bonus in all six schools (Salomon Book) goes there; gear without a declared school now goes on the pile of the school its bonus is in (Khan Spectral Blade → FROST, Bloody Star → CHAOS…). Engine update included.
