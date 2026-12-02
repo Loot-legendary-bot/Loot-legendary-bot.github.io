@@ -3,6 +3,7 @@
 
 ## 2 Dec 2026
 
+- **16:05** — Stats now show only the number and its name — "6 STR" — everywhere (your sheet, other players' sheets, in the dungeon and in combat). The detail ("+2 · base 4", "+3 temporary", "wore off", "floored at 0") moved to the tooltip: hover the stat to read it.
 - **15:20** — **The Whiff, Drunken Bet**: after CONFIRM you now stay in the combat scene while the balls roll (the duel no longer vanished behind a wall at once). The dice tray names each ball as it falls — "YOUR BALL 1/3 — THE PRICE OF YOUR BET", then your opponent's — and when a 1 comes out it says who takes the damage: "THEIR BALL 1/3 — THE MAILMAN TAKES 99", before the death and before the end screen.
 - **15:20** — **The Whiff**: the seventh pile exists — "ALL SCHOOLS". Gear that gives a bonus in all six schools (Salomon Book) goes there; gear without a declared school now goes on the pile of the school its bonus is in (Khan Spectral Blade → FROST, Bloody Star → CHAOS…). Engine update included.
 - **12:20** — In combat, the "COMBAT · PvP · ROUND 2" title no longer slides under your quest plates (top left): it moves right of them.
