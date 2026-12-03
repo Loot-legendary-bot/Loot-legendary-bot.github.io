@@ -1244,7 +1244,7 @@
     'WEAPON': 'ARME', 'HEAD': 'TÊTE', 'CHEST': 'TORSE', 'LEGS': 'JAMBES', 'BACK': 'DOS', 'HANDS': 'MAINS',
     'FEET': 'PIEDS', 'RING 1': 'ANNEAU 1', 'RING 2': 'ANNEAU 2', 'EMPTY': 'LIBRE',
     'HIDE': 'MASQUER', 'READY': 'PRÊT', 'WIN': 'VICTOIRE', 'ROLL FOR FIRST PLAYER': 'JET DU PREMIER JOUEUR',
-    'ACTS NOW': 'AGIT', 'YOU ARE DEAD — YOU WATCH': 'TU ES MORT — TU REGARDES', 'mort — for good': 'mort — pour de bon',
+    'ACTS NOW': 'AGIT', 'YOU ARE DEAD — YOU WATCH': 'TU ES MORT — TU REGARDES', 'mort — for good': 'mort — pour de bon', 'dead — for good': 'mort — pour de bon', 'dead': 'mort',
     /* S1746 · note 564 ④ / 561 ② — le 1 naturel (moteur 1279) : `verdict()` écrit l'issue en anglais, le français ici. */
     '⚠ CRITICAL FAILURE': '⚠ ÉCHEC CRITIQUE', '⚠ CRITICAL SUCCESS': '⚠ RÉUSSITE CRITIQUE',
     /* S1684 · note 505 */
