@@ -2797,6 +2797,8 @@
       }
       /* Il REND l'écran : la couche sort, elle ne s'installe pas. */
       .dicelayer.sort { opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+      /* S1918 · 645 ② V9 — la borne COMBAT garde son voile en sortant : seul son texte s'efface, la scène se pose dessous. */
+      .dicelayer.combat-ouvre.sort { opacity: 1; } .dicelayer.combat-ouvre.sort .borne-bloc { opacity: 0; transition: opacity .2s ease; }
       .dicelayer .rollcap { font-size: max(14px, calc(12px * var(--lisible, 1))); letter-spacing: .22em; text-transform: uppercase;
                             color: var(--stock-dim); text-align: center; margin-bottom: 18px; }
       .dgroup { display: flex; gap: 10px; justify-content: center;
@@ -17150,7 +17152,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CDYUxYJj.js"></script>
+    <script type="module" crossorigin src="./assets/index-CQTgZbvw.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

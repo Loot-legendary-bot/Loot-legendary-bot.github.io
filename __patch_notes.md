@@ -3,6 +3,7 @@
 
 ## 3 Dec 2026
 
+- **08:45** — **Entering a fight**: the COMBAT banner now leads straight into the combat scene — the dungeon no longer flashes back for a moment in between.
 - **08:10** — A dead player's sheet now says **DEAD** under the stats (it said “MORT” in French).
 - **06:13** — **New character select**: your character's banner in big, the pick order (1d20) across the top with what each seat has taken, the sheet (stats, starting weapon, gear, Signature, Reaction, Passives, skills) on the right, all twenty portraits in two rows below — and **one button, LOCK IN** (ENTER works too), no more confirmation box. The Wizard picks his school right in his banner before locking. If players before you are still choosing, **PICK ON MY TURN** queues your pick: it locks the moment your turn comes, if still free (click again to cancel).
 - **05:00** — **A break after the last mob**: when you win a fight, you now see every mob die, then **VICTORY — YOUR LOOT**: each card you won, face up, with where it came from (“FROM SLIME”, “COMBAT PRIZE”). Click CONTINUE (or wait 10 seconds) — only then come the end of turn, the draw and the Collapse. The card you just played no longer stays raised over those screens.
