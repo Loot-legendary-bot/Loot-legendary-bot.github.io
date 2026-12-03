@@ -3,6 +3,7 @@
 
 ## 3 Dec 2026
 
+- **12:42** — **Facing death**: the box now says which of your cards can stop the hit (“This can stop the hit: Flying Crabs Swarm — or ACCEPT DEATH”), and when none can, it no longer promises you can be saved. **Skill icons**: every skill icon sits in the same clean bone frame — on your sheet in combat, on another player's sheet and on the character select page; no black square around it, nothing spilling out. **Entering a fight**: your sheet opens on the left, and against a single opponent its card opens on the right — no click needed; against several, your sheet only (the ORDER strip steps aside if it would cover a name). **Unplayable Signature or card**: the cost reason is now in English with its numbers (“needs 4 consumables to discard — you hold 2”).
 - **10:10** — The small **ADMIN** link at the bottom right no longer hides under the BUG button during a game: BUG, ADMIN, REPORT and the version line now sit side by side.
 - **09:05** — **Combat**: the “LAST · CLICK FOR THE LOG” line no longer slides under AUTO PASS, and the version line at the bottom right no longer runs under REPORT and BUG — both read in full.
 - **08:33** — **Entering a fight**: the COMBAT banner now leads straight into the combat scene — the dungeon no longer flashes back for a moment in between.
