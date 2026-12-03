@@ -7048,6 +7048,10 @@
       /* S1847 · note 626 ② — mes réponses d'abord, en or ; ACCEPT DEATH en second, sobre. */
       .fen-mort .fen-mort-reponses { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 10px 0 8px; }
       .fen-mort .fen-mort-reponse { font-size: 17px; font-weight: 700; padding: 8px 18px; background: #6b4a00; color: #fff; border: 2px solid #ffcf6b; }
+      /* S1923 · note 650 ⑤ — la pièce portée que l'offre du dé contient, nommée dans la boîte (en os, pas de jaune : 651 ①). */
+      .fen-de-pieces { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 10px 0 8px; }
+      .fen-de-piece { font-size: 16px; font-weight: 700; letter-spacing: .04em; padding: 8px 18px; max-width: 92%; background: #15110e; color: #F6F1E6; border: 2px solid #F6F1E6; cursor: pointer; }
+      .fen-de-piece:hover, .fen-de-piece:focus-visible { background: #2a211b; }
       .fen-mort .fen-mort-accepter.fen-mort-accepter-second { background: transparent !important; color: #ff8a8a !important; border-color: #5a0006 !important; font-size: 12px; opacity: .85; }
       /* S1865 · note 630 ② — le bouton pour laisser passer (NO REACTION · PLAY NOTHING · ACCEPT DEATH · ROLL THE DIE) :
          gros, UNE place fixe pour toutes les fenêtres de réponse, colonne de droite au-dessus de DUNGEON · LOG, hors
@@ -17167,7 +17171,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-B7FI8MGI.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dv25qxqK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
