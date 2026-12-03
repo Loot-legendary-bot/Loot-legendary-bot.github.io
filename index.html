@@ -14162,6 +14162,12 @@
       /* S1460 · note 338 ④ — TABLE v2 : la barre RUN tient sur UNE ligne (libellés courts, jamais de retour) */
       html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-ligne { white-space: nowrap; font-size: calc(17px * var(--lisible, 1) * var(--et-serre, 1)); }
       html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-texte { white-space: nowrap; }
+      /* S1923 · note 651 ② (1) — plié : « TURN n » seul, en grand ; déplié au survol, au focus, ou ouvert au clic. */
+      html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-plie { display: none; }
+      html.table-v2 .nouvelle-table .nt-entete-tour.nt-et-pliable .nt-et-plie { display: inline; font-size: 1.55em; letter-spacing: .04em; white-space: nowrap; }
+      html.table-v2 .nouvelle-table .nt-entete-tour.nt-et-pliable .nt-et-texte { display: none; }
+      html.table-v2 .nouvelle-table .nt-entete-tour.nt-et-pliable:is(:hover, :focus-visible, .deplie) .nt-et-plie { display: none; }
+      html.table-v2 .nouvelle-table .nt-entete-tour.nt-et-pliable:is(:hover, :focus-visible, .deplie) .nt-et-texte { display: inline; }
       /* S1461 · note 342 ⑦ — la barre RUN prend la couleur de la rareté du tour (saturée) : vert unco, bleu
          rare, violet epic, jaune legendary ; COMMON garde son ivoire. */
       /* S1587 · note 434 ① — la palette saturée du bandeau devient UNE source (`--rar-vif-*`) : le bac à dés écrit ses raretés avec. */
@@ -16679,6 +16685,8 @@
       .ntt-table.pit-v2 .pit-bac .pit-coup .pit-mot-attaque { text-shadow: none; }
       .ntt-table.pit-v2 .pit-coup-action { white-space: nowrap; }
       .ntt-table.pit-v2 .pit-coup-qui { font: italic 400 19px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; white-space: nowrap; }
+      /* S1923 · note 651 ② (1) — le round, petit, au pied du bac (en os). */
+      .pit-pied .pit-round { order: -1; margin-right: auto; font-size: 11px; letter-spacing: .16em; color: #ECE4D2; opacity: .72; white-space: nowrap; }
       .ntt-table.pit-v2 .pit-bac .pit-pied { height: 56px; background: #110d09; border-top: 1px solid #3a2a16; }
       .ntt-table.pit-v2 .pit-bac.pit-avec-chaine .pit-pied .pit-attend,
       .ntt-table.pit-v2 .pit-bac.pit-avec-chaine .pit-pied .pit-nombre { display: none; }
@@ -17171,7 +17179,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-SugQepOo.js"></script>
+    <script type="module" crossorigin src="./assets/index-HCM3MxQI.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
