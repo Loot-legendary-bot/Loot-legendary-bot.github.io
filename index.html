@@ -6969,7 +6969,11 @@
                       font-family: var(--mono); font-size: max(14px, calc(9px * var(--lisible, 1))); color: var(--slate);
                       opacity: .55; pointer-events: auto; letter-spacing: .02em; }
       /* S1918 · 645 ② V8 — en partie, BUG (right 8) et 📋 REPORT (right 6.2em) occupent le bas-droit : le tampon passe à leur gauche. */
-      body.bugbox-jeu .tampon-build { right: 220px; }
+      body.bugbox-jeu .tampon-build { right: 290px; }
+      /* S1919 · 645 ② V8 — et la porte ADMIN (right 0) passait sous BUG (vu à 2560 × 1440 : « AD… ») :
+         en partie, la rangée du bas-droit se range de droite à gauche — BUG, ADMIN, 📋 REPORT, le tampon. */
+      body.bugbox-jeu .porte-admin { right: 70px; }
+      body.bugbox-jeu .porte-rapport { right: calc(6.2em + 70px); }
 
       /*
        * ⛑ S178 — l'indicateur du « tout passer ». `sig-etat` n'a jamais eu de
@@ -17157,7 +17161,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BdF7vA3v.js"></script>
+    <script type="module" crossorigin src="./assets/index-DzuZDEsx.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

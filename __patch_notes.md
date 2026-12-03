@@ -3,6 +3,7 @@
 
 ## 3 Dec 2026
 
+- **10:10** — The small **ADMIN** link at the bottom right no longer hides under the BUG button during a game: BUG, ADMIN, REPORT and the version line now sit side by side.
 - **09:05** — **Combat**: the “LAST · CLICK FOR THE LOG” line no longer slides under AUTO PASS, and the version line at the bottom right no longer runs under REPORT and BUG — both read in full.
 - **08:33** — **Entering a fight**: the COMBAT banner now leads straight into the combat scene — the dungeon no longer flashes back for a moment in between.
 - **08:10** — A dead player's sheet now says **DEAD** under the stats (it said “MORT” in French).
