@@ -1,8 +1,17 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 3 Dec 2026
+
+- **05:00** — **A break after the last mob**: when you win a fight, you now see every mob die, then **VICTORY — YOUR LOOT**: each card you won, face up, with where it came from (“FROM SLIME”, “COMBAT PRIZE”). Click CONTINUE (or wait 10 seconds) — only then come the end of turn, the draw and the Collapse. The card you just played no longer stays raised over those screens.
+- **05:00** — Engine update: **Lightning hits plate harder** — a player wearing at least one plate piece takes double Lightning damage (and the log says so). Galeplume and Tempest Axe stay at ×2 in total.
+- **02:40** — **Your turn no longer closes by surprise**: the idle countdown is now written on the END TURN button itself ("IDLE — ENDS IN 42 S", red in the last 10 seconds), as soon as it runs — no more half-hidden line under the dice tray. It never counts while another player's fight holds your turn (engine update included: END TURN is refused during that fight, your turn resumes after it).
+- **02:40** — **Combat**: the skill buttons under the dice tray are gone — on your move your sheet opens by itself (click a skill there, or play from your hand); under the tray only END TURN and the questions remain.
+- **00:30** — Engine update: when you are about to die, the game now knows which of your offered cards can actually stop that hit (nothing changes on screen yet).
+
 ## 2 Dec 2026
 
+- **22:55** — **New data (v235)**: The Whiff's Drunken Bet now goes up to 10 balls, no more. This publication also brings online everything listed above since 19:15 (the four new character sheets, the combat banner, the Seal of Unbinding fix, the "−99" before the end screen).
 - **20:45** — **The Whiff, Drunken Bet**: when a ball kills, the loser's HP bar now drops to 0 with the big "−99", then the death, then the end screen — the "−99" no longer appears on top of the end screen.
 - **20:10** — **New data (v234)**: The Robert plays as his sheet says (Cake), The Green too (Serotiny); The ManBearPig starts at 80 HP and 7 STR, The Wizard at 35 HP — and the four character sheets you see in game are the new ones.
 - **19:15** — In combat, the top of your sheet is now a **banner**: your character's face, their name in big letters and your HP on it; ⤢ opens your full sheet. Watching another player's fight, their sheet gets the same banner.

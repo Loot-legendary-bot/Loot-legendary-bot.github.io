@@ -15487,6 +15487,13 @@
       html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton[data-rebours]::after { content: 'ENDS IN ' attr(data-rebours);
         font-size: calc(15px * var(--lisible, 1)); letter-spacing: .08em; font-weight: 700; opacity: .9; }
       html[lang="fr"].table-v2 .tv2-fin-de-tour button.fin-autonome-bouton[data-rebours]::after { content: 'FIN DANS ' attr(data-rebours); }
+      /* S1915 · note 648 ① — le filet d'inactivité s'écrit SUR END TURN, dès que le compte court (jamais sous le bac) ;
+         le bandeau « NO ACTION LEFT » (`data-rebours`) garde la priorité quand il est là. */
+      html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton[data-filet]:not([data-rebours]) { height: auto; min-height: 56px;
+        padding: 6px 30px !important; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+      html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton[data-filet]:not([data-rebours])::after { content: 'IDLE — ENDS IN ' attr(data-filet);
+        font-size: calc(15px * var(--lisible, 1)); letter-spacing: .08em; font-weight: 700; color: #e9e4d8; opacity: .85; }
+      html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton.filet-urgent[data-filet]:not([data-rebours])::after { color: #ff8a7a; opacity: 1; }
       html.table-v2 .tv2-colonne .boite-des { height: 364px; }
       /* S1506 · note 368 ① (c) — la bannière du Final Duel, en tête de la scène de combat */
       .nouvelle-table .ntt-banniere-duel { align-self: center; font-family: var(--display); font-weight: 800;
@@ -16383,6 +16390,17 @@
       .cv-res-l2 { font: 700 20px/1.2 var(--display, "Big Shoulders Display"), sans-serif; color: #ff9a8a; }
       /* S1746 · note 568 ⑥ — l'ouverture du run 2 : trois cartes par siège, la rareté dessous. */
       .dotation-cartes { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+      /* S1915 · note 648 ② — le temps du butin : les cartes gagnées, une à une, et CONTINUE. */
+      .butin-couche .butin-scene { display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: auto; }
+      .butin-couche .butin-cartes { gap: 18px; flex-wrap: wrap; max-width: 90vw; }
+      .butin-couche .butin-carte { width: 190px; opacity: 0; animation: butin-pose .45s cubic-bezier(.2,1.4,.4,1) forwards; }
+      .butin-couche .butin-carte .cz, .butin-couche .butin-carte .cz .cz-vignette { width: 190px; }
+      .butin-couche .butin-origine { font-family: var(--display); font-weight: 700; letter-spacing: .08em; color: #e9e4d8;
+        font-size: calc(14px * var(--lisible, 1)); text-align: center; }
+      .butin-couche .butin-continue { pointer-events: auto; margin-top: 8px; padding: 10px 34px; font-family: var(--display);
+        font-weight: 800; font-size: calc(20px * var(--lisible, 1)); letter-spacing: .14em; background: #8a1c16; color: #fff;
+        border: 2px solid #e9e4d8; cursor: pointer; }
+      @keyframes butin-pose { from { opacity: 0; transform: translateY(24px) scale(.85); } to { opacity: 1; transform: none; } }
       .dotation-carte { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 104px; }
       .dotation-carte .cz, .dotation-carte .cz .cz-vignette, .dotation-carte .pioche-dos { width: 104px; height: auto; display: block; }
       .dotation-rarete { font: 700 11px var(--display), sans-serif; letter-spacing: .14em; color: #b8b0a2; }
@@ -17006,7 +17024,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DudkNBup.js"></script>
+    <script type="module" crossorigin src="./assets/index-D86DYwi5.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
