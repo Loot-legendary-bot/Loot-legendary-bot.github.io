@@ -3,7 +3,14 @@
 
 ## 4 Dec 2026
 
-- **02:45** — **Combat, the small pieces in iron**: the side tabs, the panel of the one you are looking at, the LAST strip and the corner buttons (AUTO PASS, DUNGEON, LOG, FOLLOW, OPTIONS) are now dark iron with a bone edge; the open tab is ringed in white instead of gold.
+- **08:45** — **Character select, in the dungeon wall**: one dark painted wall from edge to edge, the art, the roster and the sheet carved into it, two torches whose light flickers; your character's **printed sheet** stands on the right — **FRONT / BACK**, and **ZOOM · BOTH SIDES** (or a click on the sheet) opens both faces side by side (click or ESC to close); the stats sit in one line under it; what you pick is circled in white paint, LOCK IN is a red brush key (LOCKED IN in bone), and the top line says who is picking now. No more yellow.
+- **08:30** — **FOLLOW, from the first second of their turn**: when the player you follow starts a new turn, your view now jumps to them at once — their tile interaction and its dice (Touch Grass, Run the Gauntlet), the tile they draw from the deck, all play on your screen as on theirs, instead of being skipped while the view caught up.
+- **06:30** — **FOLLOW, the end of their combat**: when the player you follow leaves a combat on their own turn, you now see it too — “COMBAT OVER · THE ROGUE'S TURN RESUMES”.
+- **05:55** — **Flee, no false alarm**: outside your combat turn the Flee line of your sheet now says, in English, *fleeing: only on your combat turn* — the red “flee refused” stamp only appears when a card or a lock really holds you (and it names the card). **Engine update**: Slugatha and Spa Kick are ready on the engine side (they arrive with the next card data).
+- **04:35** — **FOLLOW, live**: when you follow another player, their turn now plays on your screen as it happens — the combat card when they meet a mob, their dice in the tray, and every hit they take (“MIMIC HITS THE ROGUE · 47 → 38 HP”) — instead of a still tile and lines written afterwards.
+- **04:05** — **Engine update**: a successful flee now takes you out of a combat you were leading from another tile (the Blood Altar's Boss, for instance) — the mob no longer hits you and you are not called back into it.
+
+- **02:32** — **Combat, the small pieces in iron**: the side tabs, the panel of the one you are looking at, the LAST strip and the corner buttons (AUTO PASS, DUNGEON, LOG, FOLLOW, OPTIONS) are now dark iron with a bone edge; the open tab is ringed in white instead of gold.
 
 - **01:40** — **Combat, cleaner top**: nothing sits under the stone lintel any more — the fighters' tokens, your sheet, the side tabs and the opponent's card all start below it. **Your sheet**: the attack type and magic school next to each number are now just their icon, no circle, no glow.
 

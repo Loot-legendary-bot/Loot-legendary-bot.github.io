@@ -13026,6 +13026,132 @@
       /* les quêtes (§5.1.1 : on choisit en les connaissant) : dans la barre du haut, entre les sièges et le rebours */
       body:has(.sv1) .qcoin { left: calc(66 * var(--uvw)); top: calc(2.2 * var(--uvh)); }
       .sv1 .sv1-err { position: absolute; left: 0; right: 0; top: calc(196 * var(--sv)); text-align: center; font-size: calc(15 * var(--sv)); z-index: 4; }
+      /* ═══ S1930 · note 651 ③ — `select_v5` (« BANCO », 03/12, 15 h 23) : UNE paroi sombre d'un bord à l'autre, les fenêtres
+         CREUSÉES dedans (l'art, la galerie, la fiche), le pinceau blanc autour de ce qui est choisi, LOCK IN sur sa touche
+         rouge (LOCKED IN en os), la lueur des torches qui vacille ; plus de jaune. Géométrie de `docs/maquettes/select_v5.html`
+         (1920 × 1080, en `--sv`). ═══ */
+      .sv1.sv5 { --os: #ECE4D2; --blanc: #F6F1E6; --dim: #A9A294; --vif: #E8443C; background: #060607; color: var(--os); }
+      .sv5 .sv1-fond, .sv5 .sv1-voile { display: none; }
+      .sv5 .sv5-paroi { position: absolute; inset: 0; background: url(/art/ui/fond_selection.webp) center / cover;
+                        filter: saturate(.34) brightness(1.62) contrast(1.06); }
+      .sv5 .sv5-torches { position: absolute; inset: 0; mix-blend-mode: soft-light; pointer-events: none;
+                          background: radial-gradient(circle calc(520 * var(--sv)) at calc(104 * var(--sv)) calc(190 * var(--sv)), rgba(255,170,90,.95) 0, rgba(255,150,60,.45) 36%, rgba(255,140,50,0) 100%),
+                                      radial-gradient(circle calc(560 * var(--sv)) at calc(1248 * var(--sv)) calc(190 * var(--sv)), rgba(255,170,90,.95) 0, rgba(255,150,60,.45) 36%, rgba(255,140,50,0) 100%);
+                          animation: sv5-vacille 2.9s linear infinite; }
+      @keyframes sv5-vacille { 0%, 100% { opacity: 1; } 7% { opacity: .86; } 13% { opacity: .97; } 22% { opacity: .80; } 31% { opacity: .95; }
+                               47% { opacity: .84; } 58% { opacity: 1; } 69% { opacity: .90; } 81% { opacity: .78; } 90% { opacity: .96; } }
+      .sv5 .sv5-ombre { position: absolute; inset: 0; pointer-events: none;
+                        background: radial-gradient(ellipse calc(1700 * var(--sv)) calc(1000 * var(--sv)) at 42% 36%, rgba(0,0,0,0) 0, rgba(0,0,0,.18) 60%, rgba(0,0,0,.60) 100%); }
+      .sv5 .sv5-saignee { position: absolute; background: rgba(0,0,0,.92); pointer-events: none; }
+      .sv5 .sv5-saignee.h { left: 0; right: 0; top: calc(92 * var(--sv)); height: calc(3 * var(--sv)); box-shadow: 0 1px 0 rgba(255,244,222,.13); }
+      .sv5 .sv5-saignee.v { left: calc(1316 * var(--sv)); top: calc(95 * var(--sv)); bottom: 0; width: calc(3 * var(--sv)); box-shadow: 1px 0 0 rgba(255,244,222,.11); }
+      .sv5 .sv5-griffes { position: absolute; left: calc(1392 * var(--sv)); top: calc(6 * var(--sv)); width: calc(66 * var(--sv)); height: calc(80 * var(--sv));
+                          background: url(/art/hud/decals/white_claws.png) center / contain no-repeat; opacity: .30; pointer-events: none; }
+      /* la NICHE : une fenêtre creusée dans la paroi (son chanfrein dans l'ombre en haut et à gauche, éclairé sur l'appui) */
+      .sv5 .niche { position: absolute; background: #040405 padding-box; border: calc(7 * var(--sv)) solid;
+                    border-color: rgba(0,0,0,.90) rgba(255,244,222,.13) rgba(255,244,222,.26) rgba(0,0,0,.78);
+                    box-shadow: 0 0 0 1px rgba(0,0,0,.95), 0 2px 0 1px rgba(255,244,222,.07); }
+      .sv5 .niche > .creux { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 calc(16 * var(--sv)) calc(30 * var(--sv)) rgba(0,0,0,.82), inset 0 0 calc(70 * var(--sv)) rgba(0,0,0,.5); }
+      /* le FER : les petites pièces, sombres à liseré d'os */
+      .sv5 .fer, .sv5 .sv1-retour { background: linear-gradient(180deg, rgba(26,26,29,.94), rgba(11,11,13,.96)); border: 0;
+                    box-shadow: inset 0 0 0 1px rgba(236,228,210,.26), inset 0 1px 0 1px rgba(255,255,255,.05), 0 3px 8px rgba(0,0,0,.7); border-radius: 2px; }
+      .sv5 .fer:hover, .sv5 .sv1-retour:hover { background: linear-gradient(180deg, rgba(40,40,44,.96), rgba(18,18,20,.97)); }
+      /* LE PINCEAU : le cerne de peinture blanche (le trait du jeu, `bar_frame.png`) */
+      .sv5 .cerne { position: relative; overflow: visible; }
+      .sv5 .cerne::after { content: ""; position: absolute; inset: calc(-8 * var(--sv)); border: calc(9 * var(--sv)) solid transparent;
+                           border-image: url(/art/hud/controls/bar_frame.png) 53 53 55 54 / calc(9 * var(--sv)) stretch; pointer-events: none;
+                           filter: drop-shadow(0 2px 3px rgba(0,0,0,.75)); }
+      .sv5 .sv1-haut { left: calc(34 * var(--sv)); right: calc(26 * var(--sv)); top: calc(14 * var(--sv)); gap: calc(12 * var(--sv)); }
+      .sv5 .sv1-ordre { color: #CFC7B6; text-shadow: 0 -1px 0 rgba(0,0,0,.95), 0 1px 0 rgba(255,244,222,.10); }
+      .sv5 .sv1-ordre b { color: #CFC7B6; }
+      .sv5 .sv1-siege { border: 0; border-radius: 2px; min-width: calc(238 * var(--sv)); height: calc(54 * var(--sv)); background: rgba(3,3,4,.72);
+                        box-shadow: inset 0 3px 8px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,244,222,.12), 0 0 0 1px rgba(0,0,0,.85); }
+      .sv5 .sv1-siege .de { background: var(--os); color: #141416; border-radius: calc(5 * var(--sv)); box-shadow: 0 2px 0 rgba(0,0,0,.7); }
+      .sv5 .sv1-siege .etat { color: var(--dim); }
+      .sv5 .sv1-siege.attend { opacity: .55; }
+      .sv5 .sv1-siege.choisit { background: rgba(3,3,4,.82); color: var(--os); }
+      .sv5 .sv1-siege.choisit .de { background: var(--os); color: #141416; }
+      .sv5 .sv1-siege.choisit .etat { color: var(--vif); font-weight: 700; }
+      .sv5 .sv1-siege.pris .etat { color: var(--os); }
+      .sv5 .sv1-rebours { font-size: calc(38 * var(--sv)); letter-spacing: .08em; color: var(--blanc); text-shadow: 0 -1px 0 rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.8); }
+      .sv5 .sv1-rebours small { font-size: calc(13 * var(--sv)); color: var(--dim); text-shadow: 0 -1px 0 #000; }
+      /* à gauche : l'art dans sa niche, les deux torches au-dessus, leur lueur dans l'image */
+      .sv5 .sv1-scene { left: calc(34 * var(--sv)); top: calc(108 * var(--sv)); width: calc(1264 * var(--sv)); height: calc(711 * var(--sv)); background: #040405; }
+      .sv5 .sv1-scene .sv5-lueur { position: absolute; inset: 0; mix-blend-mode: soft-light; pointer-events: none; animation: sv5-vacille 2.9s linear infinite;
+                                   background: radial-gradient(circle calc(560 * var(--sv)) at calc(62 * var(--sv)) calc(76 * var(--sv)), rgba(255,176,92,.85) 0, rgba(255,150,60,.30) 40%, rgba(255,140,50,0) 100%),
+                                               radial-gradient(circle calc(560 * var(--sv)) at calc(1190 * var(--sv)) calc(76 * var(--sv)), rgba(255,176,92,.85) 0, rgba(255,150,60,.30) 40%, rgba(255,140,50,0) 100%); }
+      .sv5 .sv1-bas { height: calc(340 * var(--sv)); background: linear-gradient(to top, rgba(6,6,7,.95) 0, rgba(6,6,7,.70) 46%, rgba(6,6,7,0) 100%); }
+      .sv5 .sv1-nom { color: #F4EFE3; text-shadow: 0 4px 30px rgba(0,0,0,.85), 0 0 60px rgba(255,157,58,.14); }
+      .sv5 .sv1-nom small { color: rgba(236,228,210,.84); }
+      .sv5 .sv1-diff { color: var(--os); }
+      .sv5 .sv1-diff i { background: rgba(236,228,210,.2); }
+      .sv5 .sv5-torche { position: absolute; top: calc(110 * var(--sv)); width: calc(150 * var(--sv)); height: calc(150 * var(--sv)); pointer-events: none; z-index: 2;
+                         background: url(/art/hud/torche_allumee.webp) center / contain no-repeat; filter: drop-shadow(0 8px 10px rgba(0,0,0,.8)); }
+      .sv5 .sv5-torche.g { left: calc(30 * var(--sv)); }
+      .sv5 .sv5-torche.d { left: calc(1172 * var(--sv)); }
+      .sv5 .sv5-torche::after { content: ""; position: absolute; left: 50%; top: 26%; width: calc(360 * var(--sv)); height: calc(360 * var(--sv)); transform: translate(-50%, -50%);
+                                background: radial-gradient(circle, rgba(255,180,90,.60) 0, rgba(255,140,50,.20) 30%, rgba(255,120,40,0) 66%); mix-blend-mode: screen;
+                                animation: sv5-vacille 2.3s linear infinite; }
+      .sv5 .sv1-ecole { background: rgba(6,6,7,.86); border-color: rgba(236,228,210,.30); }
+      .sv5 .sv1-ecole .e.on { background: var(--os); color: #141416; border-color: var(--os); }
+      /* en bas à gauche : la galerie, UNE longue niche ; le portrait montré est cerné de peinture blanche */
+      .sv5 .sv1-galerie { left: calc(34 * var(--sv)); top: calc(842 * var(--sv)); width: calc(1264 * var(--sv)); height: calc(216 * var(--sv));
+                          gap: calc(6 * var(--sv)); padding: calc(8 * var(--sv)); box-sizing: border-box; }
+      .sv5 .case { background: #0d0d0e; outline: 0; }
+      .sv5 .case img { filter: saturate(.8) brightness(.62); }
+      .sv5 .case:hover img { filter: saturate(.95) brightness(.9); }
+      .sv5 .case.moi { outline: 0; z-index: 3; }
+      .sv5 .case.moi img { filter: saturate(1.05) brightness(1.06); }
+      .sv5 .case.moi::after { inset: 0; box-shadow: none; border: calc(8 * var(--sv)) solid transparent;
+                              border-image: url(/art/hud/controls/bar_frame.png) 53 53 55 54 / calc(8 * var(--sv)) stretch; }
+      .sv5 .case.pris img, .sv5 .case.verrou img { filter: grayscale(1) brightness(.28); }
+      .sv5 .case.pris em { color: var(--os); z-index: 2; }
+      .sv5 .case.pris strong { color: var(--vif); z-index: 2; }
+      .sv5 .case .pt { z-index: 2; }
+      /* à droite : la fiche imprimée, FRONT / BACK, le zoom des deux faces, les stats gravées sous elle */
+      .sv5 .sv5-fiche { left: calc(1380 * var(--sv)); top: calc(108 * var(--sv)); width: calc(480 * var(--sv)); height: calc(679 * var(--sv));
+                        overflow: hidden; cursor: zoom-in; padding: 0; }
+      .sv5 .sv5-fiche img { width: 100%; height: 100%; display: block; }
+      .sv5 .sv5-fiche > .creux { box-shadow: inset 0 calc(8 * var(--sv)) calc(18 * var(--sv)) rgba(0,0,0,.55); }
+      .sv5 .sv5-faces { position: absolute; left: calc(1380 * var(--sv)); top: calc(800 * var(--sv)); display: flex; gap: calc(8 * var(--sv)); }
+      .sv5 .sv5-faces button, .sv5 .sv5-loupe { font: 700 calc(15 * var(--sv))/1 var(--dsp); letter-spacing: .2em; color: var(--dim);
+                                                padding: calc(8 * var(--sv)) calc(13 * var(--sv)) calc(7 * var(--sv)); }
+      .sv5 .sv5-faces button.ici { color: var(--blanc); }
+      .sv5 .sv5-loupe { position: absolute; right: calc(48 * var(--sv)); top: calc(800 * var(--sv)); letter-spacing: .16em; color: var(--os); }
+      .sv5 .sv5-stats { position: absolute; left: calc(1334 * var(--sv)); width: calc(572 * var(--sv)); top: calc(848 * var(--sv));
+                        display: flex; justify-content: center; gap: calc(26 * var(--sv)); align-items: baseline; }
+      .sv5 .sv5-stats div { font: 700 calc(13 * var(--sv))/1 var(--dsp); letter-spacing: .22em; white-space: nowrap; color: #CFC7B6;
+                            text-shadow: 0 -1px 0 rgba(0,0,0,.95), 0 1px 0 rgba(255,244,222,.10); }
+      .sv5 .sv5-stats b { font: 800 calc(34 * var(--sv))/1 var(--dsp); letter-spacing: 0; margin-right: calc(6 * var(--sv)); color: var(--blanc);
+                          text-shadow: 0 -1px 0 rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.8); }
+      .sv5 .sv5-stats .pv b { color: var(--vif); text-shadow: 0 -1px 0 rgba(0,0,0,.95), 0 0 18px rgba(240,80,76,.35); }
+      .sv5 .sv5-stats b.zero { color: #8d887c; text-shadow: 0 -1px 0 rgba(0,0,0,.95); }
+      .sv5 .sv1-action { left: calc(1380 * var(--sv)); top: calc(902 * var(--sv)); width: calc(480 * var(--sv)); height: calc(170 * var(--sv)); }
+      .sv5 .sv1-verrou { width: calc(480 * var(--sv)); height: calc(104 * var(--sv)); }
+      .sv5 .sv1-verrou .peint { background: linear-gradient(180deg, #C92B22, #8B0D0D); filter: drop-shadow(0 6px 10px rgba(0,0,0,.7)); }
+      .sv5 .sv1-verrou .mot { top: calc(14 * var(--sv)); font-size: calc(52 * var(--sv)); }
+      .sv5 .sv1-verrou .qui { top: calc(70 * var(--sv)); font-size: calc(17 * var(--sv)); }
+      .sv5 .sv1-verrou.eteint .peint { background: rgba(236,228,210,.14); }
+      .sv5 .sv1-verrou.eteint .mot { font-size: calc(38 * var(--sv)); top: calc(22 * var(--sv)); color: rgba(236,228,210,.5); }
+      .sv5 .sv1-verrou.fait .peint { background: rgba(236,228,210,.95); }
+      .sv5 .sv1-verrou.fait .mot, .sv5 .sv1-verrou.fait .qui { color: #141416; }
+      .sv5 .sv1-verrou.file .mot { font-size: calc(40 * var(--sv)); top: calc(20 * var(--sv)); }
+      .sv5 .sv1-verrou.file .qui { top: calc(72 * var(--sv)); }
+      .sv5 .sv1-sous { top: calc(120 * var(--sv)); font-size: calc(18 * var(--sv)); line-height: 1.2; color: #CFC7B6;
+                       text-shadow: 0 -1px 0 rgba(0,0,0,.95), 0 1px 0 rgba(255,244,222,.10); }
+      .sv5 .sv1-sous b { color: #FBF6EA; }
+      /* le zoom : les DEUX faces côte à côte (une seule pour une fiche sans verso) */
+      .sv5 .sv5-zoom { position: absolute; inset: 0; z-index: 50; background: rgba(2,2,3,.90); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); cursor: zoom-out; }
+      .sv5 .sv5-zoom .page { position: absolute; top: calc(58 * var(--sv)); width: calc(694 * var(--sv)); height: calc(982 * var(--sv));
+                             box-shadow: 0 0 0 2px rgba(236,228,210,.5), 0 24px 60px rgba(0,0,0,.9); }
+      .sv5 .sv5-zoom .page img { width: 100%; height: 100%; display: block; }
+      .sv5 .sv5-zoom .titre { position: absolute; top: calc(18 * var(--sv)); width: calc(694 * var(--sv)); text-align: center;
+                              font: 800 calc(22 * var(--sv))/1 var(--dsp); letter-spacing: .34em; color: var(--blanc); }
+      .sv5 .sv5-zoom .ferme { position: absolute; right: calc(26 * var(--sv)); top: calc(14 * var(--sv)); font: 700 calc(18 * var(--sv))/1 var(--dsp);
+                              letter-spacing: .16em; color: var(--os); padding: calc(11 * var(--sv)) calc(16 * var(--sv)) calc(10 * var(--sv)); }
+      .sv5 .sv5-zoom .aide { position: absolute; left: 0; right: 0; bottom: calc(12 * var(--sv)); text-align: center; font: 400 calc(17 * var(--sv))/1 var(--srf); color: var(--dim); }
+      body:has(.sv5-zoom) .qcoin { display: none; }   /* les quêtes du linteau ne passent pas sur le zoom */
+      @media (prefers-reduced-motion: reduce) { .sv5 .sv5-torches, .sv5 .sv5-torche::after, .sv5 .sv1-scene .sv5-lueur { animation: none; } }
       /*
        * ⛑⛑ **S1202 — LA PHRASE LA PLUS LONGUE DU CORPUS, PAS CELLE QUI ÉTAIT
        * À L'ÉCRAN.** À `22px`, quatre phrases sur cinq tiennent sur UNE ligne
@@ -17320,7 +17446,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Bt4eOU0Z.js"></script>
+    <script type="module" crossorigin src="./assets/index-lWcH6lA6.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
