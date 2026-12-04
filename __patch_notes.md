@@ -3,7 +3,10 @@
 
 ## 4 Dec 2026
 
-- **00:30** — **New data (v237)**: Crystal Sword now deals 1d4 + STR + WIS Arcane damage, Smoke Stick's win blind-picks 2 cards, the Moth Baron's Wing Dust halves magic-school damage — each with its new card. New card art ready for Waxface, Scroll of Sub-Boss, Scroll of Boss and Birthday Cake. Engine update: when no Boss is left to draw, killed Bosses come back shuffled. If you don't answer “how many?”, the time-out line now says the spell was **cancelled**.
+- **01:10** — **The combat scene, in stone**: a carved stone lintel now runs across the top of the screen (quests, ← THE TABLE and TURN n sit on it, the torchlight flickers over it); your sheet stands on the same stone; the pit has a stone rim with a lit edge instead of the thin white line.
+
+- **00:08** — **The combat scene**: with four fighters or more, each one gets a token (HP as a ring of blood, the number at its foot, the name on one line, NOW / NEXT on the token) instead of the order strip; the room's painting shows behind the pit instead of a black block; YOUR MOVE and END TURN sit on a red brush key; torchlight flickers along the top of the scene (still if your system asks for reduced motion).
+- **00:08** — **New data (v237)**: Crystal Sword now deals 1d4 + STR + WIS Arcane damage, Smoke Stick's win blind-picks 2 cards, the Moth Baron's Wing Dust halves magic-school damage — each with its new card. New card art ready for Waxface, Scroll of Sub-Boss, Scroll of Boss and Birthday Cake. Engine update: when no Boss is left to draw, killed Bosses come back shuffled. If you don't answer “how many?”, the time-out line now says the spell was **cancelled**.
 
 ## 3 Dec 2026
 

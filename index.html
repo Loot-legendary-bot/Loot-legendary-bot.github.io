@@ -17246,6 +17246,36 @@
         z-index: -1; pointer-events: none; animation: lueur-vacille 3.1s linear infinite;
         background: radial-gradient(ellipse 43% 120px at 50% 0, rgba(255,150,70,.30) 0, rgba(255,150,60,0) 100%); }
       @media (prefers-reduced-motion: reduce) { .nouvelle-table:has(> .ntt-table.pit-v2)::before { animation: none; } }
+      /* S1926 · note 651 ② (4) — LE LINTEAU : la première des trois pièces de paroi de `combat_pierre_v3` — toute la
+         largeur, 100 px à 1080 (76 dans la maquette : TURN n, posé plus bas ici, y tient entier), le mur peint du jeu (`art/ui/fond_selection.webp`, la part du haut du même mur) désaturé ;
+         la lueur (::before, −1) vacille PAR-DESSUS lui ; les quêtes, ← THE TABLE et TURN n restent devant (−2). */
+      .nouvelle-table:has(> .ntt-table.pit-v2)::after { content: ""; position: absolute; left: 0; right: 0; top: 0;
+        height: calc(100 * 100vh / 1080); z-index: -2; pointer-events: none;
+        background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh;
+        filter: saturate(.34) brightness(1.62) contrast(1.06);
+        box-shadow: inset 0 2px 0 rgba(255,244,222,.17), inset 0 -3px 0 rgba(0,0,0,.72), 0 0 0 1px #020203, 0 18px 40px rgba(0,0,0,.82); }
+      /* S1926 · note 651 ② (4) — LA STÈLE DE MA FICHE : la deuxième pièce, la même pierre (sa part du mur : `fixed`),
+         sous tout le contenu de la fiche (−1 dans sa boîte isolée) ; ce qui s'y lit garde ses creux sombres. */
+      /* S1926 · note 651 ② (4) — LA MARGELLE DE LA FOSSE : la troisième pièce, la même pierre en anneau (26 px partout : une ellipse SVG
+         à trait constant en masque, comme le `stroke` de la maquette), son arête claire en haut, son ombre
+         portée ; le trait blanc de l'anneau s'en va. */
+      .ntt-table.pit-v2 .pit-anneau { border-color: transparent;
+        box-shadow: 0 14px 22px -4px rgba(0,0,0,.75), inset 0 0 22px rgba(0,0,0,.5); }
+      .ntt-table.pit-v2 .pit-anneau::before, .ntt-table.pit-v2 .pit-anneau::after { content: ""; position: absolute; inset: -3px;
+        border-radius: 50%; pointer-events: none; }
+      .ntt-table.pit-v2 .pit-anneau::before { background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh fixed;
+        filter: saturate(.22) brightness(1.9) contrast(1.05);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='52' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='52' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+      .ntt-table.pit-v2 .pit-anneau::after {
+        background: linear-gradient(180deg, rgba(255,246,226,.7), rgba(255,246,226,.05) 50%, rgba(0,0,0,.85));
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+      .ntt-table.pit-v2 .ntt-cb2-fiche { position: relative; isolation: isolate; }
+      .ntt-table.pit-v2 .ntt-cb2-fiche::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh fixed;
+        filter: saturate(.34) brightness(1.62) contrast(1.06);
+        box-shadow: inset 0 2px 0 rgba(255,244,222,.17), inset 2px 0 0 rgba(255,244,222,.07), inset 0 -3px 0 rgba(0,0,0,.72), inset -3px 0 0 rgba(0,0,0,.55); }
       .ntt-table.pit-v2 .pit-bac .pit-coup.pit-ton-tour { position: relative; isolation: isolate; color: #fff;
         justify-self: center; align-self: center; padding: 4px 34px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
     </style>
@@ -17269,7 +17299,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Ca470saf.js"></script>
+    <script type="module" crossorigin src="./assets/index-1r3991b3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
