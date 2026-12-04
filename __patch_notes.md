@@ -3,6 +3,8 @@
 
 ## 4 Dec 2026
 
+- **02:45** — **Combat, the small pieces in iron**: the side tabs, the panel of the one you are looking at, the LAST strip and the corner buttons (AUTO PASS, DUNGEON, LOG, FOLLOW, OPTIONS) are now dark iron with a bone edge; the open tab is ringed in white instead of gold.
+
 - **01:40** — **Combat, cleaner top**: nothing sits under the stone lintel any more — the fighters' tokens, your sheet, the side tabs and the opponent's card all start below it. **Your sheet**: the attack type and magic school next to each number are now just their icon, no circle, no glow.
 
 - **01:10** — **The combat scene, in stone**: a carved stone lintel now runs across the top of the screen (quests, ← THE TABLE and TURN n sit on it, the torchlight flickers over it); your sheet stands on the same stone; the pit has a stone rim with a lit edge instead of the thin white line.
