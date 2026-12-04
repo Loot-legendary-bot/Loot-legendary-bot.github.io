@@ -16623,8 +16623,9 @@
       .sl-chiffre-haut { display: flex; align-items: center; gap: 8px; }
       .sl-sort .sl-chiffre-grand { color: #F6F1E6; }
       .sl-pastille-ecole { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none;
-        font: 18px/1 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; background: rgba(0,0,0,.66);
-        box-shadow: inset 0 0 0 2px var(--c), 0 0 12px color-mix(in srgb, var(--c) 55%, transparent); }
+        font: 20px/1 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+        /* S1926 · Croze, 04/12 : « les icônes entourées et en surbrillance c'est trop, laisse juste l'emoji » — plus de rond, plus de halo. */
+        background: none; box-shadow: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
       /* le type d'attaque, la même pastille que l'école, à l'os (Croze : l'école ne pèse pas plus que le type) */
       .sl-pastille-type { --c: #ECE4D2; }
       .sl-rangs:not(.sl-lecture) .sl-sort.arme::after { content: ""; position: absolute; inset: -7px; border: 9px solid transparent;
@@ -17271,6 +17272,10 @@
         background: linear-gradient(180deg, rgba(255,246,226,.7), rgba(255,246,226,.05) 50%, rgba(0,0,0,.85));
         -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+      /* S1926 · Croze, 04/12 : « ici les infos empiètent sur le bandeau en haut » (la rangée de jetons et le haut de ma
+         fiche passaient sous le linteau) — la scène commence SOUS le linteau, comme la maquette (fiche à 108). */
+      .nouvelle-table:has(> .ntt-table.pit-v2) { padding-top: calc(108 * 100vh / 1080); }
+      .ntt-table.pit-v2 .pit-languettes { top: calc(108 * 100vh / 1080); }
       .ntt-table.pit-v2 .ntt-cb2-fiche { position: relative; isolation: isolate; }
       .ntt-table.pit-v2 .ntt-cb2-fiche::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
         background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh fixed;
@@ -17299,7 +17304,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-1r3991b3.js"></script>
+    <script type="module" crossorigin src="./assets/index-uGDpEpW6.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

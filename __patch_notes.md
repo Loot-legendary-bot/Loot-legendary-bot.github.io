@@ -3,6 +3,8 @@
 
 ## 4 Dec 2026
 
+- **01:40** — **Combat, cleaner top**: nothing sits under the stone lintel any more — the fighters' tokens, your sheet, the side tabs and the opponent's card all start below it. **Your sheet**: the attack type and magic school next to each number are now just their icon, no circle, no glow.
+
 - **01:10** — **The combat scene, in stone**: a carved stone lintel now runs across the top of the screen (quests, ← THE TABLE and TURN n sit on it, the torchlight flickers over it); your sheet stands on the same stone; the pit has a stone rim with a lit edge instead of the thin white line.
 
 - **00:08** — **The combat scene**: with four fighters or more, each one gets a token (HP as a ring of blood, the number at its foot, the name on one line, NOW / NEXT on the token) instead of the order strip; the room's painting shows behind the pit instead of a black block; YOUR MOVE and END TURN sit on a red brush key; torchlight flickers along the top of the scene (still if your system asks for reduced motion).
