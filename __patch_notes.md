@@ -1,8 +1,14 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 4 Dec 2026
+
+- **00:30** — **New data (v237)**: Crystal Sword now deals 1d4 + STR + WIS Arcane damage, Smoke Stick's win blind-picks 2 cards, the Moth Baron's Wing Dust halves magic-school damage — each with its new card. New card art ready for Waxface, Scroll of Sub-Boss, Scroll of Boss and Birthday Cake. Engine update: when no Boss is left to draw, killed Bosses come back shuffled. If you don't answer “how many?”, the time-out line now says the spell was **cancelled**.
+
 ## 3 Dec 2026
 
+- **20:40** — **Your sheet in combat**: click an attack and it flashes, then stays circled in white paint until it resolves. Next to each number, two round badges of the same size: the attack type (melee, ranged, generic, AoE) and the magic school. Bigger skill icons in their bone frame, the key number on their corner, numbers in bone white instead of gold.
+- **20:05** — **New card art**: Craps now wears its Sub-Boss frame, and the Sneakers Addict quest card says “Impossible for The Tamarin” with *Impossible* underlined.
 - **19:50** — **Top right, the turn header**: it now just says **TURN 6**, big, in the colour of the turn; hover it (or click) and the full line unfolds (run, rarity, next Collapse, next portal) — in the dungeon and in combat. **Combat**: the “COMBAT · against a Mob · ROUND 1” title is gone; the round is written small at the foot of the dice tray.
 - **19:00** — **New data (v236)**: The Whiff's Drunken Bet now starts at 1 ball. Engine update: if you don't answer “how many?”, the spell is cancelled (nothing paid, nothing rolled); and when a ball of Drunken Bet kills a player, the kill, the points and the loot go to **The Whiff**.
 - **18:50** — **The Boltwright's double attack**: the dice tray now names both strikes (“WEAPON ATTACK · STRIKE 1/2”, then “STRIKE 2/2 — NO DAMAGE — ALREADY DEAD” when the first one killed). **Gear on a die**: when a piece you wear can answer your roll (Lucky Thief's Gloves on a 1), the question box names it — click it there to use it; and a random steal now has its own scene (“YOU STEAL FROM THE WIZARD — Big Fire Pot”, and the victim sees who took what).
