@@ -3,6 +3,7 @@
 
 ## 4 Dec 2026
 
+- **10:30** — **Gear on a die**: the question box now says what your piece does, starting with its trigger (“USE LUCKY THIEF'S GLOVES — WHEN YOU ROLL A 1: …”), without its stat bonus in front. **The Boltwright's double attack**: when the first strike kills, the dice tray says so — “STRIKE 1/2 — 38 TO GOLDEN KNIGHT — FATAL”, then “STRIKE 2/2 — ALREADY DEAD”.
 - **08:45** — **Character select, in the dungeon wall**: one dark painted wall from edge to edge, the art, the roster and the sheet carved into it, two torches whose light flickers; your character's **printed sheet** stands on the right — **FRONT / BACK**, and **ZOOM · BOTH SIDES** (or a click on the sheet) opens both faces side by side (click or ESC to close); the stats sit in one line under it; what you pick is circled in white paint, LOCK IN is a red brush key (LOCKED IN in bone), and the top line says who is picking now. No more yellow.
 - **08:30** — **FOLLOW, from the first second of their turn**: when the player you follow starts a new turn, your view now jumps to them at once — their tile interaction and its dice (Touch Grass, Run the Gauntlet), the tile they draw from the deck, all play on your screen as on theirs, instead of being skipped while the view caught up.
 - **06:30** — **FOLLOW, the end of their combat**: when the player you follow leaves a combat on their own turn, you now see it too — “COMBAT OVER · THE ROGUE'S TURN RESUMES”.
