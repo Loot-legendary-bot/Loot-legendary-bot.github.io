@@ -3,6 +3,7 @@
 
 ## 4 Dec 2026
 
+- **18:08** — **The Nexus Gate**: the tile card now reads what the game plays — “Roll 1d12+Arcane” (it still printed “+WIS”). Every other card Croze delivered since 19 Nov was checked against the game: all in place, except Salomon Book, Spa Kick and Slugatha, which arrive with the next data version.
 - **16:06** — **Cheater's Gloves**: when you draw a tile, the game now stops and asks you — the box names what you drew (“DRAWN: THE CELL”) and offers **USE CHEATER'S GLOVES**; one click and the tile is changed. **Engine update**: the gloves' question no longer closes by itself before you answer (tiles and cards alike).
 - **13:34** — **FOLLOW, who you watch**: when you look at another player's board, the line under the portraits now says it once — “WATCHING BENOIT · THE CLERIC — BOT · 1 IS PLAYING”. **WHAT THEY DO** shows only their last three moves, with pictures; the raw log lines are gone from the frame (they stay behind **LOG**).
 - **13:34** — **Change my pick**: after you lock in your character, you can take it back with **CHANGE MY PICK** as long as the player after you in the pick order has not locked theirs. When everyone has locked in, the dungeon no longer opens at once: the top of the screen counts down **DUNGEON OPENS IN 5** — online and solo alike. **Engine update**: Scroll of Sub-Boss and Scroll of Boss can now name players anywhere.
