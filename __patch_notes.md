@@ -3,7 +3,8 @@
 
 ## 5 Dec 2026
 
-- **02:30** — **New card data (v238)**: **Salomon Book** now shows its new card and doubles every hit you take in combat (the hit's detail names it; outside combat, nothing). **Slugatha** joins the bosses with her own card, **Spa Kick** gets its new quest card. **Engine update**: Birthday Cake ends a fight between players — the combat closes and the game goes on.
+- **05:50** — **Engine update — Caltrops against Banana Flee**: when The Tamarin flees with Banana Flee, the Caltrops question now comes BEFORE they draw their new tile — play it and they stay in the fight (it used to come too late: they were already gone). **Portal dice**: on run 2, after a Signature played at the Upkeep, the portal roll is announced again.
+- **02:05** — **New card data (v238)**: **Salomon Book** now shows its new card and doubles every hit you take in combat (the hit's detail names it; outside combat, nothing). **Slugatha** joins the bosses with her own card, **Spa Kick** gets its new quest card. **Engine update**: Birthday Cake ends a fight between players — the combat closes and the game goes on.
 
 ## 4 Dec 2026
 
