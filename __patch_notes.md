@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 5 Dec 2026
+
+- **02:30** — **New card data (v238)**: **Salomon Book** now shows its new card and doubles every hit you take in combat (the hit's detail names it; outside combat, nothing). **Slugatha** joins the bosses with her own card, **Spa Kick** gets its new quest card. **Engine update**: Birthday Cake ends a fight between players — the combat closes and the game goes on.
+
 ## 4 Dec 2026
 
 - **18:08** — **The Nexus Gate**: the tile card now reads what the game plays — “Roll 1d12+Arcane” (it still printed “+WIS”). Every other card Croze delivered since 19 Nov was checked against the game: all in place, except Salomon Book, Spa Kick and Slugatha, which arrive with the next data version.
