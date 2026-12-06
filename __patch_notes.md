@@ -3,6 +3,7 @@
 
 ## 6 Dec 2026
 
+- **11:10** — **Greyed means greyed**: a skill you can no longer play this combat turn is now simply greyed — no more lines of text under its name; the reason is in its tooltip if you hover it. **END TURN**: the "You have not used a skill" question now only opens when one of your skills is still playable — stunned, or after changing gear, END TURN just ends your combat turn. **FIGHT**: when a fight against a mob opens, its card slams in the centre with a red brush stroke and "FIGHT" for a second and a half, then the fight begins — also for players who are watching.
 - **06:33** — **Watching a fight in The Arena**: when you throw a player into the Arena on your turn, their whole fight now plays in the combat scene, round after round — the old two-panel view (the mob card and their sheet) no longer flashes in between moves — then "YOUR TURN RESUMES".
 - **04:24** — **"You are asked", next to an open card**: when a card sheet is open beside the fight, the question no longer shrinks to a narrow column word by word — the timer, PAUSE and CANCEL fold on the right and the question keeps its half of the box; an option with a price (Blue Blood: "DRAW 3 COMMON CARD(S) — DISCARD 1") now holds both lines clear of its brush frame.
 - **03:42** — **Choices with a price**: when a question offers options that carry a cost (Blue Blood: "DRAW 3 COMMON CARD(S) — DISCARD 1"), each option's frame now grows to hold both lines — the price no longer spills under the brush stroke.
