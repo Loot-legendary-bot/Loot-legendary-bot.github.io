@@ -6906,7 +6906,8 @@
         font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .12em; }
       /* S1946 · grille ③ (la case du S1895) — « DRAW 3 COMMON CARD(S) » + son prix « DISCARD 1 » (`.prix`, en bloc) :
          deux lignes dans un cadre haut d'UNE, la seconde débordait sous le pinceau. Le cadre suit son contenu. */
-      .les-choix.est-question .decision > button:not(.plaque):has(> .prix) { height: auto; min-height: 44px; padding-block: 7px; }
+      .les-choix.est-question .decision > button:not(.plaque):has(> .prix) { height: auto; min-height: 44px; padding-block: 16px; }
+      /* S1947 : le pinceau s'étire avec la hauteur du cadre — à 7 px il barrait encore les deux lignes (VU, fiche ouverte) */
       .les-choix.est-question .decision > button:not(.plaque):hover:not(:disabled),
       .les-choix.est-question .fen-boutons > button:not(.plaque):hover:not(:disabled) { background: none; color: var(--rouge-vif); }
       .les-choix.est-question .fen-reagir-sous { font-size: 19px; margin: 6px 0 14px; }
@@ -16893,6 +16894,12 @@
         column-gap: 28px; row-gap: 2px; align-items: center; align-content: center; }
       .ntt-table.pit-v2 .les-choix.est-question .decision > * { grid-column: 1; min-width: 0; margin-top: 0; margin-bottom: 0; }
       .ntt-table.pit-v2 .les-choix.est-question .decision > .q-coin { grid-column: 2; grid-row: 1 / span 12; align-self: center; }
+      /* S1947 · grille ③ — MESURÉ au style calculé (`etat-carte-jouee-en-combat`, 1920 × 1080) : la colonne `auto` prenait la
+         largeur d'UNE ligne du coin (rebours + PAUSE + CANCEL, nowrap : 578 px) et la question tombait à 103 px, mot à mot.
+         Le coin est borné à la moitié de la boîte et se replie ; la question garde l'autre moitié. */
+      .ntt-table.pit-v2 .les-choix.est-question .decision { grid-template-columns: minmax(0, 1fr) fit-content(50%); }
+      .ntt-table.pit-v2 .les-choix.est-question .q-coin > .reb { flex-wrap: wrap; row-gap: 6px; }
+      .ntt-table.pit-v2 .les-choix.est-question .q-coin > .reb .reb-tx { white-space: nowrap; }
       .ntt-table.pit-v2 .les-choix.est-question .decision > h3 { font-size: 30px; line-height: 1.1; }
       /* S1886 · 638 ③ (i) — « END TURN, PLAY NOTHING, ACCEPT DEATH : c'est toujours le même bouton, au même endroit, avec le
          temps et PAUSE dans le même coin. » Mesuré : à MON tour de combat sans question, le rail `cf-dues` (`centreDuCombat`)
@@ -17508,7 +17515,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-tFCYPWis.js"></script>
+    <script type="module" crossorigin src="./assets/index-C6Fb_T16.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

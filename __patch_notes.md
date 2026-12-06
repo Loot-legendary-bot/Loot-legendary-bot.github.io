@@ -3,8 +3,9 @@
 
 ## 6 Dec 2026
 
-- **02:45** — **Choices with a price**: when a question offers options that carry a cost (Blue Blood: "DRAW 3 COMMON CARD(S) — DISCARD 1"), each option's frame now grows to hold both lines — the price no longer spills under the brush stroke.
-- **00:30** — **Worn gear in the reaction box**: when the game offers you a piece of gear you wear (Ghost Dust Cloak against a trap, not only against the Collapse), the box now names it — "You can play: **Ghost Dust Cloak** — or PLAY NOTHING" — and one click on the name plays it, without opening your inventory. **Fake Coop**: when three or more fought a mob, the log now says that nobody scores, and why. **Engine update (1468)**: Fake Coop points — two fighters both score, three or more: nobody.
+- **04:30** — **"You are asked", next to an open card**: when a card sheet is open beside the fight, the question no longer shrinks to a narrow column word by word — the timer, PAUSE and CANCEL fold on the right and the question keeps its half of the box; an option with a price (Blue Blood: "DRAW 3 COMMON CARD(S) — DISCARD 1") now holds both lines clear of its brush frame.
+- **03:42** — **Choices with a price**: when a question offers options that carry a cost (Blue Blood: "DRAW 3 COMMON CARD(S) — DISCARD 1"), each option's frame now grows to hold both lines — the price no longer spills under the brush stroke.
+- **03:42** — **Worn gear in the reaction box**: when the game offers you a piece of gear you wear (Ghost Dust Cloak against a trap, not only against the Collapse), the box now names it — "You can play: **Ghost Dust Cloak** — or PLAY NOTHING" — and one click on the name plays it, without opening your inventory. **Fake Coop**: when three or more fought a mob, the log now says that nobody scores, and why. **Engine update (1468)**: Fake Coop points — two fighters both score, three or more: nobody.
 
 ## 5 Dec 2026
 
