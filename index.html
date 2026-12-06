@@ -2481,7 +2481,9 @@
         20%  { filter: brightness(3.4) contrast(.6); }
         40%  { filter: brightness(.6); }
         60%  { filter: brightness(2.8) contrast(.7); }
-        to   { filter: brightness(.25) contrast(1.8) grayscale(.7); } }
+        /* S1944 · 650 ⑥ — « le rectangle noir de la mise à mort à la foudre : ta reco, oui (`brightness(.45)`) » :
+           la carte grillée reste sombre, l'art se devine (à .25 elle se lisait comme un trou). */
+        to   { filter: brightness(.45) contrast(1.8) grayscale(.7); } }
 
       /* poison — SE DISSOUT : des coulures vertes, le carton fond. */
       .mise-a-mort.ecole-poison.t2 .mam-carton {
@@ -3588,6 +3590,9 @@
                   letter-spacing: .34em; text-transform: uppercase;
                   color: var(--stock-dim); }
       .hide-btn:hover { color: var(--stock); border-color: var(--stock-dim); }
+      /* S1941 · 657 ① — le coin des vues (`.tv2-vues`, DUNGEON · LOG · FOLLOW · OPTIONS) occupe le même coin : « HIDE »
+         s'imprimait SUR « OPTIONS » pendant l'intro d'un combat (vu à 1850 × 1043, c393 et pvp-a-trois) ; il monte au-dessus. */
+      .hide-btn { bottom: 172px; }
       /* Rangée, la scène n'a plus rien à ranger. */
       .dicelayer.compacte .hide-btn, .dicelayer.compacte .skip { display: none; }
       /*
@@ -6899,6 +6904,9 @@
         padding: 0 22px; margin: 0 8px 8px 0; border-radius: 0;
         border-image: url(/art/hud/controls/button_outline.png) 0 90 0 100 fill / 0 10.1px 0 11.3px stretch;
         font-family: var(--display); font-weight: 800; font-size: 17px; letter-spacing: .12em; }
+      /* S1946 · grille ③ (la case du S1895) — « DRAW 3 COMMON CARD(S) » + son prix « DISCARD 1 » (`.prix`, en bloc) :
+         deux lignes dans un cadre haut d'UNE, la seconde débordait sous le pinceau. Le cadre suit son contenu. */
+      .les-choix.est-question .decision > button:not(.plaque):has(> .prix) { height: auto; min-height: 44px; padding-block: 7px; }
       .les-choix.est-question .decision > button:not(.plaque):hover:not(:disabled),
       .les-choix.est-question .fen-boutons > button:not(.plaque):hover:not(:disabled) { background: none; color: var(--rouge-vif); }
       .les-choix.est-question .fen-reagir-sous { font-size: 19px; margin: 6px 0 14px; }
@@ -6911,6 +6919,9 @@
                     letter-spacing: .04em; color: var(--stock); margin: 2px 0 8px; }
       /* S1481 · note 364 ⑥ — la ligne sous DO YOU REACT ; la pièce offerte se clique dans l'inventaire */
       .fen-reagir-sous { font-size: 14px; margin: -4px 0 10px; }
+      /* S1945 · note 661 ① — la pièce portée offerte, nommée dans la boîte, se joue d'un clic. */
+      .fen-portee-nom { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .fen-portee-nom:hover { filter: brightness(1.25); }
       /* S1714 · note 544 ② — la Signature absente de l'offre, grisée, avec sa raison */
       .fen-sig-absente { opacity: 0.6; font-style: italic; }
       .creneau[data-offerte] { cursor: pointer; }
@@ -16868,6 +16879,9 @@
       .ntt-table.pit-v2 .pit-siege > .pit-medaillon { grid-column: 1; grid-row: 1 / span 6; }
       .ntt-table.pit-v2 .pit-siege > :not(.pit-medaillon) { grid-column: 2; }
       .ntt-table.pit-v2 .pit-arene.pit-a-ordre .pit-face { top: 4px; }
+      /* S1941 · 657 ① — les PV (`.pit-pv`, en absolu à droite de la barre) ne comptent pas dans la largeur du siège :
+         à 36 px d'écart, le « 20 / 20 » de The Tamarin passait sous le médaillon de The Golmon (pvp-a-trois, 1850 × 1043). */
+      .ntt-table.pit-v2 .pit-face:not(.serre) { gap: 76px; }
       /* le médaillon sur l'axe de l'anneau, le nom et les PV à sa droite (planche A) */
       .ntt-table.pit-v2 .pit-moi { transform: translateX(-46px); }
       .ntt-table.pit-v2 .pit-face > .pit-siege:only-child { transform: translateX(calc(50% - 46px)); }
@@ -17059,6 +17073,10 @@
       html:has(.tv2-vue-autopass) .pit-log-last { right: 246px; }
       .pit-log-last-mot { font: 400 13px var(--display); letter-spacing: .14em; color: rgba(233,228,216,.6); }
       .pit-log-last-texte { text-transform: none; font: 14px "EB Garamond", serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      /* S1938 · 657 ① (audit du combat à plusieurs) — « THE WIZARD deals 13 Fire DMG to Cra… » : la CIBLE tombait sous
+         l'ellipse, et c'est la seule ligne qui dit ce qui vient de se passer. Deux lignes, ancrées en bas (la boîte monte). */
+      .pit-log-last .pit-log-last-texte { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2; line-height: 1.2; }
       .pit-carte-grande { display: flex; justify-content: center; }
       .pit-carte-grande img { max-height: 86vh; max-width: 90vw; }
       /* S1775 · 584 ③ — THE PIT P4 : sans siège, un clic sur un joueur le suit (sa colonne à gauche) */
@@ -17130,6 +17148,9 @@
         gap: 14px; font: 700 12px var(--display), sans-serif; letter-spacing: .1em; color: #a9a194; white-space: nowrap; z-index: 3; }
       .pit-ordre-tete { color: #bdb6ac; letter-spacing: .24em; }
       .pit-ordre.pit-ordre-cede { visibility: hidden; }   /* S1920 · 649 ③ — elle mord un nom de siège : elle cède */
+      /* S1941 · 657 ① — scène refaite : la frise au pied du bac, après le ROUND */
+      .pit-pied .pit-ordre.pit-ordre-pied { position: static; order: -1; margin-right: auto; gap: 12px; font-size: 11px; z-index: auto; }
+      .pit-pied .pit-round.pit-round-avant-ordre { margin-right: 16px; }
       .pit-ordre-qui.maintenant { color: #f0ece2; text-shadow: 0 0 8px rgba(233,196,106,.7); }
       .pit-ordre-qui.ensuite { color: #d9d2c4; }
       .pit-ordre-mot { font-weight: 800; color: #e9c46a; margin-right: 5px; font-size: 10px; letter-spacing: .14em; }
@@ -17240,7 +17261,8 @@
       .pit-reponse .reb { display: flex; align-items: center; gap: 8px; margin: 0; flex-wrap: nowrap; }
       .pit-reponse .reb .reb-tx { display: none; }
       /* S1883 · 633 ② (b) — dans la scène refaite, la ligne devient LA boîte de la planche B (`main.ts::réponseDansLaFosse`) */
-      .pit-reponse.pit-reponse-boite { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      /* S1940 · note 659 ① (d) — la phrase est la CAUSE : elle prend la plus grande part, le temps et PAUSE plus petits qu'elle */
+      .pit-reponse.pit-reponse-boite { position: relative; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(360px, 1fr);
         column-gap: 28px; align-items: center; justify-content: stretch; width: 82%; max-width: 1320px; margin: 30px auto 0;
         box-sizing: border-box; padding: 26px 22px 8px; border: 20px solid transparent;
         border-image: url(/art/ui/dicebox/tapis_cadre_noir.webp) 44 fill / 20px stretch; }
@@ -17255,6 +17277,8 @@
       .pit-reponse-boite > .pit-r-coin { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
       .pit-reponse-boite > .pit-r-coin > .reb { justify-content: flex-end; }
       .pit-reponse-boite .reb .reb-tx { display: inline; }
+      .pit-reponse-boite > .pit-r-coin > .reb { flex-wrap: wrap; row-gap: 6px; }
+      .pit-reponse-boite > .pit-r-coin > .reb .reb-tx { white-space: nowrap; }
       /* l'anneau grandit pour que le bac tienne ENTRE le médaillon du mob (en haut) et le mien (en bas) */
       .ntt-cb2.pit .pit-arene { height: 720px; }
       /* S1764 · note 579 ⑧ — le mot d'une ligne sans nombre (KILL, STEAL, THEY FLEE…), à la place du nombre */
@@ -17338,6 +17362,13 @@
         border-radius: 2px; font: 800 11px/1 var(--display), sans-serif; letter-spacing: .16em; white-space: nowrap; }
       .ntt-table .pit-arene.pit-jetons .pit-drap.now { background: #9e1b1b; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.8); }
       .ntt-table .pit-arene.pit-jetons .pit-drap.next { background: rgba(8,8,9,.9); color: #f6f1e6; box-shadow: inset 0 0 0 1px #f6f1e6; }
+      /* S1938 · 657 ① (audit du combat à plusieurs) — « FIREBALL · 8 · pick your target » à cinq combattants : AUCUN jeton
+         marqué. La bordure dorée de `.pit-siege.eligible .pit-medaillon` est écrasée par `.pit-jeton .pit-medaillon`
+         (plus spécifique, `border-color: #060607`). Au jeton, la cible se dit sur l'ANNEAU, comme les PV. */
+      .ntt-table .pit-arene.pit-jetons .pit-siege.eligible .pit-anneau-pv { cursor: pointer;
+        box-shadow: 0 0 0 3px #e9c46a, 0 0 14px rgba(233,196,106,.65), 0 4px 12px rgba(0,0,0,.7); }
+      .ntt-table .pit-arene.pit-jetons .pit-siege.eligible:hover .pit-anneau-pv {
+        box-shadow: 0 0 0 4px #fff3c4, 0 0 22px rgba(233,196,106,.95), 0 4px 12px rgba(0,0,0,.7); }
       .ntt-table .pit-arene.pit-jetons .pit-face, .ntt-table .pit-arene.pit-jetons .pit-bas { gap: 18px; }
       /* en face, le nom AU-DESSUS du jeton (la maquette : `.siege .nom`, top −88) — dessous, il passait sous le bac */
       .ntt-table .pit-arene.pit-jetons .pit-face .pit-jeton .pit-nom { order: -1; margin: 0 0 3px; }
@@ -17348,12 +17379,37 @@
       .ntt-table .pit-arene.pit-jetons .pit-face .pit-jeton .pit-nom { margin: 0 0 3px; }
       /* en bas, NOW / NEXT sur le flanc bas du jeton : en haut à droite, il tombait dans le bac */
       .ntt-table .pit-arene.pit-jetons .pit-bas .pit-drap { top: auto; bottom: 16px; right: -40px; }
+      /* S1942 · 657 ① (audit à cinq) — en face, le nom est AU-DESSUS du jeton : à −6 px, NEXT mordait le bas de
+         « THE NECROMANCER ». Le drapeau descend sur l'épaule de l'anneau, sous le nom. */
+      .ntt-table .pit-arene.pit-jetons .pit-face .pit-drap { top: 10px; }
       .ntt-table.pit-v2 .pit-arene.pit-jetons .pit-moi, .ntt-table.pit-v2 .pit-arene.pit-jetons .pit-face > .pit-siege:only-child { transform: none; }
       /* S1925 · note 651 ② (3) (a) / 650 ③ (a) — « je vois la salle derrière la fosse » : plus de bloc noir sur toute la
          boîte de l'arène ; seul le SOL de l'anneau s'assombrit, pour que le bac se lise (la maquette : la salle à .56,
          un voile radial). Le voile VERY DARK de l'écran (592 ①) n'est pas touché. */
       .nouvelle-table .ntt-table.ntt-cb2.pit-v2 .pit-arene { border-radius: 0;
         background: radial-gradient(ellipse 42% 44% at 50% 50%, rgba(0,0,0,.62) 0, rgba(0,0,0,.5) 88%, rgba(0,0,0,0) 100%); }
+      /* S1942 · note 657 ② (« 32.oui », derrière `?fight=1`) — L'ANNONCE AVANT UN COMBAT : la carte du mob claque au
+         centre (0,25 s), la touche de pinceau rouge du kit passe derrière, « FIGHT » en os, ~1,5 s en tout. Aucun dessin
+         neuf : la carte du mob et `button_solid.png`, ceux de YOUR MOVE. */
+      .dicelayer.fight-annonce { place-content: center; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), rgba(0,0,0,.82)); }
+      .fight-annonce .fight-bloc { position: relative; display: grid; place-items: center; }
+      .fight-annonce .fight-carte { position: relative; z-index: 2; height: clamp(260px, 46vh, 620px); width: auto;
+        border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.85); animation: fight-claque 250ms cubic-bezier(.2,1.6,.4,1) both; }
+      .fight-annonce .fight-pinceau { position: absolute; z-index: 1; left: 50%; top: 58%; width: min(92vw, 1100px); height: 22vh;
+        transform: translate(-50%, -50%) rotate(-4deg); background: linear-gradient(180deg, #c92b22, #8b0d0d);
+        -webkit-mask: url('/art/hud/controls/button_solid.png') center / 100% 100% no-repeat;
+        mask: url('/art/hud/controls/button_solid.png') center / 100% 100% no-repeat;
+        filter: drop-shadow(0 8px 14px rgba(0,0,0,.75)); transform-origin: left center;
+        animation: fight-trait 260ms 120ms ease-out both; }
+      .fight-annonce .fight-mot { position: absolute; z-index: 3; left: 50%; top: 58%; transform: translate(-50%, -50%) rotate(-4deg);
+        font: 400 clamp(72px, 13vh, 170px)/1 'Bebas Neue', var(--display), sans-serif; letter-spacing: .14em; color: #F4EFE3;
+        text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.6); animation: fight-mot 220ms 300ms ease-out both; }
+      .fight-annonce.sort, .fight-annonce.sortie { animation: fight-sortie 250ms ease-in both; }
+      @keyframes fight-claque { from { transform: scale(1.9) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+      @keyframes fight-trait { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+      @keyframes fight-mot { from { opacity: 0; transform: translate(-50%, -50%) rotate(-4deg) scale(1.4); } to { opacity: 1; } }
+      @keyframes fight-sortie { to { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .fight-annonce .fight-carte, .fight-annonce .fight-pinceau, .fight-annonce .fight-mot { animation: none; } }
       /* S1925 · note 651 ② (4) / ① (b) — LA TOUCHE ROUGE : « brush blanc noir rouge » — un rouge sang sous la touche
          de pinceau du kit (`art/hud/controls/button_solid.png` en masque), sous END TURN et sous YOUR MOVE ; plus de
          filet doré, plus de jaune. END TURN prêt (`fin-de-tour-prete`) : la même touche, en os. */
@@ -17452,7 +17508,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CaUWoYSy.js"></script>
+    <script type="module" crossorigin src="./assets/index-tFCYPWis.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
