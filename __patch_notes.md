@@ -3,7 +3,7 @@
 
 ## 7 Dec 2026
 
-- **18:55** — **A deadly hit, then you heal**: after a healing card in the window of your death, the box now still says which hit is coming and from whom (no more "YOUR CHANCE TO RESPOND"), tells you that you are saved, and offers your Reaction again.
+- **18:49** — **A deadly hit, then you heal**: after a healing card in the window of your death, the box now still says which hit is coming and from whom (no more "YOUR CHANCE TO RESPOND"), tells you that you are saved, and offers your Reaction again.
 - **18:21** — **In a fight against several players**, when a monster hits everyone, the damage number of each other player now appears right beside their portrait, smaller — their portrait, NOW / NEXT and HP stay readable.
 - **17:30** — **The draft preview plays its end in the game itself**: after your 36 picks, LOCK MY DECK keeps your 20 cards for real, then everyone picks a character at the same time (you can change it until all four have locked in; two players may take the same one), the picks are revealed, then GEAR UP. The cards taken out of the draft are now removed by the game data itself. **In a fight against several players**, an ally killed by a monster's hit now shows 0 HP from their death banner on, never their old HP.
 - **14:35** — **Your hand no longer covers the buttons**: with a full hand raised for a question, AUTO PASS, DUNGEON, LOG, FOLLOW and OPTIONS answer everywhere on them, and in combat END TURN clicks in its middle even when a card stands tall above it. **A countered card** no longer stays shown as PLAYED next to the hit you take.
