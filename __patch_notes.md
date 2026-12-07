@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 7 Dec 2026
+
+- **02:01** — **First Strike Potion (Common)** now puts you first against monsters only — never ahead of a player (the Uncommon is unchanged). **Mirror of Reversal** updated. **Run 2, curses**: when a cursed Collapse and a summoned Boss land on the same Upkeep, every Collapse die falls first, then the Boss fight opens.
+
 ## 6 Dec 2026
 
 - **22:34** — **Your starting hand**: in a Classic game you now start run 1 with **two Common cards** in hand (on top of your character's own). **The draft, first look** (OPTIONS → DEVELOPER → DRAFT PREVIEW, on a made-up table): your Lick Floor booster arrives and bursts, your 12 cards sorted by rarity, the one you look at shown big with TAKE IT, the others' picks, your picks fanned out one booster at a time — then everyone picks a character at the same time, and two players can take the same one.
