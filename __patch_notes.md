@@ -3,6 +3,8 @@
 
 ## 7 Dec 2026
 
+- **23:40** — **Draft preview: drag your cards**: hold the click on a card, pull it left or right and drop it where you want — in KEEP 20 CARDS and in GEAR UP (HAND and PILE) your cards now stay in the order you chose; a plain click still does what it did.
+- **22:12** — **Draft preview, GEAR UP**: your gear is now laid out exactly like the GEAR window of the game (rings on the left, not at the bottom), and only the slots your character really has — The ManBearPig wears nothing, The Whiff sorts by school piles. **The Tamarin** now shows just his weapon and his three rings on one row, in GEAR UP and in the game. At the character reveal, the three other seats of the preview no longer take your character.
 - **18:49** — **A deadly hit, then you heal**: after a healing card in the window of your death, the box now still says which hit is coming and from whom (no more "YOUR CHANCE TO RESPOND"), tells you that you are saved, and offers your Reaction again.
 - **18:21** — **In a fight against several players**, when a monster hits everyone, the damage number of each other player now appears right beside their portrait, smaller — their portrait, NOW / NEXT and HP stay readable.
 - **17:30** — **The draft preview plays its end in the game itself**: after your 36 picks, LOCK MY DECK keeps your 20 cards for real, then everyone picks a character at the same time (you can change it until all four have locked in; two players may take the same one), the picks are revealed, then GEAR UP. The cards taken out of the draft are now removed by the game data itself. **In a fight against several players**, an ally killed by a monster's hit now shows 0 HP from their death banner on, never their old HP.
