@@ -4860,6 +4860,14 @@
         transform: translate(-50%, -50%); opacity: 0;
         animation: vf4-chiffre var(--vf4-duree, 800ms) ease-out forwards;
       }
+      /* S1964 · 668 ④ (a) — à côté du médaillon d'un autre joueur : ancré à gauche, il monte sans glisser sur lui */
+      .vf4-chiffre.vf4-chiffre-cote { transform: translate(0, -50%); animation-name: vf4-chiffre-cote; }
+      @keyframes vf4-chiffre-cote {
+        0%   { opacity: 0; transform: translate(0, -30%) scale(.7); }
+        15%  { opacity: 1; transform: translate(0, -50%) scale(1.1); }
+        70%  { opacity: 1; transform: translate(0, -80%) scale(1); }
+        100% { opacity: 0; transform: translate(0, -110%) scale(1); }
+      }
       @keyframes vf4-chiffre {
         0%   { opacity: 0; transform: translate(-50%, -30%) scale(.7); }
         15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
@@ -17528,7 +17536,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DNb057Lr.js"></script>
+    <script type="module" crossorigin src="./assets/index-CH2Snefw.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
