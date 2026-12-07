@@ -390,6 +390,16 @@
   .d-ranked{clip-path:polygon(0 0, calc(100% - 4.2cqh) 0, 100% 4.2cqh,
     100% 100%, 0 100%)}
   .d-ranked .cap-top{left:0;right:0;bottom:0;height:1.2cqh;background:var(--blood)}
+  /* S1957 - note 666 (2) (« 55 oui ») : la porte DRAFT (maquette draft_porte_v2) - cinq portes, le fond rouge, la
+     pile de trois sachets entiere (contain), le liseré clair en haut. Derriere l'interrupteur DEV « DRAFT DOOR ». */
+  .doors.cinq{grid-template-columns:repeat(5,1fr)}
+  .d-draft{background:radial-gradient(ellipse at 50% 42%,#7a1414 0%,#4a0b0b 55%,#1a0505 100%)}
+  .d-draft img{object-fit:contain;left:6%;width:88%;top:13%;height:54%;filter:drop-shadow(0 1.4cqh 2cqh rgba(0,0,0,.7))}
+  .doors.cinq .door h3{font-size:max(14px, 3.6cqh);white-space:nowrap}
+  .doors.cinq .door .k{letter-spacing:.14em;white-space:nowrap}
+  .d-draft .veil{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%)}
+  .d-draft .cap-top{left:0;top:0;width:34%;height:.5cqh;background:#cfcabf}
+  .d-draft .k{color:#cfcabf}
   .d-ranked .k{color:var(--blood)}
   .d-ranked h3{font-size:max(14px, 5cqh);color:var(--bone)}
   /* S1471 - note 359 (3) : la porte EXPERIMENTAL, l'ambre du « en essai » ; le mot long tient a 4 portes. */
@@ -2646,7 +2656,8 @@ function peinsLeDev(box){
      memorisee sur la machine. Le changement s'applique au rechargement du HOME (les portes se peignent au depart). */
   /* S1768 - note 582 (5) (Q-ECR561-CARTE, Croze : « OK YES ») : UNLOCK CAMPAIGN reveille la porte, rien d'autre ;
      ALL LEVELS OPEN ouvre les dix niveaux de la carte. */
-  [['daily','UNLOCK TODAY’S DUNGEON'],['campaign','UNLOCK CAMPAIGN'],['levels','ALL LEVELS OPEN']].forEach(function(x){
+  /* S1957 - note 666 (2) : DRAFT DOOR - la cinquieme porte, tant que le mode ne se joue pas d'un bout a l'autre. */
+  [['daily','UNLOCK TODAY’S DUNGEON'],['campaign','UNLOCK CAMPAIGN'],['levels','ALL LEVELS OPEN'],['draft','UNLOCK DRAFT DOOR']].forEach(function(x){
     var lab=document.createElement('label'); lab.className='langue-btn dev-unlock'; lab.style.cssText='display:inline-flex;align-items:center;gap:.8cqh;cursor:pointer';
     var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=window.LLDevUnlock.lit(x[0]); cb.dataset.unlock=x[0];
     cb.addEventListener('change',function(){
@@ -3321,11 +3332,17 @@ const DOORS=[
   /* S1686 - note 508 (2) (Croze : « ces 4 categories dans DIVE, pas seulement un petit truc ») + 507 : la QUATRIEME
      porte, meme taille et meme poids. Le bouton dit CAMPAIGN, l'interieur THE GREAT WORK, le livre I NIGREDO
      (aventure.json.libelles) ; fond = la carte de l'entonnoir validee par Croze (ASSETS\campagne, en bandeau). */
-DOORS.unshift(...DOORS_528);   /* S1694 - 528 (1) : CAMPAIGN et TODAY'S DUNGEON en tete (DOORS_528), puis CLASSIC, puis PRO TOUR. S1682 - 500 (1) : la pastille Bronze III tombe */
+DOORS.unshift(...DOORS_528);
+/* S1957 - note 666 (2) : ses trois textes ont son mot (« OK POUR TOUT », 07/12). La porte ouvre l'apercu du draft
+   (`?draft=picks`), la chaine de requete repassee telle quelle (S789 : la porte ne perd pas la cle). */
+if (window.LLDevUnlock.lit('draft')) {
+  DOORS.splice(DOORS.length - 1, 0, ["4 seats, bots or players","Draft","Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.",9,()=>setTimeout(()=>{ const q=new URLSearchParams(window.location.search); q.set('draft','picks'); window.location.href='/?'+q.toString(); },300),'d-draft',null]);
+}   /* S1694 - 528 (1) : CAMPAIGN et TODAY'S DUNGEON en tete (DOORS_528), puis CLASSIC, puis PRO TOUR. S1682 - 500 (1) : la pastille Bronze III tombe */
   /* S1621 - note 463 (5) = 445 (4) : DIVE a TROIS portes. La porte EXPERIMENTAL est fondue dans CLASSIC
      (ses trois formats y sont, sous \u00ab being tested - no ranking \u00bb, voir MODES_DU_CTX) ; la porte HI-SCORE
      est retiree (la borne, borne.js, et la porte ?hiscore= de main.ts restent, sans entree au menu). */
 const doors=document.getElementById('doors');
+if (DOORS.length === 5) doors.classList.add('cinq');
 DOORS.forEach(([k,title,line,bg,fn,ident,chip])=>{
   const d=document.createElement('div');
   d.className='door '+ident; d.tabIndex=0;
@@ -3337,6 +3354,7 @@ DOORS.forEach(([k,title,line,bg,fn,ident,chip])=>{
      (maquette menu_dive_v1 ; rien de genere : deux fonds du titre) */
   const fond = ident==='d-campaign' ? '/art/titre/fonds/fond_04.jpg'
     : ident==='d-daily' ? '/art/titre/fonds/fond_16.jpg'
+    : ident==='d-draft' ? '/art/draft/pile_trois_sachets.webp'
     : typeof PANNEAU[ident.replace('d-','play_')] === 'string'
     ? PANNEAU[ident.replace('d-','play_')] : BGS[bg];
   d.innerHTML='<img src="'+fond+'" alt="">'+
