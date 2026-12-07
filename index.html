@@ -15722,6 +15722,19 @@
       /* S1898 · note 641 ⑧ — AUTO PASS : une colonne À GAUCHE des quatre vues, sur leurs deux rangées (même place en
          combat et hors combat ; au-dessus, il mordait sur le bac des dés) ; allumé = plein, ambre, il luit. */
       .tv2-vues:has(.tv2-vue-autopass) { grid-template-columns: repeat(3, 70px); }
+      /* S1963 · note 668 ③ — « sept cartes en main, on me pose une question : je clique AUTO PASS, DUNGEON, LOG, FOLLOW
+         et OPTIONS sans replier ma main ; à mon tour, END TURN se clique en son milieu. » Mesuré (`elementFromPoint`,
+         centre + quatre coins, c415-trois, 1850 × 1043) : la main levée pour une question monte à --z-question-main
+         (301) et ses cartes couvraient le coin (48) — 0/5 partout. La main ne change pas de forme : l'EMPILEMENT bouge,
+         les commandes passent juste au-dessus de la main (pas au-dessus des scènes hors question). END TURN de combat
+         (`.fin-combat-visible`) passe au-dessus de la main au repos (40). ⚠ `.cf-dues` (z 3 hérité de sa version
+         sticky) est STATIQUE mais élément de grille : il ouvrait quand même un contexte d'empilement et plafonnait
+         END TURN à 3 — mesuré (`elementsFromPoint`) : la carte au-dessus d'un END TURN à z 41. Il rend son z ici. */
+      .nouvelle-table .ntt-table.pit-v2 .ntt-axe > .cf-dues { z-index: auto; }
+      body:has(.main-basse.pendant-fenetre) .tv2-vues, body.jet-d-un-autre .tv2-vues { z-index: calc(var(--z-question-main) + 1); }
+      .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible { z-index: 41; }
+      body:has(.main-basse.pendant-fenetre) .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible,
+      body.jet-d-un-autre .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible { z-index: calc(var(--z-question-main) + 1); }
       .tv2-vue-autopass { grid-column: 1; grid-row: 1 / span 2; height: auto; text-align: center; }
       .tv2-vue-autopass .tv2-vue-nom { white-space: normal; line-height: 1.15; }
       .tv2-vue-autopass.on { color: #1a1206; background: #e0a83a; border-color: #f3c76a;
@@ -17515,7 +17528,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-i-4eHrG9.js"></script>
+    <script type="module" crossorigin src="./assets/index-DsqLtnBw.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
