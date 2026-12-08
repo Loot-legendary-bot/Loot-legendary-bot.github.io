@@ -14988,6 +14988,7 @@
          en ligne, est ce qui lui reste), puis un fondu de 0,5 s. */
       .nouvelle-table .cj-pile.cj-seule { animation: cj-fin .5s linear both; }
       .nouvelle-table .cj-pile.cj-seule .cj-titre { display: none; }
+      .nouvelle-table .cj-pile.cj-courant .cj-titre { display: none; }   /* S1967 · 671 ③ B8 */
       @keyframes cj-fin { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
       .nouvelle-table .cj-carte:not(.cj-neuve) .cj-nom { display: none; }
       .nouvelle-table .cj-coin {
@@ -15366,7 +15367,7 @@
       /* S1816 · 614 ⑩ (mesuré au S1814 : la pile PLAYED du joueur suivi sur la ligne de stats de son rond, et
          127 px² sur « ROUND 1 » à 2476 × 1283) — EN COMBAT, la carte qu'il joue est déjà au centre, sous le dé
          (LE MINIMUM : un seul endroit) : sa pile des cinq se replie. Hors combat elle reste (204 ④). */
-      .nouvelle-table.nt-chez-un-autre:has(.ntt-cb2-mobs) .nt-regarde > .cj-pile:not(.cj-seule) { display: none; }
+      .nouvelle-table.nt-chez-un-autre:has(.ntt-cb2-mobs) .nt-regarde > .cj-pile:not(.cj-seule):not(.cj-courant) { display: none; }
       .nouvelle-table .ntt-cb2-texte { flex: 1 1 0; min-height: 0; overflow: hidden; font-size: max(14px, calc(13px * var(--lisible, 1))); }
       /* ⛑ S1325 · CO-2 — contre un joueur : la cible à droite, plus large que le mob ;
          le bloc joueur (BJ-1) agrandi, un seul cœur (celui de la tête). */
@@ -17538,7 +17539,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CxpLDlBX.js"></script>
+    <script type="module" crossorigin src="./assets/index-DlEiR3zJ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
