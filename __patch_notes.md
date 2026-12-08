@@ -3,9 +3,11 @@
 
 ## 8 Dec 2026
 
-- **02:40** — **Asked while you FOLLOW another player**: when the table asks you something while you follow someone, the view now comes back to YOUR board — your hand, your Signature and your gear, lit or greyed — and PLAY NOTHING answers; once you have answered, the view goes back to the player you were following.
-- **02:40** — **Gorma Juice on the dice you just rolled**: at The Offrande Pit and at the Goblin Casino, when your dice fall you are now asked — Gorma Juice is lit and you choose the die it changes (the screen was passing that window for you). The question above the dice is now in English ("Which die?").
-- **02:40** — **Cards played by the others**: a card another player plays now stays under their portrait for the turn it was played in — or as long as its effect lasts (a charged roll until it is used) — and goes away when it is countered; no more 30-second timer, no more old pile under the player you follow. Cards played on their own turn outside a fight (Birthday Cake) are now shown to everyone. Click a portrait to see their last five.
+- **22:20** — **About to die, you are always asked**: when a hit is about to kill you and the game offers a card of your hand (a potion on the Collapse…), the question is now always asked — even if every card it offers is set to MUTE ALL. Before, MUTE ALL on all of them let you die without a box.
+
+- **12:02** — **Asked while you FOLLOW another player**: when the table asks you something while you follow someone, the view now comes back to YOUR board — your hand, your Signature and your gear, lit or greyed — and PLAY NOTHING answers; once you have answered, the view goes back to the player you were following.
+- **12:02** — **Gorma Juice on the dice you just rolled**: at The Offrande Pit and at the Goblin Casino, when your dice fall you are now asked — Gorma Juice is lit and you choose the die it changes (the screen was passing that window for you). The question above the dice is now in English ("Which die?").
+- **12:02** — **Cards played by the others**: a card another player plays now stays under their portrait for the turn it was played in — or as long as its effect lasts (a charged roll until it is used) — and goes away when it is countered; no more 30-second timer, no more old pile under the player you follow. Cards played on their own turn outside a fight (Birthday Cake) are now shown to everyone. Click a portrait to see their last five.
 
 - **00:33** — **Drag the cards in your hand**: in a game, hold the click on a card of your hand, pull it left or right and drop it where you want — your hand keeps the order you chose until the end of the game (a new card lands at the end); a plain click still plays the card.
 
