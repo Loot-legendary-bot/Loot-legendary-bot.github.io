@@ -1081,6 +1081,8 @@
                   transform: translateX(var(--pousse, 0px)) translateY(var(--dy, 0px))
                              rotate(var(--rot, 0deg));
                   transition: margin-left .22s var(--pop), transform .22s var(--pop); }
+      /* S1966 · note 670 ③ — la carte qu'on glisse suit le pointeur, au-dessus des autres */
+      .handslot.tiree { z-index: 60; pointer-events: none; transition: none; }
       /*
        * **AU SURVOL, LA CARTE SE LÈVE** — `translateY` + léger `scale`, et elle
        * se redresse (`rotate(0)`) : on la lit à plat, comme on la lirait en
@@ -17536,7 +17538,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-ctwe5cNE.js"></script>
+    <script type="module" crossorigin src="./assets/index-CxpLDlBX.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
