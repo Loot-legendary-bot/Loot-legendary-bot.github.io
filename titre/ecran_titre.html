@@ -3333,10 +3333,13 @@ const DOORS=[
      porte, meme taille et meme poids. Le bouton dit CAMPAIGN, l'interieur THE GREAT WORK, le livre I NIGREDO
      (aventure.json.libelles) ; fond = la carte de l'entonnoir validee par Croze (ASSETS\campagne, en bandeau). */
 DOORS.unshift(...DOORS_528);
+/* S1968 - note 670 (4) : la porte ouvre l'ecran de table de CLASSIC (contexte 'draft' : quatre sieges, les bots
+   comblent) ; START ouvre le draft. Le depart EN LIGNE attend le salon du moteur (son (j)) : PLAY WITH FRIENDS
+   reste cache ici jusque-la. */
 /* S1957 - note 666 (2) : ses trois textes ont son mot (« OK POUR TOUT », 07/12). La porte ouvre l'apercu du draft
    (`?draft=picks`), la chaine de requete repassee telle quelle (S789 : la porte ne perd pas la cle). */
 if (window.LLDevUnlock.lit('draft')) {
-  DOORS.splice(DOORS.length - 1, 0, ["4 seats, bots or players","Draft","Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.",9,()=>setTimeout(()=>{ const q=new URLSearchParams(window.location.search); q.set('draft','picks'); window.location.href='/?'+q.toString(); },300),'d-draft',null]);
+  DOORS.splice(DOORS.length - 1, 0, ["4 seats, bots or players","Draft","Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.",9,()=>setTimeout(()=>{ const q=new URLSearchParams(window.location.search); matchCtx='draft'; go('match','draft'); },300),'d-draft',null]);
 }   /* S1694 - 528 (1) : CAMPAIGN et TODAY'S DUNGEON en tete (DOORS_528), puis CLASSIC, puis PRO TOUR. S1682 - 500 (1) : la pastille Bronze III tombe */
   /* S1621 - note 463 (5) = 445 (4) : DIVE a TROIS portes. La porte EXPERIMENTAL est fondue dans CLASSIC
      (ses trois formats y sont, sous \u00ab being tested - no ranking \u00bb, voir MODES_DU_CTX) ; la porte HI-SCORE
@@ -3449,7 +3452,7 @@ const MODES=[['ffa','Free-for-all','One winner. Everything funnels into the Fina
              ['ffa6','Free-for-all \u00b7 6','Six players, each for themselves. One winner.']];
 /* 359 (3) : CLASSIC ne porte que le chacun-pour-soi ; EXPERIMENTAL porte le reste. */
 /* S1621 - note 463 (5) = 445 (4) : CLASSIC ouvre le sous-choix - le chacun-pour-soi, puis les trois formats en test. */
-const MODES_DU_CTX = {bots:['ffa','2v2','2v2v2','ffa6'], exp:['2v2','2v2v2','ffa6']};
+const MODES_DU_CTX = {bots:['ffa','2v2','2v2v2','ffa6'], exp:['2v2','2v2v2','ffa6'], draft:['ffa']};
 const MODES_EN_TEST = ['2v2','2v2v2','ffa6'];
 const mchips=document.getElementById('mchips'), arena=document.getElementById('arena');
 /* seat order is always [you, ally-or-slot, foe, foe] */
@@ -3491,7 +3494,7 @@ function drawArena(){
   const ffa = matchMode==='ffa' || matchMode==='ffa6';
   const trois = matchMode==='2v2v2';
   const pts = ffa ? placesFFA(siegesFFA) : trois ? P2V2V2 : P2V2;
-  const foe = matchCtx==='bots' || matchCtx==='exp' || matchCtx==='daily' ? 'Bot' : 'Player';
+  const foe = matchCtx==='bots' || matchCtx==='exp' || matchCtx==='daily' || matchCtx==='draft' ? 'Bot' : 'Player';
   /* FFA corners follow the seats, 2v2 corners follow the side */
   const cols = ffa ? SOLO_COL
              : trois ? [TEAM_COL[0],TEAM_COL[0],TEAM_COL[1],TEAM_COL[1],CAMP3_COL,CAMP3_COL]
@@ -3543,8 +3546,8 @@ function drawArena(){
 }
 /* note 136 - TROIS contextes, et chacun porte ses mots. Le surtitre ne dit
    plus "PvE" / "PvP" : ces deux entrees ont quitte le HOME. */
-const KICK={bots:'classic',exp:'experimental \u00b7 unranked',daily:'today\u2019s dungeon',ranked:'dungeon pro tour \u00b7 ranked'};
-const TITRE_DU_MATCH={bots:'Classic',exp:'Experimental',daily:'Today\u2019s Dungeon',ranked:'Dungeon Pro Tour'};
+const KICK={bots:'classic',exp:'experimental \u00b7 unranked',daily:'today\u2019s dungeon',ranked:'dungeon pro tour \u00b7 ranked',draft:'4 seats, bots or players'};
+const TITRE_DU_MATCH={bots:'Classic',exp:'Experimental',daily:'Today\u2019s Dungeon',ranked:'Dungeon Pro Tour',draft:'Draft'};
 /* La graine du jour est DERIVEE de la date (UTC), jamais tiree : une seule
    graine pour tous. L'ecran l'AFFICHE ; il ne decide aucune regle avec. */
 const GRAINE_DU_JOUR=(()=>{const d=new Date();return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');})();
@@ -3629,11 +3632,12 @@ function paintMatch(ctx){
     ? '<i>Rank</i>'   /* S1682 - note 500 (1) : plus de « Bronze III » - le tablier, peint par rangProTour() */
     : ctx==='daily'
     ? '<i>Today</i><b class="serif">'+GRAINE_DU_JOUR+'</b>'
+    : ctx==='draft' ? ''   /* S1968 - 670 (4) : la paie de Classic n'est pas celle du draft ; rien a la place */
     : '<i>Payout</i><b>~110 teeth a game</b>';   /* S1302 - B-1 : MONNAIE 1, « une partie ordinaire ≈ 110 dents » */
   if(ctx==='ranked') rangProTour();
   mchips.innerHTML='';
   MODES.forEach(([k,title])=>{
-    if(ctx==='daily'||ctx==='ranked') return;   /* S1414 - DD-2 bis : aucun choix, la table est celle du defi ; S1676 - 495 (1) : en Pro Tour, la table est celle de la file */
+    if(ctx==='daily'||ctx==='ranked'||ctx==='draft') return;   /* S1968 - 670 (4) : le draft se joue a quatre, sans choix ; S1414 - DD-2 bis : aucun choix, la table est celle du defi ; S1676 - 495 (1) : en Pro Tour, la table est celle de la file */
     if(MODES_DU_CTX[ctx] && !MODES_DU_CTX[ctx].includes(k)) return;   /* S1471 - note 359 (3) */
     /* S1621 - 463 (5) : sous CLASSIC, les formats en test vont dans leur groupe, sous leur etiquette. */
     let parent=mchips;
@@ -3664,6 +3668,7 @@ function paintMatch(ctx){
        ? ' Seats are drawn at random \u2014 3 to 5.'
        : '');
   /* S1676 - 495 (1) : la table du Pro Tour se fait dans la file (serveur, `protour.ts`). */
+  if(ctx==='draft') document.getElementById('mline').textContent='Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.';   /* le texte de la porte (666 (2)) */
   if(ctx==='ranked'){ matchMode='ffa'; document.getElementById('mline').textContent='Free-for-all, 2 to 6 players from the queue — never a bot. A full table starts at once, otherwise after 2 minutes. '+(window.LL_DPT_GRATUIT===true?'Free entry for now.':'Your ticket ('+(window.LLTickets?window.LLTickets.PRIX.dpl:500)+' teeth) is used only when the game starts.'); }
   if(ctx==='daily' && window.LLTickets){
     const T=window.LLTickets, sc=T.duJour(), p=window.LLProfil.lis();
@@ -4872,6 +4877,14 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
     /* S1676 - note 495 (1) : FIND MATCH entre dans la file du serveur (`protour.js`). */
     if (e.ctx === 'ranked' && window.LLProTour && !window.LL_DPT_ENDORMI) {
       window.LLProTour.cherche();
+      return;
+    }
+    /* S1968 - note 670 (4) : START du draft ouvre la boucle de picks (`?draft=picks`), la chaine de requete
+       repassee telle quelle (S789). */
+    if (e.ctx === 'draft') {
+      var qdr = new URLSearchParams(window.location.search);
+      qdr.set('draft', 'picks');
+      window.location.href = '/?' + qdr.toString();
       return;
     }
     if (e.ctx !== 'bots' && e.ctx !== 'exp') {

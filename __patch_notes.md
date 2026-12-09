@@ -1,9 +1,15 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 9 Dec 2026
+
+- **00:16** — **Draft door**: when the Draft mode is unlocked, its door now opens a table like Classic — four seats, bots fill the empty ones, START opens the draft.
+- **00:16** — **Protection Potion and Birthday Cake under a portrait**: the card now stays under the player's portrait until the hit is absorbed or the truce ends, then goes away.
+
 ## 8 Dec 2026
 
-- **22:20** — **About to die, you are always asked**: when a hit is about to kill you and the game offers a card of your hand (a potion on the Collapse…), the question is now always asked — even if every card it offers is set to MUTE ALL. Before, MUTE ALL on all of them let you die without a box.
+- **22:12** — **About to die, you are always asked**: when a hit is about to kill you and the game offers a card of your hand (a potion on the Collapse…), the question is now always asked — even if every card it offers is set to MUTE ALL. Before, MUTE ALL on all of them let you die without a box.
+- **22:12** — **The dice tray, step 1**: nothing is written on the tray before the dice stop; each die rolls on its own and is drawn once; as soon as your roll starts, the banner says who rolls, on whom, with what. In the draft preview, the three other seats now pick with the game's own bots.
 
 - **12:02** — **Asked while you FOLLOW another player**: when the table asks you something while you follow someone, the view now comes back to YOUR board — your hand, your Signature and your gear, lit or greyed — and PLAY NOTHING answers; once you have answered, the view goes back to the player you were following.
 - **12:02** — **Gorma Juice on the dice you just rolled**: at The Offrande Pit and at the Goblin Casino, when your dice fall you are now asked — Gorma Juice is lit and you choose the die it changes (the screen was passing that window for you). The question above the dice is now in English ("Which die?").
