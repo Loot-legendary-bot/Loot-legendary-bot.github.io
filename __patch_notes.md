@@ -3,6 +3,9 @@
 
 ## 9 Dec 2026
 
+- **09:15** — **LOG → GRAVEYARD shows every card played**: cards played on a player's own turn (Birthday Cake…) are now in the graveyard too, not only the ones played in answer — newest first, with who played them. Click a portrait: their last cards, newest first.
+- **09:15** — **Draft, READY**: in the draft, once the four players are READY at GEAR UP, the Final Duel starts with the gear you set and your hand.
+- **02:15** — **About to die, the question stays yours**: when another player acts while you are asked whether to save yourself (a potion on the Collapse…), the question now comes back to you instead of closing — you die only once you let it pass.
 - **00:16** — **Draft door**: when the Draft mode is unlocked, its door now opens a table like Classic — four seats, bots fill the empty ones, START opens the draft.
 - **00:16** — **Protection Potion and Birthday Cake under a portrait**: the card now stays under the player's portrait until the hit is absorbed or the truce ends, then goes away.
 
