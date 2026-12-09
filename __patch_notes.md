@@ -3,8 +3,10 @@
 
 ## 9 Dec 2026
 
-- **09:15** — **LOG → GRAVEYARD shows every card played**: cards played on a player's own turn (Birthday Cake…) are now in the graveyard too, not only the ones played in answer — newest first, with who played them. Click a portrait: their last cards, newest first.
-- **09:15** — **Draft, READY**: in the draft, once the four players are READY at GEAR UP, the Final Duel starts with the gear you set and your hand.
+- **12:40** — **Which die? A die your card would not change is greyed**: when a card asks you to pick a die (Gorma Juice on a 3d4…), a die already at the value the card would give is greyed — you can still pick it.
+- **10:09** — **Draft with friends**: on the Draft table, PLAY WITH FRIENDS now creates a Draft room — your friends join with the code, bots fill the empty seats up to four, and the draft starts for everyone: each pick, KEEP 20, the character and GEAR UP are shared, and when a pick timer runs out the game picks for you.
+- **09:11** — **LOG → GRAVEYARD shows every card played**: cards played on a player's own turn (Birthday Cake…) are now in the graveyard too, not only the ones played in answer — newest first, with who played them. Click a portrait: their last cards, newest first.
+- **09:11** — **Draft, READY**: in the draft, once the four players are READY at GEAR UP, the Final Duel starts with the gear you set and your hand.
 - **02:15** — **About to die, the question stays yours**: when another player acts while you are asked whether to save yourself (a potion on the Collapse…), the question now comes back to you instead of closing — you die only once you let it pass.
 - **00:16** — **Draft door**: when the Draft mode is unlocked, its door now opens a table like Classic — four seats, bots fill the empty ones, START opens the draft.
 - **00:16** — **Protection Potion and Birthday Cake under a portrait**: the card now stays under the player's portrait until the hit is absorbed or the truce ends, then goes away.

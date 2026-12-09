@@ -3727,8 +3727,9 @@ function paintMatch(ctx){
   }
   /* S1425 - NET-1 (2) : Play with friends ouvre le salon (salon.js) ; en VS BOTS seulement. */
   const gon=document.getElementById('goonline');
-  gon.style.display = ctx==='bots' ? '' : 'none';
-  gon.onclick=()=>{ if(window.LLSalon) window.LLSalon.ouvre(); };
+  gon.style.display = ctx==='bots' || ctx==='draft' ? '' : 'none';
+  /* S1978 - train 1502 : depuis la porte DRAFT, le salon se cree en DRAFT (le relais impose les quatre sieges) */
+  gon.onclick=()=>{ if(window.LLSalon) window.LLSalon.ouvre(ctx==='draft' ? { draft: true } : undefined); };
   const inv=document.getElementById('invite');
   /* note 136 - « pour FFA on doit pas pouvoir invite a friend » : les places
      sont tirees au sort, donc il n'y a personne a inviter. On le RETIRE au

@@ -146,14 +146,17 @@
   }
 
   /* ① l'entrée : CREATE A ROOM · JOIN WITH A CODE */
-  function ouvre() {
+  /* S1978 - train 1502 (note 532 (3) (j)) : `ouvre({ draft: true })` depuis la porte DRAFT - le salon se cree en
+     DRAFT (quatre sieges, le relais impose `setup.roomMode`), sans choix de sieges ni de mode. */
+  function ouvre(opts) {
+    var enDraft = !!(opts && opts.draft);
     var s = session();
     if (!s) {
       if (window.LLCompte) { window.LLCompte.accueil('Log in to play online with friends.'); }
       return;
     }
     fermeVoulue = false;
-    var sieges = 4, mode = 'FFA';
+    var sieges = 4, mode = enDraft ? 'DRAFT' : 'FFA';
     /* note 275 (3), note moteur 204 (1) - L'IDLE-TIMER, option de salon, ON par defaut : 60 s par
        action, 3 depassements de suite -> le joueur passe DECO (il passe ses actions jusqu'a son
        retour). La regle vit au serveur ; l'ecran la choisit, l'envoie et la dit. */
@@ -167,6 +170,7 @@
     var ri = el('div', 'row'); b.appendChild(ri);
     var peint = function () {
       rs.innerHTML = ''; rm.innerHTML = ''; ri.innerHTML = '';
+      if (enDraft) { rs.style.display = 'none'; rm.style.display = 'none'; }
       rs.appendChild(el('p', '', 'Seats'));
       /* S1837 - 601 (3) : SIX sieges (le relais en accepte 2 a 6, `app.ts:893`). Un nombre qui ne
          porte pas les equipes du mode choisi le ramene au chacun-pour-soi. */
@@ -196,7 +200,7 @@
       fetch(base() + '/rooms', {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: 'Bearer ' + s.token },
-        body: JSON.stringify({ seats: sieges, idleTimer: idle })
+        body: JSON.stringify(enDraft ? { seats: 4, idleTimer: idle, mode: 'DRAFT' } : { seats: sieges, idleTimer: idle })
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
       }, function () { return { ok: false, j: { error: 'RESEAU' } }; }).then(function (r) {
@@ -290,7 +294,7 @@
     rc.appendChild(el('p', '', 'Give it to your friends: Play with friends → Join.'));
     var hote = moi && moi.host === true;
     if (hote && mode) { b.appendChild(el('p', '', idleVoulu ? 'Idle timer: on — 60 s per action, 3 timeouts in a row = disconnected.' : 'Idle timer: off.')); }
-    if (hote && mode) { b.appendChild(el('p', '', mode === '2V2' ? 'Mode: 2 vs 2 — seats 1 + 2 against seats 3 + 4.' : mode === '2V2V2' ? 'Mode: 2 vs 2 vs 2 — seats 1 + 2, seats 3 + 4, seats 5 + 6.' : 'Mode: free-for-all.')); }
+    if (hote && mode && mode !== 'DRAFT') { b.appendChild(el('p', '', mode === '2V2' ? 'Mode: 2 vs 2 — seats 1 + 2 against seats 3 + 4.' : mode === '2V2V2' ? 'Mode: 2 vs 2 vs 2 — seats 1 + 2, seats 3 + 4, seats 5 + 6.' : 'Mode: free-for-all.')); }
     var ol = el('ol'); b.appendChild(ol);
     var tousPrets = false, assis = 0;
     if (etat) {
@@ -361,6 +365,8 @@
       seed: setup.seed,
       seats: Array.isArray(setup.players) ? setup.players.length : 4,
       mode: setup.mode === '2V2' || setup.mode === '2V2V2' ? setup.mode : 'FFA',
+      /* S1978 - train 1502 : le mode du SALON (`'DRAFT'` ou rien), impose par le relais */
+      roomMode: setup.roomMode === 'DRAFT' ? 'DRAFT' : null,
       /* note 275 (3) : l'option choisie par l'hote, relayee a tous par le setup */
       idleTimer: setup.idleTimer !== false,
       /* S1676 - 495 (1) : la partie sait qu'elle est une table du Pro Tour (bandeau, chrono : passes suivantes) */
