@@ -3766,6 +3766,13 @@
         .dicelayer.fini .scene-cadre.camp-win::after { animation: none; } }
       .dicelayer .scene-cadre .win-tag { opacity: 0; font-size: 22px; color: #ffd23f; letter-spacing: .3em; }
       .dicelayer.t3 .scene-cadre .win-tag, .dicelayer.fini .scene-cadre .win-tag { opacity: 1; transition: opacity .2s ease; }
+      /* S1974 · note 673 ② — le jet de table ne dit pas qui perd avant la fin : le libellé (invisible) élargissait la case
+         du désigné dès le roulé, et sa bordure dorée (`.camp-win`) était posée d'avance. Cases de même largeur ; la
+         bordure attend t3, comme les coins. */
+      .scene-cadres.plus-haut { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+                                width: max-content; max-width: 100%; margin-inline: auto; }
+      .scene-cadres.plus-haut .win-tag { white-space: normal; text-align: center; }
+      .dicelayer:not(.t3):not(.fini) .scene-cadre.camp-win { border-color: var(--line); }
       /* ⛑ S759 — LE DÉ DU COLLAPSE. Quatre dés de 118 px côte à côte débordent
          d'une ligne : le cadre du Collapse porte un dé plus court. La
          SILHOUETTE et la peau ne changent pas — seule la boîte rétrécit. */
@@ -14018,6 +14025,13 @@
         left: calc(var(--bd-x, .5) * (100cqw - var(--bd-t))); top: calc(var(--bd-y, .5) * (100cqh - var(--bd-t)));
         transform: rotate(var(--bd-r, 0deg)); }
       .boite-des .bd-tapis .bd-des.bd-epars { filter: drop-shadow(5px 9px 5px rgba(0, 0, 0, .7)); }
+      /* S1982 · 673 ③ — le « + » doré entre deux dés qui s'additionnent (`lecture: SOMME`), au milieu des deux, dès l'arrêt. */
+      .boite-des .bd-tapis .bd-des.bd-epars .bd-plus { --bd-t: calc(var(--bd-k, .5) * min(100cqh, 140px));
+        position: absolute; z-index: 2; width: var(--bd-t); height: var(--bd-t); display: flex; align-items: center;
+        justify-content: center; pointer-events: none; font-family: var(--display, inherit); font-weight: 700;
+        font-size: calc(var(--bd-t) * .34); color: #f2c14e; text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
+        left: calc(var(--bd-x, .5) * (100cqw - var(--bd-t))); top: calc(var(--bd-y, .5) * (100cqh - var(--bd-t))); }
+      .boite-des.bd-roule .bd-tapis .bd-des.bd-epars .bd-plus { visibility: hidden; }
       /* S1607 · notes 436 ⑤ / 445 ② — le tapis PEINT de Croze (640 × 440 : cadre bois ~28 px, coins laiton ~37 px) :
          en `border-image`, les coins gardent leur forme quelle que soit la taille du bac, le feutre s'étire au centre.
          Remplace le bord bois et le dégradé de feutre dessinés en CSS (433 ①). */
@@ -15436,6 +15450,31 @@
       }
       @keyframes nt-eclat { 0% { opacity: 0; transform: scale(.6); } 15% { opacity: 1; transform: scale(1.08); } 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
       @media (prefers-reduced-motion: reduce) { .nouvelle-table .nt-presence .nt-eclat-glyphe { animation: none; } }
+      /* S1981 · note 673 ⑦ — L'EMOTE : il éclate À LA PLACE du portrait (rond du bandeau, médaillon de la fosse), 2 s, puis le
+         portrait revient. La rangée de six s'ouvre sous MON portrait. Aucun texte. */
+      .pit-medaillon[data-emote] { position: relative; }
+      .ll-emote {
+        position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; background: #0e0c0a; font-size: 52px; line-height: 1; pointer-events: none;
+        font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+        animation: ll-emote 2s ease-out both;
+      }
+      .nouvelle-table .nt-rond > .ll-emote { font-size: 44px; }
+      @keyframes ll-emote { 0% { opacity: 0; transform: scale(.3); } 12% { opacity: 1; transform: scale(1.25); } 22% { transform: scale(1); } 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+      @media (prefers-reduced-motion: reduce) { .ll-emote { animation: none; } }
+      .nouvelle-table .nt-presence.moi > .nt-rond, .pit-medaillon.ll-emote-ancre { cursor: pointer; }
+      .ll-emotes {
+        position: fixed; transform: translateX(-50%); z-index: 2147483000;
+        display: flex; gap: 4px; padding: 6px 8px; border-radius: 26px; background: rgba(14,12,10,.94);
+        border: 2px solid rgba(240,236,226,.85); box-shadow: 0 6px 18px rgba(0,0,0,.6); white-space: nowrap;
+      }
+      .ll-emotes.ll-emotes-dessus { transform: translate(-50%, -100%); }
+      .ll-emote-choix {
+        all: unset; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+        border-radius: 50%; font-size: 28px; line-height: 1; transition: transform .1s, background .1s;
+        font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+      }
+      .ll-emote-choix:hover { background: rgba(240,236,226,.16); transform: scale(1.18); }
       /* S1734 · note 537 ① a — la cible désignée : son rond clignote trois fois (rouge), « TARGET » dessous. */
       .nouvelle-table .nt-presence.nt-cible .nt-rond { border-radius: 50%; animation: nt-cible .6s ease-in-out 3; }
       @keyframes nt-cible { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,70,60,0); } 50% { box-shadow: 0 0 0 4px #ff463c, 0 0 22px rgba(255,70,60,.8); } }
@@ -17546,7 +17585,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Dc01uLYg.js"></script>
+    <script type="module" crossorigin src="./assets/index-BllzGwna.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
@@ -17558,6 +17597,6 @@
     -->
     <div id="composition">
       <div id="app"></div>
-    </div>
+    </div>
   </body>
 </html>

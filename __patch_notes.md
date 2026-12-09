@@ -3,7 +3,11 @@
 
 ## 9 Dec 2026
 
-- **12:40** — **Which die? A die your card would not change is greyed**: when a card asks you to pick a die (Gorma Juice on a 3d4…), a die already at the value the card would give is greyed — you can still pick it.
+- **21:05** — **Emotes**: in a game, click your own portrait and pick one of six emotes — it bursts in place of your portrait for everyone at the table, for two seconds.
+- **21:05** — **Dice you can read**: four dice or more on the tray no longer hide each other, and a gold "+" sits between them when they add up. The table roll keeps four boxes of the same size in seat order while the dice roll; the frame goes to the highest only once they stop.
+- **21:05** — **Cards played by others**: when two players each play a card in the same window, you now see both, one after the other. Hover any card the screen shows you and press ALT: it opens full size.
+- **21:05** — **Solo draft**: every solo draft now opens fresh boosters, and NEXT GAME starts a new draft instead of Classic. The bug report works in the draft too.
+- **12:34** — **Which die? A die your card would not change is greyed**: when a card asks you to pick a die (Gorma Juice on a 3d4…), a die already at the value the card would give is greyed — you can still pick it.
 - **10:09** — **Draft with friends**: on the Draft table, PLAY WITH FRIENDS now creates a Draft room — your friends join with the code, bots fill the empty seats up to four, and the draft starts for everyone: each pick, KEEP 20, the character and GEAR UP are shared, and when a pick timer runs out the game picks for you.
 - **09:11** — **LOG → GRAVEYARD shows every card played**: cards played on a player's own turn (Birthday Cake…) are now in the graveyard too, not only the ones played in answer — newest first, with who played them. Click a portrait: their last cards, newest first.
 - **09:11** — **Draft, READY**: in the draft, once the four players are READY at GEAR UP, the Final Duel starts with the gear you set and your hand.
