@@ -14184,6 +14184,10 @@
         transform-origin: 50% 120%;
       }
       .nouvelle-table .main-en-dos .med-dos:first-child { margin-left: 0; }
+      /* S1975 · note 672 ② — FOLLOWING : HAND ▾ / H replient ses dos et sa Signature ; il n'en reste que le haut, ~40 px. */
+      .nouvelle-table .main-en-dos .med-dos, .nouvelle-table .main-en-dos .carte-sig.adverse { transition: transform .22s ease; }
+      .nouvelle-table .main-en-dos.hd-rangee .med-dos { transform: translateY(calc(100% - 40px)) rotate(calc(var(--i, 0) * 4deg)); }
+      .nouvelle-table .main-en-dos.hd-rangee .carte-sig.adverse { transform: translateY(calc(100% - 40px)); }
       .nouvelle-table .ntt-pov-mot { color: var(--stock-dim); }
       .nouvelle-table .ntt-pov-tuile { display: flex; flex-direction: column; align-items: center; gap: 6px; }
       /* 240 : sa main (les dos) doit finir AU-DESSUS de l’apex de la mienne (y ≈ 733). */
@@ -17585,7 +17589,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BpWxiApf.js"></script>
+    <script type="module" crossorigin src="./assets/index-BhLy1OnQ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
