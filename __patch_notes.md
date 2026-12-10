@@ -3,6 +3,7 @@
 
 ## 10 Dec 2026
 
+- **12:00** — **Watching: one line**: when you watch another player's fight, who you are watching is written once (WATCHING … at the top) — the second "SPECTATING — you are watching …" line is gone.
 - **10:49** — **Combat: fleeing is named**: when another player flees a monster, the dice tray reads FLEE · who flees on their die, and FLEE · the monster on its opposing die.
 - **09:50** — **Combat: attacks without a die are announced**: a weapon attack that rolls no die (Whip Stiti) now shows in the dice tray like the others — WEAPON ATTACK · who → whom — before the HP move; a Signature's die (Overcharge) is named too.
 - **02:36** — **Combat: every rolling die is named**: when another player's die rolls in combat — a reaction like Rage, Guard's Parry, Wild Swing, a Dice-Eating Goose reroll — the dice tray names the card and the player; no more "→ …" with no target.
