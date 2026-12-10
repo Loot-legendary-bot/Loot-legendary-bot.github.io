@@ -3,6 +3,7 @@
 
 ## 10 Dec 2026
 
+- **09:50** — **Combat: attacks without a die are announced**: a weapon attack that rolls no die (Whip Stiti) now shows in the dice tray like the others — WEAPON ATTACK · who → whom — before the HP move; a Signature's die (Overcharge) is named too.
 - **02:36** — **Combat: every rolling die is named**: when another player's die rolls in combat — a reaction like Rage, Guard's Parry, Wild Swing, a Dice-Eating Goose reroll — the dice tray names the card and the player; no more "→ …" with no target.
 - **02:02** — **Draft: names at the door, nothing from Classic**: the Draft table at the door names the bots BOT · 1, 2, 3, as in the duels; the corner dice tray no longer shows the Classic first-player roll during a draft.
 - **01:14** — **Draft: watching after a loss**: beaten in a semi-final, you watch the rest of the draft without the dark death veil over the table.
