@@ -3,7 +3,7 @@
 
 ## 10 Dec 2026
 
-- **18:05** — **Dice tray: a reroll rolls only that die**: when a card rerolls one of your dice (Dice-Eating Goose), the other dice stay in the tray and only that die rolls again, in its place, with the card next to it; the reroll no longer flies over the tray.
+- **18:03** — **Dice tray: a reroll rolls only that die**: when a card rerolls one of your dice (Dice-Eating Goose), the other dice stay in the tray and only that die rolls again, in its place, with the card next to it; the reroll no longer flies over the tray.
 - **16:43** — **Dice tray: a card that changes a die shows it**: when a card changes one of your dice after the roll (Dungeon Clover, Gorma Juice…), that die turns to its new face and lights up, the card sits next to it, and the number below adds up the dice you see.
 - **16:03** — **Weapon effects read the final die**: when a card changes your weapon die before the hit, effects that depend on the face use the new face — a Frostsack 6 set to 3 no longer stuns, a 3 set to 6 does. **Bots that choose a face** (Patak Philope, choose-your-reroll cards) set their own die high and an opponent's die low.
 - **15:05** — **Combat: one roll at a time**: when another player rolls in a fight against a monster (Bulk Update, Rage), the monster's attack table leaves the dice tray while their die rolls; a finished die leaves the tray, and a spell is no longer re-announced over someone else's die (Static Electricity). **Following a player**: their face-down hand and Signature fold away with the HAND tab (or H), like your own.
