@@ -3,6 +3,7 @@
 
 ## 10 Dec 2026
 
+- **17:05** — **Dice tray: a card that changes a die shows it**: when a card changes one of your dice after the roll (Dungeon Clover, Gorma Juice…), that die turns to its new face and lights up, the card sits next to it, and the number below adds up the dice you see.
 - **16:10** — **Weapon effects read the final die**: when a card changes your weapon die before the hit, effects that depend on the face use the new face — a Frostsack 6 set to 3 no longer stuns, a 3 set to 6 does. **Bots that choose a face** (Patak Philope, choose-your-reroll cards) set their own die high and an opponent's die low.
 - **15:05** — **Combat: one roll at a time**: when another player rolls in a fight against a monster (Bulk Update, Rage), the monster's attack table leaves the dice tray while their die rolls; a finished die leaves the tray, and a spell is no longer re-announced over someone else's die (Static Electricity). **Following a player**: their face-down hand and Signature fold away with the HAND tab (or H), like your own.
 - **12:00** — **Watching: one line**: when you watch another player's fight, who you are watching is written once (WATCHING … at the top) — the second "SPECTATING — you are watching …" line is gone.
