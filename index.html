@@ -17288,7 +17288,7 @@
       .pit-tapis .pit-de-touche { position: relative; flex: none; display: flex; align-items: center; gap: 6px; }
       .pit-tapis .pit-de-touche .pit-face-avant { position: absolute; left: 0; top: 0; animation: pit-face-part 650ms ease-in both; }
       .pit-tapis .pit-de-touche .pit-face-apres:not(.pit-face-posee) { animation: pit-face-vient 650ms ease-out both; }
-      .pit-tapis .pit-de-touche .die:has(> img.die-rendu) { color: transparent; }
+      .pit-tapis .pit-des .die:has(> img.die-rendu) { color: transparent; }   /* S1991 — un dé recopié perd son `onload` : sa peau suffit */
       .pit-tapis .pit-de-touche .pit-face-posee { filter: drop-shadow(0 0 10px rgba(126, 224, 138, .75)); }
       @keyframes pit-face-part { 0%, 35% { transform: none; opacity: 1; } 100% { transform: rotateY(90deg) scale(.85); opacity: 0; } }
       @keyframes pit-face-vient { 0%, 50% { transform: rotateY(-90deg) scale(.85); opacity: 0; } 100% { transform: none; opacity: 1; } }
@@ -17298,6 +17298,7 @@
       .pit-bac .pit-des .die.pit-de-relance .die-roule { display: block; opacity: 1; animation-name: de-roule;
         animation-iteration-count: 1; animation-fill-mode: both; }
       .pit-bac .pit-des .die.pit-de-relance .die-rendu { opacity: 0; }
+      .pit-bac .pit-des .die.pit-de-relance .die-fenetre { display: block; }
       .dicelayer.pit-roule-au-bac { background: none; pointer-events: none; }
       /* S1768 · 580 ② / 581 — le dé arrêté : sur le tapis il ne reste que le dé ; au pied, UN nombre */
       .pit-bac.pit-arrete .pit-tapis .pit-table { display: none; }
@@ -17604,7 +17605,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-ClllEtnB.js"></script>
+    <script type="module" crossorigin src="./assets/index-DxFZDV04.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
