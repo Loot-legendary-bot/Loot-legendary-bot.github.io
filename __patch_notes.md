@@ -3,7 +3,8 @@
 
 ## 9 Dec 2026
 
-- **21:58** — **The Wizard and The Cleric, new sheets**: The Wizard's sheet now reads Fire Shield (immune to Fire damage) and Ice Block heals Frost HP; The Cleric's Holy Aura reduces Chaos damage by 10 — and the game now does what the sheets say.
+- **23:44** — **Draft: the end and the names**: at the end of a draft, the winner is 1st, the finalist 2nd and both semi-final losers 3rd — no points, no RUN 1 / RUN 2, no EXTRACTION. Every seat keeps the same name from the picks to the end (BOT · 1, 2, 3), and GEAR UP tells you who you face: their name and their character.
+- **23:44** — **The Wizard and The Cleric, new sheets**: The Wizard's sheet now reads Fire Shield (immune to Fire damage) and Ice Block heals Frost HP; The Cleric's Holy Aura reduces Chaos damage by 10 — and the game now does what the sheets say.
 - **21:05** — **Emotes**: in a game, click your own portrait and pick one of six emotes — it bursts in place of your portrait for everyone at the table, for two seconds.
 - **21:05** — **Dice you can read**: four dice or more on the tray no longer hide each other, and a gold "+" sits between them when they add up. The table roll keeps four boxes of the same size in seat order while the dice roll; the frame goes to the highest only once they stop.
 - **21:05** — **Cards played by others**: when two players each play a card in the same window, you now see both, one after the other. Hover any card the screen shows you and press ALT: it opens full size.
