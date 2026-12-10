@@ -1,6 +1,11 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 10 Dec 2026
+
+- **00:50** — **Big hands outside combat**: past twelve cards, your hand has the same tabs (PLAYABLE NOW, CONSUMABLES, WEAPONS, GEAR) and pages outside combat as in combat.
+- **00:06** — **Draft: which duel**: during the semi-finals the title reads DUEL 1 or DUEL 2, and FINAL DUEL only for the final; GEAR UP names the duel you are preparing.
+
 ## 9 Dec 2026
 
 - **23:44** — **Draft: the end and the names**: at the end of a draft, the winner is 1st, the finalist 2nd and both semi-final losers 3rd — no points, no RUN 1 / RUN 2, no EXTRACTION. Every seat keeps the same name from the picks to the end (BOT · 1, 2, 3), and GEAR UP tells you who you face: their name and their character.
