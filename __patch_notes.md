@@ -3,6 +3,7 @@
 
 ## 10 Dec 2026
 
+- **01:05** — **Stat bonuses say where they come from**: hover a +1 STR on a sheet and it names its source (Opportunistic Feeder, …).
 - **00:50** — **Big hands outside combat**: past twelve cards, your hand has the same tabs (PLAYABLE NOW, CONSUMABLES, WEAPONS, GEAR) and pages outside combat as in combat.
 - **00:06** — **Draft: which duel**: during the semi-finals the title reads DUEL 1 or DUEL 2, and FINAL DUEL only for the final; GEAR UP names the duel you are preparing.
 
