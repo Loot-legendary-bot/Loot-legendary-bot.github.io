@@ -3,6 +3,8 @@
 
 ## 10 Dec 2026
 
+- **02:02** — **Draft: names at the door, nothing from Classic**: the Draft table at the door names the bots BOT · 1, 2, 3, as in the duels; the corner dice tray no longer shows the Classic first-player roll during a draft.
+- **01:14** — **Draft: watching after a loss**: beaten in a semi-final, you watch the rest of the draft without the dark death veil over the table.
 - **01:05** — **Stat bonuses say where they come from**: hover a +1 STR on a sheet and it names its source (Opportunistic Feeder, …).
 - **00:50** — **Big hands outside combat**: past twelve cards, your hand has the same tabs (PLAYABLE NOW, CONSUMABLES, WEAPONS, GEAR) and pages outside combat as in combat.
 - **00:06** — **Draft: which duel**: during the semi-finals the title reads DUEL 1 or DUEL 2, and FINAL DUEL only for the final; GEAR UP names the duel you are preparing.

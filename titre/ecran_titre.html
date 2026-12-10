@@ -3529,7 +3529,7 @@ function drawArena(){
     ? pts.map((p,i)=>seat(p[0],p[1],cols[i],i===0?PROFILE.pseudo:i===1?'Bot ally':foe)).join('')
     : ffa
     ? pts.map((p,i)=>seat(p[0],p[1],cols[i%cols.length],
-        i===0?PROFILE.pseudo:foe)).join('')
+        i===0?PROFILE.pseudo:matchCtx==='draft'?'Bot · '+i:foe)).join('')   /* S1987 - 674 (4) : les noms du duel (draft_picks.ts::nomsDeLAperçu) */
     : seat(...pts[0],cols[0],PROFILE.pseudo)
       + (matchCtx==='daily' || matchCtx==='bots' || matchCtx==='exp' ? seat(...pts[1],cols[1],matchCtx==='daily'?'Bot':'Bot ally')   /* S1414 - DD-2 bis : l'allie du Daily est un bot ; S1419 - note 243 (10) : en VS BOTS aussi */
          : seat(...pts[1],cols[1],friend?'Friend':'Invite',!friend))
