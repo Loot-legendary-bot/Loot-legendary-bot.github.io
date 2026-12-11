@@ -3,7 +3,8 @@
 
 ## 11 Dec 2026
 
-- **10:55** — **Draft: you see your card arrive**: in a draft duel, the card you draw at the start of your combat turn now rises into your hand, lit while it arrives (when your hand shows all its cards; a hand split into tabs comes later).
+- **12:04** — **Draft: your boosters in a pile**: when your booster arrives, your boosters are stacked — three for the first, two for the second, one for the last — and the top one bursts open.
+- **10:50** — **Draft: you see your card arrive**: in a draft duel, the card you draw at the start of your combat turn now rises into your hand, lit while it arrives (when your hand shows all its cards; a hand split into tabs comes later).
 - **08:04** — **Draft: both semi-finals at once** (solo): after the fourth READY, the other semi-final is played at the same time as yours; when yours ends, the two winners go straight to GEAR UP and the final — no more waiting through a whole second duel.
 - **06:01** — **COMPACT HUD, your tile and your actions**: turned on, your tile sits at the bottom right with its name and what you can do there as icons (greyed when you can't, Explore on a tile that can't be explored); on your turn the same block opens into your actions and END TURN — the actions leave the middle of the table.
 - **04:50** — **COMPACT HUD, your sheet**: turned on, your sheet folds to one line at the bottom left — HP and STR DEX WIS AGI — with three tabs: GEAR (how many slots are filled, one dot per slot in its rarity colour), SCHOOLS and REACTION. A tab opens its panel above the sheet (your nine slots, your six schools, your Reactions); click it again to close.
