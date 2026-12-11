@@ -15009,6 +15009,19 @@
       .nouvelle-table .cj-pile.cj-seule { animation: cj-fin .5s linear both; }
       .nouvelle-table .cj-pile.cj-seule .cj-titre { display: none; }
       .nouvelle-table .cj-pile.cj-courant .cj-titre { display: none; }   /* S1967 · 671 ③ B8 */
+      /* S1995 · note 681 ③ — « sous un portrait, les cartes jouées tiennent en une petite pile — la dernière, et leur
+         nombre ; je les déplie au survol. » Posée à droite du rond (jamais sur un nom ni la ligne du tour) : les cartes
+         l'une sur l'autre, la dernière dessus ; l'éventail d'avant au survol. */
+      .nouvelle-table .cj-pile.cj-courant { width: 260px; height: 110px; }
+      .nouvelle-table .cj-pile.cj-courant .cj-carte { top: 6px; left: calc(var(--rang, 0) * 3px + 6px); transform: none;
+        transition: left .15s ease-out, transform .15s ease-out; }
+      .nouvelle-table .cj-pile.cj-courant:hover .cj-carte { left: calc(var(--rang, 0) * 40px + 6px);
+        transform: rotate(calc((var(--rang, 0) - 2) * 3deg)); }
+      .nouvelle-table .cj-pile.cj-courant .cj-compte { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
+        min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; display: grid; place-items: center;
+        font: 800 max(14px, calc(11px * var(--lisible, 1)))/1 var(--display, inherit); color: var(--ink, #0A0A0A);
+        background: var(--siege, var(--stock)); box-shadow: 0 2px 6px rgb(0 0 0 / .7); }
+      .nouvelle-table .cj-pile.cj-courant:hover .cj-compte { display: none; }
       @keyframes cj-fin { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
       .nouvelle-table .cj-carte:not(.cj-neuve) .cj-nom { display: none; }
       .nouvelle-table .cj-coin {
@@ -16541,6 +16554,12 @@
       .carte-rea .cr-symbole { font-size: calc(44px * var(--lisible, 1)); line-height: 1; font-weight: 800;
         color: #8EC9FF; text-shadow: 0 2px 0 #000, 0 0 14px rgb(142 201 255 / .8); }
       .carte-rea .cs-titre { color: #BFDFFF; }
+      /* S1995 · note 681 ② — la Signature prend le carton de la Réaction : son illustration cadrée pareil, le symbole en
+         gros au-dessus du titre (le sceau) ; son cadre reste l'or de la Signature. */
+      .carte-sig:not(.carte-rea) .cr-fond { object-position: 50% 45%; }
+      .carte-sig .cs-symbole { line-height: 1; text-align: center; }
+      .carte-sig .cs-symbole .sceau { width: calc(44px * var(--lisible, 1)); height: calc(44px * var(--lisible, 1));
+        filter: drop-shadow(0 2px 0 #000) drop-shadow(0 0 10px rgb(255 210 63 / .7)); }
       /* S1538 · note 384 ⑧ (proposition, Croze juge) — QUAND ELLE PEUT TOMBER, la carte de Réaction s'ÉLÈVE au-dessus
          de la main, en ÉCLAT DÉCHIRÉ (silhouette dentelée), bord épais et lumineux, halo PULSÉ, particules qui
          montent, « ↺ » qui tourne lentement. Au repos elle n'existe pas (378 ①). */
@@ -17610,7 +17629,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BdT8uZq3.js"></script>
+    <script type="module" crossorigin src="./assets/index-7IWWYQd7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

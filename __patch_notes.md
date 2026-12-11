@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 11 Dec 2026
+
+- **01:00** — **All-in reads ×3**: The Dredger's All-in row and the bonus it leaves on your sheet now read ×3 (triple damage), no longer +3. **Signatures get their own card**: a Signature is drawn like a Reaction card — its seal in large above the title, its own illustration once it is delivered (the character's banner until then). **Cards played by others stay small**: under a portrait, the cards a player played this turn sit in a small stack next to the portrait — the last one on top and how many — and fan out when you hover them; they no longer cover names or the turn line. **Dead or beaten, you watch ONE player**: the view stays on the first player of the table until you click another portrait (FOLLOW is still there if you want it), and the dark death veil is gone.
+
 ## 10 Dec 2026
 
 - **21:10** — **Dice tray: an opposed roll rolls both dice together**: when you flee another player, your die and theirs roll side by side in the tray, each total under its die, and one word below (ESCAPED, CAUGHT; a natural 20 reads CRITICAL SUCCESS). **Dice tray: a roll for the whole table**: when a card makes several players roll (Unstable Rampage), all the dice roll together in the tray, one per player with their name under it, yours marked; the top line says which card and who played it.
