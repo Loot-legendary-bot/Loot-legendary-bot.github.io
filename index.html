@@ -2557,6 +2557,8 @@
       .borne-portrait { display: block; margin: 0 auto .4em; width: clamp(90px, calc(9 * var(--uvw)), 170px);
                         aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--stock);
                         box-shadow: 0 0 0 6px rgba(0, 0, 0, .55); }
+      /* S1996 · 682 ① — le pin de la malédiction qui se déclenche */
+      .malediction-pin { display: block; width: 112px; height: 112px; margin: 0 auto 12px; }
       .borne-bloc { text-align: center; opacity: 0; transform: scale(.86);
                     transition: opacity .18s ease, transform .22s var(--pop); }
       .dicelayer.borne.t1 .borne-bloc, .dicelayer.borne.fini .borne-bloc {
@@ -15788,6 +15790,111 @@
       @keyframes tv2-suivi { 0%, 100% { box-shadow: 0 0 6px 1px rgba(233, 228, 216, .35); }
         50% { box-shadow: 0 0 16px 4px rgba(233, 228, 216, .7); } }
       @media (prefers-reduced-motion: reduce) { .tv2-vue-suivre.on { animation: none; } }
+      /* S1997 · note 683 ① (7) — COMPACT HUD (OPTIONS, OFF par défaut) : l'écran de donjon seul (une table, pas de fosse).
+         Les cinq boutons en icônes en haut à droite, leur nom dessous ; TURN glisse à leur gauche ; les quêtes en une icône
+         et leur compte (les plaques au clic) ; le bac seulement quand un dé roule ; le pied de développement derrière
+         OPTIONS. Le rail, le centre et la main ne bougent pas. `docs/maquettes/donjon_467_v2_planche.jpg`. */
+      .qt-icone { display: none; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vues {
+        top: 26px; right: 34px; bottom: auto; display: flex; gap: 10px; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue {
+        position: relative; width: 50px; height: 50px; padding: 0; border-radius: 6px; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue-ico { font-size: 22px; line-height: 24px; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue-nom {
+        position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+        font-size: 10px; letter-spacing: .12em; white-space: nowrap; color: #8f8169; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue-suivre.on .tv2-vue-nom,
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue-autopass.on .tv2-vue-nom { color: var(--stock); }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .nouvelle-table > .nt-memoire.nt-tour-seul {
+        top: 26px; right: 340px; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .qt-icone {
+        display: flex; position: relative; width: 50px; height: 50px; align-items: center; justify-content: center;
+        pointer-events: auto; cursor: pointer; color: var(--stock); font-size: 22px;
+        background: rgba(10, 10, 10, .78); border: 1px solid rgba(233, 228, 216, .45); border-radius: 6px; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .qcoin { top: 26px; left: 34px; align-items: flex-start; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .qcoin.qcoin-deplie .qt-icone { border-color: var(--stock); }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .qcoin:not(.qcoin-deplie) > .qt { display: none; }
+      /* S1997 · note 683 ① (4) — COMPACT HUD : ma fiche repliée en bas à gauche (PV, STR DEX WIS AGI sur une ligne), trois
+         onglets GEAR / SCHOOLS / REACTION ; un onglet ouvert pose son panneau au-dessus de la fiche. Éteint : rien. */
+      .hc-onglets, .hc-ecoles { display: none; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi {
+        position: fixed; left: 34px; bottom: 30px; top: auto; width: 440px; height: auto; max-height: none; overflow: visible;
+        padding: 12px 14px; background: rgba(12, 9, 8, .9); border: 1px solid #5a4a36; border-radius: 10px; z-index: 46; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi > .bj-bandeau,
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi .ecoles-a-cote-des-pv { display: none; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi .mes-vitales {
+        display: flex; flex-direction: row; align-items: center; gap: 16px; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi .mes-vitales.vit-ecoles-en-haut { flex-wrap: nowrap; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi .mes-vitales.vit-ecoles-en-haut > .stats { margin-left: auto; flex: 0 1 auto; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi > :is(.bj-inv, .bj-gestes, .hc-ecoles) { display: none; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi.hc-ouvert-gear > .bj-inv,
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi.hc-ouvert-reaction > .bj-gestes,
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi.hc-ouvert-schools > .hc-ecoles {
+        display: block; position: absolute; left: 0; bottom: calc(100% + 10px); width: 100%; padding: 14px;
+        background: rgba(12, 9, 8, .94); border: 1px solid #e6c36a; border-radius: 10px; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi.hc-ouvert-schools > .hc-ecoles {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 4px 22px; }
+      .hc-ecole { display: flex; justify-content: space-between; align-items: center; padding: 6px; border-bottom: 1px solid #2c221b;
+        font: 700 18px var(--display); letter-spacing: .06em; color: var(--stock); }
+      .hc-ecole b { font-size: 24px; color: #f3dc9a; }
+      .hc-ecole.hc-zero { color: #8f8169; } .hc-ecole.hc-zero b { color: #5d5145; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .ntt-toi.bj-moi > .hc-onglets { display: flex; gap: 8px; margin-top: 12px; }
+      .hc-onglet { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 6px; padding: 7px 4px;
+        border: 1px solid #5a4a36; border-radius: 6px; background: rgba(30, 22, 17, .7); color: #cdbf9f; cursor: pointer;
+        font: 700 15px var(--display); letter-spacing: .06em; }
+      .hc-onglet b { color: #f3dc9a; }
+      .hc-onglet.ouvert { border-color: #e6c36a; background: rgba(70, 52, 24, .75); color: #f3dc9a; }
+      .hc-onglet:disabled { opacity: .4; cursor: default; }
+      .hc-points { flex-basis: 100%; display: flex; gap: 3px; justify-content: center; }
+      .hc-points i { width: 9px; height: 9px; border-radius: 2px; background: #3a2c22; }
+      .hc-points i[data-rar="COMMON"] { background: var(--rar-common); } .hc-points i[data-rar="UNCOMMON"] { background: var(--rar-uncommon); }
+      .hc-points i[data-rar="RARE"] { background: var(--rar-rare); } .hc-points i[data-rar="EPIC"] { background: var(--rar-epic); }
+      .hc-points i[data-rar="LEGENDARY"] { background: var(--rar-legendary); }
+      /* S1998 · note 683 ① (6) — COMPACT HUD : ma tuile et mes actions en bas à droite ; hors de mon tour, des icônes ;
+         à mon tour, le même bloc s'ouvre en mes actions et END TURN. Le bloc n'est bâti que l'option allumée. */
+      .hc-matuile { display: none; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .hc-matuile {
+        display: flex; gap: 14px; position: fixed; right: 34px; bottom: 30px; width: 400px; padding: 12px 14px; z-index: 46;
+        background: rgba(12, 9, 8, .9); border: 1px solid #5a4a36; border-radius: 10px; pointer-events: auto; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .hc-matuile.hc-mon-tour { width: 470px; border-color: #e6c36a; }
+      .hc-matuile > .tv2-vignette { position: relative; flex: none; width: 104px; height: 140px; margin: 0; padding: 0; }
+      .hc-matuile > .tv2-vignette > img:not(.tv2-vignette-grand) { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+      .hc-matuile-droite { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+      .hc-matuile-nom { font: 22px 'Alegreya', serif; color: #e9e4d8; }
+      .hc-matuile-opts { display: flex; gap: 10px; margin-top: 14px; }
+      .hc-matuile-opts img { width: 42px; height: 42px; opacity: .9; }
+      .hc-matuile-opts img.non { opacity: .22; }
+      /* à mon tour : la liste d'aujourd'hui, resserrée aux lignes de la maquette (icône, nom, son détail court) ; le titre
+         redoublé, les phrases de détail et de refus quittent le bloc (grisé, sans phrase) ; END TURN au pied. */
+      html.table-v2.hud-compact .hc-matuile .tv2-liste.tv4 { position: static; inset: auto; width: auto; height: auto; max-height: 560px;
+        overflow: auto; transform: none; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+      html.table-v2.hud-compact .hc-matuile .tv4-tete,
+      html.table-v2.hud-compact .hc-matuile :is(.tv4-detail, .tv4-motif, .tv4-issues, .tv4-filet) { display: none; }
+      html.table-v2.hud-compact .hc-matuile .tv4-lignes { position: static; display: block; width: auto; height: auto; margin: 0; padding: 0; }
+      html.table-v2.hud-compact .hc-matuile .tv4-bloc { margin: 0; padding: 0; min-height: 0; height: auto; }
+      html.table-v2.hud-compact .hc-matuile .tv4-ligne { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; align-items: center;
+        width: 100%; min-height: 0; height: auto; margin-top: 7px; padding: 7px 10px; border: 1px solid #5a4a36; border-radius: 7px;
+        background: rgba(30, 22, 17, .75); font-size: 19px; text-align: left; }
+      html.table-v2.hud-compact .hc-matuile .tv4-ligne.epuisee { opacity: .35; }
+      html.table-v2.hud-compact .hc-matuile .tv4-ligne.epuisee .tv4-corps { display: none; }
+      html.table-v2.hud-compact .hc-matuile .tv4-ico { width: 34px; height: 34px; grid-row: 1 / span 2; }
+      html.table-v2.hud-compact .hc-matuile .tv4-lib { font-size: 19px; }
+      html.table-v2.hud-compact .hc-matuile .tv4-corps { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 8px; width: auto; min-width: 0;
+        font-size: 14px; line-height: 1.2; color: #a99b82; text-align: left; }
+      html.table-v2.hud-compact .hc-matuile .tv4-corps :is(.tv4-phrase, .tv4-corps-ligne) { font-size: 14px; line-height: 1.2; }
+      html.table-v2.hud-compact .hc-matuile .tv2-fin-de-tour { position: static; inset: auto; width: 100%; margin-top: 10px; }
+      /* l'ordre de la maquette : AUTO PASS, FOLLOW, DUNGEON, LOG, OPTIONS (le DOM garde le sien) */
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue-autopass { order: 1; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue-suivre { order: 2; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue:nth-child(1) { order: 3; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue:nth-child(2) { order: 4; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-vue:nth-child(4) { order: 5; }
+      .qt-icone-compte { position: absolute; right: -9px; top: -9px; padding: 1px 6px; border-radius: 10px;
+        background: #7a2a22; color: #fff; font: 700 15px var(--display); }
+      .qt-icone-nom { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%);
+        font: 800 10px var(--display); letter-spacing: .12em; white-space: nowrap; color: #8f8169; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .tv2-cimetiere:not(:has(.boite-des.bd-vif)) { visibility: hidden; }
+      html.table-v2.hud-compact:not(.options-ouvertes):has(.nouvelle-table):not(:has(.pit-arene)) :is(.tampon-build, .porte-rapport, .porte-admin) { display: none; }
       /* S1898 · note 641 ⑧ — AUTO PASS : une colonne À GAUCHE des quatre vues, sur leurs deux rangées (même place en
          combat et hors combat ; au-dessus, il mordait sur le bac des dés) ; allumé = plein, ambre, il luit. */
       .tv2-vues:has(.tv2-vue-autopass) { grid-template-columns: repeat(3, 70px); }
@@ -17629,7 +17736,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-7IWWYQd7.js"></script>
+    <script type="module" crossorigin src="./assets/index-BoERReXQ.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
