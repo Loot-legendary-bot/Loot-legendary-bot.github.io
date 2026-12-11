@@ -3,6 +3,7 @@
 
 ## 11 Dec 2026
 
+- **17:50** — **Secret cards in the Codex**: CODEX → LOOT CARDS now lists the seven Secret cards (red frame) with Golden Laurels, The Dard and Saiya-jin Ring — like every card, its name and « ? » until you have met it — and a SECRET rarity filter. The cards and tiles of the 11 Dec import show their new art (Seal of Unbinding, Dice-Eating Goose, Gorma Juice, The Table Ronde and five Ruins tiles). Under the hood: the 1-in-10 Secret drop on a Boss kill.
 - **12:04** — **Draft: your boosters in a pile**: when your booster arrives, your boosters are stacked — three for the first, two for the second, one for the last — and the top one bursts open.
 - **10:50** — **Draft: you see your card arrive**: in a draft duel, the card you draw at the start of your combat turn now rises into your hand, lit while it arrives (when your hand shows all its cards; a hand split into tabs comes later).
 - **08:04** — **Draft: both semi-finals at once** (solo): after the fourth READY, the other semi-final is played at the same time as yours; when yours ends, the two winners go straight to GEAR UP and the final — no more waiting through a whole second duel.
