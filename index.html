@@ -2065,6 +2065,19 @@
       body:has(.ndr-435-suivi) .dicelayer.jet-au-milieu > div:not(.hide-btn) {
         background: rgba(12, 10, 8, .97); border: 1px solid rgba(233, 228, 216, .22); border-radius: 8px;
         padding: 14px 26px; box-shadow: 0 10px 40px rgba(0, 0, 0, .7); }
+      /* S2005 · 689 ⑦ — l'éclat d'une Réaction réussie : une onde dorée sur TOUT le plateau, ~1,2 s,
+         aucun mot ; elle ne prend aucun clic. Ratée : rien. */
+      .eclat-reaction { position: fixed; inset: 0; z-index: 2147483200; pointer-events: none; }
+      .eclat-reaction::before { content: ''; position: absolute; inset: 0;
+        background: radial-gradient(ellipse at 50% 55%, rgba(255, 215, 110, .38) 0%, rgba(255, 180, 60, .16) 34%, rgba(0, 0, 0, 0) 62%);
+        animation: eclat-flash 1.2s ease-out forwards; }
+      .eclat-reaction::after { content: ''; position: absolute; left: 50%; top: 55%; width: 40px; height: 40px;
+        margin: -20px 0 0 -20px; border-radius: 50%; border: 6px solid rgba(255, 220, 130, .9);
+        box-shadow: 0 0 60px 18px rgba(255, 190, 70, .55), inset 0 0 40px rgba(255, 220, 130, .5);
+        animation: eclat-onde 1.2s cubic-bezier(.16, .8, .3, 1) forwards; }
+      @keyframes eclat-flash { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 0; } }
+      @keyframes eclat-onde { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(60); opacity: 0; border-width: 1px; } }
+      @media (prefers-reduced-motion: reduce) { .eclat-reaction::before, .eclat-reaction::after { animation-duration: .5s; } }
       /* S1437 · note 286 ⑪ — la fin en deux écrans : GAME (le podium) · REWARDS. */
       .fp1 .cache { display: none !important; }
       .fp1-onglets { display: flex; justify-content: center; gap: 14px; margin: 2px 0 10px; }
@@ -6312,6 +6325,7 @@
       .bv-annonce[data-rar="rare"]      { color: var(--rar-rare); }
       .bv-annonce[data-rar="epic"]      { color: var(--rar-epic); }
       .bv-annonce[data-rar="legendary"] { color: var(--rar-legendary); }
+      .bv-annonce[data-rar="secret"]    { color: var(--rar-mot-secret); }
       @keyframes bv-annonce { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
       /* ⛑ S1403 · note 212 ③ — le Scarab qui ne trouve rien à voler : un avis au voleur seul, fermé par un geste */
       #vol-a-vide .vav { position: fixed; left: 50%; top: 15%; transform: translateX(-50%); z-index: 40;
@@ -6383,6 +6397,7 @@
       .dicelayer .rar-sous-de[data-rar="rare"]      { color: var(--rar-rare); }
       .dicelayer .rar-sous-de[data-rar="epic"]      { color: var(--rar-epic); }
       .dicelayer .rar-sous-de[data-rar="legendary"] { color: var(--rar-legendary); }
+      .dicelayer .rar-sous-de[data-rar="secret"]    { color: var(--rar-mot-secret); }
       .qtc.scene-coffre .cz-vignette { width: clamp(150px, 24vh, 300px); }
       /* Le `⤢` est DÉJÀ une surface pleine — deux pleins vivants sont interdits. */
       .cz-zoom.cz-sans { display: none; }
@@ -9985,11 +10000,13 @@
       .butin-de[data-rar="rare"]      { border-color: var(--rar-rare); }
       .butin-de[data-rar="epic"]      { border-color: var(--rar-epic); }
       .butin-de[data-rar="legendary"] { border-color: var(--rar-legendary); }
+      .butin-de[data-rar="secret"]    { border-color: var(--rar-secret); }
       .butin-des.pose .butin-de[data-rar="common"] .butin-issue    { color: var(--rar-common); }
       .butin-des.pose .butin-de[data-rar="uncommon"] .butin-issue  { color: var(--rar-uncommon); }
       .butin-des.pose .butin-de[data-rar="rare"] .butin-issue      { color: var(--rar-rare); }
       .butin-des.pose .butin-de[data-rar="epic"] .butin-issue      { color: var(--rar-epic); }
       .butin-des.pose .butin-de[data-rar="legendary"] .butin-issue { color: var(--rar-legendary); }
+      .butin-des.pose .butin-de[data-rar="secret"] .butin-issue    { color: var(--rar-mot-secret); }
       /* ④ les cartes d'un coffre d'exploration arrivent DE DOS, teintées de leur rareté */
       .butin-dos { position: relative; width: 150px; aspect-ratio: 1050 / 1498; border: 3px solid var(--rule);
                    background: #0b0b0b url('/art/dos/lick_floor.webp') center / cover no-repeat;
@@ -9999,6 +10016,7 @@
       .butin-dos[data-rar="rare"]      { border-color: var(--rar-rare); }
       .butin-dos[data-rar="epic"]      { border-color: var(--rar-epic); }
       .butin-dos[data-rar="legendary"] { border-color: var(--rar-legendary); }
+      .butin-dos[data-rar="secret"]    { border-color: var(--rar-secret); }
       .butin-dos-rar { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center;
                        font-family: var(--display); font-weight: 800; font-size: calc(14px * var(--lisible, 1)); color: #efe6d2;
                        text-shadow: 0 1px 3px #000; }
@@ -10027,6 +10045,10 @@
       .butin-carte[data-rar="RARE"]      { border-width: 2px; border-color: #4A6A8C; }
       .butin-carte[data-rar="EPIC"]      { border-width: 3px; border-color: #6A5A9C; }
       .butin-carte[data-rar="LEGENDARY"] { border-width: 4px; border-color: #7C6EA8; }
+      /* 689 ⓪ « 88 : excellente reco! on fait ca » — une Secret qui tombe : le cadre et le
+       * nom prennent le rouge des Secret (celui de son carton) ; le jet 1 sur 10 reste caché. */
+      .butin-carte[data-rar="SECRET"]    { border-width: 4px; border-color: var(--rar-secret); }
+      .butin-carte[data-rar="SECRET"] .butin-nom { color: var(--rar-mot-secret, #C04853); }
       /*
        * ⛑ S64 — l'emplacement DEMANDE `/art/loots/<id>.webp`. Le pointillé ne
        * se peint donc plus que sur l'emplacement RESTÉ vide : `:not(:has(img))`,
@@ -10731,6 +10753,8 @@
         --rar-rare:      #4F6F94;
         --rar-epic:      #7B5FA8;
         --rar-legendary: #D2802A;
+        /* 689 ⓪ « 88 : oui » — le rouge des SECRET est celui de leur carton (#990B16, mesuré au S2003). */
+        --rar-secret:    #990B16;
       }
       /*
        * ═══ ⛑⛑ S790 · NOTE 94 ③ — LA RARETÉ ÉCRITE PREND SA COULEUR ═════
@@ -10772,6 +10796,8 @@
         --rar-mot-rare:      #597DA6;
         --rar-mot-epic:      #876EB0;
         --rar-mot-legendary: var(--rar-legendary);
+        /* SECRET : le rouge du carton, éclairci pour le MOT (même geste que rare/epic). */
+        --rar-mot-secret:    #C04853;
       }
       /*
        * UNE règle, quatre porteurs. Le mot porte `data-rar` ; sans lui il
@@ -10783,6 +10809,7 @@
       .rar-mot[data-rar="RARE"]      { color: var(--rar-mot-rare); }
       .rar-mot[data-rar="EPIC"]      { color: var(--rar-mot-epic); }
       .rar-mot[data-rar="LEGENDARY"] { color: var(--rar-mot-legendary); }
+      .rar-mot[data-rar="SECRET"]    { color: var(--rar-mot-secret); }
       /*
        * ═══ ⚑⚑ S614 · LA VUE DONJON — note 72 B ② ══════════════════════════
        *
@@ -14097,6 +14124,7 @@
       .boite-des .bd-rar[data-rar="rare"] { color: var(--rar-vif-rare); }
       .boite-des .bd-rar[data-rar="epic"] { color: var(--rar-vif-epic); }
       .boite-des .bd-rar[data-rar="legendary"] { color: var(--rar-vif-legendary); }
+      .boite-des .bd-rar[data-rar="secret"] { color: var(--rar-vif-secret, #FF3B4A); }
       .boite-des .bd-sep { color: #8a7d66; }
       /* S1566 · note 400 ④ — le crâne sur le portrait d'un mort de la tuile */
       .nouvelle-table .tv2-seuil-bloc { position: relative; }
@@ -14347,7 +14375,9 @@
       /* S1461 · note 342 ⑦ — la barre RUN prend la couleur de la rareté du tour (saturée) : vert unco, bleu
          rare, violet epic, jaune legendary ; COMMON garde son ivoire. */
       /* S1587 · note 434 ① — la palette saturée du bandeau devient UNE source (`--rar-vif-*`) : le bac à dés écrit ses raretés avec. */
-      :root { --rar-vif-uncommon: #4FE021; --rar-vif-rare: #2F86FF; --rar-vif-epic: #A65CFF; --rar-vif-legendary: #FFD21F; }
+      :root { --rar-vif-uncommon: #4FE021; --rar-vif-rare: #2F86FF; --rar-vif-epic: #A65CFF; --rar-vif-legendary: #FFD21F;
+              /* 689 ⓪ « 88 » — le rouge vif des SECRET, pour les mots du bac. */
+              --rar-vif-secret: #FF3B4A; }
       html.table-v2 .nouvelle-table .nt-entete-tour[data-rar="UNCOMMON"] .nt-et-ligne { color: var(--rar-vif-uncommon); }
       html.table-v2 .nouvelle-table .nt-entete-tour[data-rar="RARE"] .nt-et-ligne { color: var(--rar-vif-rare); }
       html.table-v2 .nouvelle-table .nt-entete-tour[data-rar="EPIC"] .nt-et-ligne { color: var(--rar-vif-epic); }
@@ -15482,6 +15512,12 @@
       @keyframes ll-emote { 0% { opacity: 0; transform: scale(.3); } 12% { opacity: 1; transform: scale(1.25); } 22% { transform: scale(1); } 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
       @media (prefers-reduced-motion: reduce) { .ll-emote { animation: none; } }
       .nouvelle-table .nt-presence.moi > .nt-rond, .pit-medaillon.ll-emote-ancre { cursor: pointer; }
+      /* S2005 · 688 ① — Croze : « ya cet barre de texte qui apparit comme sur word meme dans le titre
+       * de la tile, fix it ». Aucun élément du jeu n'est éditable (zéro contenteditable) : la barre vient
+       * du curseur d'insertion du navigateur (navigation au curseur, F7). Fermée pour TOUT le jeu : le
+       * caret est transparent partout, sauf dans un champ où l'on tape. */
+      :root { caret-color: transparent; }
+      input, textarea, select { caret-color: auto; }
       .ll-emotes {
         position: fixed; transform: translateX(-50%); z-index: 2147483000;
         display: flex; gap: 4px; padding: 6px 8px; border-radius: 26px; background: rgba(14,12,10,.94);
@@ -17744,7 +17780,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DO19mFJ5.js"></script>
+    <script type="module" crossorigin src="./assets/index-BbSRD6iB.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
