@@ -15850,6 +15850,14 @@
       .hc-points i[data-rar="COMMON"] { background: var(--rar-common); } .hc-points i[data-rar="UNCOMMON"] { background: var(--rar-uncommon); }
       .hc-points i[data-rar="RARE"] { background: var(--rar-rare); } .hc-points i[data-rar="EPIC"] { background: var(--rar-epic); }
       .hc-points i[data-rar="LEGENDARY"] { background: var(--rar-legendary); }
+      /* S1998 · note 682 ⑥ — en draft, la carte de la pioche du duel monte du bas dans ma main (0,9 s), allumée le temps
+         d'arriver ; `translate` / `scale` composent avec le `transform` de l'éventail sans le toucher. */
+      .handslot.arrive-du-duel { animation: arrive-du-duel .9s cubic-bezier(.2, .8, .25, 1) both; }
+      @keyframes arrive-du-duel {
+        0% { translate: 0 320px; scale: .7; opacity: 0; filter: drop-shadow(0 0 0 rgba(243, 220, 154, 0)); }
+        55% { opacity: 1; filter: drop-shadow(0 0 18px rgba(243, 220, 154, .9)); }
+        100% { translate: 0 0; scale: 1; opacity: 1; filter: drop-shadow(0 0 0 rgba(243, 220, 154, 0)); } }
+      @media (prefers-reduced-motion: reduce) { .handslot.arrive-du-duel { animation: none; } }
       /* S1998 · note 683 ① (6) — COMPACT HUD : ma tuile et mes actions en bas à droite ; hors de mon tour, des icônes ;
          à mon tour, le même bloc s'ouvre en mes actions et END TURN. Le bloc n'est bâti que l'option allumée. */
       .hc-matuile { display: none; }
@@ -17736,7 +17744,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-C5wyRVX8.js"></script>
+    <script type="module" crossorigin src="./assets/index-D3k_nte3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
