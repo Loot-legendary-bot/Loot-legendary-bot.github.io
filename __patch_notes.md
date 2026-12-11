@@ -3,6 +3,7 @@
 
 ## 11 Dec 2026
 
+- **20:15** — **Combat: the ask is written once**: when the question box is up (« ASTRAGOR hits YOU — Astral Punch »), your sheet no longer flashes TARGETING YOU and the tray no longer writes YOUR ANSWER — the blow reads in the tray, the ask in the box, each once.
 - **18:45** — **Engine update (1529-1530)**: groundwork for the Secret cards Medusa Ring, Hex Egg and Skunk (they switch on with the next data delivery); a die rolled by Hex Reflex now carries its name in the tray.
 - **17:59** — **Secret cards in the Codex**: CODEX → LOOT CARDS now lists the seven Secret cards (red frame) with Golden Laurels, The Dard and Saiya-jin Ring — like every card, its name and « ? » until you have met it — and a SECRET rarity filter. The cards and tiles of the 11 Dec import show their new art (Seal of Unbinding, Dice-Eating Goose, Gorma Juice, The Table Ronde and five Ruins tiles). Under the hood: the 1-in-10 Secret drop on a Boss kill.
 - **12:04** — **Draft: your boosters in a pile**: when your booster arrives, your boosters are stacked — three for the first, two for the second, one for the last — and the top one bursts open.
