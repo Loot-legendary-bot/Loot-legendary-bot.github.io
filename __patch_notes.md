@@ -3,6 +3,7 @@
 
 ## 12 Dec 2026
 
+- **05:54** — **A successful Reaction lights up the whole board**: when a Reaction succeeds (Miracle Morning on a 6, Shadow Dodge…), a golden wave sweeps the whole screen — impossible to miss; a failed one shows nothing new. **Spectator dice back in their box**: watching a fight through a player's portrait, its dice now roll in the dice box, never loose over the board. **Engine update (1534-1535)**: a Reaction window re-opened after your die only offers your whole hand while the blow is still lethal; and **fighting from another tile counts**: when the mob flees a fight you joined from another tile, you get your flee Reaction too (Bono Bono, Burnt Butt Toss) — not just the players standing on the tile.
 - **02:55** — **Watching a fight fills your screen**: when the player you watch (FOLLOW, their portrait, or after your death) is in a fight, the player row at the top is gone — the fight takes the top of the screen, like your own fights; ⟵ THE TABLE (Esc) brings you back to the table and its portraits, and the ⟶ COMBAT plate takes you back in. Out of fights, watching is unchanged.
 
 ## 11 Dec 2026
