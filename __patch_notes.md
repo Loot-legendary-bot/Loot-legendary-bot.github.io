@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 12 Dec 2026
+
+- **02:55** — **Watching a fight fills your screen**: when the player you watch (FOLLOW, their portrait, or after your death) is in a fight, the player row at the top is gone — the fight takes the top of the screen, like your own fights; ⟵ THE TABLE (Esc) brings you back to the table and its portraits, and the ⟶ COMBAT plate takes you back in. Out of fights, watching is unchanged.
+
 ## 11 Dec 2026
 
 - **23:55** — **Draft: the drawn card's tab opens**: in a draft duel with a tabbed hand (more than twelve cards), the tab holding the card you draw at the start of your combat turn now opens by itself, on the page where the card rises — once per draw, your next click picks freely.
