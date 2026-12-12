@@ -13093,7 +13093,10 @@
       .sv1 .sv1-sous { position: absolute; left: 0; right: 0; top: calc(164 * var(--sv)); text-align: center; font: 400 calc(19 * var(--sv))/1.25 var(--srf); color: var(--dim); }
       .sv1 .sv1-sous b { color: var(--stock); font-weight: 700; }
       /* les quêtes (§5.1.1 : on choisit en les connaissant) : dans la barre du haut, entre les sièges et le rebours */
-      body:has(.sv1) .qcoin { left: calc(66 * var(--uvw)); top: calc(2.2 * var(--uvh)); }
+      /* S2012 · 695 ④ (« faut mettre les quetes un peu plus à droite ») — MESURÉ (`?seed=7&siege=Joueur 1`) : à 66 uvw
+         elles CHEVAUCHAIENT la plaque du dernier siège de 14 px (1920 : siège → 1277, quêtes 1263) et 13 px (2449 : 1629 /
+         1616). Centrées dans l'espace libre entre le dernier siège et le rebours : 73,5 vw à 1920, 73,8 vw à 2449 → 73,6. */
+      body:has(.sv1) .qcoin { left: calc(73.6 * var(--uvw)); top: calc(2.2 * var(--uvh)); }
       .sv1 .sv1-err { position: absolute; left: 0; right: 0; top: calc(196 * var(--sv)); text-align: center; font-size: calc(15 * var(--sv)); z-index: 4; }
       /* ═══ S1930 · note 651 ③ — `select_v5` (« BANCO », 03/12, 15 h 23) : UNE paroi sombre d'un bord à l'autre, les fenêtres
          CREUSÉES dedans (l'art, la galerie, la fiche), le pinceau blanc autour de ce qui est choisi, LOCK IN sur sa touche
@@ -17822,7 +17825,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-3IwchuWM.js"></script>
+    <script type="module" crossorigin src="./assets/index-C8lJaIo_.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
