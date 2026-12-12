@@ -15303,6 +15303,11 @@
       .nouvelle-table .ntt-onglets.ntt-bascule {
         position: absolute; top: 2px; right: 520px; z-index: 48; margin: 0;
       }
+      /* S2010 · 692 ② — chez le MORT, la plaque « ⟶ COMBAT · … » se posait sur sa ligne centrée
+         « YOU ARE DEAD — you watch » (vu : 2026-12-12_s2006-691-1-retour-table-apres.png). Elle se
+         range au bord droit, sur la rangée du haut — TURN n vit à top 50, rien d'autre n'y est.
+         ⚠ la classe `nt-mort` n'est plus posée depuis S1995 (681 ④) : l'ancre est le bandeau LUI-MÊME. */
+      .nouvelle-table:has(.nt-mort-bandeau) .ntt-onglets.ntt-bascule { right: 48px; }
       .nouvelle-table .nt-presences.nt-s-efface {
         overflow: hidden; pointer-events: none;
         animation: nt-s-efface 220ms ease-in forwards;
@@ -17780,7 +17785,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Btg7wNEY.js"></script>
+    <script type="module" crossorigin src="./assets/index-C9tn1v9W.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
