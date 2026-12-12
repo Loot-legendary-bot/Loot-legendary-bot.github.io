@@ -11171,6 +11171,13 @@
                    font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .08em; }
       .fr-attente { margin-top: 10px; font-family: var(--display); font-weight: 800; font-size: 16px;
                     letter-spacing: .06em; color: var(--stock-dim); text-align: center; }
+      /* S2012 · 694 ⑥ (« 98. OK ») — l'attente du run 2 REPLIÉE : un bandeau en haut, la table rendue à la
+         fiche et à la main. Même encre, même ligne `.fr-attente` ; `pointer-events: none` — il n'a rien à
+         cliquer et ne doit rien confisquer. */
+      .fin-run.fr-replie { position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
+                           z-index: var(--z-zoom); background: var(--ink); padding: 4px 22px 10px;
+                           pointer-events: none; }
+      .fin-run.fr-replie > .fr-attente { margin-top: 6px; }
       /*
        * ⚠ **`84 %`, ET C'EST LE CHIFFRE DE SA RÉF, PAS UN RÉGLAGE.** Mon jet
        * précédent portait `88 %` : le buste du premier débordait la scène de
@@ -17815,7 +17822,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-B0zYtpmh.js"></script>
+    <script type="module" crossorigin src="./assets/index-3IwchuWM.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
