@@ -17120,6 +17120,10 @@
       .ntt-table.pit-v2 .pit-coup-action { white-space: nowrap; }
       .ntt-table.pit-v2 .pit-coup-qui { font: italic 400 19px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; white-space: nowrap; }
       /* S1923 · note 651 ② (1) — le round, petit, au pied du bac (en os). */
+      /* S2013 · 697 ⑥ — NO PVP tenu sur le bac tant que la trêve de Birthday Cake tient */
+      .pit-bac > .pit-no-pvp { position: absolute; right: 12px; top: 8px; z-index: 4; padding: 3px 8px 2px; border-radius: 3px;
+        font: 800 12px/1 var(--display), sans-serif; letter-spacing: .16em; color: #fff; background: rgba(120,14,20,.92);
+        box-shadow: inset 0 0 0 1px #e9c46a, 0 2px 6px rgba(0,0,0,.8); pointer-events: none; }
       .pit-pied .pit-round { order: -1; margin-right: auto; font-size: 11px; letter-spacing: .16em; color: #ECE4D2; opacity: .72; white-space: nowrap; }
       .ntt-table.pit-v2 .pit-bac .pit-pied { height: 56px; background: #110d09; border-top: 1px solid #3a2a16; }
       .ntt-table.pit-v2 .pit-bac.pit-avec-chaine .pit-pied .pit-attend,
@@ -17689,6 +17693,9 @@
       .ntt-table .pit-arene.pit-jetons .pit-face, .ntt-table .pit-arene.pit-jetons .pit-bas { gap: 18px; }
       /* en face, le nom AU-DESSUS du jeton (la maquette : `.siege .nom`, top −88) — dessous, il passait sous le bac */
       .ntt-table .pit-arene.pit-jetons .pit-face .pit-jeton .pit-nom { order: -1; margin: 0 0 3px; }
+      /* S2013 · 697 ⑤ — « l'encadré des perso entouré de leur hp […] mais c'est tout pas de nom ni de barre de vie ici » */
+      .ntt-table .pit-arene.pit-anneaux-seuls .pit-jeton .pit-nom,
+      .ntt-table .pit-arene.pit-anneaux-seuls .pit-anneau-pv > .pit-pv { display: none; }
       /* 82 px : à 2560 × 1440, à 94 le jeton du bas passait sous le bord du bac et la pastille d'en face s'y posait */
       .ntt-table .pit-arene.pit-jetons .pit-jeton .pit-anneau-pv { width: 82px; height: 82px; padding: 6px; }
       .ntt-table .pit-arene.pit-jetons .pit-jeton .pit-anneau-pv > .pit-pv { bottom: -8px; }
@@ -17825,7 +17832,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-C8lJaIo_.js"></script>
+    <script type="module" crossorigin src="./assets/index-Dsva8drF.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
