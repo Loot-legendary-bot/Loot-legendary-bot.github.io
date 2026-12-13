@@ -3,7 +3,7 @@
 
 ## 13 Dec 2026
 
-- **18:15** — **Dead in run 1? You keep half your gear**: if nobody looted your corpse, run 2 starts with half of the items you were still wearing (rounded up, picked at random); your hand is still lost. The LOG says it at the start of run 2: « ☠ THE WIZARD keeps 2 equipped items, loses 2 equipped items, loses 3 cards in hand ». (Engine update 1557.)
+- **18:07** — **Dead in run 1? You keep half your gear**: if nobody looted your corpse, run 2 starts with half of the items you were still wearing (rounded up, picked at random); your hand is still lost. The LOG says it at the start of run 2: « ☠ THE WIZARD keeps 2 equipped items, loses 2 equipped items, loses 3 cards in hand ». (Engine update 1557.)
 
 - **16:15** — **Final Duel with four: both semi-finals at the same time**: when four players reach the Final Duel, your semi-final opens as soon as everyone is READY — you no longer wait for the other pair to finish; the other semi-final plays alongside, and the two winners meet in the final. (Solo games; online rooms keep one semi-final after the other for now. Engine update 1556.)
 
