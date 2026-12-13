@@ -3,6 +3,8 @@
 
 ## 13 Dec 2026
 
+- **11:56** — **Dungeon dice are black**: dice rolled by the dungeon (mob attacks, a mob's side of an opposed roll, flee rolls) now use the dark "seal" dice, so you can tell at a glance which dice are the mob's and which are the players'; the old stone dice join the skins you can pick. **Scrolls pre-select the suggested player**: when a card lets you pick several players (Scrolls), the player the game suggests starts checked — one click unchecks it.
+
 - **10:50** — **Echo Flask replays your arrival**: drunk on a tile that only has an arrival effect, it plays that arrival again — The Moonlit Chapel restarts its hidden-dice game, The Goblin Casino (Standard and Ruins) offers to play again, The Black Velvet offers its two services again, The Cell (arrived free) lets you dig again. (Engine update 1553.)
 
 - **10:00** — **Salmon Cloak shines when it saves you**: when another player's card would hit the whole table (or "the others") and skips you because you wear Salmon Cloak, the cloak flashes on your sheet — and everyone else sees your portrait flash. **Your own cards count you again**: with the cloak on, your "all players" cards affect you too, Dungeon Party Mask takes you along, and you can pick yourself when your card targets "a player". (Engine update 1552.)
