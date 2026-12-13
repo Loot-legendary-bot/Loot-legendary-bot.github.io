@@ -3,6 +3,9 @@
 
 ## 13 Dec 2026
 
+- **20:43** — **Watch every move of the player you follow**: when you watch someone (waiting for your turn, dead, or FOLLOW), WHAT THEY DO now lists their whole turn — every card, Skill, Signature and attack, on whom, and what it did: « The Green plays Branch Slam → Golden Knight → −12 ». It is also shown when you watch someone else's combat, under the PLAYED card. What enters their hand stays hidden.
+- **20:43** — **NO CURSE**: dead in run 2, the curse choice now ends with NO CURSE — nothing falls on the living, and the table sees it in the LOG (« THE MANBEARPIG chooses NO CURSE »). (Engine update 1558.)
+
 - **18:07** — **Dead in run 1? You keep half your gear**: if nobody looted your corpse, run 2 starts with half of the items you were still wearing (rounded up, picked at random); your hand is still lost. The LOG says it at the start of run 2: « ☠ THE WIZARD keeps 2 equipped items, loses 2 equipped items, loses 3 cards in hand ». (Engine update 1557.)
 
 - **16:15** — **Final Duel with four: both semi-finals at the same time**: when four players reach the Final Duel, your semi-final opens as soon as everyone is READY — you no longer wait for the other pair to finish; the other semi-final plays alongside, and the two winners meet in the final. (Solo games; online rooms keep one semi-final after the other for now. Engine update 1556.)
