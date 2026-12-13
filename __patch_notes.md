@@ -3,6 +3,8 @@
 
 ## 13 Dec 2026
 
+- **15:08** — **King's Crown shows its ×3**: when the crown triples Make It Rain, the LOG now reads « … (Make It Rain · ×3 King's Crown) » and the dice tray names it under the die.
+
 - **14:07** — **Dungeon dice are grey stone**: dice rolled by the dungeon (mob attacks, a mob's side of an opposed roll, the Collapse) are now rough grey stone with pale carved numbers — nothing like the players' ivory bones dice. The black "seal" dice go back to being a player skin.
 
 - **12:15** — **King's Crown triples your Chaos too**: Make It Rain with the crown now deals (dice + your Chaos) × 3 — before, only the dice were tripled. **Overclocked Brain** no longer asks for rock-paper-scissors: you pick attack type or damage type and the blow changes. **Forbidden Genjutsu** can now draw any of the target's combat lines, Flee included. (Engine updates 1554–1555, data v253.)
