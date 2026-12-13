@@ -3,6 +3,8 @@
 
 ## 13 Dec 2026
 
+- **01:59** — **The Final Duel follows the number of finalists**: with 3 or 5, one fight, everyone against everyone, last one standing wins; with 4, two semi-finals (1st vs 3rd, 2nd vs 4th) then the final; with 2, a duel. A 3- or 5-way Final Duel is no longer called a "tiebreak".
+
 - **00:34** — **Watching a player shows what they do**: when you follow a player (FOLLOW, or their portrait), WHAT THEY DO now lists each card they play (with the card), each piece they equip, the chest they open and the rarities that come out, and the mob they kill — newest on top. The empty ANSWERING NOW frame is gone: it appears only when the player is actually being asked something. Bug reports now carry the list of sounds playing when you send them.
 
 ## 12 Dec 2026
