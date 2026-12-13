@@ -3,6 +3,10 @@
 
 ## 13 Dec 2026
 
+- **10:00** — **Salmon Cloak shines when it saves you**: when another player's card would hit the whole table (or "the others") and skips you because you wear Salmon Cloak, the cloak flashes on your sheet — and everyone else sees your portrait flash. **Your own cards count you again**: with the cloak on, your "all players" cards affect you too, Dungeon Party Mask takes you along, and you can pick yourself when your card targets "a player". (Engine update 1552.)
+
+- **07:58** — **Counters come first**: when a card targets you directly (Devouring Moths), you are now asked whether you counter it (Hex Egg, Seal of Unbinding, Mirror of Reversal…) BEFORE it does anything — no more losing your piece before the counter question. (Engine update 1550.)
+
 - **06:05** — **Run 2 draws differently**: in the second run, Boss tiles come up ten times less often than other tiles (as at the end of run 1), same for Bad Fairy and Good Fairy, and the Skeleton Warrior no longer comes out of the mob pile. **Slugatha**: Dhalsim Eyes on 1, Drink on 2–4, Kiss on 5–6 (its printed card still shows the old ranges; the game plays the new ones). **Emotes**: clicking your portrait now offers 👅 💀 🖤 🦷 🩸 💩.
 
 - **01:59** — **The Final Duel follows the number of finalists**: with 3 or 5, one fight, everyone against everyone, last one standing wins; with 4, two semi-finals (1st vs 3rd, 2nd vs 4th) then the final; with 2, a duel. A 3- or 5-way Final Duel is no longer called a "tiebreak".
