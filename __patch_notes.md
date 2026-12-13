@@ -3,6 +3,8 @@
 
 ## 13 Dec 2026
 
+- **12:15** — **King's Crown triples your Chaos too**: Make It Rain with the crown now deals (dice + your Chaos) × 3 — before, only the dice were tripled. **Overclocked Brain** no longer asks for rock-paper-scissors: you pick attack type or damage type and the blow changes. **Forbidden Genjutsu** can now draw any of the target's combat lines, Flee included. (Engine updates 1554–1555, data v253.)
+
 - **11:56** — **Dungeon dice are black**: dice rolled by the dungeon (mob attacks, a mob's side of an opposed roll, flee rolls) now use the dark "seal" dice, so you can tell at a glance which dice are the mob's and which are the players'; the old stone dice join the skins you can pick. **Scrolls pre-select the suggested player**: when a card lets you pick several players (Scrolls), the player the game suggests starts checked — one click unchecks it.
 
 - **10:50** — **Echo Flask replays your arrival**: drunk on a tile that only has an arrival effect, it plays that arrival again — The Moonlit Chapel restarts its hidden-dice game, The Goblin Casino (Standard and Ruins) offers to play again, The Black Velvet offers its two services again, The Cell (arrived free) lets you dig again. (Engine update 1553.)
