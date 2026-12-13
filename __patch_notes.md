@@ -3,6 +3,8 @@
 
 ## 13 Dec 2026
 
+- **22:10** — **When you are asked to answer a hit on someone else, the box names what you can play**: « You can play: Hex Egg — or PLAY NOTHING ». Before, it only said « Lit cards, Signature and gear can answer », and a piece of gear or a card out of sight looked like nothing was playable.
+
 - **20:43** — **Watch every move of the player you follow**: when you watch someone (waiting for your turn, dead, or FOLLOW), WHAT THEY DO now lists their whole turn — every card, Skill, Signature and attack, on whom, and what it did: « The Green plays Branch Slam → Golden Knight → −12 ». It is also shown when you watch someone else's combat, under the PLAYED card. What enters their hand stays hidden.
 - **20:43** — **NO CURSE**: dead in run 2, the curse choice now ends with NO CURSE — nothing falls on the living, and the table sees it in the LOG (« THE MANBEARPIG chooses NO CURSE »). (Engine update 1558.)
 
