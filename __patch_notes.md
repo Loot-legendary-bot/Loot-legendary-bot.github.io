@@ -3,6 +3,8 @@
 
 ## 13 Dec 2026
 
+- **10:50** — **Echo Flask replays your arrival**: drunk on a tile that only has an arrival effect, it plays that arrival again — The Moonlit Chapel restarts its hidden-dice game, The Goblin Casino (Standard and Ruins) offers to play again, The Black Velvet offers its two services again, The Cell (arrived free) lets you dig again. (Engine update 1553.)
+
 - **10:00** — **Salmon Cloak shines when it saves you**: when another player's card would hit the whole table (or "the others") and skips you because you wear Salmon Cloak, the cloak flashes on your sheet — and everyone else sees your portrait flash. **Your own cards count you again**: with the cloak on, your "all players" cards affect you too, Dungeon Party Mask takes you along, and you can pick yourself when your card targets "a player". (Engine update 1552.)
 
 - **07:58** — **Counters come first**: when a card targets you directly (Devouring Moths), you are now asked whether you counter it (Hex Egg, Seal of Unbinding, Mirror of Reversal…) BEFORE it does anything — no more losing your piece before the counter question. (Engine update 1550.)
