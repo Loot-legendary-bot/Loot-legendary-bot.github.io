@@ -3,6 +3,8 @@
 
 ## 13 Dec 2026
 
+- **14:07** — **Dungeon dice are grey stone**: dice rolled by the dungeon (mob attacks, a mob's side of an opposed roll, the Collapse) are now rough grey stone with pale carved numbers — nothing like the players' ivory bones dice. The black "seal" dice go back to being a player skin.
+
 - **12:15** — **King's Crown triples your Chaos too**: Make It Rain with the crown now deals (dice + your Chaos) × 3 — before, only the dice were tripled. **Overclocked Brain** no longer asks for rock-paper-scissors: you pick attack type or damage type and the blow changes. **Forbidden Genjutsu** can now draw any of the target's combat lines, Flee included. (Engine updates 1554–1555, data v253.)
 
 - **11:56** — **Dungeon dice are black**: dice rolled by the dungeon (mob attacks, a mob's side of an opposed roll, flee rolls) now use the dark "seal" dice, so you can tell at a glance which dice are the mob's and which are the players'; the old stone dice join the skins you can pick. **Scrolls pre-select the suggested player**: when a card lets you pick several players (Scrolls), the player the game suggests starts checked — one click unchecks it.
