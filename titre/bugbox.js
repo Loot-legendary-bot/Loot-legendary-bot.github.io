@@ -54,6 +54,10 @@
       siege: c.siege === undefined ? null : c.siege,
       journal: Array.isArray(c.journal) ? c.journal : [],
       vue: c.vue === undefined ? null : c.vue,
+      /* S2014 · note 698 ⓪ — les sons qui jouent a l'envoi ; et les deux champs de 673 ⑨, que ce tri ne recopiait pas */
+      sons: Array.isArray(c.sons) ? c.sons : null,
+      sourdines: c.sourdines === undefined ? null : c.sourdines,
+      autoPass: c.autoPass === undefined ? null : c.autoPass,
       navigateur: navigator.userAgent,
       ecran: String(window.innerWidth) + '×' + String(window.innerHeight) + ' @' + String(window.devicePixelRatio || 1),
       at: new Date().toISOString()
