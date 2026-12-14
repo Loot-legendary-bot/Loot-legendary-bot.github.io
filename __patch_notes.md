@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 14 Dec 2026
+
+- **00:20** — **Online draft: both semi-finals at the same time**: in a four-player DRAFT room, once everyone is READY your semi-final opens at once — you no longer wait for the other pair; the two winners then go to GEAR UP and the final.
+
 ## 13 Dec 2026
 
 - **22:10** — **When you are asked to answer a hit on someone else, the box names what you can play**: « You can play: Hex Egg — or PLAY NOTHING ». Before, it only said « Lit cards, Signature and gear can answer », and a piece of gear or a card out of sight looked like nothing was playable.
