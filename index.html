@@ -16369,6 +16369,21 @@
         color: var(--stock-dim); margin-bottom: 6px;
       }
       .nouvelle-table .bj-fiche .fiche-imprimee, .nouvelle-table .bj-fiche .fiche-cliquable { width: 100%; }
+      /* S2032 · B ① — les pins de rune, petits, sous le titre de la fiche */
+      .bj-runes { display: flex; gap: 6px; margin-bottom: 6px; }
+      .bj-rune { width: 32px; height: 32px; }
+      /* S2032 · B ④ — l'icône d'une malédiction en attente, dans la ligne de l'en-tête du tour ; le nombre à 2+ */
+      .nt-et-malediction { display: inline-flex; align-items: center; gap: 2px; margin-left: 8px; vertical-align: middle; }
+      .nt-et-malediction img { width: 28px; height: 28px; }
+      .nt-et-malediction-n { font-family: var(--mono); font-weight: 700; color: #e8d9c0; }
+      /* S2032 · B ① — l'éclat du pin (RUNES §A : 1 → 1,25 → 1 en 220 ms, lueur blanc chaud 400 ms ; transform / filter seuls) */
+      .bj-rune.eclat { animation: bj-rune-eclat 400ms ease-out 1; }
+      @keyframes bj-rune-eclat {
+        0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255, 240, 210, 0)); }
+        27% { transform: scale(1.25); filter: drop-shadow(0 0 10px rgba(255, 240, 210, .95)); }
+        55% { transform: scale(1); }
+        100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255, 240, 210, 0)); }
+      }
       .nouvelle-table .bj-fiche img { width: 100%; height: auto; }
       /* S1447 · note 306 ⑪ — la fiche d'un joueur OBSERVÉ en grand, comme la mienne : sa vignette
          gardait le `max-width` de `.cz-vignette` (183,6 px) — mesuré 208 × 294 contre 785 × 1110. */
@@ -17853,7 +17868,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-iN6GnAo_.js"></script>
+    <script type="module" crossorigin src="./assets/index-WF2mbQeT.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

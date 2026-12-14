@@ -3,7 +3,7 @@
 
 ## 14 Dec 2026
 
-- **10:50** — **Marvelous Chest: 3 dice** (it rolled 4), so 3 cards. In the Ruins, the three Boss tiles (The Doom Compass, The Arena, The Nexus Gate) come up more often on run 2: about three times less than another tile (it was ten times less).
+- **10:33** — **Marvelous Chest: 3 dice** (it rolled 4), so 3 cards. In the Ruins, the three Boss tiles (The Doom Compass, The Arena, The Nexus Gate) come up more often on run 2: about three times less than another tile (it was ten times less).
 - **00:44** — **Draft: the tournament bracket**: in the Final Duel of a draft, open the « ⚔ DUEL » tab at the top right: a small bracket shows each duel — who fights whom with their character, who won, who is still playing, then the final. Never their cards.
 - **00:20** — **Online draft: both semi-finals at the same time**: in a four-player DRAFT room, once everyone is READY your semi-final opens at once — you no longer wait for the other pair; the two winners then go to GEAR UP and the final.
 
