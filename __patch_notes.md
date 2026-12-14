@@ -3,6 +3,10 @@
 
 ## 14 Dec 2026
 
+- **22:12** — **HI-SCORE is back in DIVE**: DIVE → HI-SCORE shows the scoreboard (all time, this week, today), then PRESS START: you play alone against the dungeon until turn 20 or your death, and your score goes to the board with your character. CAMPAIGN and TODAY'S DUNGEON leave DIVE for now.
+- **22:12** — **Watching someone: the line goes all the way to the effect**: WHAT THEY DO now ends on what the card did — « The Green plays Listener Scarab → The Cook → The Green steals 1 card from The Cook », a teleport, a heal, The Guru's prediction (called / rolled), the bullets of a Drunken Bet roulette.
+- **22:12** — **Onion in a trade**: with the Onion in hand, open a trade by clicking the player: the Onion lights up; click it and you enter the fight with First Strike.
+- **22:12** — **Curses**: CHOOSE A CURSE shows each curse's seal next to its text (NO CURSE has none); a curse waiting for the next Upkeep shows its seal in the turn header (with a number from 2). **Runes**: an equipped rune shows as a small pin on the character sheet and glows once when it acts (runes are not equipped in online games yet).
 - **10:33** — **Marvelous Chest: 3 dice** (it rolled 4), so 3 cards. In the Ruins, the three Boss tiles (The Doom Compass, The Arena, The Nexus Gate) come up more often on run 2: about three times less than another tile (it was ten times less).
 - **00:44** — **Draft: the tournament bracket**: in the Final Duel of a draft, open the « ⚔ DUEL » tab at the top right: a small bracket shows each duel — who fights whom with their character, who won, who is still playing, then the final. Never their cards.
 - **00:20** — **Online draft: both semi-finals at the same time**: in a four-player DRAFT room, once everyone is READY your semi-final opens at once — you no longer wait for the other pair; the two winners then go to GEAR UP and the final.

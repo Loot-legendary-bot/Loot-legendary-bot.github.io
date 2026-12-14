@@ -3328,24 +3328,38 @@ const DOORS=[
      2V2, 2V2V2 et le FFA a six passent dans la porte EXPERIMENTAL (moteur 252 ter), sans classement. */
   /* S1489 - note 368 (6) : « AGAINST BOTS AND/OR PLAYERS » (Croze, capture 4). */
   ["Against bots and/or players","Classic","Free-for-all against bots and/or players, 3 to 5 players, alone or with friends. Pays out in teeth.",9,()=>setTimeout(()=>{matchCtx='bots';go('match','bots');},300),'d-bots',null],
+  /* S2034 - note 704 (0b) (Croze, 14/12 : « mets en ligne en l'etat le HI-SCORE solo stp. retire solo et dungeon ») :
+     la porte HI-SCORE revient TELLE QU'ELLE ETAIT (S1568 + S1584, retiree au S1621) - la borne d'abord (borne.js,
+     GET /hiscore), PRESS START tire la graine et pose ?hiscore= (main.ts), la run part au serveur a la fin. */
+  ["Alone · 20 turns","Hi-Score","Alone against the dungeon for twenty turns. Score as much as you can.",13,()=>setTimeout(()=>{
+    const lancer=()=>{
+      const q=new URLSearchParams(window.location.search);
+      q.delete('daily'); q.delete('seed'); q.delete('joueurs');
+      q.set('hiscore', String(Math.floor(Math.random()*2147483647)));
+      window.location.href='/?'+q.toString();
+    };
+    if(window.LLBorne) window.LLBorne.ouvre(lancer); else lancer();
+  },300),'d-hiscore',null],
   ["Ranked ladder","Dungeon Pro Tour","Seats drawn at random, no invite. Your rank moves on every run.",1,()=>setTimeout(()=>{matchCtx='ranked';go('match','ranked');},300),'d-ranked',null]];
   /* S1686 - note 508 (2) (Croze : « ces 4 categories dans DIVE, pas seulement un petit truc ») + 507 : la QUATRIEME
      porte, meme taille et meme poids. Le bouton dit CAMPAIGN, l'interieur THE GREAT WORK, le livre I NIGREDO
      (aventure.json.libelles) ; fond = la carte de l'entonnoir validee par Croze (ASSETS\campagne, en bandeau). */
-DOORS.unshift(...DOORS_528);
+/* S2034 - note 704 (0b) : CAMPAIGN et TODAY'S DUNGEON quittent DIVE (DOORS_528 reste defini, en sommeil :
+   rien n'est supprime ; la ligne d'avant etait `DOORS.unshift(...DOORS_528);`). */
 /* S1968 - note 670 (4) : la porte ouvre l'ecran de table de CLASSIC (contexte 'draft' : quatre sieges, les bots
    comblent) ; START ouvre le draft. Le depart EN LIGNE attend le salon du moteur (son (j)) : PLAY WITH FRIENDS
    reste cache ici jusque-la. */
 /* S1957 - note 666 (2) : ses trois textes ont son mot (« OK POUR TOUT », 07/12). La porte ouvre l'apercu du draft
    (`?draft=picks`), la chaine de requete repassee telle quelle (S789 : la porte ne perd pas la cle). */
 if (window.LLDevUnlock.lit('draft')) {
-  DOORS.splice(DOORS.length - 1, 0, ["4 seats, bots or players","Draft","Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.",9,()=>setTimeout(()=>{ const q=new URLSearchParams(window.location.search); matchCtx='draft'; go('match','draft'); },300),'d-draft',null]);
+  DOORS.splice(1, 0, ["4 seats, bots or players","Draft","Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.",9,()=>setTimeout(()=>{ const q=new URLSearchParams(window.location.search); matchCtx='draft'; go('match','draft'); },300),'d-draft',null]);
 }   /* S1694 - 528 (1) : CAMPAIGN et TODAY'S DUNGEON en tete (DOORS_528), puis CLASSIC, puis PRO TOUR. S1682 - 500 (1) : la pastille Bronze III tombe */
   /* S1621 - note 463 (5) = 445 (4) : DIVE a TROIS portes. La porte EXPERIMENTAL est fondue dans CLASSIC
      (ses trois formats y sont, sous \u00ab being tested - no ranking \u00bb, voir MODES_DU_CTX) ; la porte HI-SCORE
      est retiree (la borne, borne.js, et la porte ?hiscore= de main.ts restent, sans entree au menu). */
 const doors=document.getElementById('doors');
 if (DOORS.length === 5) doors.classList.add('cinq');
+else if (DOORS.length === 3) doors.style.gridTemplateColumns = 'repeat(3,1fr)';   /* S2034 - 704 (0b) : DRAFT ferme = trois portes, sans colonne vide */
 DOORS.forEach(([k,title,line,bg,fn,ident,chip])=>{
   const d=document.createElement('div');
   d.className='door '+ident; d.tabIndex=0;
