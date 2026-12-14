@@ -3,6 +3,8 @@
 
 ## 14 Dec 2026
 
+- **22:35** — **Two players on the same character (draft)**: every name of that character now carries the player — « THE ARISTOCRAT (BENOIT) » — on each target you pick, in the LOG and in WHAT THEY DO, so you never aim at the wrong one.
+- **22:35** — **The Boss curse names everyone it drags in**: the LOG says « ⚔ THE MAILMAN, THE GREEN, THE COOK fight Frost Wyvern », not only the first of them.
 - **22:12** — **HI-SCORE is back in DIVE**: DIVE → HI-SCORE shows the scoreboard (all time, this week, today), then PRESS START: you play alone against the dungeon until turn 20 or your death, and your score goes to the board with your character. CAMPAIGN and TODAY'S DUNGEON leave DIVE for now.
 - **22:12** — **Watching someone: the line goes all the way to the effect**: WHAT THEY DO now ends on what the card did — « The Green plays Listener Scarab → The Cook → The Green steals 1 card from The Cook », a teleport, a heal, The Guru's prediction (called / rolled), the bullets of a Drunken Bet roulette.
 - **22:12** — **Onion in a trade**: with the Onion in hand, open a trade by clicking the player: the Onion lights up; click it and you enter the fight with First Strike.
