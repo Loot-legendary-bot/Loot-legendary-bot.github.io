@@ -3,6 +3,7 @@
 
 ## 14 Dec 2026
 
+- **00:44** — **Draft: the tournament bracket**: in the Final Duel of a draft, open the « ⚔ DUEL » tab at the top right: a small bracket shows each duel — who fights whom with their character, who won, who is still playing, then the final. Never their cards.
 - **00:20** — **Online draft: both semi-finals at the same time**: in a four-player DRAFT room, once everyone is READY your semi-final opens at once — you no longer wait for the other pair; the two winners then go to GEAR UP and the final.
 
 ## 13 Dec 2026
