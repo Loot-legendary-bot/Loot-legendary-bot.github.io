@@ -44,12 +44,12 @@
   /* S2040 - note 599 (3) (b) : les primes de runes (`@grade`) sont du groupe Dungeon Pro Tour */
   var COMPTEURS_DPT = ['@arbres', 'parties_dpl', 'victoires_dpl', 'rang_dpl', '@grade'];
   /* S2040 - les pins de chaque grade, lus dans `runes.json` (CLASSEUR, servi a /titre/runes.json) a l'ouverture */
-  var PINS = null;
+  var PINS = null, RUNE = {};
   function chargeLesPins() {
     if (PINS !== null) { return; }
     PINS = {};
     fetch('/titre/runes.json').then(function (r) { return r.json(); }).then(function (t) {
-      (t.runes || []).forEach(function (r) { (PINS[r.grade] = PINS[r.grade] || []).push(r.id); });
+      (t.runes || []).forEach(function (r) { (PINS[r.grade] = PINS[r.grade] || []).push(r.id); RUNE[r.id] = r; });
       demande();
     }).catch(function () { /* sans table : le cercle garde son compteur */ });
   }
@@ -451,7 +451,33 @@
     /* S1841 - note 623 (1) : « le claim it on the wall ... renvoie vers une autre fenêtre obsolète » — le bouton
        appelait `options.page`, qui FERME l'étoile et ouvre l'ancienne page de branche. On prend la récompense SUR
        le mur : les nœuds prêts de cette bounty passent par la même porte que la page (`window.LLMurAchete`). */
-    var prêtsIci = s.etat === 'prete' ? s.g.noeuds.filter(function (x) { return x.s === 'pret'; }) : [];
+    /* S2040 - 599 (3) (b) : « la prime du 3 offre une rune du grade 3 au choix ». Prête, son détail montre les
+       runes de ce grade ; un clic en PREND une : `runes_owned` du profil (le serveur la lit au `PUT /profile`,
+       RUNES §A.3) et `mur.rune_offerte`. Elle ne passe jamais par l'achat (`LLMurAchete`) : elle n'a pas de prix. */
+    var offerte = s.etat === 'prete' ? s.g.noeuds.filter(function (x) { return x.s === 'pret' && x.o; })[0] : null;
+    if (offerte && PINS !== null) {
+      ligne('CHOOSE YOUR FREE RUNE', 'font:900 15px/1 "Big Shoulders Display",sans-serif;letter-spacing:.12em;color:' + OR + ';margin:10px 0 6px');
+      (PINS[offerte.r] || []).forEach(function (id) {
+        var info = RUNE[id] || { name: id, text: '' };
+        var b = document.createElement('button');
+        b.type = 'button'; b.dataset.rune = id;
+        b.style.cssText = 'display:flex;align-items:center;gap:10px;width:100%;margin:4px 0;padding:6px 8px;cursor:pointer;text-align:left;' +
+          'background:#231b14;border:1px solid ' + ENCRE_PALE + ';border-radius:4px;color:' + ENCRE + ';font:600 14px/1.25 "Alegreya",serif';
+        b.innerHTML = '<img alt="" src="/art/runes/64/' + id + '.png" style="width:40px;height:40px;flex:0 0 auto">' +
+          '<span><b style="font:900 15px/1 \'Big Shoulders Display\',sans-serif;letter-spacing:.04em">' + info.name + '</b><br>' + info.text + '</span>';
+        b.addEventListener('click', function () {
+          window.LLProfil.modifie(function (p) {
+            if (!Array.isArray(p.runes_owned)) { p.runes_owned = []; }
+            if (p.runes_owned.indexOf(id) < 0) { p.runes_owned.push(id); }
+            if (typeof p.mur !== 'object' || p.mur === null) { p.mur = {}; }
+            p.mur.rune_offerte = id;
+          });
+          esprits = plan(); fermeLaFiche(); demande();
+        });
+        panneau.appendChild(b);
+      });
+    }
+    var prêtsIci = s.etat === 'prete' ? s.g.noeuds.filter(function (x) { return x.s === 'pret' && !x.r; }) : [];
     if (prêtsIci.length > 0 && typeof window.LLMurAchete === 'function') {
       var prix = 0;
       prêtsIci.forEach(function (x) { if (typeof window.LLMurPrix === 'function' && (x.p || x.d || x.u)) { prix += Number(window.LLMurPrix(x)) || 0; } });
@@ -711,7 +737,7 @@
         .forEach(function (t) {
           t.rangs.forEach(function (g) {
             g.noeuds.forEach(function (x) {
-              if (x.s !== 'pret') { return; }
+              if (x.s !== 'pret' || x.r) { return; }   /* S2040 : la rune offerte se choisit dans son détail */
               if (!x.p && !x.d && !x.u && (x.t || x.x || x.k)) { prêts.push(x); } else if (!x.e) { àAcheter += 1; }
             });
           });

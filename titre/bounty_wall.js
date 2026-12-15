@@ -77,7 +77,7 @@
   /* S2040 - B (5), note 599 (3) (b) : une prime de RUNES — atteindre le grade N ouvre les pins de ce grade (le
      Vault les montre deverrouillees). `r` = le grade. Elle se TIENT des que le grade est atteint : rien ne s'y
      achete, rien ne s'y prend (la rune offerte du grade 3 est l'etape suivante, au serveur). */
-  function rn(a, nom) { return { a: a, r: a, nom: nom }; }
+  function rn(a, nom, offerte) { return { a: a, r: a, nom: nom, o: offerte === true }; }
   function rg(c, l, noeuds) { return { c: c, l: l, noeuds: noeuds }; }
 
   /* S1361 · note 203 (#48, BOUNTY_WALL §9–10) — LES SEPT ESPRITS. Les nœuds de
@@ -218,7 +218,9 @@
          groupe Dungeon Pro Tour, avant le Bout ; chaque cercle montre les pins qu'il ouvre ; le compteur = le plus
          haut grade JAMAIS atteint ; [...] celle du 14 ouvre le second emplacement. » Elles ne comptent PAS pour le
          Bout (son seuil de 26 est celui d'avant elles). */
-      rg(GRADE, 'Grade reached', [rn(3, 'Grade 3 runes')]),
+      /* S2040 - 599 (3) (b) : « la prime du 3 offre une rune du grade 3 au choix » — elle se PREND (prete au
+         grade 3, tenue une fois la rune choisie : `mur.rune_offerte`) ; les quatre autres se tiennent seules. */
+      rg(GRADE, 'Grade reached', [rn(3, 'Grade 3: a free rune', true)]),
       rg(GRADE, 'Grade reached', [rn(4, 'Grade 4 runes')]),
       rg(GRADE, 'Grade reached', [rn(9, 'Grade 9 runes')]),
       rg(GRADE, 'Grade reached', [rn(12, 'Grade 12 runes')]),
@@ -439,7 +441,7 @@
           : compteurBranche(profil, t.id, g.c);
         var noeuds = g.noeuds.map(function (x) {
           var a = cxn ? cxn.seuil : x.a;
-          var aToi = x.r ? n >= x.r
+          var aToi = x.r ? (x.o ? !!(profil && profil.mur && typeof profil.mur.rune_offerte === 'string') : n >= x.r)
             : x.p ? persos.indexOf(x.p) >= 0
             : x.u ? (curs.indexOf(x.u) >= 0 || x.u === 'bones')
             : x.k ? dos.indexOf(x.k) >= 0
@@ -448,7 +450,7 @@
             : x.t ? (g.c === CODEX ? (cxn !== null && cxn.s === 'a_toi') : pris.indexOf(t.id + ':' + gi) >= 0)
             : (des.indexOf(x.d) >= 0 || off.indexOf(x.d) >= 0);
           return { a: a, p: x.p || null, d: x.d || null, u: x.u || null, k: x.k || null, e: x.e || null,
-            t: x.t || null, x: x.x || null, r: x.r || null, cx: g.c === CODEX ? g.cx : null, cle: t.id + ':' + gi, nom: x.nom,
+            t: x.t || null, x: x.x || null, r: x.r || null, o: x.o === true, cx: g.c === CODEX ? g.cx : null, cle: t.id + ':' + gi, nom: x.nom,
             s: aToi ? 'a_toi' : ((g.c !== CODEX || cxn !== null) && n >= a ? 'pret' : 'lock') };
         });
         noeuds.forEach(function (x) { if (x.s !== 'lock' && !x.r) { servis++; } });

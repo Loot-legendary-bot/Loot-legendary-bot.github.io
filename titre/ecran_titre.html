@@ -2091,6 +2091,7 @@ function toutDeverrouiller(){
   let achetes=0;
   BW.etat(window.LLProfil.lis()).forEach(t=>t.rangs.forEach(g=>g.noeuds.forEach(x=>{
     if(x.s!=='pret') return;
+    if(x.r) return;   /* S2040 : la rune offerte se choisit sur l'etoile, jamais au lot */
     if(x.k){
       window.LLProfil.modifie(p=>{
         if(p.possede===null||typeof p.possede!=='object') p.possede={};
@@ -4246,7 +4247,8 @@ function fillGrid(key){
       if(tab!=='runes') return;
       grid.innerHTML='';
       const gMax=srv!==null&&typeof srv.grade_max==='number'?Math.max(gProfil,srv.grade_max):gProfil;
-      const possedees=srv!==null&&Array.isArray(srv.runes_owned)?srv.runes_owned:[];
+      /* S2040 : hors ligne, les runes possedees sont celles du profil (la rune offerte du mur s'y ecrit) */
+      const possedees=srv!==null&&Array.isArray(srv.runes_owned)?srv.runes_owned:(pg!==null&&Array.isArray(pg.runes_owned)?pg.runes_owned:[]);
       const equipees=srv!==null&&Array.isArray(srv.runes_equipped)?srv.runes_equipped:[];
       const h=document.createElement('div'); h.className='rayon-sect';
       h.textContent='RUNES — highest grade reached: '+gMax+(srv===null?'':' · rune slots: '+(typeof srv.slots==='number'?srv.slots:0));
@@ -6654,7 +6656,13 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
       cv.innerHTML = '<svg class="besace-sil" viewBox="0 0 48 48">' + ICONES.coffre + '</svg>';
       f.appendChild(cv);
     }
-    if (x.s === 'pret' && !x.u) {
+    if (x.s === 'pret' && x.r) {
+      /* S2040 - 599 (3) (b) : la rune offerte n'a pas de prix ; elle se choisit sur l'etoile */
+      var br = document.createElement('button');
+      br.className = 'achete'; br.type = 'button'; br.disabled = true;
+      br.textContent = 'Choose it on the Bounty Wall';
+      d.appendChild(br);
+    } else if (x.s === 'pret' && !x.u) {
       var b = document.createElement('button');
       b.className = 'achete';
       b.type = 'button';
