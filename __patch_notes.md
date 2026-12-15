@@ -3,6 +3,7 @@
 
 ## 15 Dec 2026
 
+- **08:00** — **Final Duel with four: a semi-final with no winner goes to rock-paper-scissors**: if both duellists of a semi-final fall in the same exchange, or are still tied when the round limit is reached, they play rock-paper-scissors and the winner goes to the final (before, nobody went through). A final, a duel between two and a free-for-all keep the old rule. (Engine update 1578.)
 - **06:26** — **Draft: place your gear before LOCK**: once your character is chosen, KEEP 20 CARDS shows your character sheet and its slots next to your cards; drag a piece onto a slot to wear it (click it to take it back). LOCK MY DECK locks your 20 cards and those pieces, and GEAR UP opens with them already worn. (Engine update 1574.)
 - **05:59** — **The Whiff: a weapon that gives no school point goes in no pile**: Chaos Stick is no longer offered to any school pile; Khan Spectral Blade (+11 Frost) goes to the Frost pile. Rings and cloaks with a school effect are unchanged. (Engine update 1576.)
 - **04:44** — **Draft: your character and your 20 cards in the same step**: right after your last pick you choose your character, then keep your 20 cards; LOCK MY DECK locks both (you can no longer change your character). When all four have locked, the characters are revealed and GEAR UP opens. (Engine update 1573.)
