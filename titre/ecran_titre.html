@@ -736,6 +736,7 @@
   .grid.loadout .lo-art{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;background:rgba(0,0,0,.35)}
   .grid.loadout .lo-art img{max-width:100%;max-height:100%;object-fit:contain;display:block}
   .grid.loadout .lo-art img.lo-cur{width:40%;height:auto;image-rendering:auto}
+  .grid.loadout .lo-art img.lo-rune{width:46%;height:auto}   /* S2040 - la case RUNES : un ou deux pins */
   .grid.loadout .lo-eq{padding:2px 10px;border:2px solid #7fd17f;border-radius:4px;color:#9fe79f;font:800 max(12px,1.2cqh)/1.2 monospace;letter-spacing:.14em;transform:rotate(-4deg)}
   .grid.loadout .lo-nom{font:700 max(14px,1.5cqh)/1.2 inherit;color:#efe6d2}
   .grid.inv .inv-ecole{align-self:center;justify-self:end;font:900 max(14px, 1.35cqh)/1.1 "Big Shoulders Display","Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:right}
@@ -4187,6 +4188,11 @@ function fillGrid(key){
      ['Dice tray',tp?tp[0]:'\u2014',tp?'<img alt="" src="'+tapisImg(tp[1])+'">':'','trays'],
      ['Cursor',cu?cu[0]:'\u2014',cu?'<img class="lo-cur" alt="" src="'+IMG_CURSEUR(cu[1])+'">':'','curs'],
      ['Card back',dos?dos[0]:'\u2014',dos?'<img alt="" src="/art/dos/'+dos[1]+'.webp">':'','backs'],
+     /* S2040 - note 624 (2) : « dans mon equipement du Vault un rappel de celles que je porte » */
+     (()=>{ let pr=null; try{ pr=window.LLProfil.lis(); }catch(e){ pr=null; }
+       const eqr=pr&&Array.isArray(pr.runes_equipped)?pr.runes_equipped.filter(x=>typeof x==='string'):[];
+       return ['Runes',eqr.length===0?'\u2014':eqr.map(id=>'Rune of the '+id.replace(/^rune_/,'').replace(/^./,m=>m.toUpperCase())).join(' · '),
+         eqr.map(id=>'<img class="lo-rune" alt="" src="/art/runes/128/'+id+'.png">').join(''),'runes']; })(),
      ['Character frame','Coming soon','',null]].forEach(([cat,nom,img,k])=>{
       const c=document.createElement('div');
       c.className='lo-case'+(k===null?' lo-soon':''); c.tabIndex=k===null?-1:0;
@@ -4247,17 +4253,37 @@ function fillGrid(key){
       if(tab!=='runes') return;
       grid.innerHTML='';
       const gMax=srv!==null&&typeof srv.grade_max==='number'?Math.max(gProfil,srv.grade_max):gProfil;
-      /* S2040 : hors ligne, les runes possedees sont celles du profil (la rune offerte du mur s'y ecrit) */
-      const possedees=srv!==null&&Array.isArray(srv.runes_owned)?srv.runes_owned:(pg!==null&&Array.isArray(pg.runes_owned)?pg.runes_owned:[]);
-      const equipees=srv!==null&&Array.isArray(srv.runes_equipped)?srv.runes_equipped:[];
+      /* S2040 - 599 (3) (c), RUNES A.3 : « runes_equipped (length <= slots) · slots derived from max grade reached
+         (>=3 -> 1, >=14 -> 2) ». Le profil local est ce qu'on ECRIT (il repart au compte par PUT /profile, et le
+         serveur le revérifie avant le salon) : il fait foi pour la possession et l'équipement, le serveur complète. */
+      let pl=null; try{ pl=window.LLProfil.lis(); }catch(e){ pl=null; }
+      const tx=(v)=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];
+      const possedees=tx(pl&&pl.runes_owned).concat(srv!==null?tx(srv.runes_owned):[]);
+      const equipees=pl!==null&&Array.isArray(pl.runes_equipped)?tx(pl.runes_equipped):(srv!==null?tx(srv.runes_equipped):[]);
+      let slots=0; (table.emplacements||[]).forEach(e=>{ if(gMax>=e.grade) slots=Math.max(slots,e.slots); });
       const h=document.createElement('div'); h.className='rayon-sect';
-      h.textContent='RUNES — highest grade reached: '+gMax+(srv===null?'':' · rune slots: '+(typeof srv.slots==='number'?srv.slots:0));
+      h.textContent='RUNES — highest grade reached: '+gMax+' · rune slots: '+equipees.length+' / '+slots+
+        (slots>0?' — click a rune you own to equip it':'');
       grid.appendChild(h);
+      /* equiper / retirer : jamais deux fois la meme, jamais plus que les emplacements (plein : la nouvelle prend
+         la place de la derniere) */
+      const bascule=(id)=>{
+        window.LLProfil.modifie(p=>{
+          let e=tx(p.runes_equipped).filter(x=>x!==id);
+          if(e.length===tx(p.runes_equipped).length){ if(e.length>=slots) e=e.slice(0,Math.max(0,slots-1)); if(slots>0) e.push(id); }
+          p.runes_equipped=e;
+        });
+        peins(table,srv);
+      };
       table.runes.forEach(function(r){
         const ok=gMax>=r.grade, eq=equipees.indexOf(r.id)>=0, own=eq||possedees.indexOf(r.id)>=0;
         const c=document.createElement('div');
         c.className='cell rune'+(ok?(eq?' eq':''):' locked'); c.tabIndex=0; c.dataset.rune=r.id;
-        c.title=r.name+' — '+r.text+(ok?'':' · Reach grade '+r.grade);
+        c.title=r.name+' — '+r.text+(ok?(own&&slots>0?(eq?' · click to unequip':' · click to equip'):''):' · Reach grade '+r.grade);
+        if(ok&&own&&slots>0){
+          c.addEventListener('click',()=>bascule(r.id));
+          c.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); bascule(r.id); } });
+        }
         c.innerHTML='<div class="plate"><img class="peau" alt="" src="/art/runes/128/'+r.id+'.png"></div>'+
           (!ok?'<div class="hatch"></div><div class="own vseason">REACH GRADE '+r.grade+'</div>'
             :eq?'<div class="own vowned">EQUIPPED</div>'

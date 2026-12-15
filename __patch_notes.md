@@ -3,6 +3,7 @@
 
 ## 15 Dec 2026
 
+- **16:45** — **Equip your rune**: in the Vault, RUNES shelf, click a rune you own to equip it (click again to take it off). You have one rune slot from grade 3, two from grade 14; the same rune never twice. MY LOADOUT now shows the runes you wear. An equipped rune plays in online rooms.
 - **15:53** — **Your free rune at grade 3**: on the Bounty Wall, the "Grade 3: a free rune" bounty is ready once you reach grade 3; click it, pick one of the four grade 3 runes (Hide, Blade, Clover, Tooth), and it is yours — it shows OWNED in the Vault's RUNES shelf. One free rune per account.
 - **15:15** — **Bounty Wall: rune bounties, and all the pictures**: the Dungeon Pro Tour ring now holds five rune bounties — Reach grade 3, 4, 9, 12 and 14 — each circle showing the rune pins it opens (lit once you have reached that grade; grade 14 also opens your second rune slot). The star lines between the spirits are gone. And every picture on the wall now shows (the spirits and some rewards stayed blank before).
 - **14:05** — **Bounty Wall: three rings around the Spirit of the Dungeon**: its bounties now sit on three rings — TEETH (the amount written in the circle), DUNGEON PRO TOUR (a gold ring with its name on it: every Pro Tour bounty is there and nowhere else) and COSMETICS. No more lines from the centre.
