@@ -364,7 +364,10 @@
         } else if (s.etat === 'prete') {
           ctx.beginPath(); ctx.arc(s.x, s.y, M_SAT + 5, 0, 2 * Math.PI);
           ctx.lineWidth = 5; ctx.strokeStyle = OR; ctx.stroke();
-          pastille('READY', 11, OR);
+          /* S2043 · B (5), maquette v3 : « gold = ready » — le cercle plein d'or, CLAIM dedans (il recouvre l'image) */
+          ctx.beginPath(); ctx.arc(s.x, s.y, M_SAT, 0, 2 * Math.PI);
+          ctx.fillStyle = OR; ctx.fill();
+          texte('CLAIM', s.x, s.y + 1, 11, '#1a1209', 900);
         } else if (s.etat === 'en_cours') {
           var part = Math.max(0, Math.min(1, s.g.n / Math.max(1, s.seuil)));
           if (part > 0) {
@@ -379,7 +382,7 @@
         }
         var ux = Math.cos(s.angle), uy = Math.sin(s.angle);
         var lx = s.x + ux * (M_SAT + 34), ly = s.y + uy * (M_SAT + 26);
-        var pale = s.etat === 'ternie' ? ENCRE_PALE : ENCRE;
+        var pale = s.etat === 'ternie' ? ENCRE_PALE : s.etat === 'prete' ? OR : ENCRE;
         /* S2040 : une bounty de dents porte son montant dedans — pas de libellé « N teeth » au-delà */
         if (s.anneau !== 'dents') { texte(s.nom, lx, ly, s.neutre ? 12 : 14, pale, 700); }
         if (conditions) {
