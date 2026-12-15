@@ -2657,7 +2657,7 @@ function peinsLeDev(box){
   /* S1768 - note 582 (5) (Q-ECR561-CARTE, Croze : « OK YES ») : UNLOCK CAMPAIGN reveille la porte, rien d'autre ;
      ALL LEVELS OPEN ouvre les dix niveaux de la carte. */
   /* S1957 - note 666 (2) : DRAFT DOOR - la cinquieme porte, tant que le mode ne se joue pas d'un bout a l'autre. */
-  [['daily','UNLOCK TODAY’S DUNGEON'],['campaign','UNLOCK CAMPAIGN'],['levels','ALL LEVELS OPEN'],['draft','UNLOCK DRAFT DOOR']].forEach(function(x){
+  [['daily','UNLOCK TODAY’S DUNGEON'],['campaign','UNLOCK CAMPAIGN'],['levels','ALL LEVELS OPEN'],['draft','UNLOCK DRAFT DOOR'],['runes','UNLOCK RUNES SHELF']].forEach(function(x){
     var lab=document.createElement('label'); lab.className='langue-btn dev-unlock'; lab.style.cssText='display:inline-flex;align-items:center;gap:.8cqh;cursor:pointer';
     var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=window.LLDevUnlock.lit(x[0]); cb.dataset.unlock=x[0];
     cb.addEventListener('change',function(){
@@ -3844,7 +3844,9 @@ function inventaire(){
 /* S1431 - note 272 (5) : l'onglet INVENTORY, a part, en cases de RPG : ce que j'ai (consommables, possedes). */
 /* note 328 ② (Croze, 19/10) : le premier rayon est l'inventaire, et il s'appelle MY VAULT ; le reste = la boutique. */
 /* S1461 - note 341 (3) (Croze, 23/10 : « OK pour le Sang ») : l'onglet BLOOD se REVEILLE, en dernier. */
-const TABS=[['MY LOADOUT','loadout'],['MY VAULT','inv'],['Characters','chars'],['Dice sets','dice'],['Dice trays','trays'],['Card backs','backs'],['Cursors','curs'],['Supplies','tick'],['Blood','blood'],['Grade','grade']];   /* S1540 - note 385 (2c) : le rayon GRADE */
+const TABS=[['MY LOADOUT','loadout'],['MY VAULT','inv'],['Characters','chars'],['Dice sets','dice'],['Dice trays','trays'],['Card backs','backs'],['Cursors','curs'],['Supplies','tick'],['Blood','blood'],['Grade','grade'],['Runes','runes']];   /* S1540 - note 385 (2c) : le rayon GRADE ; S2035 - B (1) : le rayon RUNES */
+/* S2036 - BLOCAGE S2035 : le rayon RUNES n'a pas de capture, il ne part pas en ligne - ferme au public, ouvert par OPTIONS > DEV > UNLOCK RUNES SHELF. */
+if(!window.LLDevUnlock.lit('runes')) TABS.pop();
 /* S1418 - note 239 (3), MONNAIE.md 10 - LE RAYON BLOOD : les quatre rayons du Sang et
    leurs prix. Le Sang se COMPTE, rien ne se vend tant que Steam n'est pas la : la
    vitrine se lit, aucun bouton n'achete. [nom, icone, prix, ce que c'est]. */
@@ -4228,6 +4230,42 @@ function fillGrid(key){
       grid.appendChild(c);
     });
     /* S1795 - note 600 (8) : la section FOIL DICE et sa tuile sont SUPPRIMEES (Croze : << ca on vire ca >>). */
+  } else if(key==='runes'){
+    /* S2035 - B (1), RUNES.md A.0 (2e phrase) : « In the Vault, runes of a grade I haven't reached are visible, locked,
+       with 'Reach grade N'. » Les 17 runes de runes.json (CLASSEUR, servi a /titre/runes.json), leur pin (os, sans bord).
+       Le grade est le PLUS HAUT ATTEINT : `grade_max` de GET /runes (serveur 1569) quand on est connecte, le grade du
+       profil sinon. Possedee / equipee : `runes_owned` / `runes_equipped` du serveur. Aucun BUY : le prix est null dans
+       la donnee (RUNES B.1 q1, « 2500 » ou « la grille » chez Croze) - une rune atteinte dit PRICE SOON. Rien n'est juge ici. */
+    let pg=null; try{ pg=window.LLProfil.lis(); }catch(e){ pg=null; }
+    const gProfil=pg!==null&&typeof pg.grade==='number'&&pg.grade>=1?Math.round(pg.grade):1;
+    const peins=(table,srv)=>{
+      if(tab!=='runes') return;
+      grid.innerHTML='';
+      const gMax=srv!==null&&typeof srv.grade_max==='number'?Math.max(gProfil,srv.grade_max):gProfil;
+      const possedees=srv!==null&&Array.isArray(srv.runes_owned)?srv.runes_owned:[];
+      const equipees=srv!==null&&Array.isArray(srv.runes_equipped)?srv.runes_equipped:[];
+      const h=document.createElement('div'); h.className='rayon-sect';
+      h.textContent='RUNES — highest grade reached: '+gMax+(srv===null?'':' · rune slots: '+(typeof srv.slots==='number'?srv.slots:0));
+      grid.appendChild(h);
+      table.runes.forEach(function(r){
+        const ok=gMax>=r.grade, eq=equipees.indexOf(r.id)>=0, own=eq||possedees.indexOf(r.id)>=0;
+        const c=document.createElement('div');
+        c.className='cell rune'+(ok?(eq?' eq':''):' locked'); c.tabIndex=0; c.dataset.rune=r.id;
+        c.title=r.name+' — '+r.text+(ok?'':' · Reach grade '+r.grade);
+        c.innerHTML='<div class="plate"><img class="peau" alt="" src="/art/runes/128/'+r.id+'.png"></div>'+
+          (!ok?'<div class="hatch"></div><div class="own vseason">REACH GRADE '+r.grade+'</div>'
+            :eq?'<div class="own vowned">EQUIPPED</div>'
+            :own?'<div class="own vowned">OWNED</div>'
+            :'<div class="own">PRICE SOON</div>')+
+          '<div class="cap">'+r.name+'</div>';
+        grid.appendChild(c);
+      });
+    };
+    fetch('/titre/runes.json').then(r=>r.json()).then(table=>{
+      peins(table,null);
+      const cpt=window.LLCompte;
+      if(cpt&&cpt.session&&cpt.session()) cpt.appel('GET','/runes').then(r=>{ if(r.ok) peins(table,r.corps); });
+    }).catch(()=>{ const e=document.createElement('div'); e.className='rayon-sect'; e.textContent='RUNES — the rune table could not be read.'; grid.appendChild(e); });
   } else if(key==='blood'){
     /* S1418 - note 239 (3) : le rayon BLOOD, vitrine sans achat. */
     BLOOD.forEach(([nom,ico,prix],k)=>{

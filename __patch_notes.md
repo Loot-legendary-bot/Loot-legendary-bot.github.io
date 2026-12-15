@@ -3,6 +3,7 @@
 
 ## 15 Dec 2026
 
+- **02:00** — **Panic Rosary when your Reaction misses**: if the die of your own Reaction misses (The Robert's Dents du Bonheur on a 2, 3 or 4), Panic Rosary is offered right there; play it and the die is rerolled once, the Reaction judged on the new roll. Not offered if Cunha Cloak or a reroll already promised will reroll it. (Engine update 1572.)
 - **00:25** — **You are never asked to counter your own card**: holding Mirror of Reversal (or Le Croissant, Astragor Poo), drinking your own potion no longer stops to offer you the Mirror; when another player drinks theirs, it is still offered to you. (Engine update 1571.)
 - **00:25** — **Runes travel with your seat in online rooms**: a rune equipped on your account (checked by the server: owned, grade reached, slots) is now given to the game at the start of an online room, the same for every player at the table. Equipping runes in the Vault is coming next.
 
