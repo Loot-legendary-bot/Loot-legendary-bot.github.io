@@ -605,6 +605,9 @@
      Quatre cadres sur une rangee, carres ; le de foil dessous, a la meme taille. */
   #v-collection .grid.grade{grid-template-columns:repeat(5,1fr)}
   #v-collection .grid.grade .cell{aspect-ratio:1/1}
+  /* S2040 - B (1) : le rayon RUNES avait ses 17 cases a hauteur ZERO (aucune colonne, tout le contenu absolu) - six colonnes, cases carrees. */
+  #v-collection .grid.runes{grid-template-columns:repeat(6,1fr)}
+  #v-collection .grid.runes .cell{aspect-ratio:1/1}
 
   /* ---------- character select : one big plate, the roster beside it ---------- */
   .csel{position:absolute;left:3.6cqw;right:3.6cqw;top:33cqh;bottom:4cqh;
@@ -3845,8 +3848,8 @@ function inventaire(){
 /* note 328 ② (Croze, 19/10) : le premier rayon est l'inventaire, et il s'appelle MY VAULT ; le reste = la boutique. */
 /* S1461 - note 341 (3) (Croze, 23/10 : « OK pour le Sang ») : l'onglet BLOOD se REVEILLE, en dernier. */
 const TABS=[['MY LOADOUT','loadout'],['MY VAULT','inv'],['Characters','chars'],['Dice sets','dice'],['Dice trays','trays'],['Card backs','backs'],['Cursors','curs'],['Supplies','tick'],['Blood','blood'],['Grade','grade'],['Runes','runes']];   /* S1540 - note 385 (2c) : le rayon GRADE ; S2035 - B (1) : le rayon RUNES */
-/* S2036 - BLOCAGE S2035 : le rayon RUNES n'a pas de capture, il ne part pas en ligne - ferme au public, ouvert par OPTIONS > DEV > UNLOCK RUNES SHELF. */
-if(!window.LLDevUnlock.lit('runes')) TABS.pop();
+/* S2036 - BLOCAGE S2035 : le rayon RUNES etait ferme au public faute de capture. S2040 - « go now » de Croze (15/12) :
+   capture prise avec un profil qui a deja son premier personnage (--stockage), le rayon RUNES s'ouvre a tous. */
 /* S1418 - note 239 (3), MONNAIE.md 10 - LE RAYON BLOOD : les quatre rayons du Sang et
    leurs prix. Le Sang se COMPTE, rien ne se vend tant que Steam n'est pas la : la
    vitrine se lit, aucun bouton n'achete. [nom, icone, prix, ce que c'est]. */
