@@ -766,14 +766,8 @@
       profil = window.LLProfil ? window.LLProfil.lis() : {};
       corps.textContent = '';
       var idPacte = BW.pacte(profil);
-      var lignePacte = document.createElement('span');
-      lignePacte.style.cssText = 'color:' + OR;
-      /* S1830 · 612 ① (e) — « ce qui multiplie » se lit sur PACT et CHARM, chacune avec son effet chiffré et ce qu'il
-         lui reste ; pas une troisième ligne. Le pacte court tant qu'on ne le rompt pas. */
-      lignePacte.textContent = idPacte === null ? 'PACT: no pact'
-        : 'PACT: ' + BW.nomDe(idPacte) + ' · its path counts ' + BW.affiche(BW.PACTE) + ' · until you break it';
-      corps.appendChild(rangée(lignePacte, idPacte === null ? null
-        : geste('break', BW.ROMPRE, function () { return BW.romps(); }, 'Break your pact: its path goes back to ×1.')));
+      /* S2042 · B (5), maquette v3 : le pacte se lit sur SON esprit (« FIRE ×6 · PACT ×3 · BREAK ») — plus de ligne
+         PACT à part (LE MINIMUM). */
       /* les charms : celui qui court, puis le stock (un seul court à la fois) */
       var court = BW.chance(profil);
       var stock = BW.stockDesCharmes(profil);
@@ -807,33 +801,50 @@
       BW.TRONCS.forEach(function (t) {
         var sortes = BW.essencesDe(t.id);
         if (sortes.length === 0) { return; }
+        /* S2042 · B (5), maquette v3 (627 ③) — LA COLONNE PACT & OFFERINGS : par esprit, son nom et son total ×N, le
+           pacte (SWEAR, ou PACT ×3 · BREAK), ses trois essences en cases « ×taille n » (un clic en brûle une), et ce qui
+           brûle. Les mêmes portes qu'avant (`passeLePacte`, `romps`, `offre`) : rien n'est recalculé ici. */
         var titre = document.createElement('span');
-        titre.textContent = t.t;
-        titre.style.cssText = 'font-weight:800;color:' + (t.teinte || ENCRE);
-        var jurer = null;
-        if (!BW.dort(profil, t.id) && idPacte !== t.id) {
+        titre.textContent = t.t.toUpperCase() + '  ' + BW.affiche(BW.multiplicateur(profil, t.id));
+        titre.style.cssText = 'font:900 18px/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.08em;color:' +
+          (t.teinte || ENCRE) + (BW.dort(profil, t.id) ? ';opacity:.5' : '');
+        var àDroite = null;
+        if (idPacte === t.id) {
+          àDroite = geste('PACT ' + BW.affiche(BW.PACTE) + ' · BREAK', BW.ROMPRE, function () { return BW.romps(); },
+            'Break your pact: its path goes back to ×1.');
+          àDroite.style.color = OR; àDroite.style.borderColor = OR;
+        } else if (!BW.dort(profil, t.id)) {
           var prix = BW.prixDuPacte(profil, t.id);
-          jurer = geste(prix === 0 ? 'swear · free' : 'swear', prix, function () { return BW.passeLePacte(t.id); },
+          àDroite = geste(prix === 0 ? 'SWEAR · free' : 'SWEAR', prix, function () { return BW.passeLePacte(t.id); },
             'Swear to ' + t.t + ': this path counts ' + BW.affiche(BW.PACTE) + '.');
         }
-        var tête = rangée(titre, jurer);
-        tête.style.marginTop = '8px';
+        var tête = rangée(titre, àDroite);
+        tête.style.cssText += ';margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)';
         corps.appendChild(tête);
         var feu = BW.brulent(profil, t.id);
+        var cases = document.createElement('div');
+        cases.style.cssText = 'display:flex;gap:6px;margin:6px 0 2px';
         sortes.forEach(function (s) {
           var o = BW.OFFRANDES[s];
           var n = sac[s] || 0;
-          var brûle = feu.filter(function (f) { return f.sorte === s; });
-          var nom = document.createElement('span');
-          nom.style.cssText = 'color:' + (n > 0 ? ENCRE : TEXTE_DOUX);
-          nom.textContent = o.nom + ' ' + BW.affiche(o.x) + ' · ' + String(o.duree) + ' games · ' +
-            (n > 0 ? '×' + String(n) + ' owned' : 'missing') +
-            (brûle.length > 0 ? ' · burning ' + String(brûle[0].restant) + ' left' : '');
           var pourquoi = BW.refus(profil, t.id, s);
-          corps.appendChild(rangée(nom, geste('offer', 0, function () { return BW.offre(t.id, s); },
-            pourquoi !== null ? pourquoi : n > 0 ? 'Burn one: this path earns ' + BW.affiche(o.x) + ' for ' + String(o.duree) + ' games.'
-              : 'You have none — essences drop in games.', n === 0 || pourquoi !== null)));
+          var c = geste(BW.affiche(o.x) + ' ' + String(n), 0, function () { return BW.offre(t.id, s); },
+            o.nom + ' — ' + (pourquoi !== null ? pourquoi : n > 0 ? 'burn one: this path earns ' + BW.affiche(o.x) + ' for ' + String(o.duree) + ' games.'
+              : 'you have none — essences drop in games.'), n === 0 || pourquoi !== null);
+          c.style.marginLeft = '0';
+          c.style.padding = '4px 10px';
+          c.style.fontSize = '14px';
+          c.style.borderColor = t.teinte || ENCRE_PALE;
+          cases.appendChild(c);
         });
+        corps.appendChild(cases);
+        if (feu.length > 0) {
+          var brûle = document.createElement('div');
+          brûle.style.cssText = 'font:600 13px/1.3 "Alegreya",serif;color:' + (t.teinte || OR);
+          brûle.textContent = 'essence ' + BW.affiche(BW.OFFRANDES[feu[0].sorte].x) + ' burning · ' + String(feu[0].restant) +
+            (feu[0].restant > 1 ? ' games left' : ' game left');
+          corps.appendChild(brûle);
+        }
       });
     }
     peinsLeCorps();
