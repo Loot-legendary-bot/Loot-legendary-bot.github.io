@@ -35,6 +35,18 @@
   /* centre → les bounties du Donjon : DEUX anneaux en quinconce (il en porte 29 — mesuré au premier rendu, un seul
      anneau les entassait) ; l'intérieur écrit sa récompense vers le centre, l'extérieur vers les esprits */
   var R_SAT_NEUTRE = [245, 406];
+  /* S2040 - B (5), note 627 (3), maquette `docs/maquettes/bounty_wall_v3.jpg` : « autour de Spirit of the Dungeon,
+     TROIS anneaux — les dents (le montant écrit DANS le cercle), DUNGEON PRO TOUR (un trait plein, or, son nom sur
+     l'anneau ; toutes les primes du groupe Pro Tour y sont et nulle part ailleurs), les cosmétiques » ; 624 (c) : le
+     centre SANS rayons. Le groupe Pro Tour = les compteurs du Pro Tour de `bounty_wall.js` (son bloc « Dungeon Pro
+     Tour », les arbres terminés y compris) ; les dents = une récompense en dents hors Pro Tour ; le reste = cosmétiques. */
+  var R_ANNEAU = { dents: 190, dpt: 310, cosm: 450 };
+  var COMPTEURS_DPT = ['@arbres', 'parties_dpl', 'victoires_dpl', 'rang_dpl'];
+  function anneauDe(g) {
+    if (COMPTEURS_DPT.indexOf(g.c) >= 0) { return 'dpt'; }
+    var n0 = g.noeuds[0];
+    return n0 && n0.t ? 'dents' : 'cosm';
+  }
   var ARC = 200;          /* l'éventail des bounties autour d'un esprit, en degrés, tourné vers l'extérieur */
   var M_ESPRIT = 62, M_NEUTRE = 78, M_SAT = 25;
   /* S1675 · note 498 ② (c) — « il faut mettre sur fond sombre » : le parchemin devient une nuit d'encre, et
@@ -100,20 +112,29 @@
       var y = neutre ? 0 : Math.sin(a) * R_ESPRIT;
       var dort = BW.dort(profil, t.id);
       var k = t.rangs.length;
+      /* S2040 - B (5) : au Donjon, chaque bounty prend sa place sur SON anneau (rang dans l'anneau, compte de l'anneau) */
+      var anneaux = {}, places = t.rangs.map(function (g) {
+        if (!neutre) { return null; }
+        var an = anneauDe(g);
+        anneaux[an] = (anneaux[an] || 0) + 1;
+        return { an: an, i: anneaux[an] - 1 };
+      });
       var sats = t.rangs.map(function (g, i) {
-        var b;
+        var b, r, dedans = false, pl = places[i];
         if (neutre) {
-          b = -Math.PI / 2 + (i + 0.5) * (2 * Math.PI / k);
+          /* le haut de chaque anneau reste libre : son nom s'y écrit */
+          b = -Math.PI / 2 + (pl.i + 0.5) * (2 * Math.PI / anneaux[pl.an]);
+          r = R_ANNEAU[pl.an];
         } else {
           var ouverture = ARC * Math.PI / 180;
           b = a + (k === 1 ? 0 : -ouverture / 2 + ouverture * i / (k - 1));
+          r = R_SAT;
         }
-        var dedans = neutre && i % 2 === 0;
-        var r = neutre ? R_SAT_NEUTRE[dedans ? 0 : 1] : R_SAT;
         /* la bounty montrée : le premier nœud qui n'est pas encore à toi (prêt ou verrouillé), sinon le dernier */
         var prochain = g.noeuds.filter(function (x) { return x.s !== 'a_toi'; })[0] || g.noeuds[g.noeuds.length - 1];
         return {
           g: g, x: x + Math.cos(b) * r, y: y + Math.sin(b) * r, angle: dedans ? b + Math.PI : b, neutre: neutre,
+          anneau: pl ? pl.an : null,
           etat: etatDeLaBounty(g, dort), nom: prochain.nom, seuil: prochain.a, noeud: prochain,
           condition: BW.phrase(g, prochain.a), record: BW.record ? BW.record(g) : null
         };
@@ -235,10 +256,27 @@
     /* les liens : centre → esprit, esprit → ses bounties ; ils s'ALLUMENT (couleur de l'esprit) quand l'esprit est
        éveillé, restent en pointillé d'encre pâle quand il dort */
     esprits.forEach(function (e) {
-      if (!e.neutre) {
-        ctx.setLineDash(e.dort ? [10, 10] : []);
-        ctx.lineWidth = 2.5; ctx.strokeStyle = e.dort ? ENCRE_PALE : e.t.teinte;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(e.x, e.y); ctx.stroke();
+      /* S2040 - B (5), 624 (b) (c) : AUCUN trait entre le centre et les esprits, et le Donjon sans rayons — ses
+         bounties sont posées sur trois anneaux (627 (3)) : DENTS (pointillé), DUNGEON PRO TOUR (plein, or, son nom
+         sur l'anneau), COSMETICS (pointillé). */
+      if (e.neutre) {
+        [['dents', 'TEETH'], ['dpt', 'DUNGEON PRO TOUR'], ['cosm', 'COSMETICS']].forEach(function (an) {
+          var r = R_ANNEAU[an[0]], dpt = an[0] === 'dpt';
+          ctx.setLineDash(dpt ? [] : [3, 9]);
+          ctx.lineWidth = dpt ? 4 : 1.6; ctx.strokeStyle = dpt ? OR : ENCRE_PALE;
+          ctx.beginPath(); ctx.arc(e.x, e.y, r, 0, 2 * Math.PI); ctx.stroke();
+          ctx.setLineDash([]);
+          /* le nom, posé SUR l'anneau : en haut (dents, Pro Tour), en bas (cosmétiques) */
+          var ny = dpt || an[0] === 'dents' ? e.y - r : e.y + r;
+          var taille = dpt ? 17 : 12;
+          ctx.font = '900 ' + taille + 'px "Big Shoulders Display","Alegreya",serif';
+          var lp = ctx.measureText(an[1]).width + (dpt ? 26 : 14);
+          ctx.fillStyle = '#15100b';
+          ctx.fillRect(e.x - lp / 2, ny - taille * 0.85, lp, taille * 1.7);
+          if (dpt) { ctx.lineWidth = 2; ctx.strokeStyle = OR; ctx.strokeRect(e.x - lp / 2, ny - taille * 0.85, lp, taille * 1.7); }
+          texte(an[1], e.x, ny + 1, taille, dpt ? OR : TEXTE_DOUX, 900);
+        });
+        return;
       }
       e.sats.forEach(function (s) {
         ctx.setLineDash(s.etat === 'ternie' ? [6, 8] : []);
@@ -291,7 +329,17 @@
           }
           texte(txt, s.x, py, taille, couleur, 800);
         }
-        if (s.etat === 'prete') {
+        if (s.anneau === 'dents') {
+          /* S2040 - 627 (3) : sur l'anneau des dents, le MONTANT s'écrit DANS le cercle ; prête = l'anneau d'or plein,
+             en cours = son arc, prise = la coche */
+          var partD = s.etat === 'prete' ? 1 : Math.max(0, Math.min(1, s.g.n / Math.max(1, s.seuil)));
+          if ((s.etat === 'en_cours' || s.etat === 'prete') && partD > 0) {
+            ctx.beginPath(); ctx.arc(s.x, s.y, M_SAT + 5, -Math.PI / 2, -Math.PI / 2 + partD * 2 * Math.PI);
+            ctx.lineWidth = 5; ctx.strokeStyle = OR; ctx.stroke();
+          }
+          texte(court(s.noeud.t), s.x, s.y + 1, 15, s.etat === 'allumee' ? '#fff8e6' : s.etat === 'prete' ? OR : s.etat === 'ternie' ? ENCRE_PALE : ENCRE, 900);
+          if (s.etat === 'allumee') { texte('✓', s.x + M_SAT * 0.75, s.y - M_SAT * 0.75, 13, '#fff8e6', 900); }
+        } else if (s.etat === 'prete') {
           ctx.beginPath(); ctx.arc(s.x, s.y, M_SAT + 5, 0, 2 * Math.PI);
           ctx.lineWidth = 5; ctx.strokeStyle = OR; ctx.stroke();
           pastille('READY', 11, OR);
@@ -310,7 +358,8 @@
         var ux = Math.cos(s.angle), uy = Math.sin(s.angle);
         var lx = s.x + ux * (M_SAT + 34), ly = s.y + uy * (M_SAT + 26);
         var pale = s.etat === 'ternie' ? ENCRE_PALE : ENCRE;
-        texte(s.nom, lx, ly, s.neutre ? 12 : 14, pale, 700);
+        /* S2040 : une bounty de dents porte son montant dedans — pas de libellé « N teeth » au-delà */
+        if (s.anneau !== 'dents') { texte(s.nom, lx, ly, s.neutre ? 12 : 14, pale, 700); }
         if (conditions) {
           /* la condition sous la récompense, dans le sens de lecture (toujours en dessous à l'écran) */
           phrase(s.condition, lx, ly + 11, 7, s.etat === 'ternie' ? ENCRE_PALE : TEXTE_DOUX, 64);
@@ -473,7 +522,7 @@
       vaVers(centreSur(h.s.x, h.s.y, Math.min(w, hh) / (2 * (M_SAT + 95))));
       montreLaFiche(h.e, h.s);
     } else if (h !== null) {
-      var r = (h.e.neutre ? R_SAT_NEUTRE[1] : R_SAT) + M_SAT + 70;
+      var r = (h.e.neutre ? R_ANNEAU.cosm : R_SAT) + M_SAT + 70;
       vaVers(centreSur(h.e.x, h.e.y, Math.min(w, hh) / (2 * r)));
     } else {
       vaVers(ensemble());
@@ -760,7 +809,7 @@
   function vise(id) {
     var e = esprits.filter(function (x) { return x.t.id === id; })[0];
     if (!e || !toile) { return; }
-    var r = (e.neutre ? R_SAT_NEUTRE[1] : R_SAT) + M_SAT + 70;
+    var r = (e.neutre ? R_ANNEAU.cosm : R_SAT) + M_SAT + 70;
     vaVers(centreSur(e.x, e.y, Math.min(toile.clientWidth, toile.clientHeight) / (2 * r)));
   }
 

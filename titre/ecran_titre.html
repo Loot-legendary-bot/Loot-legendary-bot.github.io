@@ -407,7 +407,8 @@
   .d-exp .k{color:#e0a84a}
   .d-exp h3{font-size:max(14px, 3.6cqh)}
   .d-ranked .body{bottom:4.6cqh}
-  .d-ranked .chip{position:absolute;right:1.4cqw;top:2.2cqh;z-index:3;
+  /* S2041 - note 705 (0b) : le drapeau SOLO de HI-SCORE, au gabarit de la pastille du Pro Tour */
+  .d-ranked .chip,.d-hiscore .chip{position:absolute;right:1.4cqw;top:2.2cqh;z-index:3;
     padding:.35cqh .7cqw;border:1px solid var(--blood);border-radius:2px;
     font:900 max(14px, 1.25cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.16em;
     text-transform:uppercase;color:var(--blood);background:rgba(12,10,8,.7)}
@@ -3342,7 +3343,7 @@ const DOORS=[
       window.location.href='/?'+q.toString();
     };
     if(window.LLBorne) window.LLBorne.ouvre(lancer); else lancer();
-  },300),'d-hiscore',null],
+  },300),'d-hiscore','Solo'],
   ["Ranked ladder","Dungeon Pro Tour","Seats drawn at random, no invite. Your rank moves on every run.",1,()=>setTimeout(()=>{matchCtx='ranked';go('match','ranked');},300),'d-ranked',null]];
   /* S1686 - note 508 (2) (Croze : « ces 4 categories dans DIVE, pas seulement un petit truc ») + 507 : la QUATRIEME
      porte, meme taille et meme poids. Le bouton dit CAMPAIGN, l'interieur THE GREAT WORK, le livre I NIGREDO
