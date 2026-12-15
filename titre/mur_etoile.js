@@ -481,7 +481,7 @@
             if (typeof p.mur !== 'object' || p.mur === null) { p.mur = {}; }
             p.mur.rune_offerte = id;
           });
-          esprits = plan(); fermeLaFiche(); demande();
+          esprits = plan(); fermeLaFiche(); demande(); peinsLeCoinDesPrimes();
         });
         panneau.appendChild(b);
       });
@@ -498,7 +498,7 @@
       va.addEventListener('click', function () {
         var pris = 0;
         prêtsIci.forEach(function (x) { if (window.LLMurAchete(x)) { pris += 1; } });
-        if (pris > 0) { esprits = plan(); fermeLaFiche(); demande(); return; }
+        if (pris > 0) { esprits = plan(); fermeLaFiche(); demande(); peinsLeCoinDesPrimes(); return; }
         va.disabled = true;
         va.textContent = prix > 0 ? 'NOT ENOUGH GOLD' : 'CANNOT CLAIM';
       });
@@ -590,7 +590,7 @@
     if (!couche) { return; }
     fermeLaFiche();
     if (image_en_cours) { window.cancelAnimationFrame(image_en_cours); image_en_cours = 0; }
-    couche.remove(); couche = null; toile = null; ctx = null; cible = null;
+    couche.remove(); couche = null; toile = null; ctx = null; cible = null; coinDesPrimes = null;
     window.removeEventListener('resize', auRedimensionnement);
     document.removeEventListener('keydown', touche, true);
     document.removeEventListener('keyup', toucheRelâchée, true);
@@ -644,6 +644,53 @@
   /* S1672 · 490 (3) — BACK et Échap : là d'où l'on vient (le HOME, quand la page l'a fourni), sinon la page */
   function retour() { if (options.retour) { options.retour(); } else { ferme(); } }
   function auRedimensionnement() { if (toile) { vue = ensemble(); cible = null; dessine(); } }
+
+  /* S1830 · 599 ② (c) — « je réclame ce qui est prêt ». Les nœuds `pret` du module qui se PRENNENT sans or (des
+     dents, l'accès DPT, un dos, un palier d'Exploration) passent par la MÊME porte que la page (`window.LLMurAchete`) ;
+     ceux qui s'achètent (un personnage, un dé, un curseur) restent sur la page, et se comptent à part. */
+  function prêtsDuMur(profil) {
+    var prêts = [], àAcheter = 0;
+    BW.etat(profil, (profil && profil.mur && Array.isArray(profil.mur.offertes)) ? profil.mur.offertes : [])
+      .forEach(function (t) {
+        t.rangs.forEach(function (g) {
+          g.noeuds.forEach(function (x) {
+            if (x.s !== 'pret' || x.r) { return; }   /* S2040 : la rune offerte se choisit dans son détail */
+            if (!x.p && !x.d && !x.u && (x.t || x.x || x.k)) { prêts.push(x); } else if (!x.e) { àAcheter += 1; }
+          });
+        });
+      });
+    return { prêts: prêts, àAcheter: àAcheter };
+  }
+  /* S2042 · B (5), maquette v3 (627 ③) — en bas à droite : « N rewards wait on the wall, in gold. » et CLAIM ALL N.
+     Absent quand rien n'attend. Le geste est celui de S1830 (la même porte que la page), repeint après. */
+  var coinDesPrimes = null;
+  function peinsLeCoinDesPrimes() {
+    if (!couche) { return; }
+    if (coinDesPrimes) { coinDesPrimes.remove(); coinDesPrimes = null; }
+    if (typeof window.LLMurAchete !== 'function') { return; }
+    var prêts = prêtsDuMur(window.LLProfil ? window.LLProfil.lis() : {}).prêts;
+    if (prêts.length === 0) { return; }
+    coinDesPrimes = document.createElement('div');
+    coinDesPrimes.style.cssText = 'position:absolute;right:18px;bottom:92px;width:300px;text-align:left';
+    var dit = document.createElement('div');
+    dit.textContent = String(prêts.length) + (prêts.length > 1 ? ' rewards wait' : ' reward waits') + ' on the wall, in gold.';
+    dit.style.cssText = 'font:600 16px/1.3 "Alegreya",serif;color:' + ENCRE + ';margin-bottom:8px';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = 'CLAIM ALL ' + String(prêts.length);
+    b.title = 'Claim every reward that is ready and costs nothing.';
+    b.style.cssText = 'display:block;width:100%;cursor:pointer;padding:12px 0;font:900 22px/1 "Big Shoulders Display","Arial Black",sans-serif;' +
+      'letter-spacing:.12em;color:#1a120a;background:' + OR + ';border:2px solid ' + OR + ';border-radius:4px';
+    b.addEventListener('click', function () {
+      var pris = 0;
+      prêts.forEach(function (x) { if (window.LLMurAchete(x)) { pris += 1; } });
+      if (pris > 0) { esprits = plan(); demande(); }
+      peinsLeCoinDesPrimes();
+    });
+    coinDesPrimes.appendChild(dit);
+    coinDesPrimes.appendChild(b);
+    couche.appendChild(coinDesPrimes);
+  }
 
   function bouton(txt, titre, gauche, css) {
     var b = document.createElement('button');
@@ -740,31 +787,14 @@
          dents, l'accès DPT, un dos, un palier d'Exploration) passent par la MÊME porte que la page
          (`window.LLMurAchete`) ; ceux qui s'achètent (un personnage, un dé, un curseur) restent sur la page, et la
          ligne les compte. */
-      var prêts = [];
-      var àAcheter = 0;
-      BW.etat(profil, (profil && profil.mur && Array.isArray(profil.mur.offertes)) ? profil.mur.offertes : [])
-        .forEach(function (t) {
-          t.rangs.forEach(function (g) {
-            g.noeuds.forEach(function (x) {
-              if (x.s !== 'pret' || x.r) { return; }   /* S2040 : la rune offerte se choisit dans son détail */
-              if (!x.p && !x.d && !x.u && (x.t || x.x || x.k)) { prêts.push(x); } else if (!x.e) { àAcheter += 1; }
-            });
-          });
-        });
-      if (prêts.length > 0 || àAcheter > 0) {
+      /* S2042 · B (5) : ce qui se réclame sans or est au coin du mur (CLAIM ALL N, la maquette v3) — ici, seulement
+         ce qui s'achète sur la page (LE MINIMUM : un compte à un endroit). */
+      var àAcheter = prêtsDuMur(profil).àAcheter;
+      if (àAcheter > 0) {
         var lignePrêts = document.createElement('span');
         lignePrêts.style.cssText = 'color:' + OR;
-        lignePrêts.textContent = 'READY: ' + (prêts.length > 0
-          ? String(prêts.length) + (prêts.length > 1 ? ' rewards' : ' reward') + ' to claim' + (àAcheter > 0 ? ' · ' : '') : '') +
-          (àAcheter > 0 ? String(àAcheter) + ' to buy on the page' : '');
-        corps.appendChild(rangée(lignePrêts, prêts.length === 0 ? null
-          : geste('claim', 0, function () {
-            if (typeof window.LLMurAchete !== 'function') { return false; }
-            var pris = 0;
-            prêts.forEach(function (x) { if (window.LLMurAchete(x)) { pris += 1; } });
-            if (pris > 0) { esprits = plan(); demande(); }
-            return pris > 0;
-          }, 'Claim every reward that is ready and costs nothing.')));
+        lignePrêts.textContent = 'READY: ' + String(àAcheter) + ' to buy on the page';
+        corps.appendChild(rangée(lignePrêts, null));
       }
       BW.SORTES_CHANCE.forEach(function (id) {
         if (!(stock[id] > 0)) { return; }
@@ -846,6 +876,7 @@
         .addEventListener('click', function () { options.page(fiche !== null ? fiche.e.t.id : null); });
     }
     poseLEncadréDesOffrandes();
+    peinsLeCoinDesPrimes();
     document.body.appendChild(couche);
     ctx = toile.getContext('2d');
     vue = ensemble(); cible = null;
