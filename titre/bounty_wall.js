@@ -36,6 +36,7 @@
   var FOIS = 5;
   var PRIX_PERSO = 3500;         /* note 269 ② : grille GRAVÉE (MONNAIE §20) — était 640 (#45 B) */
   var SERVIS = '@servis';
+  var GRADE = '@grade';                 /* S2040 : le plus haut grade atteint (profil.grade, profil.grade_max) */
 
   /* S1373 · note 208 (§13.2) — LES OFFRANDES SONT DES CONSOMMABLES NOMMÉS.
      Une offrande s'offre à UN esprit éveillé et multiplie ce que sa branche gagne
@@ -73,6 +74,10 @@
   /* S1356 · BW-4 bis (note 201 ④) : un curseur (`u`) ou un dos de carte (`k`) au bout d'un rang. */
   function u(a, id, nom) { return { a: a, u: id, nom: nom }; }
   function k(a, id, nom) { return { a: a, k: id, nom: nom }; }
+  /* S2040 - B (5), note 599 (3) (b) : une prime de RUNES — atteindre le grade N ouvre les pins de ce grade (le
+     Vault les montre deverrouillees). `r` = le grade. Elle se TIENT des que le grade est atteint : rien ne s'y
+     achete, rien ne s'y prend (la rune offerte du grade 3 est l'etape suivante, au serveur). */
+  function rn(a, nom) { return { a: a, r: a, nom: nom }; }
   function rg(c, l, noeuds) { return { c: c, l: l, noeuds: noeuds }; }
 
   /* S1361 · note 203 (#48, BOUNTY_WALL §9–10) — LES SEPT ESPRITS. Les nœuds de
@@ -209,6 +214,15 @@
       rg('trades', 'Trades made', [k(50, 'simple_and_sunny', 'Simple and Sunny card back')]),
       rg('trades_joueurs', 'Trades with players', [k(25, 'bones_back', 'Bones card back')]),
       rg('ruines_entrees', 'RUINS tiles entered', [k(100, 'stained_glass', 'Stained Glass card back')]),
+      /* S2040 - B (5), note 599 (3) (b) : « cinq primes Reach grade 3 / 4 / 9 / 12 / 14 dans Spirit of the Dungeon,
+         groupe Dungeon Pro Tour, avant le Bout ; chaque cercle montre les pins qu'il ouvre ; le compteur = le plus
+         haut grade JAMAIS atteint ; [...] celle du 14 ouvre le second emplacement. » Elles ne comptent PAS pour le
+         Bout (son seuil de 26 est celui d'avant elles). */
+      rg(GRADE, 'Grade reached', [rn(3, 'Grade 3 runes')]),
+      rg(GRADE, 'Grade reached', [rn(4, 'Grade 4 runes')]),
+      rg(GRADE, 'Grade reached', [rn(9, 'Grade 9 runes')]),
+      rg(GRADE, 'Grade reached', [rn(12, 'Grade 12 runes')]),
+      rg(GRADE, 'Grade reached', [rn(14, 'Grade 14 rune · 2nd rune slot')]),
       rg(SERVIS, 'The whole branch', [k(26, 'dos_dungeon', 'Dungeon card back (Epic)')])] }
   ];
   var IDS = TRONCS.map(function (t) { return t.id; });
@@ -415,15 +429,18 @@
     var C = window.LLCodex && typeof window.LLCodex.noeuds === 'function' && window.LLCodex.pret && window.LLCodex.pret()
       ? window.LLCodex.noeuds() : null;
     var arbres = 0;
+    var gradeMax = Math.max(profil && typeof profil.grade === 'number' ? profil.grade : 1,
+      profil && typeof profil.grade_max === 'number' ? profil.grade_max : 1);
     return TRONCS.map(function (t) {
       var servis = 0;
       var rangs = t.rangs.map(function (g, gi) {
         var cxn = g.c === CODEX && C !== null ? C[g.cx] : null;
-        var n = g.c === SERVIS ? servis : g.c === ARBRES ? arbres : g.c === CODEX ? (cxn ? cxn.n : 0)
+        var n = g.c === SERVIS ? servis : g.c === ARBRES ? arbres : g.c === GRADE ? gradeMax : g.c === CODEX ? (cxn ? cxn.n : 0)
           : compteurBranche(profil, t.id, g.c);
         var noeuds = g.noeuds.map(function (x) {
           var a = cxn ? cxn.seuil : x.a;
-          var aToi = x.p ? persos.indexOf(x.p) >= 0
+          var aToi = x.r ? n >= x.r
+            : x.p ? persos.indexOf(x.p) >= 0
             : x.u ? (curs.indexOf(x.u) >= 0 || x.u === 'bones')
             : x.k ? dos.indexOf(x.k) >= 0
             : x.e ? false
@@ -431,10 +448,10 @@
             : x.t ? (g.c === CODEX ? (cxn !== null && cxn.s === 'a_toi') : pris.indexOf(t.id + ':' + gi) >= 0)
             : (des.indexOf(x.d) >= 0 || off.indexOf(x.d) >= 0);
           return { a: a, p: x.p || null, d: x.d || null, u: x.u || null, k: x.k || null, e: x.e || null,
-            t: x.t || null, x: x.x || null, cx: g.c === CODEX ? g.cx : null, cle: t.id + ':' + gi, nom: x.nom,
+            t: x.t || null, x: x.x || null, r: x.r || null, cx: g.c === CODEX ? g.cx : null, cle: t.id + ':' + gi, nom: x.nom,
             s: aToi ? 'a_toi' : ((g.c !== CODEX || cxn !== null) && n >= a ? 'pret' : 'lock') };
         });
-        noeuds.forEach(function (x) { if (x.s !== 'lock') { servis++; } });
+        noeuds.forEach(function (x) { if (x.s !== 'lock' && !x.r) { servis++; } });
         var bout = noeuds[noeuds.length - 1].a;
         var suivant = null;
         for (var j = 0; j < noeuds.length; j++) { if (noeuds[j].s === 'lock') { suivant = noeuds[j]; break; } }
@@ -752,7 +769,7 @@
     trades: 'Make {n} trades', trades_joueurs: 'Trade with players {fois}', ruines_entrees: 'Enter {n} RUINS tiles',
     parties_dpl: 'Play {n} Dungeon Pro Tour games', victoires_dpl: 'Win {n} Dungeon Pro Tour games',
     '@arbres': 'Complete {n} spirit trees', defis_carte: 'Complete {n} card challenges',
-    '@servis': 'Claim all {n} bounties of this branch'
+    '@servis': 'Claim all {n} bounties of this branch', '@grade': 'Reach grade {n}'
   };
   var PHRASES_CODEX = {
     'Tiles discovered': 'Discover {p} of the tiles', 'Loot cards discovered': 'Discover {p} of the loot cards',

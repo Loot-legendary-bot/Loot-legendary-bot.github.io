@@ -6585,6 +6585,14 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
   /* Un médaillon : le portrait 200 px, ou la vitrine de la peau (bones et
      pierre n'ont pas de vitrine : leur face 20). */
   function medaillon(x) {
+    /* S2040 - note 599 (3) (b) : une prime de runes dit son grade (ses pins se lisent sur l'etoile) */
+    if (x.r) {
+      var mr = document.createElement('span');
+      mr.className = 'vide';
+      mr.textContent = 'G' + x.r;
+      mr.title = x.nom;
+      return mr;
+    }
     if (x.t || x.x) {
       var m = document.createElement('span');
       m.className = 'vide';

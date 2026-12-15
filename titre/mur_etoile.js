@@ -41,7 +41,18 @@
      centre SANS rayons. Le groupe Pro Tour = les compteurs du Pro Tour de `bounty_wall.js` (son bloc « Dungeon Pro
      Tour », les arbres terminés y compris) ; les dents = une récompense en dents hors Pro Tour ; le reste = cosmétiques. */
   var R_ANNEAU = { dents: 190, dpt: 310, cosm: 450 };
-  var COMPTEURS_DPT = ['@arbres', 'parties_dpl', 'victoires_dpl', 'rang_dpl'];
+  /* S2040 - note 599 (3) (b) : les primes de runes (`@grade`) sont du groupe Dungeon Pro Tour */
+  var COMPTEURS_DPT = ['@arbres', 'parties_dpl', 'victoires_dpl', 'rang_dpl', '@grade'];
+  /* S2040 - les pins de chaque grade, lus dans `runes.json` (CLASSEUR, servi a /titre/runes.json) a l'ouverture */
+  var PINS = null;
+  function chargeLesPins() {
+    if (PINS !== null) { return; }
+    PINS = {};
+    fetch('/titre/runes.json').then(function (r) { return r.json(); }).then(function (t) {
+      (t.runes || []).forEach(function (r) { (PINS[r.grade] = PINS[r.grade] || []).push(r.id); });
+      demande();
+    }).catch(function () { /* sans table : le cercle garde son compteur */ });
+  }
   function anneauDe(g) {
     if (COMPTEURS_DPT.indexOf(g.c) >= 0) { return 'dpt'; }
     var n0 = g.noeuds[0];
@@ -175,7 +186,10 @@
   /* le glissé : 22 % du chemin restant par image — rapide, fluide, sans jamais dépasser */
   function anime() {
     image_en_cours = 0;
-    if (!toile || cible === null) { return; }
+    if (!toile) { return; }
+    /* S2040 : une image arrivée APRÈS la première peinture (`charge` → `demande`) n'était jamais peinte quand la vue
+       est immobile — les médaillons des esprits restaient vides, les pins aussi. Immobile = on repeint, sans glisser. */
+    if (cible === null) { dessine(); return; }
     var t = 0.22;
     var lk = Math.log(vue.k), ck = Math.log(cible.k);
     var k = Math.exp(lk + (ck - lk) * t);
@@ -242,17 +256,8 @@
     /* au-delà de ce zoom, la condition de chaque bounty s'écrit sous sa récompense (lisible : ≥ ~11 px à l'écran) */
     var conditions = vue.k * 7 >= 11;
 
-    /* l'hexagramme : deux triangles d'encre entre les six esprits */
-    var pointes = esprits.filter(function (e) { return !e.neutre; })
-      .sort(function (a, b) { return a.t.pointe - b.t.pointe; });
-    if (pointes.length === 6) {
-      ctx.lineWidth = 3; ctx.strokeStyle = ENCRE_PALE;
-      [[0, 2, 4], [1, 3, 5]].forEach(function (tri) {
-        ctx.beginPath();
-        tri.forEach(function (i, j) { var p = pointes[i]; if (j === 0) { ctx.moveTo(p.x, p.y); } else { ctx.lineTo(p.x, p.y); } });
-        ctx.closePath(); ctx.stroke();
-      });
-    }
+    /* S2040 - B (5), maquettes v2 et v3 (624 (b)) : l'hexagramme est RETIRÉ — aucun trait entre les esprits ni
+       vers le centre ; ses deux triangles traversaient les trois anneaux du Donjon. */
     /* les liens : centre → esprit, esprit → ses bounties ; ils s'ALLUMENT (couleur de l'esprit) quand l'esprit est
        éveillé, restent en pointillé d'encre pâle quand il dort */
     esprits.forEach(function (e) {
@@ -315,6 +320,23 @@
           if (!couvre) { lw *= 0.86; lh *= 0.86; }
           ctx.drawImage(im, s.x - lw / 2, s.y - lh / 2, lw, lh);
           ctx.restore();
+        }
+        /* S2040 - note 599 (3) (b) : « chaque cercle montre les pins qu'il ouvre » — en couronne dans le cercle,
+           assombris tant que le grade n'est pas atteint */
+        var pins = s.noeud.r && PINS !== null ? (PINS[s.noeud.r] || []) : [];
+        if (pins.length > 0) {
+          ctx.save();
+          ctx.beginPath(); ctx.arc(s.x, s.y, M_SAT - 1.5, 0, 2 * Math.PI); ctx.clip();
+          if (s.etat !== 'allumee') { ctx.filter = 'grayscale(1) brightness(.55)'; }
+          var np = pins.length, tp = np === 1 ? 2 * (M_SAT - 4) : np <= 3 ? 22 : 18, rp = np === 1 ? 0 : M_SAT - tp / 2 - 3;
+          pins.forEach(function (id, j) {
+            var pim = charge('/art/runes/64/' + id + '.png');
+            if (!(pim.complete && pim.naturalWidth > 0)) { return; }
+            var ap = -Math.PI / 2 + j * 2 * Math.PI / np;
+            ctx.drawImage(pim, s.x + Math.cos(ap) * rp - tp / 2, s.y + Math.sin(ap) * rp - tp / 2, tp, tp);
+          });
+          ctx.restore();
+          aImage = true;
         }
         ctx.beginPath(); ctx.arc(s.x, s.y, M_SAT, 0, 2 * Math.PI);
         ctx.lineWidth = choisie ? 4 : 2.2; ctx.strokeStyle = choisie ? OR : s.etat === 'ternie' ? ENCRE_PALE : (s.etat === 'allumee' ? e.t.teinte : ENCRE); ctx.stroke();
@@ -763,6 +785,7 @@
     if (couche) { return; }
     options = opts || {};
     esprits = plan();
+    chargeLesPins();
     couche = document.createElement('div');
     couche.id = 'mur-etoile';
     couche.setAttribute('role', 'dialog');
