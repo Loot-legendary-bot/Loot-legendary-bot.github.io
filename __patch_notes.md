@@ -1,6 +1,11 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 15 Dec 2026
+
+- **00:25** — **You are never asked to counter your own card**: holding Mirror of Reversal (or Le Croissant, Astragor Poo), drinking your own potion no longer stops to offer you the Mirror; when another player drinks theirs, it is still offered to you. (Engine update 1571.)
+- **00:25** — **Runes travel with your seat in online rooms**: a rune equipped on your account (checked by the server: owned, grade reached, slots) is now given to the game at the start of an online room, the same for every player at the table. Equipping runes in the Vault is coming next.
+
 ## 14 Dec 2026
 
 - **22:35** — **Two players on the same character (draft)**: every name of that character now carries the player — « THE ARISTOCRAT (BENOIT) » — on each target you pick, in the LOG and in WHAT THEY DO, so you never aim at the wrong one.
