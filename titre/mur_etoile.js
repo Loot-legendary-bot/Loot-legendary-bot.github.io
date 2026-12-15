@@ -395,9 +395,18 @@
       if (e.pacte) {
         ctx.beginPath(); ctx.arc(e.x, e.y, r + 14, 0, 2 * Math.PI);
         ctx.lineWidth = 6; ctx.strokeStyle = OR; ctx.stroke();
-        texte('PACT ×' + String(BW.PACTE), e.x, e.y - r - 30, 15, OR, 900);
       }
       medaillon(e.x, e.y, r, e.t.id, e.t.teinte, e.dort ? 'ternie' : 'eveille');
+      /* S2042 · B (5), maquette v3 : « the number beside a spirit is the total » — un jeton d'or ×N en haut à
+         droite du médaillon dès que la branche multiplie (pacte + essences, `BW.multiplicateur`, rien recalculé
+         ici). Il remplace le libellé « PACT ×3 » (LE MINIMUM : le total à UN endroit ; l'anneau d'or dit le pacte). */
+      var mult = e.neutre ? 1 : BW.multiplicateur(window.LLProfil ? window.LLProfil.lis() : {}, e.t.id);
+      if (mult > 1) {
+        var jx = e.x + r * 0.95, jy = e.y - r * 0.95, jl = 44, jh = 34;
+        ctx.fillStyle = '#1a1410'; ctx.fillRect(jx - jl / 2, jy - jh / 2, jl, jh);
+        ctx.lineWidth = 2; ctx.strokeStyle = OR; ctx.strokeRect(jx - jl / 2, jy - jh / 2, jl, jh);
+        texte(BW.affiche(mult), jx, jy + 1, 20, OR, 900);
+      }
       texte(e.neutre ? 'SPIRIT OF THE DUNGEON' : e.t.t.toUpperCase(), e.x, e.y + r + 22, e.neutre ? 22 : 20,
         e.dort ? ENCRE_PALE : ENCRE, 900);
       if (e.dort) { texte('sleeping', e.x, e.y + r + 44, 14, ENCRE_PALE, 600); }
