@@ -3,6 +3,8 @@
 
 ## 16 Dec 2026
 
+- **04:01** — **Every die says what it rolls for.** When a card makes you strike with your weapon (outside your attack Action — Golden Dagger, for instance), its die now reads WEAPON ATTACK in the dice tray instead of rolling with no name. (Engine update 1587, data v255.)
+
 - **02:05** — **Turn timer: it starts over at every move.** Your turn countdown (on END TURN) now refills to full each time something happens in your turn — you explore, move, play a card, enter a fight, or another player answers you — in every league, Pro Tour included. While another player is answering, your countdown is frozen instead of running. (Engine update 1586, data v255.)
 
 - **00:05** — **Final Duel with four: change your gear between fights.** Win your semi-final and, before the final, the FINAL DUEL — READY? box opens again: your sheet is put back as it was when the duel began, you can change your equipment, then READY — the final starts with it. The box now says "the next fight starts when everyone is". (Engine update 1585, data v255.)
