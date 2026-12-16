@@ -1850,6 +1850,8 @@ const DICE=[
   ["Necromancer dice","necromancien",0],
   ["Boltwright dice","boltwright",0],
   ["Vampire dice","vampire",0],
+  /* S2051 - note 708 (4) (« 135 : oui ») : le set de The Green (forge du 27/11, public/dice/green, au registre) entre au rayon, verrouille comme les trois autres. */
+  ["Green dice","green",0],
   ["Bones dice","bones",1]];
 /* note 275 (4) - les peaux DE DEPART : a toi sans achat, sous leur propre titre. */
 const PEAUX_DE_DEPART=['bones'];
@@ -1866,7 +1868,8 @@ const PRIX_DU_PALIER={Common:1000,Uncommon:2000,Rare:5000,Epic:10000};   /* Epic
 /* note 555 (4) + 555 bis (3) : la condition d'achat d'un set signature, lue sur le compteur du personnage. */
 const VERROU_PERSO_DES={necromancien:{perso:'the_necromancer',nom:'The Necromancer',seuil:25},
   boltwright:{perso:'the_boltwright',nom:'The Boltwright',seuil:25},
-  vampire:{perso:'the_vampire',nom:'The Vampire',seuil:25}};
+  vampire:{perso:'the_vampire',nom:'The Vampire',seuil:25},
+  green:{perso:'the_green',nom:'The Green',seuil:25}};   /* S2051 - 708 (4) */
 const PALIER_DES={rose_opaque:'Common',jaune_opaque:'Common',noir_vert_acide:'Common',
   jaune_translucide:'Uncommon',vert_clair_marbre:'Uncommon',granite_bleu:'Uncommon',cristal_mauve:'Uncommon',
   galaxie_vert_violet:'Rare',bleu_givre:'Rare',rouge_translucide:'Rare',eclaboussures_sang:'Rare',
@@ -1875,7 +1878,7 @@ const PALIER_DES={rose_opaque:'Common',jaune_opaque:'Common',noir_vert_acide:'Co
   langue:'Rare',   /* 07/11 - mot de Croze a la forge : Rare 5 000 (MONNAIE 30, les plus travailles) */
   peinture_blanche:'Rare',   /* 08/11 - reco forge du 02/11 ("fais au mieux" de Croze), posee sur son "Oui, pose-les" : MONNAIE 30, empatement + arete trempee */
   marbre_blanc_or:'Uncommon',
-  necromancien:'Epic',boltwright:'Epic',vampire:'Epic'};   /* note 555 (4) : 10 000 */   /* 08/11 - MONNAIE 7.2 : marbre = Uncommon, l or est dans la gravure (le prix du defaut, mais ECRIT) */
+  necromancien:'Epic',boltwright:'Epic',vampire:'Epic',green:'Epic'};   /* note 555 (4) : 10 000 */   /* 08/11 - MONNAIE 7.2 : marbre = Uncommon, l or est dans la gravure (le prix du defaut, mais ECRIT) */
 /* S1487 · note 367 ② (MONNAIE §31, verdict Croze) — ≈ 1 sur 10 du DICE SET et des CARD BACKS ne s'achète
    qu'en SANG. Désignés par l'écran (reco, Croze corrige par nom) : dans le pool de vente hors mur et hors
    saison, le dé le plus travaillé (Blue resin) + un plastique (White plastic), et le dos le plus travaillé hors

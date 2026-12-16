@@ -3,6 +3,10 @@
 
 ## 16 Dec 2026
 
+- **21:50** — **New data: six character sheets, Katananas, the chests, and The Green's dice.** Six characters get their v1.2 sheet (The Boltwright now starts with 40 HP). Katananas is now a Rare loot, and the Uncommon Devouring Moths leaves the deck. The Reliquary and the Marvelous Chest change their loot bands — Reliquary: 1-10 Rare, 11-17 Epic, 18-20 Legendary; Marvelous Chest: 1-7 Rare, 8-14 Epic, 15-20 Legendary — and their cards on the table say so (the Treasure Pile card gets a yellow frame, its loot is unchanged). In the Vault, The Green's dice set appears in the DICE aisle (unlocked at 25 wins). (Engine update 1596, data v258.)
+
+- **16:32** — **HI-SCORE is a real HI-SCORE again.** Launching HI-SCORE from the home screen used to drop the mode as the game opened: you played an ordinary one-seat game, with no 20-turn limit and no score sent to the board. The HI-SCORE rules now hold from the first turn: 20 turns at most, your score at the end, sent to the HI-SCORE board when you are signed in. (Data v256.)
+
 - **15:10** — **Fecalome Gift now drops a turd on the loser.** When The Turd plays its Signature, a turd falls onto the miniature of the player who loses the roll, squashes and splashes. (Data v256.)
 
 - **14:43** — **In a fight with several players, you see at a glance whose turn it is.** On the fighting ring, the portrait of the fighter whose combat turn it is now glows gold (players and monsters alike); the others don't. (Data v256.)
