@@ -17454,6 +17454,10 @@
       .pit-gestes { position: absolute; left: calc(50% - 254px - 28px - 34px - 170px - 150px); top: calc(50% + 175px); max-width: 560px;
         width: 640px; z-index: 2; padding: 8px 12px 10px; box-sizing: border-box; background: rgb(12 9 7 / .84);
         border-left: 3px solid var(--siege, #e9e1cf); border-radius: 8px; pointer-events: auto; text-align: left; }
+      /* S2048 · 706 ② — « WHAT THEY DO ne couvre pas la fiche » : sa fiche ouverte (colonne de 400 px), le bloc tient dans
+         la fosse — bord gauche à 12 px au moins, bord droit avant le portrait du suivi (centre − 56 px). */
+      .ntt-cb2.pit-v2:not(.pit-fiche-repliee) .pit-gestes { left: max(12px, calc(50% - 636px)); right: calc(50% + 56px);
+        width: auto; max-width: 560px; }
       .nouvelle-table .pit-gestes .tv2-actes { max-height: 250px; margin: 4px 0 0; }
       .nouvelle-table .pit-gestes .tv2-acte { font-size: 18px; gap: 10px; }
       .nouvelle-table .pit-gestes .tv2-acte-img { height: 56px; }
@@ -17868,7 +17872,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-NFRBNClg.js"></script>
+    <script type="module" crossorigin src="./assets/index-B-7MtGYY.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
@@ -17880,6 +17884,6 @@
     -->
     <div id="composition">
       <div id="app"></div>
-    </div>
+    </div>
   </body>
 </html>

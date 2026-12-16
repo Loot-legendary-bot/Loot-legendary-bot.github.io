@@ -3,7 +3,9 @@
 
 ## 16 Dec 2026
 
-- **08:05** — **The Poisoner bot now casts V.I.T.R.I.O.L.** A bot used to score a spell whose damage depends on a die roll as worth nothing, so it never cast it. It now counts what the roll is worth on average (4 faces in 20 × 30 Poison on each opponent on the tile), and casts V.I.T.R.I.O.L when that beats its weapon. (Engine update 1590, data v255.)
+- **12:05** — **HI-SCORE runs now reach the board.** At the end of a HI-SCORE game, the screen looked for your score in the wrong place of the end-of-game message, so nothing was ever sent to the HI-SCORE board, even when you were signed in. Fixed: a finished HI-SCORE run (signed in) now goes to the board. Also, **watching someone else's fight**: the die now lands in the dice tray instead of over it, and WHAT THEY DO no longer covers the fighter's sheet. The Necromancer's Grave Robber now counts the Skeleton Chief as a skeleton. (Engine update 1593, data v256.)
+
+- **08:01** — **The Poisoner bot now casts V.I.T.R.I.O.L.** A bot used to score a spell whose damage depends on a die roll as worth nothing, so it never cast it. It now counts what the roll is worth on average (4 faces in 20 × 30 Poison on each opponent on the tile), and casts V.I.T.R.I.O.L when that beats its weapon. (Engine update 1590, data v255.)
 
 - **04:01** — **Every die says what it rolls for.** When a card makes you strike with your weapon (outside your attack Action — Golden Dagger, for instance), its die now reads WEAPON ATTACK in the dice tray instead of rolling with no name. (Engine update 1587, data v255.)
 
