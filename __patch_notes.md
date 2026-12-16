@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 16 Dec 2026
+
+- **00:05** — **Final Duel with four: change your gear between fights.** Win your semi-final and, before the final, the FINAL DUEL — READY? box opens again: your sheet is put back as it was when the duel began, you can change your equipment, then READY — the final starts with it. The box now says "the next fight starts when everyone is". (Engine update 1585, data v255.)
+
 ## 15 Dec 2026
 
 - **22:19** — **Bounty Wall: ready rewards in gold**: a reward you can take now is a full gold circle with CLAIM written in it, and its name turns gold. **Team mode (2V2V2)**: when your ally takes a hit in a fight on another Tile and you hold Magic Leeches, you are offered to play it and join that fight. **THE TURD's Boss curse** now brings every living player to the Tile of the Boss fight on the next turn.
