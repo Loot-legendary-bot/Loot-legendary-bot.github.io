@@ -17404,6 +17404,11 @@
       /* S1775 · 584 ③ — THE PIT P4 : sans siège, un clic sur un joueur le suit (sa colonne à gauche) */
       .pit-sans-siege .pit-bas .pit-siege { cursor: pointer; }
       .pit-sans-siege .pit-bas.serre .pit-siege { width: 150px; }
+      /* S2050 · note 706 ④ — celui dont c'est le tour de combat : son portrait en surbrillance (plus fort que le suivi doré), qui respire. */
+      .pit-siege.pit-actif .pit-medaillon { border-color: #fff3c4 !important; box-shadow: 0 0 0 4px #f0c44c, 0 0 28px 8px rgba(240,196,76,.85) !important;
+        animation: pit-actif-respire 1.4s ease-in-out infinite alternate; }
+      @keyframes pit-actif-respire { from { filter: brightness(1); } to { filter: brightness(1.18); } }
+      @media (prefers-reduced-motion: reduce) { .pit-siege.pit-actif .pit-medaillon { animation: none; } }
       .pit-siege.pit-suivi .pit-medaillon { border-color: #e9c46a; box-shadow: 0 0 0 3px rgba(233,196,106,.35), 0 4px 14px rgba(0,0,0,.6); }
       .pit-siege.eligible .pit-medaillon { border-color: #e9c46a; box-shadow: 0 0 0 3px rgba(233,196,106,.45), 0 4px 14px rgba(0,0,0,.6); }
       .pit-siege.mort { opacity: .45; filter: grayscale(1); }
@@ -17872,7 +17877,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-B-7MtGYY.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cfjtfj-J.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
