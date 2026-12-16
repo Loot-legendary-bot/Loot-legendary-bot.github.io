@@ -16105,6 +16105,28 @@
       .tv2-ligne.casino-option .tv2-texte { color: var(--teinte); font-weight: 800; }
       .tv2-ligne.casino-option { border-color: var(--teinte); }
       .casino-table-boutons { display: flex; gap: 12px; }
+      /* S2049 - note 707 (1) : l'echelle des coups du Razor Loop (le total en haut, le coup vise qui bat, les coups portes en dessous). */
+      .boucle-coups { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 6px auto 10px; }
+      .boucle-titre { font-family: var(--display); font-weight: 800; letter-spacing: .16em; color: #f0c44c; font-size: 15px; }
+      .boucle-total { display: flex; align-items: baseline; gap: 10px; }
+      .boucle-total-n { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; color: #f2ede4; }
+      .boucle-total-mot { font-family: var(--display); font-weight: 700; font-size: 13px; letter-spacing: .1em; color: #c9bfae; }
+      .boucle-echelle { display: flex; flex-direction: column; gap: 4px; width: 220px; }
+      .boucle-barreau { font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: .12em; text-align: center;
+        padding: 4px 10px; border: 2px solid #c8372d; border-radius: 6px; color: #f2ede4; background: rgba(10, 8, 4, .6); }
+      .boucle-barreau.acquis { background: #c8372d; color: #14100a; }
+      .boucle-barreau.vise { border-style: dashed; color: #f0c44c; border-color: #f0c44c; box-shadow: 0 0 14px 2px rgba(240, 196, 76, .5);
+        animation: casino-vise 1s ease-in-out infinite alternate; }
+      /* S2051 · 709 ① (b)(c) — les trois issues de ROLL (mots du carton + chances publiées). */
+      .boucle-issues { display: flex; flex-direction: column; gap: 3px; width: 380px; margin-top: 6px; }
+      .boucle-issues-titre { font-family: var(--display); font-weight: 700; font-size: 12px; letter-spacing: .14em; color: #c9bfae; text-align: center; }
+      .boucle-issue { display: grid; grid-template-columns: 70px 52px 1fr; align-items: baseline; gap: 8px; font-family: var(--display); }
+      .boucle-issue .bi-mot { font-weight: 800; font-size: 15px; letter-spacing: .08em; text-align: right; }
+      .boucle-issue .bi-pct { font-weight: 800; font-size: 15px; color: #f2ede4; text-align: right; }
+      .boucle-issue .bi-quoi { font: italic 400 14px 'Alegreya', Georgia, serif; color: #c9c1b2; }
+      .boucle-issue.bonus .bi-mot { color: #f0c44c; }
+      .boucle-issue.ok .bi-mot { color: #f2ede4; }
+      .boucle-issue.echec .bi-mot { color: #ff5a4a; }
       .casino-table-boutons button:disabled { opacity: .45; cursor: not-allowed; }
       .casino-table-attente { color: #cfc6b4; font-style: italic; }
       /* S1536 · 384 ⑩ / 385 ① — la mort : une pulsation rouge sur les bords, 0,5 s, jamais d'éclaboussure. */
@@ -17168,6 +17190,14 @@
       .pit-pied-chaine > * { white-space: nowrap; }
       .pit-pied-chaine .ppc-verdict { margin-left: 14px; color: #f3c969; }
       .pit-pied-chaine .ppc-verdict.blesse { color: #ff5a4a; }
+      /* S2050 · note 707 ① (c) — le verdict de la boucle en grand (+1 HIT / OK / FAIL) ; sur FAIL les coups se barrent. */
+      .pit-pied-chaine .ppc-jet { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 12px; white-space: normal; max-width: 100%; }
+      .pit-pied-chaine .ppc-verdict { font-size: 36px; letter-spacing: .08em; padding: 0 10px; border-radius: 6px; margin-left: 0; white-space: nowrap; }
+      .pit-pied-chaine .ppc-verdict.encore { color: #14100a; background: #f0c44c; }
+      .pit-pied-chaine .ppc-verdict.blesse { color: #f2ede4; background: #c8372d; }
+      .pit-pied-chaine.ppc-brise .ppc-total { text-decoration: line-through 3px #c8372d; opacity: .7; }
+      .chaine-jets .cj-verdict { font-size: 26px; font-weight: 800; letter-spacing: .08em; }
+      .chaine-jets.cj-brise .cj-de, .chaine-jets.cj-brise .cj-total { text-decoration: line-through 3px #c8372d; opacity: .7; }
       .pit-pied-chaine .ppc-total { color: #f3c969; font-size: 26px; }
       .pit-pied-chaine .ppc-pourquoi { font: italic 400 16px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; }
       /* S1882 · 633 ② (b) — UNE boîte, SOUS l'anneau (planche `scene_combat_v2_a.jpg`). Mesuré au S1881 à 1850 × 1043 :
@@ -17879,7 +17909,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CdADwJFT.js"></script>
+    <script type="module" crossorigin src="./assets/index-DJbBGZd1.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
