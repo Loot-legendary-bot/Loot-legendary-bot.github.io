@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 17 Dec 2026
+
+- **01:50** — **Your Upkeep draw now follows your Collapse die.** From turn 7, the card you draw at the start of your turn takes its rarity from the same die as the Collapse: turns 7–8 (d6) a Rare, an Epic on 5–6; turn 9 (d10) an Epic, a Legendary on 9–10; turns 10–11 (d12) an Epic, a Legendary on 11–12; turn 12 and after (d20) an Epic, a Legendary on 17–20. The die falls first, then you draw, and the card is in your hand before the Collapse damage lands — you can still drink a potion. Also: on a Daily of a given school, a killed Boss no longer drops a Secret of another school. (Engine update 1598, data v258.)
+
 ## 16 Dec 2026
 
 - **22:15** — **Razor Loop shows the whole loop.** When The Rogue's Razor Loop offers another roll, the box now shows the damage dealt so far (before defense), a ladder of the hits already landed and the next one to go for, and what ROLL can do with its odds from the engine: +1 HIT, OK (the loop stops) or FAIL (every hit is lost, 1d6 on you). The buttons say it plainly: STOP — KEEP 2 HITS, ROLL — GO FOR HIT 3. At the end, the tray says the verdict in big letters: OK · 3 HITS, or FAIL · 0 DMG · 1d6 ON YOU with the lost hits struck through. (Data v258.)
