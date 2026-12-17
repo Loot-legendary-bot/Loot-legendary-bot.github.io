@@ -3,6 +3,14 @@
 
 ## 17 Dec 2026
 
+- **15:55** — **A reroll of your exploration die keeps your bonus.** You explore with Bone (+1) and roll a 3: you read line 4. If Luck Bloom or Dice-Eating Goose rerolls your die and it lands on 3 again, you still read line 4 — before, the reroll wiped your bonus. (Engine update 1607.)
+
+- **15:55** — **Castillon Dagger and Tidefang: Razor Loop reads their odds.** With Castillon Dagger, a 1 or a 2 just stops the loop — your hits land and you don't take the 1d6; the offer says 0 % FAIL, 60 % OK, 40 % +1 hit. (Data v259 + v260.)
+
+- **15:55** — **Bounced cards go to their new target.** When someone sends back your Dice-Eating Goose or Dissimulation Bush (Astragor Poo…), the charge now lands on the new target, not on you. A copy (Confused Parrot, Copy Cats) of a card that redirects or cancels now aims at the same card as the original — before, it did nothing. (Engine updates 1603, 1604.)
+
+- **15:55** — **Rune of the Coin is ready in the engine** (your first natural 1 on a d20 you roll yourself is rerolled, once per run; the log says "d20 1 → rerolled 17"). Runes don't reach the table yet. (Engine update 1606.)
+
 - **10:36** — **The Bounty Wall shows each character's dice.** Behind a character's portrait, a small circle shows his signature dice, with a line under his name: "Green dice · 7 / 25 wins", "unlock first" if you don't have him yet, "yours" once you own the set. (The Green, The Necromancer, The Boltwright, The Vampire.)
 
 - **10:36** — **WHAT THEY DO no longer hides under the cards they played.** When you watch another player, the list of what they did this turn starts below their pile of played cards, and its scrollbar now shows when the turn is long.
