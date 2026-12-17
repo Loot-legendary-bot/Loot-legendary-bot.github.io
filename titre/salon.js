@@ -161,6 +161,9 @@
        action, 3 depassements de suite -> le joueur passe DECO (il passe ses actions jusqu'a son
        retour). La regle vit au serveur ; l'ecran la choisit, l'envoie et la dit. */
     var idle = true;
+    /* S2063 - moteur 1609 (RUNES §A.1, « Classic host option ») : RUNES OFF, option de l'hote a la creation
+       d'un salon Classic. Le serveur la garde et publie `runes: []` a chaque siege ; l'ecran l'envoie et la dit. */
+    var runesOff = false;
     var b = cadre();
     b.appendChild(el('h2', '', 'Play with friends'));
     b.appendChild(el('p', '', 'Logged in as ' + s.pseudo + '.'));
@@ -168,9 +171,17 @@
     var rs = el('div', 'row'); b.appendChild(rs);
     var rm = el('div', 'row'); b.appendChild(rm);
     var ri = el('div', 'row'); b.appendChild(ri);
+    var rr = el('div', 'row'); b.appendChild(rr);
     var peint = function () {
-      rs.innerHTML = ''; rm.innerHTML = ''; ri.innerHTML = '';
-      if (enDraft) { rs.style.display = 'none'; rm.style.display = 'none'; }
+      rs.innerHTML = ''; rm.innerHTML = ''; ri.innerHTML = ''; rr.innerHTML = '';
+      if (enDraft) { rs.style.display = 'none'; rm.style.display = 'none'; rr.style.display = 'none'; }
+      /* S2064 - regle de vue (594 (0)) : RUNES OFF n'a pas d'image (BLOCAGE S2063) ; la rangee ne part pas sur le
+         site en ligne tant qu'elle n'est pas vue - elle reste sous JOUER.bat, ou Croze la voit. A retirer au « vu ». */
+      if (/\.github\.io$/.test(window.location.hostname)) { rr.style.display = 'none'; runesOff = false; }
+      rr.appendChild(el('p', '', 'Runes'));
+      bouton(rr, 'On', runesOff ? '' : 'sel', function () { runesOff = false; peint(); });
+      bouton(rr, 'RUNES OFF', runesOff ? 'sel' : '', function () { runesOff = true; peint(); });
+      rr.appendChild(el('p', '', runesOff ? 'Nobody’s runes play in this game.' : 'Each player’s equipped runes play.'));
       rs.appendChild(el('p', '', 'Seats'));
       /* S1837 - 601 (3) : SIX sieges (le relais en accepte 2 a 6, `app.ts:893`). Un nombre qui ne
          porte pas les equipes du mode choisi le ramene au chacun-pour-soi. */
@@ -200,7 +211,7 @@
       fetch(base() + '/rooms', {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: 'Bearer ' + s.token },
-        body: JSON.stringify(enDraft ? { seats: 4, idleTimer: idle, mode: 'DRAFT' } : { seats: sieges, idleTimer: idle })
+        body: JSON.stringify(enDraft ? { seats: 4, idleTimer: idle, mode: 'DRAFT' } : { seats: sieges, idleTimer: idle, runesOff: runesOff })
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
       }, function () { return { ok: false, j: { error: 'RESEAU' } }; }).then(function (r) {
@@ -295,6 +306,8 @@
     var hote = moi && moi.host === true;
     if (hote && mode) { b.appendChild(el('p', '', idleVoulu ? 'Idle timer: on — 60 s per action, 3 timeouts in a row = disconnected.' : 'Idle timer: off.')); }
     if (hote && mode && mode !== 'DRAFT') { b.appendChild(el('p', '', mode === '2V2' ? 'Mode: 2 vs 2 — seats 1 + 2 against seats 3 + 4.' : mode === '2V2V2' ? 'Mode: 2 vs 2 vs 2 — seats 1 + 2, seats 3 + 4, seats 5 + 6.' : 'Mode: free-for-all.')); }
+    /* S2063 - moteur 1609 : RUNES OFF se lit chez TOUS les sieges (`room.runesOff`, publie par le serveur). */
+    if (etat && etat.runesOff === true) { b.appendChild(el('p', '', 'RUNES OFF — nobody’s runes play in this game.')); }
     var ol = el('ol'); b.appendChild(ol);
     var tousPrets = false, assis = 0;
     if (etat) {

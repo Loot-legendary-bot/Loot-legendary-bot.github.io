@@ -3,6 +3,8 @@
 
 ## 17 Dec 2026
 
+- **21:30** — **A reroll of your heal or chest die keeps your bonus.** You heal 1d20 with +2 and roll a 5: you get 7 back. If Luck Bloom rerolls your die and it lands on 5 again, you still get 7 — before, the reroll wiped your +2. Same for a one-die chest (Coffin): a 15 with +2 stays a Legendary after a reroll. (Engine update 1610.)
+
 - **19:45** — **Rune of the Wind is ready in the engine**: +1 to your Flee rolls, and your FLEE line's percentage counts it; a natural 1 is still a critical failure. The server also knows the Classic host option **RUNES OFF** (a game where nobody's runes play) — its checkbox comes next. (Engine updates 1608, 1609.)
 
 - **15:43** — **A reroll of your exploration die keeps your bonus.** You explore with Bone (+1) and roll a 3: you read line 4. If Luck Bloom or Dice-Eating Goose rerolls your die and it lands on 3 again, you still read line 4 — before, the reroll wiped your bonus. (Engine update 1607.)
