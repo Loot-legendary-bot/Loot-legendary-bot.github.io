@@ -14021,6 +14021,13 @@
       /* S1671 · note 493 ① — le portail ouvert par le dé de Collapse, dans la police du bac, bien visible */
       .boite-des .bd-portail { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: .06em;
         color: #9fe7ff; text-shadow: 0 0 10px rgba(80,200,255,.85), 0 1px 2px #000; }
+      /* S2056 · note 708 ② — la rareté que le dé de Collapse a donnée à la pioche d'Upkeep, dans sa couleur */
+      .boite-des .bd-pioche { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: .06em;
+        color: var(--rar-common); text-shadow: 0 1px 2px #000; }
+      .boite-des .bd-pioche[data-rar="uncommon"] { color: var(--rar-uncommon); }
+      .boite-des .bd-pioche[data-rar="rare"] { color: var(--rar-rare); }
+      .boite-des .bd-pioche[data-rar="epic"] { color: var(--rar-epic); }
+      .boite-des .bd-pioche[data-rar="legendary"] { color: var(--rar-legendary); }
       /* S1666 · note 489 ② — le dé retouché (« quel dé ? ») : cerclé d'or, sa face d'avant au-dessus */
       .boite-des .die.bd-touche { box-shadow: 0 0 0 3px #f0c44c, 0 0 14px rgba(240,196,76,.75); border-radius: 10px; }
       .boite-des .die .bd-avant { position: absolute; left: 50%; top: -20px; transform: translateX(-50%) rotate(calc(-1 * var(--bd-r, 0deg)));
@@ -17909,7 +17916,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-yrjmeTw_.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cpmoq7Zd.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

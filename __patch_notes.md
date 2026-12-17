@@ -3,7 +3,9 @@
 
 ## 17 Dec 2026
 
-- **01:50** — **Your Upkeep draw now follows your Collapse die.** From turn 7, the card you draw at the start of your turn takes its rarity from the same die as the Collapse: turns 7–8 (d6) a Rare, an Epic on 5–6; turn 9 (d10) an Epic, a Legendary on 9–10; turns 10–11 (d12) an Epic, a Legendary on 11–12; turn 12 and after (d20) an Epic, a Legendary on 17–20. The die falls first, then you draw, and the card is in your hand before the Collapse damage lands — you can still drink a potion. Also: on a Daily of a given school, a killed Boss no longer drops a Secret of another school. (Engine update 1598, data v258.)
+- **02:47** — **Your Collapse die says what it gave you.** From turn 7, under your Collapse die in the dice tray, the rarity of the card that die makes you draw: DRAW · EPIC, DRAW · LEGENDARY…, in the colour of the rarity. (Engine update 1598, data v258.)
+
+- **01:45** — **Your Upkeep draw now follows your Collapse die.** From turn 7, the card you draw at the start of your turn takes its rarity from your own Collapse die: turns 7–8 (d10) a Rare, an Epic on 8–10; turn 9 (d12) an Epic, a Legendary on 11–12; turn 10 and after (d20) an Epic, a Legendary on 17–20. The die falls first, then you draw, and the card is in your hand before the Collapse damage lands — you can still drink a potion. Also: on a Daily of a given school, a killed Boss no longer drops a Secret of another school. (Engine update 1598, data v258.)
 
 ## 16 Dec 2026
 
