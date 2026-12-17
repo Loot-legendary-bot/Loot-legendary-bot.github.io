@@ -3,7 +3,9 @@
 
 ## 17 Dec 2026
 
-- **05:45** — **The Guru plays Forbidden Genjutsu when it pays.** The bot now weighs the spell properly — its chance to win the opposed roll, times what the target would hit itself for, plus its Chaos — and casts it when that beats its weapon. Before, it almost never did. (Engine update 1600, data v258.)
+- **09:43** — **Seal of Unbinding no longer cancels a Secret.** A Secret card is above every quality, so a card that cancels "Legendary or lower" (Seal of Unbinding) can't touch it: when an opponent plays Hex Egg, your Seal stays greyed and Hex Egg resolves. Before, the Seal could cancel it. (Engine update 1602.)
+
+- **05:43** — **The Guru plays Forbidden Genjutsu when it pays.** The bot now weighs the spell properly — its chance to win the opposed roll, times what the target would hit itself for, plus its Chaos — and casts it when that beats its weapon. Before, it almost never did. (Engine update 1600, data v258.)
 
 - **04:26** — **You compose your hand for the Final Duel.** Cards you set aside at the end of run 1 no longer come back on their own. Before the Final Duel, the READY box shows your hand (selected) and your set-aside cards: keep up to your hand limit (7 on the sheet, more with some gear), and whatever you leave stays aside — you can take it back in the same box before the next fight. If you just click READY, or the timer runs out, nothing moves. (Engine update 1599, data v258.)
 
