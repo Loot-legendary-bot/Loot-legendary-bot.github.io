@@ -3,6 +3,10 @@
 
 ## 17 Dec 2026
 
+- **05:45** — **The Guru plays Forbidden Genjutsu when it pays.** The bot now weighs the spell properly — its chance to win the opposed roll, times what the target would hit itself for, plus its Chaos — and casts it when that beats its weapon. Before, it almost never did. (Engine update 1600, data v258.)
+
+- **04:26** — **You compose your hand for the Final Duel.** Cards you set aside at the end of run 1 no longer come back on their own. Before the Final Duel, the READY box shows your hand (selected) and your set-aside cards: keep up to your hand limit (7 on the sheet, more with some gear), and whatever you leave stays aside — you can take it back in the same box before the next fight. If you just click READY, or the timer runs out, nothing moves. (Engine update 1599, data v258.)
+
 - **02:47** — **Your Collapse die says what it gave you.** From turn 7, under your Collapse die in the dice tray, the rarity of the card that die makes you draw: DRAW · EPIC, DRAW · LEGENDARY…, in the colour of the rarity. (Engine update 1598, data v258.)
 
 - **01:45** — **Your Upkeep draw now follows your Collapse die.** From turn 7, the card you draw at the start of your turn takes its rarity from your own Collapse die: turns 7–8 (d10) a Rare, an Epic on 8–10; turn 9 (d12) an Epic, a Legendary on 11–12; turn 10 and after (d20) an Epic, a Legendary on 17–20. The die falls first, then you draw, and the card is in your hand before the Collapse damage lands — you can still drink a potion. Also: on a Daily of a given school, a killed Boss no longer drops a Secret of another school. (Engine update 1598, data v258.)
