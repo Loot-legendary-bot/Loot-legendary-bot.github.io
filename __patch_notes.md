@@ -3,6 +3,10 @@
 
 ## 17 Dec 2026
 
+- **10:36** — **The Bounty Wall shows each character's dice.** Behind a character's portrait, a small circle shows his signature dice, with a line under his name: "Green dice · 7 / 25 wins", "unlock first" if you don't have him yet, "yours" once you own the set. (The Green, The Necromancer, The Boltwright, The Vampire.)
+
+- **10:36** — **WHAT THEY DO no longer hides under the cards they played.** When you watch another player, the list of what they did this turn starts below their pile of played cards, and its scrollbar now shows when the turn is long.
+
 - **09:43** — **Seal of Unbinding no longer cancels a Secret.** A Secret card is above every quality, so a card that cancels "Legendary or lower" (Seal of Unbinding) can't touch it: when an opponent plays Hex Egg, your Seal stays greyed and Hex Egg resolves. Before, the Seal could cancel it. (Engine update 1602.)
 
 - **05:43** — **The Guru plays Forbidden Genjutsu when it pays.** The bot now weighs the spell properly — its chance to win the opposed roll, times what the target would hit itself for, plus its Chaos — and casts it when that beats its weapon. Before, it almost never did. (Engine update 1600, data v258.)

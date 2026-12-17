@@ -381,13 +381,52 @@
           if (aImage) { pastille('🔒', 10, TEXTE_DOUX); } else { texte('🔒', s.x, s.y + 1, 16, ENCRE_PALE, 400); }
         }
         var ux = Math.cos(s.angle), uy = Math.sin(s.angle);
-        var lx = s.x + ux * (M_SAT + 34), ly = s.y + uy * (M_SAT + 26);
+        /* S2054 · B (5), maquette v3 (« 135 : oui ») : « small circle behind a character = his signature dice ».
+           Un petit cercle au-delà du portrait, la vitrine du set dedans (lue par `LLSignatureDes`, page du HOME),
+           et une seconde ligne sous le nom : « Green dice · 7 / 25 wins » · « unlock him first » · « yours ». */
+        var sig = s.noeud.p && typeof window.LLSignatureDes === 'function' ? window.LLSignatureDes(s.noeud.p) : null;
+        var R_SIG = 13, decal = 0;
+        if (sig !== null) {
+          var cx = s.x + ux * (M_SAT + R_SIG + 6), cy = s.y + uy * (M_SAT + R_SIG + 6);
+          var sienne = sig.possede || sig.n >= sig.seuil;
+          ctx.beginPath(); ctx.arc(cx, cy, R_SIG, 0, 2 * Math.PI);
+          ctx.fillStyle = FOND_NOEUD; ctx.fill();
+          var vim = charge('/dice/' + sig.d + '/vitrine.webp');
+          if (vim.complete && vim.naturalWidth > 0) {
+            ctx.save();
+            ctx.beginPath(); ctx.arc(cx, cy, R_SIG - 1, 0, 2 * Math.PI); ctx.clip();
+            if (!sienne) { ctx.globalAlpha = .55; }
+            var vr = vim.naturalWidth / vim.naturalHeight, vc = 2 * (R_SIG - 1) * 0.9;
+            var vw = vr >= 1 ? vc : vc * vr, vh = vr >= 1 ? vc / vr : vc;
+            ctx.drawImage(vim, cx - vw / 2, cy - vh / 2, vw, vh);
+            ctx.restore();
+          }
+          ctx.beginPath(); ctx.arc(cx, cy, R_SIG, 0, 2 * Math.PI);
+          ctx.lineWidth = 1.6; ctx.strokeStyle = sienne ? OR : (s.etat === 'ternie' ? ENCRE_PALE : ENCRE); ctx.stroke();
+          decal = 2 * R_SIG + 6;
+        }
+        var lx = s.x + ux * (M_SAT + 34 + decal), ly = s.y + uy * (M_SAT + 26 + decal);
+        var ligneSig = null;
+        if (sig !== null) {
+          ligneSig = sig.nom + ' · ' + (sig.possede ? 'yours' : s.noeud.s !== 'a_toi' ? 'unlock first'
+            : Math.min(sig.n, sig.seuil) + ' / ' + sig.seuil + ' wins');
+          /* S2060 : la ligne est centrée, et plus large que le nom — à l'horizontale elle mordait sur le cercle
+             (capture s2060, « 7 / 25 wins » sous le cercle de The Green) : on l'écarte de sa demi-largeur. */
+          ctx.font = '600 10px "Big Shoulders Display","Alegreya",serif';
+          var demi = ctx.measureText(ligneSig).width / 2;
+          lx += ux * Math.max(0, demi - 18);
+        }
         var pale = s.etat === 'ternie' ? ENCRE_PALE : s.etat === 'prete' ? OR : ENCRE;
         /* S2040 : une bounty de dents porte son montant dedans — pas de libellé « N teeth » au-delà */
         if (s.anneau !== 'dents') { texte(s.nom, lx, ly, s.neutre ? 12 : 14, pale, 700); }
+        var ySous = 11;
+        if (sig !== null) {
+          texte(ligneSig, lx, ly + 14, 10, sig.n >= sig.seuil && !sig.possede ? OR : TEXTE_DOUX, 600);
+          ySous = 25;
+        }
         if (conditions) {
           /* la condition sous la récompense, dans le sens de lecture (toujours en dessous à l'écran) */
-          phrase(s.condition, lx, ly + 11, 7, s.etat === 'ternie' ? ENCRE_PALE : TEXTE_DOUX, 64);
+          phrase(s.condition, lx, ly + ySous, 7, s.etat === 'ternie' ? ENCRE_PALE : TEXTE_DOUX, 64);
         }
       });
     });

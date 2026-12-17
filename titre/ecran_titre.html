@@ -4713,6 +4713,16 @@ function exploitDeLaPeau(id){
   }
   return null;
 }
+/* S2054 - B (5), note 709 (4) « 135 : oui » : sur le Bounty Wall v3, « small circle behind a character = his
+   signature dice ». Le mur (mur_etoile.js) lit ICI le set d'un personnage : VERROU_PERSO_DES et DICE, rien recopie.
+   `null` : ce personnage n'a pas (encore) de set. */
+window.LLSignatureDes=function(perso){
+  for(const id in VERROU_PERSO_DES){ const vp=VERROU_PERSO_DES[id]; if(vp.perso!==perso) continue;
+    const d=DICE.find(x=>x[1]===id); if(!d) return null;
+    const e=exploitDeLaPeau(id);
+    return {d:id, nom:d[0], n:e?e.n:0, seuil:vp.seuil, possede:!!d[2]}; }
+  return null;
+};
 /* S1370 · note 206 (2) - LES PRIX x5 : une peau qui se GAGNE sur le mur (elle a
    un exploit) coute cinq fois son prix d'hier, au Vault comme au mur. */
 function prixDeLaPeau(i){
