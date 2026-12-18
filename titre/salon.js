@@ -175,9 +175,7 @@
     var peint = function () {
       rs.innerHTML = ''; rm.innerHTML = ''; ri.innerHTML = ''; rr.innerHTML = '';
       if (enDraft) { rs.style.display = 'none'; rm.style.display = 'none'; rr.style.display = 'none'; }
-      /* S2064 - regle de vue (594 (0)) : RUNES OFF n'a pas d'image (BLOCAGE S2063) ; la rangee ne part pas sur le
-         site en ligne tant qu'elle n'est pas vue - elle reste sous JOUER.bat, ou Croze la voit. A retirer au « vu ». */
-      if (/\.github\.io$/.test(window.location.hostname)) { rr.style.display = 'none'; runesOff = false; }
+      /* S2066 - note 713 (0) : la garde `.github.io` du S2064 est retiree - prouve par sonde, Croze est le temoin. */
       rr.appendChild(el('p', '', 'Runes'));
       bouton(rr, 'On', runesOff ? '' : 'sel', function () { runesOff = false; peint(); });
       bouton(rr, 'RUNES OFF', runesOff ? 'sel' : '', function () { runesOff = true; peint(); });
@@ -306,8 +304,9 @@
     var hote = moi && moi.host === true;
     if (hote && mode) { b.appendChild(el('p', '', idleVoulu ? 'Idle timer: on — 60 s per action, 3 timeouts in a row = disconnected.' : 'Idle timer: off.')); }
     if (hote && mode && mode !== 'DRAFT') { b.appendChild(el('p', '', mode === '2V2' ? 'Mode: 2 vs 2 — seats 1 + 2 against seats 3 + 4.' : mode === '2V2V2' ? 'Mode: 2 vs 2 vs 2 — seats 1 + 2, seats 3 + 4, seats 5 + 6.' : 'Mode: free-for-all.')); }
-    /* S2063 - moteur 1609 : RUNES OFF se lit chez TOUS les sieges (`room.runesOff`, publie par le serveur). */
-    if (etat && etat.runesOff === true) { b.appendChild(el('p', '', 'RUNES OFF — nobody’s runes play in this game.')); }
+    /* S2063 - moteur 1609 : RUNES OFF se lit chez TOUS les sieges (`room.runesOff`, publie par le serveur).
+       S2066 - note 713 (0) : la ligne dit « RUNES OFF », sans phrase derriere (LE MINIMUM). */
+    if (etat && etat.runesOff === true) { b.appendChild(el('p', '', 'RUNES OFF')); }
     var ol = el('ol'); b.appendChild(ol);
     var tousPrets = false, assis = 0;
     if (etat) {

@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 18 Dec 2026
+
+- **14:12** — **RUNES OFF when you create a room.** In Play with friends → Create a room (Classic), the host can pick **RUNES OFF**: nobody's runes play in that game, and the room says RUNES OFF to every seat.
+
 ## 17 Dec 2026
 
 - **21:30** — **A reroll of your heal or chest die keeps your bonus.** You heal 1d20 with +2 and roll a 5: you get 7 back. If Luck Bloom rerolls your die and it lands on 5 again, you still get 7 — before, the reroll wiped your +2. Same for a one-die chest (Coffin): a 15 with +2 stays a Legendary after a reroll. (Engine update 1610.)
