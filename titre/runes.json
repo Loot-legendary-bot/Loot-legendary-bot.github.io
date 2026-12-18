@@ -1,9 +1,6 @@
 {
  "_source": "docs/RUNES.md §A.2 (la note de Croze du 21/11, verbatim) — forme nommée par le moteur au palier 1322 (note 467 ①) ; écrit par le classeur le 21/11 ; l'effet se lit à l'id (un lecteur par rune), `valeur` est le nombre de l'effet",
- "_ouvert": [
-  "price : null sur les 17 — Croze n'a pas encore dit « 2500 » (son message du 21/11, 21 h 01) ou « la grille » (500 / 800 / 1 500 / 2 000 / 3 000, sa note)",
-  "rune_powder : « +25% essences » fait doublon avec rune_altar (« +50% offerings ») — question posée à Croze (RUNES.md §B.1) ; ne pas bâtir son effet avant son mot"
- ],
+ "_ouvert": [],
  "emplacements": [
   {
    "grade": 3,
@@ -19,7 +16,7 @@
    "id": "rune_hide",
    "name": "Rune of the Hide",
    "grade": 3,
-   "price": null,
+   "price": 2500,
    "valeur": 3,
    "text": "+3 MAX HP"
   },
@@ -27,7 +24,7 @@
    "id": "rune_blade",
    "name": "Rune of the Blade",
    "grade": 3,
-   "price": null,
+   "price": 2500,
    "valeur": 1,
    "text": "+1 damage on Weapon Attack"
   },
@@ -35,15 +32,15 @@
    "id": "rune_clover",
    "name": "Rune of the Clover",
    "grade": 3,
-   "price": null,
+   "price": 2500,
    "valeur": 1,
-   "text": "+1 to loot rarity rolls (chests, Treasure Pile, Goblin Casino)"
+   "text": "+1 to loot rarity rolls (chests, Treasure Pile)"
   },
   {
    "id": "rune_tooth",
    "name": "Rune of the Tooth",
    "grade": 3,
-   "price": null,
+   "price": 2500,
    "valeur": 10,
    "text": "+10% teeth on everything you earn"
   },
@@ -51,7 +48,7 @@
    "id": "rune_eye",
    "name": "Rune of the Eye",
    "grade": 4,
-   "price": null,
+   "price": 2500,
    "valeur": 1,
    "text": "+1 to Exploration rolls"
   },
@@ -59,7 +56,7 @@
    "id": "rune_wind",
    "name": "Rune of the Wind",
    "grade": 4,
-   "price": null,
+   "price": 2500,
    "valeur": 1,
    "text": "+1 to Flee rolls (Flee % includes it)"
   },
@@ -67,15 +64,15 @@
    "id": "rune_powder",
    "name": "Rune of the Powder",
    "grade": 4,
-   "price": null,
-   "valeur": 25,
-   "text": "+25% essences"
+   "price": 2500,
+   "valeur": 1,
+   "text": "Your Charms last 1 more game"
   },
   {
    "id": "rune_school",
    "name": "Rune of the School",
    "grade": 9,
-   "price": null,
+   "price": 2500,
    "valeur": 2,
    "text": "+2 points in a magic school of your choice at the start of each run (school chosen in the Vault, never in game)"
   },
@@ -83,7 +80,7 @@
    "id": "rune_hand",
    "name": "Rune of the Hand",
    "grade": 9,
-   "price": null,
+   "price": 2500,
    "valeur": 1,
    "text": "+1 to Interaction rolls"
   },
@@ -91,7 +88,7 @@
    "id": "rune_coin",
    "name": "Rune of the Coin",
    "grade": 9,
-   "price": null,
+   "price": 2500,
    "valeur": null,
    "text": "Your first natural 1 of each run is rerolled automatically"
   },
@@ -99,7 +96,7 @@
    "id": "rune_altar",
    "name": "Rune of the Altar",
    "grade": 9,
-   "price": null,
+   "price": 2500,
    "valeur": 50,
    "text": "+50% offerings"
   },
@@ -107,7 +104,7 @@
    "id": "rune_stone",
    "name": "Rune of the Stone",
    "grade": 12,
-   "price": null,
+   "price": 2500,
    "valeur": 1,
    "text": "−1 Collapse damage (minimum 1)"
   },
@@ -115,7 +112,7 @@
    "id": "rune_leech",
    "name": "Rune of the Leech",
    "grade": 12,
-   "price": null,
+   "price": 2500,
    "valeur": 2,
    "text": "Heal 2 HP after each combat you survive"
   },
@@ -123,7 +120,7 @@
    "id": "rune_magpie",
    "name": "Rune of the Magpie",
    "grade": 12,
-   "price": null,
+   "price": 2500,
    "valeur": 6,
    "text": "1 in 6 chance a looted Common becomes an Uncommon"
   },
@@ -131,7 +128,7 @@
    "id": "rune_grave",
    "name": "Rune of the Grave",
    "grade": 12,
-   "price": null,
+   "price": 2500,
    "valeur": 1,
    "text": "LOOT CORPSE gives 1 extra card"
   },
@@ -139,7 +136,7 @@
    "id": "rune_hunter",
    "name": "Rune of the Hunter",
    "grade": 12,
-   "price": null,
+   "price": 2500,
    "valeur": 100,
    "text": "+100% teeth from boss kills"
   },
@@ -147,7 +144,7 @@
    "id": "rune_horseshoe",
    "name": "Rune of the Horseshoe",
    "grade": 14,
-   "price": null,
+   "price": 2500,
    "valeur": null,
    "text": "A natural 19 counts as a natural 20 (never on Collapse)"
   }

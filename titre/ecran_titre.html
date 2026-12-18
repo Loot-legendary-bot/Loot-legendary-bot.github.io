@@ -3495,6 +3495,11 @@ function placesFFA(n){
    defaut. Plus de tirage : un nombre tire que la partie ne recevait pas
    montrait une table qui n'etait pas celle qu'on allait jouer. */
 let siegesFFA=4;
+/* S2069 - note 715 (2) (moteur 1614, SPEC 5.3) : « Timer : Relax / Punitive » au lancement d'une Classique, Relax par
+   defaut ; il part dans l'adresse (`?chrono=punitive`) et la partie le pose a sa naissance. Derriere la garde
+   `LLDevUnlock 'punitif'` jusqu'au « vu » de Croze. */
+let chronoClassic='RELAX';
+const punitifOuvert=()=>{ try{ return !!(window.LLDevUnlock&&window.LLDevUnlock.lit('punitif')); }catch(e){ return false; } };
 const tireLesSieges=()=>{};
 const P2V2=[[21,26],[21,74],[79,26],[79,74]];
 const P2V2V2=[[16,26],[16,74],[50,22],[50,78],[84,26],[84,74]];
@@ -3736,7 +3741,8 @@ function paintMatch(ctx){
   }
   const msieges=document.getElementById('msieges');
   msieges.innerHTML='';
-  msieges.style.display = choixSieges ? '' : 'none';
+  const choixChrono = (ctx==='bots'||ctx==='exp') && punitifOuvert();
+  msieges.style.display = choixSieges || choixChrono ? '' : 'none';
   if(!choixSieges) siegesFFA = tableDuJour ? tableDuJour.sieges : matchMode==='ffa6' ? 6 : 4;
   if(choixSieges){
     const lab=document.createElement('i'); lab.textContent='Players'; msieges.appendChild(lab);
@@ -3745,6 +3751,17 @@ function paintMatch(ctx){
       b.className='mchip'+(n===siegesFFA?' sel':''); b.textContent=String(n);
       b.dataset.sieges=String(n);
       b.addEventListener('click',()=>{siegesFFA=n;paintMatch(matchCtx);});
+      msieges.appendChild(b);
+    });
+  }
+  if(choixChrono){
+    const lab=document.createElement('i'); lab.textContent='Timer'; msieges.appendChild(lab);
+    [['RELAX','Relax'],['PUNITIF','Punitive']].forEach(([k,txt])=>{
+      const b=document.createElement('button');
+      b.className='mchip'+(k===chronoClassic?' sel':''); b.textContent=txt;
+      b.dataset.chrono=k;
+      b.title = k==='PUNITIF' ? 'Your turn never ends on its own: past the timer you lose 1 HP, then 2, then 3… every 10 s until you act.' : 'When the timer runs out, your turn ends.';
+      b.addEventListener('click',()=>{chronoClassic=k;paintMatch(matchCtx);});
       msieges.appendChild(b);
     });
   }
@@ -4989,6 +5006,14 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
       refuse("Find match isn't open yet: the ranked queue doesn't exist.");
       return;
     }
+    /* S2069 - note 715 (2) : le mode du chrono voyage dans l'adresse ; toutes les branches ci-dessous la relisent. */
+    try {
+      var qc = new URLSearchParams(window.location.search);
+      var c = typeof chronoClassic === 'string' && punitifOuvert() && chronoClassic === 'PUNITIF' ? 'punitive' : null;
+      if (c) { qc.set('chrono', c); } else { qc.delete('chrono'); }
+      var sq = qc.toString();
+      window.history.replaceState(null, '', window.location.pathname + (sq ? '?' + sq : '') + window.location.hash);
+    } catch (err) { /* l'adresse reste telle quelle : la partie prend son defaut */ }
     /* S1419 - note 243 (10) : le 2V2 au menu VS BOTS. Toi + un bot allie contre deux
        bots ; l'allie est tire au hasard parmi les trois autres sieges (`?equipe=hasard`,
        une porte JOUEUR, pas la porte admin `?camps=`). */

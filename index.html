@@ -16058,6 +16058,16 @@
       html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton[data-filet]:not([data-rebours])::after { content: 'IDLE — ENDS IN ' attr(data-filet);
         font-size: calc(15px * var(--lisible, 1)); letter-spacing: .08em; font-weight: 700; color: #e9e4d8; opacity: .85; }
       html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton.filet-urgent[data-filet]:not([data-rebours])::after { color: #ff8a7a; opacity: 1; }
+      /* S2069 · note 715 ② (moteur 1614, SPEC §5.3 ③) — LE MODE PUNITIF : le tour ne se ferme pas à zéro. Avant zéro
+         le bouton dit le temps qui reste ; dès zéro, « HURRY UP! », une seule ligne, et tout l'écran du joueur rougit. */
+      html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton[data-filet][data-chrono="punitif"]:not([data-rebours])::after { content: 'TIMER ' attr(data-filet); }
+      html.table-v2 .tv2-fin-de-tour button.fin-autonome-bouton[data-filet="HURRY UP!"][data-chrono="punitif"]:not([data-rebours])::after { content: attr(data-filet);
+        color: #ff5a4a; opacity: 1; font-size: calc(19px * var(--lisible, 1)); }
+      html.chrono-hurry body::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2147483000;
+        background: rgba(170, 0, 0, .16); box-shadow: inset 0 0 18vmin rgba(220, 0, 0, .55); animation: chrono-hurry 1.2s ease-in-out infinite alternate; }
+      @keyframes chrono-hurry { from { opacity: .7; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { html.chrono-hurry body::after { animation: none; } }
+      .filet .filet-hurry { color: #ff5a4a; font-weight: 700; letter-spacing: .08em; }
       html.table-v2 .tv2-colonne .boite-des { height: 364px; }
       /* S1506 · note 368 ① (c) — la bannière du Final Duel, en tête de la scène de combat */
       .nouvelle-table .ntt-banniere-duel { align-self: center; font-family: var(--display); font-weight: 800;
@@ -17920,7 +17930,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CAP6hhh9.js"></script>
+    <script type="module" crossorigin src="./assets/index-D8oWCWrt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

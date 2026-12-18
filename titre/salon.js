@@ -161,6 +161,9 @@
        action, 3 depassements de suite -> le joueur passe DECO (il passe ses actions jusqu'a son
        retour). La regle vit au serveur ; l'ecran la choisit, l'envoie et la dit. */
     var idle = true;
+    /* S2069 - note 715 (2) (moteur 1614, SPEC 5.3) : « Timer : Relax / Punitive » a la place de « Idle timer : On / Off »
+       (le Off disparait), Relax par defaut. Derriere la garde `LLDevUnlock 'punitif'` jusqu'au « vu » de Croze. */
+    var chrono = 'RELAX';
     /* S2063 - moteur 1609 (RUNES §A.1, « Classic host option ») : RUNES OFF, option de l'hote a la creation
        d'un salon Classic. Le serveur la garde et publie `runes: []` a chaque siege ; l'ecran l'envoie et la dit. */
     var runesOff = false;
@@ -197,6 +200,14 @@
       /* S1837 - 601 (3) : trois equipes de deux (moteur 921 : six sieges, trois camps). */
       var t3 = bouton(rm, '2 vs 2 vs 2', mode === '2V2V2' ? 'sel' : '', function () { mode = '2V2V2'; sieges = 6; peint(); });
       t3.title = 'Six seats: seats 1 + 2, seats 3 + 4, seats 5 + 6.';
+      if (punitifOuvert()) {
+        idle = true;
+        ri.appendChild(el('p', '', 'Timer'));
+        bouton(ri, 'Relax', chrono === 'RELAX' ? 'sel' : '', function () { chrono = 'RELAX'; peint(); });
+        bouton(ri, 'Punitive', chrono === 'PUNITIF' ? 'sel' : '', function () { chrono = 'PUNITIF'; peint(); });
+        ri.appendChild(el('p', '', chrono === 'PUNITIF' ? 'Your turn never ends on its own: past the timer you lose 1 HP, then 2, then 3… every 10 s until you act.' : 'When the timer runs out, your turn ends.'));
+        return;
+      }
       ri.appendChild(el('p', '', 'Idle timer'));
       bouton(ri, 'On', idle ? 'sel' : '', function () { idle = true; peint(); });
       bouton(ri, 'Off', idle ? '' : 'sel', function () { idle = false; peint(); });
@@ -216,6 +227,7 @@
         cree.disabled = false;
         if (!r.ok) { err.textContent = phrase(r.j && r.j.error); return; }
         idleVoulu = idle;
+        chronoVoulu = punitifOuvert() ? chrono : 'RELAX';
         entre(r.j.code, mode);
       });
     });
@@ -241,6 +253,12 @@
   /* ② le salon : le code, les sièges, PRÊT, et LANCER pour l'hôte */
   /* note 275 (3) : l'idle-timer choisi a la creation (l'hote seul le connait avant le depart) */
   var idleVoulu = true;
+  /* S2069 - note 715 (2) : le mode du chrono choisi a la creation ; il part dans le `setup` du start, le meme chez tous.
+     Garde fermee : RELAX partout, Pro Tour compris (le jeu d'avant le 1614). */
+  var chronoVoulu = 'RELAX';
+  function punitifOuvert() {
+    try { return !!(window.LLDevUnlock && window.LLDevUnlock.lit('punitif')); } catch (e) { return false; }
+  }
   /* S1676 - note 495 (1) : la table du DUNGEON PRO TOUR (`protour.js`, MATCH_FOUND). Le serveur a créé
      le salon : pas de code à donner, PRÊT part tout seul, et l'hôte que le serveur a désigné lance dès
      que tous les sièges sont assis et prêts. `null` = un salon d'amis, inchangé. */
@@ -282,7 +300,7 @@
     var pleins = etat.seats.every(function (x) { return x.pseudo !== null && x.ready && x.connected !== false; });
     if (!pleins) { return; }
     autoLance = true;
-    w.send(JSON.stringify({ t: 'start', setup: { mode: 'FFA', idleTimer: true, protour: true, timer: auto.timer } }));
+    w.send(JSON.stringify({ t: 'start', setup: { mode: 'FFA', idleTimer: true, protour: true, timer: auto.timer, chrono: punitifOuvert() ? null : 'RELAX' } }));
   }
 
   function peintLeSalon(code, mode, message) {
@@ -302,7 +320,8 @@
     });
     rc.appendChild(el('p', '', 'Give it to your friends: Play with friends → Join.'));
     var hote = moi && moi.host === true;
-    if (hote && mode) { b.appendChild(el('p', '', idleVoulu ? 'Idle timer: on — 60 s per action, 3 timeouts in a row = disconnected.' : 'Idle timer: off.')); }
+    if (hote && mode && punitifOuvert()) { b.appendChild(el('p', '', chronoVoulu === 'PUNITIF' ? 'Timer: Punitive' : 'Timer: Relax')); }
+    else if (hote && mode) { b.appendChild(el('p', '', idleVoulu ? 'Idle timer: on — 60 s per action, 3 timeouts in a row = disconnected.' : 'Idle timer: off.')); }
     if (hote && mode && mode !== 'DRAFT') { b.appendChild(el('p', '', mode === '2V2' ? 'Mode: 2 vs 2 — seats 1 + 2 against seats 3 + 4.' : mode === '2V2V2' ? 'Mode: 2 vs 2 vs 2 — seats 1 + 2, seats 3 + 4, seats 5 + 6.' : 'Mode: free-for-all.')); }
     /* S2063 - moteur 1609 : RUNES OFF se lit chez TOUS les sieges (`room.runesOff`, publie par le serveur).
        S2066 - note 713 (0) : la ligne dit « RUNES OFF », sans phrase derriere (LE MINIMUM). */
@@ -360,7 +379,7 @@
       var go = bouton(row, 'Start', 'oui', function () {
         if (!ws) { return; }
         go.disabled = true;
-        ws.send(JSON.stringify({ t: 'start', setup: { mode: mode === '2V2' || mode === '2V2V2' ? mode : 'FFA', idleTimer: idleVoulu } }));
+        ws.send(JSON.stringify({ t: 'start', setup: { mode: mode === '2V2' || mode === '2V2V2' ? mode : 'FFA', idleTimer: idleVoulu, chrono: chronoVoulu } }));
       });
       go.disabled = !tousPrets || assis < 2;
       if (assis < 2) { go.title = 'Wait for a friend to join.'; }
@@ -384,6 +403,8 @@
       /* S1676 - 495 (1) : la partie sait qu'elle est une table du Pro Tour (bandeau, chrono : passes suivantes) */
       protour: setup.protour === true,
       timer: typeof setup.timer === 'number' ? setup.timer : null,
+      /* S2069 - note 715 (2) : le mode du chrono de l'hote ; absent = le defaut du moteur */
+      chrono: setup.chrono === 'PUNITIF' || setup.chrono === 'RELAX' ? setup.chrono : null,
       players: setup.players,
       /* note 306 F / 297 ② : les cosmetiques EQUIPES de chaque siege (le relais les publie dans
          `seats[].equipped`, moteur 895) - la partie rend ceux du PROPRIETAIRE, jamais les miens. */

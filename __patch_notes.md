@@ -3,6 +3,8 @@
 
 ## 18 Dec 2026
 
+- **18:40** — **The Onion beats The ManBearPig's First Strike.** Trading with The ManBearPig, you crush the Onion: the fight opens and you strike first, even though his sheet has First Strike. **Wizard Intern's Brain is greyed when nobody can play rock-paper-scissors with you** (a trap, a tile, your own damage) — it lights up when another player hits you. **Tutorial 1**: on the portal turn the Collapse die shows a 4 on its d4 (it showed a 6) and the portal opens under you. (Engine update 1612.)
+
 - **16:45** — **Your Reaction is a line of your sheet in combat.** In the COMBAT block, under your skills: grey while it can't be used, lit when you're hit — click it to play it. Outside a fight (or with the TILES / CLASSIC SHEET skins) it still pops up as a card in your hand.
 
 - **14:12** — **RUNES OFF when you create a room.** In Play with friends → Create a room (Classic), the host can pick **RUNES OFF**: nobody's runes play in that game, and the room says RUNES OFF to every seat.
