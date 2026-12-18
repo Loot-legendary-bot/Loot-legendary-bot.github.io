@@ -3,6 +3,8 @@
 
 ## 18 Dec 2026
 
+- **16:45** — **Your Reaction is a line of your sheet in combat.** In the COMBAT block, under your skills: grey while it can't be used, lit when you're hit — click it to play it. Outside a fight (or with the TILES / CLASSIC SHEET skins) it still pops up as a card in your hand.
+
 - **14:12** — **RUNES OFF when you create a room.** In Play with friends → Create a room (Classic), the host can pick **RUNES OFF**: nobody's runes play in that game, and the room says RUNES OFF to every seat.
 
 ## 17 Dec 2026
