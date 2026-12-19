@@ -3,6 +3,8 @@
 
 ## 18 Dec 2026
 
+- **22:16** — **A copy now resolves after the card it copies.** Alice drinks Mead Horn on Carol, Dave redirects it to Bob with Astragor Poo, you answer with Confused Parrot and win the rock-paper-scissors: your copy redirects the Mead Horn to the target you choose, and it keeps the last word. **Seal of Solomon sent back to someone else**: the new target draws and chooses. **The Skeleton Chief's two attacks have names**: Thunder Rattle (1-2) and Rusty Chop (3-6). **Dungeon Pro Tour**: the Slacker line (−20 teeth when your turn timer ran out) is gone. (Engine updates 1613, 1614, 1616 · data v261.)
+
 - **18:40** — **The Onion beats The ManBearPig's First Strike.** Trading with The ManBearPig, you crush the Onion: the fight opens and you strike first, even though his sheet has First Strike. **Wizard Intern's Brain is greyed when nobody can play rock-paper-scissors with you** (a trap, a tile, your own damage) — it lights up when another player hits you. **Tutorial 1**: on the portal turn the Collapse die shows a 4 on its d4 (it showed a 6) and the portal opens under you. (Engine update 1612.)
 
 - **16:45** — **Your Reaction is a line of your sheet in combat.** In the COMBAT block, under your skills: grey while it can't be used, lit when you're hit — click it to play it. Outside a fight (or with the TILES / CLASSIC SHEET skins) it still pops up as a card in your hand.
