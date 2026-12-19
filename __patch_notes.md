@@ -3,6 +3,8 @@
 
 ## 19 Dec 2026
 
+- **10:35** — **Rune of the Stone (engine).** When a Collapse hits you, the rune takes 1 off the damage (never below 1). The die keeps its face — the portal still reads it. The log reads "Rune of the Stone · Collapse 5 → 4 damage". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1623.)
+- **08:45** — **Rune of the Grave (engine).** When you kill a player, you take one more card from their hand (plus a gear, as always). The log reads "Rune of the Grave · +1 card" — the cards themselves stay private to you. Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1621.)
 - **06:15** — **Rune of the Leech (engine).** You leave a fight alive — a successful flee, or the fight ends with you standing: the rune heals you 2 HP (never above your max HP). The log reads "Rune of the Leech", then "heals 2 HP (Rune of the Leech)". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1620.)
 
 - **04:37** — **Rune of the Horseshoe (engine).** A natural 19 on a d20 you roll yourself — fleeing, breaking a lock, an ability check — shows 20: a critical success. The log reads "Rune of the Horseshoe · d20 19 → shows 20". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1619.)
