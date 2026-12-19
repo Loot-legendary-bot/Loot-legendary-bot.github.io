@@ -1,6 +1,12 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 19 Dec 2026
+
+- **HH:MM** — **Rune of the Horseshoe (engine).** A natural 19 on a d20 you roll yourself — fleeing, breaking a lock, an ability check — shows 20: a critical success. The log reads "Rune of the Horseshoe · d20 19 → shows 20". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1619.)
+
+- **02:06** — **Friendly fire asks first.** In teams (2V2), when your card would hurt your teammate — you throw a Fire Pot on the tile they stand on — they are asked "Friendly fire — Fire Pot: take the hit?". ACCEPT: they take it. REFUSE (or no answer): the card skips them and hits everyone else. The whole table reads the answer in the log. (Engine update 1617.)
+
 ## 18 Dec 2026
 
 - **22:16** — **A copy now resolves after the card it copies.** Alice drinks Mead Horn on Carol, Dave redirects it to Bob with Astragor Poo, you answer with Confused Parrot and win the rock-paper-scissors: your copy redirects the Mead Horn to the target you choose, and it keeps the last word. **Seal of Solomon sent back to someone else**: the new target draws and chooses. **The Skeleton Chief's two attacks have names**: Thunder Rattle (1-2) and Rusty Chop (3-6). **Dungeon Pro Tour**: the Slacker line (−20 teeth when your turn timer ran out) is gone. (Engine updates 1613, 1614, 1616 · data v261.)
