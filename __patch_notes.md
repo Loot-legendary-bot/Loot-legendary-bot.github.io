@@ -3,6 +3,7 @@
 
 ## 19 Dec 2026
 
+- **12:28** — **Rune of the Blade (engine).** Your Weapon Attack deals 1 more: the +1 goes into the attack's formula, before All-in multiplies it (All-in ×3: +3). The log reads "Rune of the Blade · Weapon Attack +1". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1624.)
 - **10:35** — **Rune of the Stone (engine).** When a Collapse hits you, the rune takes 1 off the damage (never below 1). The die keeps its face — the portal still reads it. The log reads "Rune of the Stone · Collapse 5 → 4 damage". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1623.)
 - **08:45** — **Rune of the Grave (engine).** When you kill a player, you take one more card from their hand (plus a gear, as always). The log reads "Rune of the Grave · +1 card" — the cards themselves stay private to you. Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1621.)
 - **06:15** — **Rune of the Leech (engine).** You leave a fight alive — a successful flee, or the fight ends with you standing: the rune heals you 2 HP (never above your max HP). The log reads "Rune of the Leech", then "heals 2 HP (Rune of the Leech)". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1620.)
