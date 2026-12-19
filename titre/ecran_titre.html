@@ -3891,6 +3891,7 @@ const BLOOD=[
   ['Season bundles','coffre','4,99 € · 19,99 €','Starter: 500 blood and an alt portrait of your choice. Supporter: 2,600 blood, the SUPPORTER title and a unique card back.','soon'],
   ['Season pass','dpl','1,000 blood','The Dungeon Pro Tour season track: 20 cosmetic rewards earned by playing ranked. The free track exists; the pass doubles its steps.','soon']];
 let tab='inv';
+let RUNES_VAULT=null;   /* S2077 - note 716 (0) : la table des runes lue par le rayon RUNES, pour la fiche BUY */
 const tabsEl=document.getElementById('tabs'), grid=document.getElementById('grid');
 /* note 449 (3) (Croze, 01/11 : « Oui, code-le » sur la maquette `maquettes/vault_rail.html`) - LE RAIL :
    les rayons en colonne a gauche, regroupes (MY VAULT · COSMETICS · SUPPLIES · BLOOD · GRADE),
@@ -4265,8 +4266,9 @@ function fillGrid(key){
     /* S2035 - B (1), RUNES.md A.0 (2e phrase) : « In the Vault, runes of a grade I haven't reached are visible, locked,
        with 'Reach grade N'. » Les 17 runes de runes.json (CLASSEUR, servi a /titre/runes.json), leur pin (os, sans bord).
        Le grade est le PLUS HAUT ATTEINT : `grade_max` de GET /runes (serveur 1569) quand on est connecte, le grade du
-       profil sinon. Possedee / equipee : `runes_owned` / `runes_equipped` du serveur. Aucun BUY : le prix est null dans
-       la donnee (RUNES B.1 q1, « 2500 » ou « la grille » chez Croze) - une rune atteinte dit PRICE SOON. Rien n'est juge ici. */
+       profil sinon. Possedee / equipee : `runes_owned` / `runes_equipped` du serveur. S2077 - note 716 (0) : le prix est
+       dans la donnee depuis le 1616 (« 144 : 2 500 dents ») - une rune atteinte et pas possedee porte son prix et ouvre
+       sa fiche (BUY, openSheet('rune')) ; PRICE SOON ne reste que pour un prix absent. Rien n'est juge ici. */
     let pg=null; try{ pg=window.LLProfil.lis(); }catch(e){ pg=null; }
     const gProfil=pg!==null&&typeof pg.grade==='number'&&pg.grade>=1?Math.round(pg.grade):1;
     const peins=(table,srv)=>{
@@ -4304,16 +4306,25 @@ function fillGrid(key){
           c.addEventListener('click',()=>bascule(r.id));
           c.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); bascule(r.id); } });
         }
+        /* S2077 - note 716 (0) : atteinte, pas possedee, un prix dans la donnee -> sa fiche et BUY (openSheet('rune')) */
+        const aVendre=ok&&!own&&typeof r.price==='number';
+        if(aVendre){
+          const k=table.runes.indexOf(r);
+          c.addEventListener('click',()=>openSheet('rune',k));
+          c.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); openSheet('rune',k); } });
+        }
         c.innerHTML='<div class="plate"><img class="peau" alt="" src="/art/runes/128/'+r.id+'.png"></div>'+
           (!ok?'<div class="hatch"></div><div class="own vseason">REACH GRADE '+r.grade+'</div>'
             :eq?'<div class="own vowned">EQUIPPED</div>'
             :own?'<div class="own vowned">OWNED</div>'
+            :aVendre?'<div class="own">'+fmt(r.price)+'</div>'
             :'<div class="own">PRICE SOON</div>')+
           '<div class="cap">'+r.name+'</div>';
         grid.appendChild(c);
       });
     };
     fetch('/titre/runes.json').then(r=>r.json()).then(table=>{
+      RUNES_VAULT=table;
       peins(table,null);
       const cpt=window.LLCompte;
       if(cpt&&cpt.session&&cpt.session()) cpt.appel('GET','/runes').then(r=>{ if(r.ok) peins(table,r.corps); });
@@ -4475,6 +4486,15 @@ function openSheet(kind,i){
       +row('Teeth',(o.dents===2?'×2':'+'+Math.round((o.dents-1)*100)+' %')+' — waits for the game to publish the teeth of a game')
       +row('Essences','×'+o.essences+' on every essence a game drops')
       +row('One at a time',kind==='luckmine'?'One runs at a time; the next one in your stash starts when it ends':'Your luck runs out before you buy another')+'</div>';
+  } else if(kind==='rune'){
+    /* S2077 - note 716 (0) : la fiche d'une rune atteinte et pas encore possedee, comme une essence ou un charm :
+       son pin, son grade, son texte, et BUY (le prix de runes.json, « 144 : 2 500 dents »). */
+    const r=RUNES_VAULT.runes[i];
+    owned=false;
+    shot='<div class="dshot"><img class="peau" alt="" src="/art/runes/128/'+r.id+'.png"></div>';
+    kick='Rune \u00b7 Grade '+r.grade;
+    name=r.name;
+    body='<p class="dread">'+r.text+'</p>';
   } else if(kind==='offr'){
     const BW=window.LLBountyWall; const so=BW.SORTES[i]; const o=BW.OFFRANDES[so];
     const n=BW.sac(window.LLProfil.lis())[so];
@@ -4575,6 +4595,7 @@ function openSheet(kind,i){
        pour un curseur, le classeur a tranche 320 / 240 (note 155 (5)), et
        Croze a un veto d'un mot. */
     const prix = kind==='dice' ? prixDeLaPeau(i)
+               : kind==='rune' ? RUNES_VAULT.runes[i].price
                : kind==='offr' ? window.LLBountyWall.OFFRANDES[window.LLBountyWall.SORTES[i]].prix
                : kind==='luck' ? window.LLBountyWall.CHANCES[window.LLBountyWall.SORTES_CHANCE[i]].prix
                : kind==='ticket' ? PRIX_DES.random
@@ -4586,7 +4607,7 @@ function openSheet(kind,i){
                : kind==='tdaily' ? window.LLTickets.PRIX.daily : UNLOCK_PRICE;
     const can=PROFILE.gold>=prix;
     cta='<button class="cta" id="dbtn"'+(can?'':' disabled')+'>'+
-        (kind==='ticket'||kind==='ticketc'?'Draw':kind==='tdpl'?'Enter':kind==='tdaily'||kind==='offr'||kind==='luck'?'Buy':'Unlock')+' \u00b7 '+fmt(prix===null?0:prix)+' teeth</button>';
+        (kind==='ticket'||kind==='ticketc'?'Draw':kind==='tdpl'?'Enter':kind==='tdaily'||kind==='offr'||kind==='luck'||kind==='rune'?'Buy':'Unlock')+' \u00b7 '+fmt(prix===null?0:prix)+' teeth</button>';
     if(!can){note='Not enough teeth. You are '+fmt(prix-PROFILE.gold)+' short.';warn=true;}
     /* S1405 - note 221 (4) : les tickets random n'existent plus, leur rappel non plus. */
     /* S1347 \u00b7 note 200 (c) - LE CADENAS : une peau dont l'exploit n'est pas fait
@@ -4763,6 +4784,21 @@ function act(kind,i){
     if(window.LLBountyWall.acheteLaChance(window.LLBountyWall.SORTES_CHANCE[i])){
       paintHUD(true); fillGrid(tab); refreshTabs(); openSheet(kind,i);
     }
+    return;
+  }
+  /* S2077 - note 716 (0) : acheter une rune - les dents baissent du prix, la rune entre dans `runes_owned` (le chemin
+     de la rune offerte du Bounty Wall, S2040 : le serveur la lit au PUT /profile). Jamais deux fois la meme. */
+  if(kind==='rune'){
+    const r=RUNES_VAULT!==null?RUNES_VAULT.runes[i]:null;
+    if(!r||typeof r.price!=='number') return;
+    let payé=false;
+    window.LLProfil.modifie(p=>{
+      if(!Array.isArray(p.runes_owned)) p.runes_owned=[];
+      if(p.runes_owned.indexOf(r.id)>=0||(p.dents||0)<r.price) return;
+      p.dents=(p.dents||0)-r.price; p.runes_owned.push(r.id); payé=true;
+    });
+    if(!payé) return;
+    paintHUD(true); closeDrawer(); fillGrid(tab); refreshTabs();
     return;
   }
   if(kind==='offr'){
