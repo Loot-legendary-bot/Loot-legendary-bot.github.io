@@ -93,6 +93,7 @@
       '  text-shadow:0 0 .5cqh #000,0 0 1.2cqh #000,0 .2cqh .2cqh #000;opacity:0;transition:opacity .4s ease}',
       '#pnc .pnc-z.nom-bas .pnc-nom{bottom:auto;top:100%;transform:translate(-50%,.6cqh)}',
       '#pnc .pnc-z:hover .pnc-nom,#pnc .pnc-z:focus-visible .pnc-nom,#pnc.noms .pnc-z:not(.inactif) .pnc-nom{opacity:1;transition-duration:.12s}',
+      '#pnc.sur-mur .pnc-z[data-zone="bounty_wall"] .pnc-nom{opacity:1;transition-duration:.12s}',
       '#pnc .pnc-z .pnc-sous{display:block;font-size:1.5cqh;letter-spacing:.08em;margin-top:.5cqh;color:#d9c9a3}',
       '#pnc .pnc-voile{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,.75) 62%,rgba(0,0,0,0) 100%);transition:opacity .6s ease}',
       '#pnc .pnc-voile.leve{opacity:0}',
@@ -210,8 +211,11 @@
       b.style.setProperty('--esprit', COULEURS[k]);
       /* S1841 - note 623 (4) : « où que soit ton curseur sur le wall ça met bounty wall » — le survol d'un esprit
          dit BOUNTY WALL (plus ARCANE, FROST…) ; le clic garde sa destination (le zoom de cet esprit). */
-      var nom = document.createElement('span'); nom.className = 'pnc-nom'; nom.textContent = 'BOUNTY WALL';
-      b.appendChild(nom); b.setAttribute('aria-label', 'BOUNTY WALL — ' + NOMS[k]); b.tabIndex = -1;
+      /* S2078 - note 717 (0) : « il doit pouvoir s afficher que au top » — l'esprit n'a plus d'etiquette :
+         son survol allume celle du MUR (`sur-mur`), a sa place en haut ; l'esprit garde son halo et son clic. */
+      b.setAttribute('aria-label', 'BOUNTY WALL — ' + NOMS[k]); b.tabIndex = -1;
+      ['mouseenter', 'focus'].forEach(function (ev) { b.addEventListener(ev, function () { racine.classList.add('sur-mur'); }); });
+      ['mouseleave', 'blur'].forEach(function (ev) { b.addEventListener(ev, function () { racine.classList.remove('sur-mur'); }); });
       b.addEventListener('click', function () { if (!b.classList.contains('inactif')) ouvreLEsprit(k); });
       racine.appendChild(b); zonesEl['esprit:' + k] = b;
     });

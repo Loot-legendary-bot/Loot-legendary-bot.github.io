@@ -609,6 +609,10 @@
   /* S2040 - B (1) : le rayon RUNES avait ses 17 cases a hauteur ZERO (aucune colonne, tout le contenu absolu) - six colonnes, cases carrees. */
   #v-collection .grid.runes{grid-template-columns:repeat(6,1fr)}
   #v-collection .grid.runes .cell{aspect-ratio:1/1}
+  /* S2078 - note 717 (3) : chez Croze (2446 px) les cases carrees debordent, la grille defile et l'en-tete passait sous
+     le cadre (`border-image` en surplomb, da_fonds.css). Il colle en haut, sur un fond, sous le cadre : toujours entier. */
+  #v-collection .grid.runes .rayon-sect{position:sticky;top:0;z-index:20;margin-top:-.6cqh;padding-top:2.4cqh;
+    background:linear-gradient(#0b0908 82%,rgba(11,9,8,0))}
 
   /* ---------- character select : one big plate, the roster beside it ---------- */
   .csel{position:absolute;left:3.6cqw;right:3.6cqw;top:33cqh;bottom:4cqh;
@@ -3340,7 +3344,8 @@ const DOORS=[
   /* S2034 - note 704 (0b) (Croze, 14/12 : « mets en ligne en l'etat le HI-SCORE solo stp. retire solo et dungeon ») :
      la porte HI-SCORE revient TELLE QU'ELLE ETAIT (S1568 + S1584, retiree au S1621) - la borne d'abord (borne.js,
      GET /hiscore), PRESS START tire la graine et pose ?hiscore= (main.ts), la run part au serveur a la fin. */
-  ["Alone · 20 turns","Hi-Score","Alone against the dungeon for twenty turns. Score as much as you can.",13,()=>setTimeout(()=>{
+  /* S2078 - note 717 (1) : « HI-SCORE ca doit etre appeler ARCADE STP » - le nom lu ; ?hiscore=, d-hiscore ne bougent pas */
+  ["Alone · 20 turns","Arcade","Alone against the dungeon for twenty turns. Score as much as you can.",13,()=>setTimeout(()=>{
     const lancer=()=>{
       const q=new URLSearchParams(window.location.search);
       q.delete('daily'); q.delete('seed'); q.delete('joueurs');

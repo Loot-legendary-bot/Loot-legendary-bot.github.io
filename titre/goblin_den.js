@@ -31,7 +31,7 @@
    * the time is right. » — les jeux sortent de la circulation. La v2 (étal ~6 items
    * façon Dark and Darker, mises fixées par le gobelin, cap de paris) attend son mot :
    * le code des jeux reste ici, endormi, et `ENDORMI = false` le rouvre tel quel. */
-  var ENDORMI = true;
+  var ENDORMI = false;   /* S2078 - note 717 (2) : « ouvre le en l etat pour voir » */
   var DORT = 'The goblin will come when the time is right.';
   var MISE_MIN = 32, MISE_MAX = 256;
   var MISES = [32, 64, 128, 256];

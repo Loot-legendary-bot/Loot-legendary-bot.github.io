@@ -118,7 +118,7 @@
     if (!document.getElementById('borne-style')) { var s = el('style'); s.id = 'borne-style'; s.textContent = CSS; document.head.appendChild(s); }
     ferme();
     var b = el('div'); b.id = 'borne';
-    b.appendChild(el('h1', 'bn-titre', 'HI-SCORE'));
+    b.appendChild(el('h1', 'bn-titre', 'ARCADE')   /* S2078 - note 717 (1) */);
     b.appendChild(el('div', 'bn-sous', 'ALONE · 20 TURNS · THE BEST RUNS'));
     var per = el('div', 'bn-periodes');
     var cadre = el('div', 'bn-cadre');
