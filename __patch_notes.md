@@ -3,7 +3,7 @@
 
 ## 19 Dec 2026
 
-- **HH:MM** — **Rune of the Leech (engine).** You leave a fight alive — a successful flee, or the fight ends with you standing: the rune heals you 2 HP (never above your max HP). The log reads "Rune of the Leech", then "heals 2 HP (Rune of the Leech)". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1620.)
+- **06:15** — **Rune of the Leech (engine).** You leave a fight alive — a successful flee, or the fight ends with you standing: the rune heals you 2 HP (never above your max HP). The log reads "Rune of the Leech", then "heals 2 HP (Rune of the Leech)". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1620.)
 
 - **04:37** — **Rune of the Horseshoe (engine).** A natural 19 on a d20 you roll yourself — fleeing, breaking a lock, an ability check — shows 20: a critical success. The log reads "Rune of the Horseshoe · d20 19 → shows 20". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1619.)
 
