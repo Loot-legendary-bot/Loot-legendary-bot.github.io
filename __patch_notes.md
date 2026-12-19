@@ -3,7 +3,9 @@
 
 ## 19 Dec 2026
 
-- **HH:MM** — **Rune of the Horseshoe (engine).** A natural 19 on a d20 you roll yourself — fleeing, breaking a lock, an ability check — shows 20: a critical success. The log reads "Rune of the Horseshoe · d20 19 → shows 20". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1619.)
+- **HH:MM** — **Rune of the Leech (engine).** You leave a fight alive — a successful flee, or the fight ends with you standing: the rune heals you 2 HP (never above your max HP). The log reads "Rune of the Leech", then "heals 2 HP (Rune of the Leech)". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1620.)
+
+- **04:37** — **Rune of the Horseshoe (engine).** A natural 19 on a d20 you roll yourself — fleeing, breaking a lock, an ability check — shows 20: a critical success. The log reads "Rune of the Horseshoe · d20 19 → shows 20". Runes do not reach the table yet in a normal game: coming with the runes from your Vault. (Engine update 1619.)
 
 - **02:06** — **Friendly fire asks first.** In teams (2V2), when your card would hurt your teammate — you throw a Fire Pot on the tile they stand on — they are asked "Friendly fire — Fire Pot: take the hit?". ACCEPT: they take it. REFUSE (or no answer): the card skips them and hits everyone else. The whole table reads the answer in the log. (Engine update 1617.)
 
