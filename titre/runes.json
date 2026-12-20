@@ -11,6 +11,22 @@
    "slots": 2
   }
  ],
+ "beta": {
+  "emplacements": 2,
+  "runes": [
+   "rune_hide",
+   "rune_blade",
+   "rune_clover",
+   "rune_tooth",
+   "rune_wind",
+   "rune_hand",
+   "rune_coin",
+   "rune_stone",
+   "rune_leech",
+   "rune_grave",
+   "rune_horseshoe"
+  ]
+ },
  "runes": [
   {
    "id": "rune_hide",

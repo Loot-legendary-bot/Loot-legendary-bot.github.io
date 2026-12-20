@@ -783,6 +783,48 @@
   .grid.loadout .lo-art img.lo-rune{width:46%;height:auto}   /* S2040 - la case RUNES : un ou deux pins */
   .grid.loadout .lo-eq{padding:2px 10px;border:2px solid #7fd17f;border-radius:4px;color:#9fe79f;font:800 max(12px,1.2cqh)/1.2 monospace;letter-spacing:.14em;transform:rotate(-4deg)}
   .grid.loadout .lo-nom{font:700 max(14px,1.5cqh)/1.2 inherit;color:#efe6d2}
+  /* S2081 - note 718 (2), runes_v2/loadout_runes_v2 (cotes de SON ecran x 1920/2384) : la dalle RUNES en tete, pleine
+     largeur, un filet de sang en haut ; les alveoles RONDES creusees, numerotees ; le panneau de choix dessous, son bec
+     sur l'alveole cliquee, a la place des cosmetiques. */
+  .grid.loadout .lo-dalle{grid-column:1/-1;position:relative;display:grid;grid-template-columns:16% 1fr 1fr;align-items:center;
+    height:22cqh;padding:0 2cqw;box-sizing:border-box;border:1px solid #2b241d;border-top:3px solid #8f1d1d;
+    background:linear-gradient(100deg,rgba(90,20,18,.55) 0%,rgba(20,12,10,.92) 30%,rgba(10,8,7,.96) 100%)}
+  .lo-dalle .lo-titre{align-self:start;margin-top:3.2cqh;font:800 max(30px,6cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.04em;color:#efe6d2;
+    padding-bottom:1.2cqh;background:linear-gradient(#b0262a,#b0262a) left bottom/45% 3px no-repeat}
+  .lo-dalle .lo-txt{font:400 max(13px,2.1cqh)/1.25 "Alegreya",serif;color:#cfc5b3;max-width:28cqw}
+  .lo-alv-bloc{position:relative;display:flex;align-items:center;gap:1.6cqw;min-width:0}
+  .lo-rom{position:absolute;left:8.4cqh;top:-2.6cqh;transform:translateX(-50%);font:700 max(12px,1.6cqh)/1 "Alegreya",serif;letter-spacing:.3em;color:#cfc5b3}
+  .lo-alv{flex:none;width:16.8cqh;height:16.8cqh;border-radius:50%;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 40%,#12100e,#050404 70%);border:2px solid #3a3128;
+    box-shadow:inset 0 6px 14px rgba(0,0,0,.95),0 0 0 6px rgba(0,0,0,.35),0 0 0 7px #2b241d;color:#5d554a}
+  .lo-alv img{width:76%;height:76%;border-radius:50%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.85))}
+  .lo-alv .lo-plus{font:200 max(30px,7cqh)/1 "Alegreya",serif;color:#6d6457}
+  .lo-alv:hover,.lo-alv:focus-visible{border-color:#8a7a4a;outline:none}
+  .lo-alv.ouvert{border:3px solid #e3c455;box-shadow:inset 0 6px 14px rgba(0,0,0,.95),0 0 2.4cqh rgba(227,196,85,.55)}
+  .lo-alv.lock{cursor:help}
+  .lo-alv .lo-cad{width:30%;height:30%;color:#5d554a}
+  .lo-eff{min-width:0}
+  .lo-rn{font:800 max(15px,2.6cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.05em;color:#efe6d2;margin-bottom:1cqh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lo-stat{display:flex;align-items:baseline;gap:.8cqw}
+  .lo-stat b{font:800 max(34px,7cqh)/1 "Big Shoulders Display",sans-serif;color:#efe6d2}
+  .lo-stat span{font:700 max(11px,1.5cqh)/1 "Alegreya",serif;letter-spacing:.3em;text-transform:uppercase;color:#cfc5b3}
+  .lo-bulle{display:none;position:relative;padding:1.1cqh 1cqw;border:1px solid #8a7a4a;background:#0a0807;
+    font:700 max(12px,1.6cqh)/1 "Alegreya",serif;letter-spacing:.3em;color:#f0dfa8;white-space:nowrap}
+  .lo-bulle::before{content:"";position:absolute;left:-.7cqh;top:50%;width:1.2cqh;height:1.2cqh;transform:translateY(-50%) rotate(45deg);
+    background:#0a0807;border-left:1px solid #8a7a4a;border-bottom:1px solid #8a7a4a}
+  .lo-alv-bloc:hover .lo-bulle,.lo-alv-bloc.montre .lo-bulle{display:block}
+  .grid.loadout.lo-en-choix .lo-case{display:none}
+  .grid.loadout .lo-choix{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:6.6cqh;gap:.7cqh .6cqw;
+    padding:1cqh .7cqw;border:1px solid #2b241d;background:rgba(8,7,6,.92);margin-top:1cqh}
+  .grid.loadout .lo-choix[hidden]{display:none}
+  .grid.loadout .lo-choix::before{content:"";position:absolute;top:-1.1cqh;left:var(--bec,50%);width:2cqh;height:2cqh;transform:translateX(-50%) rotate(45deg);
+    background:rgba(8,7,6,.98);border-left:1px solid #2b241d;border-top:1px solid #2b241d}
+  .lo-choix .rv2-carte{grid-template-columns:5cqh minmax(0,1fr) auto;padding:.6cqh .6cqw;row-gap:.2cqh;cursor:pointer}
+  .lo-choix .rv2-carte.locked{cursor:default}
+  .lo-choix .rv2-pin{width:5cqh;height:5cqh}
+  .lo-choix .rv2-n{font-size:max(12px,1.8cqh)}
+  .lo-choix .rv2-d{font-size:max(10px,1.35cqh);line-height:1.1;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .lo-choix .rv2-num{min-width:2cqh;height:2cqh;font-size:max(9px,1.1cqh);line-height:1.7cqh}
   .grid.inv .inv-ecole{align-self:center;justify-self:end;font:900 max(14px, 1.35cqh)/1.1 "Big Shoulders Display","Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:right}
   .grid.inv .slot.zero{opacity:.35}
   /* note 277 - le BETA VERSION GIFT PACK : l'icone qui appelle, puis la revelation */
@@ -3937,6 +3979,32 @@ const BLOOD=[
   ['Season pass','dpl','1,000 blood','The Dungeon Pro Tour season track: 20 cosmetic rewards earned by playing ranked. The free track exists; the pass doubles its steps.','soon']];
 let tab='inv';
 let RUNES_VAULT=null;   /* S2077 - note 716 (0) : la table des runes lue par le rayon RUNES, pour la fiche BUY */
+/* S2081 - note 718 (0) (moteur 1628, runes.json cle `beta`) : LES DROITS D'UNE RUNE, en UN seul endroit, lus par le rayon
+   RUNES et par MY LOADOUT. Pendant la beta : `beta.emplacements` emplacements pour tout profil, une rune de `beta.runes`
+   est a lui sans grade ni achat ('libre'), les autres sont 'soon' (ni vendues ni equipables, RUNES B.2) - et une rune
+   'soon' equipee sort de son alveole. Cle absente : le grade, la possession, BUY (S2077), exactement comme avant.
+   Le serveur (runesDuCompte) et game.ts::runesDeLaTable appliquent les memes droits ; rien n'est juge ici de plus. */
+function droitsDesRunes(table,gMax,possedees,equipeesBrutes){
+  const ems=Array.isArray(table.emplacements)?table.emplacements:[];
+  const b=table.beta;
+  const beta=b&&typeof b==='object'&&Array.isArray(b.runes)?b:null;
+  let slots=0; ems.forEach(e=>{ if(gMax>=e.grade) slots=Math.max(slots,e.slots); });
+  if(beta!==null&&typeof beta.emplacements==='number') slots=Math.max(slots,beta.emplacements);
+  const plafond=Math.max(slots,0,...ems.map(e=>e.slots));
+  /* le grade qui ouvre l'emplacement k (0, 1...) : le plus petit grade dont les emplacements le couvrent */
+  const gradeDuSlot=k=>{ let g=null; ems.forEach(e=>{ if(e.slots>=k+1&&(g===null||e.grade<g)) g=e.grade; }); return g; };
+  const etat=r=>{
+    if(beta!==null) return beta.runes.indexOf(r.id)>=0?'libre':'soon';
+    if(gMax<r.grade) return 'locked';
+    if(possedees.indexOf(r.id)>=0||equipeesBrutes.indexOf(r.id)>=0) return 'own';
+    return typeof r.price==='number'?'vente':'sansprix';
+  };
+  const peutEquiper=r=>{ const e=etat(r); return e==='libre'||e==='own'; };
+  const parId={}; (table.runes||[]).forEach(r=>{ parId[r.id]=r; });
+  const equipees=[];
+  equipeesBrutes.forEach(id=>{ const r=parId[id]; if(r&&peutEquiper(r)&&equipees.indexOf(id)<0&&equipees.length<slots) equipees.push(id); });
+  return {beta:beta!==null,slots,plafond,gradeDuSlot,etat,peutEquiper,equipees,parId};
+}
 const tabsEl=document.getElementById('tabs'), grid=document.getElementById('grid');
 /* note 449 (3) (Croze, 01/11 : « Oui, code-le » sur la maquette `maquettes/vault_rail.html`) - LE RAIL :
    les rayons en colonne a gauche, regroupes (MY VAULT · COSMETICS · SUPPLIES · BLOOD · GRADE),
@@ -4254,11 +4322,7 @@ function fillGrid(key){
      ['Dice tray',tp?tp[0]:'\u2014',tp?'<img alt="" src="'+tapisImg(tp[1])+'">':'','trays'],
      ['Cursor',cu?cu[0]:'\u2014',cu?'<img class="lo-cur" alt="" src="'+IMG_CURSEUR(cu[1])+'">':'','curs'],
      ['Card back',dos?dos[0]:'\u2014',dos?'<img alt="" src="/art/dos/'+dos[1]+'.webp">':'','backs'],
-     /* S2040 - note 624 (2) : « dans mon equipement du Vault un rappel de celles que je porte » */
-     (()=>{ let pr=null; try{ pr=window.LLProfil.lis(); }catch(e){ pr=null; }
-       const eqr=pr&&Array.isArray(pr.runes_equipped)?pr.runes_equipped.filter(x=>typeof x==='string'):[];
-       return ['Runes',eqr.length===0?'\u2014':eqr.map(id=>'Rune of the '+id.replace(/^rune_/,'').replace(/^./,m=>m.toUpperCase())).join(' · '),
-         eqr.map(id=>'<img class="lo-rune" alt="" src="/art/runes/128/'+id+'.png">').join(''),'runes']; })(),
+     /* S2081 - note 718 (2) : la case Runes sort de la rangee (la dalle RUNES est en tete) ; CHARACTER FRAME rejoint les cosmetiques */
      ['Character frame','Coming soon','',null]].forEach(([cat,nom,img,k])=>{
       const c=document.createElement('div');
       c.className='lo-case'+(k===null?' lo-soon':''); c.tabIndex=k===null?-1:0;
@@ -4267,6 +4331,101 @@ function fillGrid(key){
       if(k!==null){ c.addEventListener('click',()=>ouvre(k)); c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ouvre(k);}}); }
       grid.appendChild(c);
     });
+    /* S2081 - note 718 (2), runes_v2/loadout_runes_v2 + loadout_runes_choix_v2 (Croze, 19/12 : « tu mets les runes au
+       dessus et tu vires le sous encadre a droite ... ca pop dans un onglet quand on clic sur rune 1 ou rune 2. Si le slot
+       rune est tj lock sur l account on le signal avec le comment le debloquer quand on passe le curseur dessus ou qu'on
+       clic dessus ») : LA DALLE RUNES en tete, pleine largeur, ses alveoles rondes I et II ; un clic sur une alveole
+       ouvre le PANNEAU DE CHOIX sous la dalle (les 17 runes, trois colonnes, son bec sur l'alveole) a la place des
+       cosmetiques. Les droits sont ceux du rayon (droitsDesRunes : beta ou grade). Lectures, au veto de Croze : un clic
+       pose la rune dans CETTE alveole et ferme ; la rune deja posee dans l'autre y vient (les deux s'echangent) ; un clic
+       sur la rune de cette alveole la retire ; un clic hors du panneau, ou Echap, le ferme. */
+    let pgL=null; try{ pgL=window.LLProfil.lis(); }catch(e){ pgL=null; }
+    const gProfilL=pgL!==null&&typeof pgL.grade==='number'&&pgL.grade>=1?Math.round(pgL.grade):1;
+    const dalle=document.createElement('div'); dalle.className='lo-dalle'; grid.insertBefore(dalle,grid.firstChild);
+    const choix=document.createElement('div'); choix.className='lo-choix'; choix.hidden=true; grid.insertBefore(choix,dalle.nextSibling);
+    const ROM=['I','II','III','IV'];
+    const escL=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    /* (e) l'effet s'ecrit comme une stat quand le texte commence par un nombre signe (« +3 » MAX HP), sinon tel quel */
+    const effet=r=>{ const m=/^([+\-\u2212\u2013]\d+%?)\s+(.+)$/.exec(String(r.text||''));
+      return m?'<div class="lo-stat"><b>'+escL(m[1])+'</b><span>'+escL(m[2])+'</span></div>':'<div class="lo-txt">'+escL(r.text||'')+'</div>'; };
+    let ouvert=null;   /* l'alveole dont le panneau est ouvert (0, 1) */
+    const peinsL=(table,srv)=>{
+      if(tab!=='loadout'||!dalle.isConnected) return;
+      const gMax=srv!==null&&typeof srv.grade_max==='number'?Math.max(gProfilL,srv.grade_max):gProfilL;
+      let pl=null; try{ pl=window.LLProfil.lis(); }catch(e){ pl=null; }
+      const tx=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];
+      const possedees=tx(pl&&pl.runes_owned).concat(srv!==null?tx(srv.runes_owned):[]);
+      const brutes=pl!==null&&Array.isArray(pl.runes_equipped)?tx(pl.runes_equipped):(srv!==null?tx(srv.runes_equipped):[]);
+      const dr=droitsDesRunes(table,gMax,possedees,brutes);
+      const eqs=dr.equipees;
+      const pose=(k,id)=>{
+        window.LLProfil.modifie(p=>{
+          const e=eqs.slice(), j=e.indexOf(id);
+          if(j===k) e.splice(k,1);                                  /* la rune de cette alveole : retiree */
+          else if(j>=0){ if(k<e.length){ e[j]=e[k]; e[k]=id; } else { e.splice(j,1); e.push(id); } }   /* celle de l'autre : echangees */
+          else if(k<e.length) e[k]=id; else e.push(id);             /* une neuve : dans cette alveole, ou la prochaine libre */
+          p.runes_equipped=e.slice(0,dr.slots);
+        });
+        ouvert=null; peinsL(table,srv);
+      };
+      /* la dalle */
+      let html='<div class="lo-titre">RUNES</div>';
+      for(let k=0;k<Math.max(dr.plafond,1);k++){
+        const id=eqs[k], r=id!==undefined?dr.parId[id]:null, lock=k>=dr.slots, g=dr.gradeDuSlot(k);
+        html+='<div class="lo-alv-bloc" data-k="'+k+'"><div class="lo-rom">'+ROM[k]+'</div>'+
+          '<button type="button" class="lo-alv'+(lock?' lock':r?'':' vide')+(ouvert===k?' ouvert':'')+'" data-k="'+k+'" aria-label="Rune slot '+ROM[k]+'">'+
+          (lock?'<svg viewBox="0 0 24 24" class="lo-cad"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="#0b0908"/></svg>'
+            :r?'<img alt="" src="/art/runes/128/'+r.id+'.png">':'<span class="lo-plus">+</span>')+'</button>'+
+          (lock?'<div class="lo-bulle">'+(g!==null?'REACH GRADE '+g:'LOCKED')+'</div>'
+            :r?'<div class="lo-eff"><div class="lo-rn">'+escL(r.name.toUpperCase())+'</div>'+effet(r)+'</div>':'')+
+          '</div>';
+      }
+      dalle.innerHTML=html;
+      dalle.querySelectorAll('.lo-alv').forEach(b=>{
+        const k=+b.dataset.k;
+        b.addEventListener('click',ev=>{
+          ev.stopPropagation();
+          if(k>=dr.slots){ b.parentNode.classList.toggle('montre'); return; }   /* (d) verrouillee : la bulle dit comment l'ouvrir */
+          ouvert=ouvert===k?null:k; peinsL(table,srv);
+        });
+      });
+      /* le panneau de choix */
+      grid.classList.toggle('lo-en-choix',ouvert!==null);
+      choix.hidden=ouvert===null; choix.innerHTML='';
+      if(ouvert!==null){
+        const bloc=dalle.querySelector('.lo-alv-bloc[data-k="'+ouvert+'"] .lo-alv');
+        if(bloc){ const gr=grid.getBoundingClientRect(), br=bloc.getBoundingClientRect();
+          choix.style.setProperty('--bec',Math.round(br.left+br.width/2-gr.left)+'px'); }
+        table.runes.forEach(r=>{
+          const st=dr.etat(r), ok=dr.peutEquiper(r), j=eqs.indexOf(r.id);
+          const c=document.createElement('div');
+          c.className='rv2-carte'+(ok?(j===ouvert?' eq':''):' locked'); c.tabIndex=ok?0:-1; c.dataset.rune=r.id;
+          c.innerHTML='<img class="rv2-pin" alt="" src="/art/runes/128/'+r.id+'.png">'+
+            (j>=0?'<span class="rv2-num">'+ROM[j]+'</span>':'')+
+            '<div class="rv2-n">'+escL(r.name.toUpperCase())+'</div><div class="rv2-d">'+escL(r.text||'')+'</div>'+
+            '<div class="rv2-e">'+(st==='soon'?'<span class="rv2-chip">SOON</span>'
+              :st==='locked'?'<span class="rv2-chip">REACH GRADE '+r.grade+'</span>'
+              :st==='vente'||st==='sansprix'?'<span class="rv2-chip">NOT OWNED</span>':'')+'</div>';
+          if(ok){ c.addEventListener('click',ev=>{ ev.stopPropagation(); pose(ouvert,r.id); });
+            c.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); pose(ouvert,r.id); } }); }
+          choix.appendChild(c);
+        });
+      }
+    };
+    const fermeL=()=>{ if(ouvert!==null&&RUNES_VAULT){ ouvert=null; peinsL(RUNES_VAULT,srvL); } dalle.querySelectorAll('.lo-alv-bloc.montre').forEach(x=>x.classList.remove('montre')); };
+    let srvL=null;
+    if(!window.__loFerme){ window.__loFerme=true;
+      document.addEventListener('click',ev=>{ const f=window.__loFermeFn; if(f&&!(ev.target.closest&&ev.target.closest('.lo-choix'))) f(); });
+      document.addEventListener('keydown',ev=>{ const f=window.__loFermeFn; if(ev.key==='Escape'&&f) f(); });
+    }
+    window.__loFermeFn=fermeL;
+    const avecTable=table=>{
+      RUNES_VAULT=table; peinsL(table,null);
+      const cpt=window.LLCompte;
+      if(cpt&&cpt.session&&cpt.session()) cpt.appel('GET','/runes').then(r=>{ if(r.ok){ srvL=r.corps; peinsL(table,srvL); } });
+    };
+    if(RUNES_VAULT) avecTable(RUNES_VAULT);
+    else fetch('/titre/runes.json').then(r=>r.json()).then(avecTable).catch(()=>{ dalle.innerHTML='<div class="lo-titre">RUNES</div><div class="lo-txt">The rune table could not be read.</div>'; });
   } else if(key==='inv'){
     /* S1431 - note 272 (5) : des CASES (grille de RPG), une icone, une quantite ; l'equipe
        marque. Une rangee de cases vides prolonge chaque section : un sac, pas une liste. */
@@ -4326,8 +4485,10 @@ function fillGrid(key){
       let pl=null; try{ pl=window.LLProfil.lis(); }catch(e){ pl=null; }
       const tx=(v)=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];
       const possedees=tx(pl&&pl.runes_owned).concat(srv!==null?tx(srv.runes_owned):[]);
-      const equipees=pl!==null&&Array.isArray(pl.runes_equipped)?tx(pl.runes_equipped):(srv!==null?tx(srv.runes_equipped):[]);
-      let slots=0; (table.emplacements||[]).forEach(e=>{ if(gMax>=e.grade) slots=Math.max(slots,e.slots); });
+      const equipeesBrutes=pl!==null&&Array.isArray(pl.runes_equipped)?tx(pl.runes_equipped):(srv!==null?tx(srv.runes_equipped):[]);
+      /* S2081 - note 718 (0) : les droits (beta ou grade) viennent de droitsDesRunes, partage avec MY LOADOUT */
+      const dr=droitsDesRunes(table,gMax,possedees,equipeesBrutes);
+      const slots=dr.slots, equipees=dr.equipees;
       /* S2080 - note 718 (1), runes_v2/vault_runes_v2 : l'en-tete dit le grade et montre les pins poses (RUNE SLOTS) -
          un pin d'or numerote par emplacement occupe, un creux par emplacement libre. */
       const ROMAIN=['I','II','III','IV'];
@@ -4346,23 +4507,23 @@ function fillGrid(key){
          la place de la derniere) */
       const bascule=(id)=>{
         window.LLProfil.modifie(p=>{
-          let e=tx(p.runes_equipped).filter(x=>x!==id);
-          if(e.length===tx(p.runes_equipped).length){ if(e.length>=slots) e=e.slice(0,Math.max(0,slots-1)); if(slots>0) e.push(id); }
+          let e=equipees.filter(x=>x!==id);
+          if(e.length===equipees.length){ if(e.length>=slots) e=e.slice(0,Math.max(0,slots-1)); if(slots>0) e.push(id); }
           p.runes_equipped=e;
         });
         peins(table,srv);
       };
       table.runes.forEach(function(r){
-        const ok=gMax>=r.grade, eq=equipees.indexOf(r.id)>=0, own=eq||possedees.indexOf(r.id)>=0;
+        const st=dr.etat(r), ok=st!=='locked'&&st!=='soon', eq=equipees.indexOf(r.id)>=0, own=dr.peutEquiper(r);
         const c=document.createElement('div');
         c.className='rv2-carte'+(ok?(eq?' eq':''):' locked'); c.tabIndex=0; c.dataset.rune=r.id;
-        c.title=r.name+' — '+r.text+(ok?(own&&slots>0?(eq?' · click to unequip':' · click to equip'):''):' · Reach grade '+r.grade);
+        c.title=r.name+' — '+r.text+(st==='soon'?' · Soon':ok?(own&&slots>0?(eq?' · click to unequip':' · click to equip'):''):' · Reach grade '+r.grade);
         if(ok&&own&&slots>0){
           c.addEventListener('click',()=>bascule(r.id));
           c.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); bascule(r.id); } });
         }
         /* S2077 - note 716 (0) : atteinte, pas possedee, un prix dans la donnee -> sa fiche et BUY (openSheet('rune')) */
-        const aVendre=ok&&!own&&typeof r.price==='number';
+        const aVendre=st==='vente';
         if(aVendre){
           const k=table.runes.indexOf(r);
           c.addEventListener('click',()=>openSheet('rune',k));
@@ -4377,8 +4538,10 @@ function fillGrid(key){
         c.innerHTML='<img class="rv2-pin" alt="" src="/art/runes/128/'+r.id+'.png">'+
           (eq&&ki>=0?'<span class="rv2-num">'+(ROMAIN[ki]||String(ki+1))+'</span>':'')+
           '<div class="rv2-n">'+esc(r.name.toUpperCase())+'</div><div class="rv2-d">'+esc(r.text||'')+'</div>'+
-          '<div class="rv2-e">'+(!ok?'<span class="rv2-chip">REACH GRADE '+r.grade+'</span>'
+          '<div class="rv2-e">'+(st==='soon'?'<span class="rv2-chip">SOON</span>'
+            :!ok?'<span class="rv2-chip">REACH GRADE '+r.grade+'</span>'
             :eq?'<span class="rv2-tampon">EQUIPPED</span>'
+            :st==='libre'?''
             :own?'<span class="rv2-chip own">OWNED</span>'
             :aVendre?'<span class="rv2-chip prix">'+fmt(r.price)+'</span>'
             :'<span class="rv2-chip">PRICE SOON</span>')+'</div>';
