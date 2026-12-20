@@ -17916,8 +17916,8 @@
          largeur, 100 px à 1080 (76 dans la maquette : TURN n, posé plus bas ici, y tient entier), le mur peint du jeu (`art/ui/fond_selection.webp`, la part du haut du même mur) désaturé ;
          la lueur (::before, −1) vacille PAR-DESSUS lui ; les quêtes, ← THE TABLE et TURN n restent devant (−2). */
       .nouvelle-table:has(> .ntt-table.pit-v2)::after { content: ""; position: absolute; left: 0; right: 0; top: 0;
-        height: calc(100 * 100vh / 1080); z-index: -2; pointer-events: none;
-        background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh;
+        height: calc(var(--uvh) * 100 * 100 / 1080); z-index: -2; pointer-events: none;
+        background: url(/art/ui/fond_selection.webp) 0 0 / calc(var(--uvw) * 100) calc(var(--uvh) * 100);
         filter: saturate(.34) brightness(1.62) contrast(1.06);
         box-shadow: inset 0 2px 0 rgba(255,244,222,.17), inset 0 -3px 0 rgba(0,0,0,.72), 0 0 0 1px #020203, 0 18px 40px rgba(0,0,0,.82); }
       /* S1926 · note 651 ② (4) — LA STÈLE DE MA FICHE : la deuxième pièce, la même pierre (sa part du mur : `fixed`),
@@ -17939,8 +17939,10 @@
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
       /* S1926 · Croze, 04/12 : « ici les infos empiètent sur le bandeau en haut » (la rangée de jetons et le haut de ma
          fiche passaient sous le linteau) — la scène commence SOUS le linteau, comme la maquette (fiche à 108). */
-      .nouvelle-table:has(> .ntt-table.pit-v2) { padding-top: calc(108 * 100vh / 1080); }
-      .ntt-table.pit-v2 .pit-languettes { top: calc(108 * 100vh / 1080); }
+      /* S2087 · note 727 ③ — en unités de COMPOSITION (`--uvh`), jamais `vh` : dans `#composition` grossie, un `vh` grossissait deux
+         fois (108 / 144 / 216 px de composition à 1080 / 1440 / 2160) et, à 3840 × 2160, la boîte de question recouvrait le bac. */
+      .nouvelle-table:has(> .ntt-table.pit-v2) { padding-top: calc(var(--uvh) * 108 * 100 / 1080); }
+      .ntt-table.pit-v2 .pit-languettes { top: calc(var(--uvh) * 108 * 100 / 1080); }
       .ntt-table.pit-v2 .ntt-cb2-fiche { position: relative; isolation: isolate; }
       .ntt-table.pit-v2 .ntt-cb2-fiche::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
         background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh fixed;
@@ -17985,7 +17987,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Dw_nXu8i.js"></script>
+    <script type="module" crossorigin src="./assets/index-BslefJVC.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

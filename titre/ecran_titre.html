@@ -813,6 +813,28 @@
   .lo-bulle::before{content:"";position:absolute;left:-.7cqh;top:50%;width:1.2cqh;height:1.2cqh;transform:translateY(-50%) rotate(45deg);
     background:#0a0807;border-left:1px solid #8a7a4a;border-bottom:1px solid #8a7a4a}
   .lo-alv-bloc:hover .lo-bulle,.lo-alv-bloc.montre .lo-bulle{display:block}
+  /* S2087 - note 727 (2), la cible docs/maquettes/hud_pierre_kit_2012/runes_v3_* (feuille de loadout_maq.py) : la dalle
+     dans le PORTIQUE de pierre en neuf tranches, la cle au crane au milieu ; plus de I ni de II ; les alveoles en
+     medaillons ; UN seul style pour le texte d'une rune (son texte entier, Alegreya, sans capitales forcees). --k est la
+     longueur d'un pixel du portique (l'ecran titre compte en cqh). */
+  .grid.loadout .lo-dalle{--k:.0235cqh;border:0;overflow:visible;height:21cqh;
+    margin:calc(226 * var(--k)) calc(250 * var(--k)) calc(158 * var(--k)) calc(250 * var(--k));
+    grid-template-columns:12.5% 1fr 1fr;padding:0 1cqw 0 1.6cqw;
+    background:linear-gradient(180deg,#120e0c 0%,#0a0807 100%)}
+  .grid.loadout .lo-dalle::before{content:'';position:absolute;pointer-events:none;z-index:3;
+    top:calc(-220 * var(--k));left:calc(-246 * var(--k));right:calc(-244 * var(--k));bottom:calc(-150 * var(--k));
+    border-style:solid;border-width:calc(325 * var(--k)) calc(244 * var(--k)) calc(173 * var(--k)) calc(246 * var(--k));
+    border-image:url(/art/pierre_c/portique.png) 325 244 173 246 stretch}
+  .grid.loadout .lo-dalle::after{content:'';position:absolute;pointer-events:none;z-index:4;left:50%;
+    top:calc(-216 * var(--k));width:calc(207 * var(--k));height:calc(215 * var(--k));transform:translateX(-50%);
+    background:url(/art/pierre_c/cle.png) center/contain no-repeat}
+  .lo-dalle .lo-titre{align-self:center;margin-top:0;padding-bottom:0;background:none;font-size:max(28px,5.6cqh)}
+  .lo-dalle .lo-alv{width:14.2cqh;height:14.2cqh;border:0;background:url(/art/pierre_c/medaillon.png) center/100% 100% no-repeat;box-shadow:none}
+  .lo-dalle .lo-alv img{width:62%;height:62%}
+  .lo-dalle .lo-alv.ouvert{border:0;box-shadow:0 0 2.4cqh rgba(227,196,85,.55);border-radius:50%}
+  .lo-dalle .lo-alv-bloc{gap:1cqw;padding-right:.8cqw}
+  .lo-dalle .lo-rn{font-size:max(17px,3cqh);margin-bottom:.7cqh;white-space:normal;overflow:visible;text-wrap:balance}
+  .lo-dalle .lo-txt{font:400 max(15px,2.2cqh)/1.2 "Alegreya",serif;color:#dcd2c0;max-width:none;letter-spacing:0;text-transform:none;text-wrap:balance}
   .grid.loadout.lo-en-choix .lo-case{display:none}
   .grid.loadout .lo-choix{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:6.6cqh;gap:.7cqh .6cqw;
     padding:1cqh .7cqw;border:1px solid #2b241d;background:rgba(8,7,6,.92);margin-top:1cqh}
@@ -4343,11 +4365,13 @@ function fillGrid(key){
     const gProfilL=pgL!==null&&typeof pgL.grade==='number'&&pgL.grade>=1?Math.round(pgL.grade):1;
     const dalle=document.createElement('div'); dalle.className='lo-dalle'; grid.insertBefore(dalle,grid.firstChild);
     const choix=document.createElement('div'); choix.className='lo-choix'; choix.hidden=true; grid.insertBefore(choix,dalle.nextSibling);
-    const ROM=['I','II','III','IV'];
+    /* S2087 - note 727 (2) : plus de chiffres romains (« pas de "I" "II" ») ; le numero ne reste que dans le panneau de
+       choix, en chiffres, pour dire dans quel emplacement une rune est posee. */
+    const ROM=['1','2','3','4'];
     const escL=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    /* (e) l'effet s'ecrit comme une stat quand le texte commence par un nombre signe (« +3 » MAX HP), sinon tel quel */
-    const effet=r=>{ const m=/^([+\-\u2212\u2013]\d+%?)\s+(.+)$/.exec(String(r.text||''));
-      return m?'<div class="lo-stat"><b>'+escL(m[1])+'</b><span>'+escL(m[2])+'</span></div>':'<div class="lo-txt">'+escL(r.text||'')+'</div>'; };
+    /* S2087 - note 727 (2) : UN seul style pour le texte d'une rune - son texte entier, tel que runes.json l'ecrit (la
+       regle « un nombre signe s'ecrit comme une stat » de la 718 (2) est retiree : elle coupait onze textes sur dix-sept). */
+    const effet=r=>'<div class="lo-txt">'+escL(r.text||'')+'</div>';
     let ouvert=null;   /* l'alveole dont le panneau est ouvert (0, 1) */
     const peinsL=(table,srv)=>{
       if(tab!=='loadout'||!dalle.isConnected) return;
@@ -4372,7 +4396,7 @@ function fillGrid(key){
       let html='<div class="lo-titre">RUNES</div>';
       for(let k=0;k<Math.max(dr.plafond,1);k++){
         const id=eqs[k], r=id!==undefined?dr.parId[id]:null, lock=k>=dr.slots, g=dr.gradeDuSlot(k);
-        html+='<div class="lo-alv-bloc" data-k="'+k+'"><div class="lo-rom">'+ROM[k]+'</div>'+
+        html+='<div class="lo-alv-bloc" data-k="'+k+'">'+
           '<button type="button" class="lo-alv'+(lock?' lock':r?'':' vide')+(ouvert===k?' ouvert':'')+'" data-k="'+k+'" aria-label="Rune slot '+ROM[k]+'">'+
           (lock?'<svg viewBox="0 0 24 24" class="lo-cad"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="#0b0908"/></svg>'
             :r?'<img alt="" src="/art/runes/128/'+r.id+'.png">':'<span class="lo-plus">+</span>')+'</button>'+
