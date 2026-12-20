@@ -15211,6 +15211,14 @@
       /* S1468 · note 354 ⑤ — aucune transparence sur l'information : le « passé » se distingue par la taille. */
       .nouvelle-table .tv2-suivi-sous { font-size: .86em; }
       .nouvelle-table .ntt-question-cadre.tv2-suivi-efface { visibility: hidden; }   /* 354 ⑤ : effacé, jamais délavé */
+      /* S2084 · note 725 ⓪ — « l overlap de l arrivée au squire spa confusante » : chez le siège REGARDÉ, une chose à la
+         fois au centre. Tant que la scène d'arrivée (la tuile, son titre, son texte d'entrée) est posée, le cadre
+         THEY MUST + WHAT THEY DO est effacé ; elle part (`fini`), il revient. */
+      /* S2085 · 725 ⓪ — MESURÉ (film d'une partie de bots, 2489 × 1344) : la scène reste peinte, SANS voile, pendant sa
+         phase `fini` (≈ 5 s) — et l'axe d'en dessous (ma tuile et ses choix, ou le cadre du siège regardé) revenait sous
+         son titre et son texte. C'est tout l'axe central qui se retire, jusqu'à la SORTIE de la scène (`sort`), et pas
+         quand elle est rangée par HIDE (`compacte`). Le combat n'est pas touché. */
+      body:has(.dicelayer.tuile-entree:not(.sort):not(.compacte), .dicelayer.avec-sa-tuile:not(.sort):not(.compacte)) .nouvelle-table .ntt-axe:not(.nt-combat) { visibility: hidden; }
       /* S1460 · note 338 ⑪ — le CIMETIÈRE : les cartes jouées empilées (le haut de chacune visible, la plus
          récente devant), la pile défile DANS la colonne, sans barre (SC-1) ; survol = la carte sort de la pile. */
       .nouvelle-table .tv2-cimetiere { display: flex; flex-direction: column; min-height: 0; }
@@ -17977,7 +17985,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CjCxlw5u.js"></script>
+    <script type="module" crossorigin src="./assets/index-BjSvzlTc.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
