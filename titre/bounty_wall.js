@@ -245,6 +245,8 @@
   /* MONNAIE 25 : une offrande tombe dans 25 % des parties, 75 % si on a GAGNE. La modulation
      par taille de table et par joueurs reels attend la ligne du moteur (note 204 (3)). */
   var DROP_PERDUE = 0.25, DROP_GAGNEE = 0.75;
+  /* S2081 - note 718 (5) : Rune of the Altar (`rune_altar`, « +50% offerings », RUNES B.4) - le facteur de la chance */
+  var ALTAR = 'rune_altar', ALTAR_X = 1.5;
   /* MONNAIE 25 : « jamais de decimale a l'ecran » - x1,5 s'ecrit x2, x4,5 s'ecrit x5. */
   function affiche(x) { return '\u00d7' + Math.round(x); }
   TRONCS.forEach(function (t) {
@@ -280,7 +282,14 @@
     SORTES_CHANCE.forEach(function (id) { n[id] = c && typeof c[id] === 'number' && c[id] > 0 ? c[id] | 0 : 0; });
     return n;
   }
-  function relanceDuStock(p, prefere) {
+  /* S2081 - note 718 (5), RUNES B.4 (« 145 : oui ») : RUNE OF THE POWDER, « Your Charms last 1 more game » - un Charm
+     ALLUME avec la rune equipee dure une partie de plus. Le +1 se compte A L'ALLUMAGE (le compteur le dit tout de suite,
+     la phrase de Croze) : l'achat qui le lance, le clic qui le sort du stock, et le suivant du stock qui part en fin de
+     partie (la, les runes que la partie a PORTEES). Au HOME : `runes_equipped` du profil. */
+  var POWDER = 'rune_powder';
+  function poudreAuProfil(p) { return !!(p && Array.isArray(p.runes_equipped) && p.runes_equipped.indexOf(POWDER) >= 0); }
+  function partiesDuCharme(id, poudre) { return CHANCES[id].parties + (poudre ? 1 : 0); }
+  function relanceDuStock(p, prefere, poudre) {
     var n = stockDesCharmes(p);
     var ordre = [prefere].concat(SORTES_CHANCE.filter(function (x) { return x !== prefere; }));
     for (var i = 0; i < ordre.length; i++) {
@@ -288,7 +297,7 @@
       if (CHANCES[id] && n[id] > 0) {
         n[id] -= 1;
         p.charmes = n;
-        p.chance = { id: id, restant: CHANCES[id].parties };
+        p.chance = { id: id, restant: partiesDuCharme(id, poudre) };
         return;
       }
     }
@@ -302,7 +311,7 @@
       if (p.dents < o.prix) { return; }
       p.dents -= o.prix;
       if (chance(p) === null) {
-        p.chance = { id: id, restant: o.parties };
+        p.chance = { id: id, restant: partiesDuCharme(id, poudreAuProfil(p)) };
       } else {
         var n = stockDesCharmes(p);
         n[id] += 1;
@@ -323,7 +332,7 @@
       if (!(n[id] > 0)) { return; }
       n[id] -= 1;
       p.charmes = n;
-      p.chance = { id: id, restant: CHANCES[id].parties };
+      p.chance = { id: id, restant: partiesDuCharme(id, poudreAuProfil(p)) };
       fait = true;
     });
     return fait;
@@ -656,11 +665,20 @@
     /* note 275 (6), MONNAIE 25 : UN tirage - tombe-t-il (25 % / 75 % gagnee) ? puis sa taille
        (60 / 30 / 10 %) et son esprit parmi les ouverts. */
     var gagnee = arguments[2] === true;
-    if (u() >= (gagnee ? DROP_GAGNEE : DROP_PERDUE)) { return []; }
+    /* S2081 - note 718 (5), RUNES B.4 (« 143 : oui ») : RUNE OF THE ALTAR, « +50% offerings » - la chance qu'une
+       offrande tombe x 1,5, bornee a 100 % (25 % -> 37,5 % ; 75 % -> 100 %). Le MEME tirage `u()` : sans la rune,
+       rien ne change ; avec, elle tombe « grace a elle » quand le de passe entre la chance d'avant et la sienne. */
+    var autel = arguments[3] === true;
+    var base = gagnee ? DROP_GAGNEE : DROP_PERDUE;
+    var seuil = autel ? Math.min(1, base * ALTAR_X) : base;
+    var u0 = u();
+    if (u0 >= seuil) { return []; }
     var v = u(), z = TAILLES[TAILLES.length - 1];
     for (var i = 0, cumul = 0; i < TAILLES.length; i++) { cumul += TAILLES[i].chance; if (v < cumul) { z = TAILLES[i]; break; } }
     var qui = ouverts[Math.min(ouverts.length - 1, Math.floor(u() * ouverts.length))];
-    return [z.k + '_' + qui];
+    var r = [z.k + '_' + qui];
+    if (autel && u0 >= base) { r.parAutel = true; }
+    return r;
   }
 
   /* LA FIN DE PARTIE, dans l'écriture du profil qui compte la partie (UNE fois
@@ -671,7 +689,10 @@
   var ESPRIT_DE_L_ECOLE = { arcane: 'arcane', chaos: 'chaos', fire: 'feu', frost: 'givre', lightning: 'foudre', poison: 'poison' };
   /* S1447 - note 307 (3) : le ManBearPig (signatures dans UNE partie) se lit aussi en MAX. */
   var MAXIMA = ['serie_victoires_max', 'signatures_max_partie'];
-  function finDePartie(p, graine, ecolesPrises, gainsBruts) {
+  /* S2081 - `runesDeLaPartie` : les ids des runes que la partie a PORTEES pour mon siege (`view.you.runes`, tel que le
+     moteur les a gardees au setup) - jamais le profil, qui peut avoir change depuis. */
+  function finDePartie(p, graine, ecolesPrises, gainsBruts, runesDeLaPartie) {
+    var autel = Array.isArray(runesDeLaPartie) && runesDeLaPartie.indexOf(ALTAR) >= 0;
     eveille(p, 'neutre');
     var eveilles = [];
     (Array.isArray(ecolesPrises) ? ecolesPrises : []).forEach(function (s) {
@@ -731,20 +752,21 @@
         .filter(function (o) { return o.restant > 0 && o.sorte !== null; });
     }
     var drops = tirage(graine, IDS.filter(function (id) { return !dort(p, id); }),
-      !!(gainsBruts && gainsBruts.victoires > 0));
+      !!(gainsBruts && gainsBruts.victoires > 0), autel);
+    var parAutel = drops.parAutel === true;
     /* note 237 ④ — la chance multiplie les essences tombées, et perd une partie. */
     var ch = chance(p);
     if (ch !== null) {
       var n = drops.length;
       for (var r = 1; r < ch.essences; r++) { for (var q = 0; q < n; q++) { drops.push(drops[q]); } }
       if (ch.restant - 1 > 0) { p.chance = { id: ch.id, restant: ch.restant - 1 }; }
-      else { relanceDuStock(p, ch.id); }   /* note 274 ④ : le suivant du stock part */
+      else { relanceDuStock(p, ch.id, Array.isArray(runesDeLaPartie) && runesDeLaPartie.indexOf(POWDER) >= 0); }   /* note 274 ④ : le suivant du stock part */
     }
     if (drops.length > 0) {
       if (!Array.isArray(p.offrandes)) { p.offrandes = []; }
       drops.forEach(function (d) { p.offrandes.push(d); });
     }
-    return { drop: drops.length > 0 ? drops[0] : null, drops: drops, brulaient: avant, eveilles: eveilles, gains: gains,
+    return { drop: drops.length > 0 ? drops[0] : null, drops: drops.slice(), parAutel: parAutel, brulaient: avant, eveilles: eveilles, gains: gains,
       chance: ch === null ? null : { nom: ch.nom, essences: ch.essences, restant: ch.restant - 1 } };
   }
   function nomDe(id) {

@@ -24,7 +24,9 @@
    "rune_stone",
    "rune_leech",
    "rune_grave",
-   "rune_horseshoe"
+   "rune_horseshoe",
+   "rune_altar",
+   "rune_powder"
   ]
  },
  "runes": [
