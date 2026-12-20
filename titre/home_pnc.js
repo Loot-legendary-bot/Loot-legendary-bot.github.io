@@ -323,9 +323,13 @@
    * que je n'ai pas joue six parties. » La ligne est ecrite par `compteLaPartieAuProfil` (main.ts,
    * `options.derniersRuns`), lue telle quelle : aucune regle ici. */
   var MODES = { bots: 'VS BOTS', online: 'ONLINE', daily: "TODAY'S DUNGEON" };
+  /* S2086 · note 727 ① — la ligne n'est écrite qu'à `GAME_ENDED` : elle est TOUJOURS une partie finie. Aucune cause de
+     fin du moteur (`GAME_END_CAUSES`) n'est « abandonnée » (`ABANDON` = les autres ont quitté, la partie se classe aux
+     points) : le mot UNFINISHED disparaît. Un siège vivant à la fin (l'Arcade au tour 20, une fin aux tours) a joué la
+     partie entière : sceau vert, FINISHED, sa place, ses points, ses dents. */
   /* S1710 · note 541 ② — « une partie encore en cours ou quittée n'a rien à faire dans l'historique des parties jouées
      (ou alors sous « unfinished », sans dents) » : `inDungeon` se lit UNFINISHED, terne, et ses dents ne s'écrivent pas. */
-  var ISSUES = { extracted: ['sorti', '✓', 'EXTRACTED'], dead: ['mort', '✝', 'DIED'], inDungeon: ['dedans', '…', 'UNFINISHED'] };
+  var ISSUES = { extracted: ['sorti', '✓', 'EXTRACTED'], dead: ['mort', '✝', 'DIED'], inDungeon: ['sorti', '✓', 'FINISHED'] };
   function nomDuNiveau(ch) { return String(ch || '').replace(/_/g, ' ').toUpperCase(); }
   var runsEl = [];
   function nomDuPerso(id) { return String(id || '').replace(/_/g, ' ').toUpperCase(); }
@@ -352,15 +356,16 @@
       med.style.backgroundImage = "url('/art/personnages/grand/" + String(x.perso || '') + ".webp'), url('/art/personnages/" + String(x.perso || '') + ".webp')";
       d.appendChild(med);
       if (is) { var s = document.createElement('div'); s.className = 'pnc-sceau'; s.textContent = is[1]; d.appendChild(s); }
-      var finie = x.issue !== 'inDungeon';
+      var finie = true;   /* S2086 · 727 ① (a) */
       if (finie && typeof x.dents === 'number') { var dn = document.createElement('div'); dn.className = 'pnc-dents'; dn.textContent = '+' + x.dents + ' 🦷'; d.appendChild(dn); }
       var bu = document.createElement('div'); bu.className = 'pnc-bulle';
       var lignes = [];
       var campagne = typeof x.campagne === 'string' && x.campagne !== '';
-      lignes.push(campagne ? 'CAMPAIGN · ' + nomDuNiveau(x.campagne) : (MODES[x.mode] || String(x.mode || '').toUpperCase()));
+      lignes.push(campagne ? 'CAMPAIGN · ' + nomDuNiveau(x.campagne) : x.arcade === true ? 'ARCADE' : (MODES[x.mode] || String(x.mode || '').toUpperCase()));
       if (is) lignes.push(is[2]);
       if (finie && typeof x.place === 'number' && !(campagne && x.sieges === 1)) lignes.push('PLACE ' + x.place + (typeof x.sieges === 'number' ? ' / ' + x.sieges : ''));
-      if (finie && typeof x.points === 'number') lignes.push(x.points + ' PTS');
+      if (x.arcade === true && typeof x.scoreArcade === 'number') lignes.push(x.scoreArcade + ' PTS');   /* S2086 · 727 ① (c) : son score de run */
+      else if (finie && typeof x.points === 'number') lignes.push(x.points + ' PTS');
       if (finie && typeof x.dents === 'number') lignes.push('+' + x.dents + ' TEETH');
       if (typeof x.t === 'number') { try { lignes.push(new Date(x.t).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })); } catch (e) { /* */ } }
       var t = document.createElement('b'); t.textContent = nomDuPerso(x.perso); bu.appendChild(t);

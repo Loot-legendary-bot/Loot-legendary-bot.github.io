@@ -6903,6 +6903,15 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
     return true;
   }
   window.LLMurAchete = achete;   /* S1393 - TOUT DEVERROUILLER passe par ce bouton */
+  /* S2086 - note 727 (0) (a) : le mur demande au Vault ce qui est DEJA possede (personnage, curseur, de) - la meme
+     liste que le refus de `achete` ; un noeud possede est FAIT (coche), jamais CLAIM. */
+  window.LLPossedeAuVault = function (x) {
+    var k;
+    if (x.p) { for (k = 0; k < CHARS.length; k++) { if (idDuPerso(CHARS[k].name) === x.p) { return !!CHARS[k].owned; } } return false; }
+    if (x.u) { for (k = 0; k < CURSORS.length; k++) { if (CURSORS[k][1] === x.u) { return !!CURSORS[k][2]; } } return false; }
+    if (x.d) { for (k = 0; k < DICE.length; k++) { if (DICE[k][1] === x.d) { return !!DICE[k][2]; } } return false; }
+    return false;
+  };
   window.LLMurPrix = function (x) { return prixDe(x); };   /* S1841 - note 623 (1) : le prix dit sur le bouton CLAIM de l'etoile */
   /* note 206 (2) : un personnage 3 200, une peau cinq fois son prix de Vault */
   /* S1427 - note 263 : une peau HORS VENTE (le sceau, Dungeon 18) est DONNEE par son palier. */

@@ -143,13 +143,13 @@
       rg('degats_infliges', 'Damage dealt', [p(100, 'the_green', 'The Green')]),   /* note 275 (5), BW 24 */
       /* S1566 - note 404 (verdict Croze 28/10) : « Poisoner accessible a 50 naturels 20 » (150 -> 50) */
       rg('d20_nat20', 'Natural 20s rolled', [p(50, 'the_poisoner', 'The Poisoner')]),
-      rg('degats_poison', 'Poison damage dealt', [u(2500, 'fiole', 'Vial cursor')]),
+      rg('degats_poison', 'Poison damage dealt', [u(2500, 'fiole', 'Poison Vial cursor')]),
       rg(DEFIS, 'Card challenges done', [k(5, 'dos_poison', 'Poison card back (Epic)')])] },
     { id: 'chaos', t: 'Chaos', f: 'chaos', pointe: 1, teinte: '#d8409e', rangs: [
       rg('pv_soignes', 'HP healed', [d(500, 'rose_opaque', 'Rose dice')]),
       rg('suicides', 'Suicides', [p(1, 'the_turd', 'The Turd')]),
       rg('extractions', 'Extractions', [d(30, 'nacre_turquoise_violet', 'Turquoise-violet pearl dice')]),
-      rg('degats_chaos', 'Chaos damage dealt', [u(1000, 'faille', 'Rift cursor')]),
+      rg('degats_chaos', 'Chaos damage dealt', [u(1000, 'faille', 'Chaos Rift cursor')]),
       rg('victoires', 'Victories', [p(25, 'the_aristocrat', 'The Aristocrat')]),
       rg('degats_chaos', 'Chaos damage dealt', [p(2000, 'the_vampire', 'The Vampire')]),
       rg(DEFIS, 'Card challenges done', [k(5, 'dos_chaos', 'Chaos card back (Epic)')])] },
@@ -174,7 +174,7 @@
       rg('golden_equipes', 'Golden items equipped', [d(40, 'nacre_vert_or', 'Green-gold pearl dice')]),
       rg('d20_nat1', 'Natural 1s rolled', [p(250, 'the_robert', 'The Robert')]),
       rg('invitations', 'Convocations / invitations played', [p(10, 'the_mailman', 'The Mailman')]),
-      rg('degats_lightning', 'Lightning damage dealt', [u(1000, 'eclair', 'Bolt cursor')]),
+      rg('degats_lightning', 'Lightning damage dealt', [u(1000, 'eclair', 'Lightning cursor')]),
       rg('degats_lightning', 'Lightning damage dealt', [p(500, 'the_boltwright', 'The Boltwright')]),
       rg(DEFIS, 'Card challenges done', [k(5, 'dos_lightning', 'Lightning card back (Epic)')])] },
     { id: 'givre', t: 'Frost', f: 'givre', pointe: 3, teinte: '#3cb4ea', rangs: [
@@ -183,7 +183,7 @@
       rg('fuites_reussies', 'Successful flees', [p(75, 'the_whiff', 'The Whiff')]),
       rg('degats_frost', 'Frost damage dealt', [p(10, 'the_necromancer', 'The Necromancer')]),
       rg('kills_joueurs', 'Player kills', [p(60, 'the_golmon', 'The Golmon')]),
-      rg('degats_frost', 'Frost damage dealt', [u(1500, 'glace', 'Snowflake cursor')]),
+      rg('degats_frost', 'Frost damage dealt', [u(1500, 'glace', 'Frost cursor')]),
       rg(DEFIS, 'Card challenges done', [k(5, 'dos_frost', 'Frost card back (Epic)')])] },
     /* LE DONJON = l'ancien Neutre (au centre du sceau, invisible) + l'Exploration. */
     { id: 'neutre', t: 'Spirit of the Dungeon', f: 'neutre', pointe: null, teinte: '#9a948a', rangs: [
@@ -450,7 +450,11 @@
           : compteurBranche(profil, t.id, g.c);
         var noeuds = g.noeuds.map(function (x) {
           var a = cxn ? cxn.seuil : x.a;
-          var aToi = x.r ? (x.o ? !!(profil && profil.mur && typeof profil.mur.rune_offerte === 'string') : n >= x.r)
+          /* S2086 · note 727 ⓪ (a) — « un curseur que je possède déjà est coché, pas CLAIM » : la possession se lit AUSSI
+             au Vault (`LLPossedeAuVault`, ecran_titre.html) — `possede.*` n'est recopié qu'au geste d'achat, et le refus
+             de l'achat, lui, lit la liste du Vault : un nœud « prêt » qu'on ne pouvait pas prendre disait NOT ENOUGH GOLD. */
+          var auVault = (x.p || x.u || x.d) && typeof window.LLPossedeAuVault === 'function' && window.LLPossedeAuVault(x) === true;
+          var aToi = auVault ? true : x.r ? (x.o ? !!(profil && profil.mur && typeof profil.mur.rune_offerte === 'string') : n >= x.r)
             : x.p ? persos.indexOf(x.p) >= 0
             : x.u ? (curs.indexOf(x.u) >= 0 || x.u === 'bones')
             : x.k ? dos.indexOf(x.k) >= 0

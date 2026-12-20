@@ -534,7 +534,7 @@
       prêtsIci.forEach(function (x) { if (typeof window.LLMurPrix === 'function' && (x.p || x.d || x.u)) { prix += Number(window.LLMurPrix(x)) || 0; } });
       var va = document.createElement('button');
       va.type = 'button';
-      va.textContent = prix > 0 ? 'CLAIM · ' + prix.toLocaleString('en-US') + ' GOLD ▸' : 'CLAIM ▸';
+      va.textContent = prix > 0 ? 'CLAIM · ' + prix.toLocaleString('en-US') + ' TEETH ▸' : 'CLAIM ▸';   /* S2086 · 727 ⓪ (b) : la monnaie est la dent */
       va.style.cssText = 'margin-top:10px;cursor:pointer;padding:6px 12px;font:900 16px/1 "Big Shoulders Display",sans-serif;' +
         'letter-spacing:.08em;color:#1a120a;background:' + OR + ';border:2px solid ' + OR + ';border-radius:4px';
       va.addEventListener('click', function () {
@@ -542,7 +542,7 @@
         prêtsIci.forEach(function (x) { if (window.LLMurAchete(x)) { pris += 1; } });
         if (pris > 0) { esprits = plan(); fermeLaFiche(); demande(); peinsLeCoinDesPrimes(); return; }
         va.disabled = true;
-        va.textContent = prix > 0 ? 'NOT ENOUGH GOLD' : 'CANNOT CLAIM';
+        va.textContent = prix > 0 ? 'NOT ENOUGH TEETH' : 'CANNOT CLAIM';
       });
       panneau.appendChild(va);
     }
@@ -715,7 +715,7 @@
     coinDesPrimes = document.createElement('div');
     coinDesPrimes.style.cssText = 'position:absolute;right:18px;bottom:92px;width:300px;text-align:left';
     var dit = document.createElement('div');
-    dit.textContent = String(prêts.length) + (prêts.length > 1 ? ' rewards wait' : ' reward waits') + ' on the wall, in gold.';
+    dit.textContent = String(prêts.length) + (prêts.length > 1 ? ' rewards wait' : ' reward waits') + ' on the wall.';   /* S2086 · 727 ⓪ (b) : « je ne lis jamais le mot GOLD » */
     dit.style.cssText = 'font:600 16px/1.3 "Alegreya",serif;color:' + ENCRE + ';margin-bottom:8px';
     var b = document.createElement('button');
     b.type = 'button';
