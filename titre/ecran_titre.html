@@ -607,8 +607,48 @@
   #v-collection .grid.grade{grid-template-columns:repeat(5,1fr)}
   #v-collection .grid.grade .cell{aspect-ratio:1/1}
   /* S2040 - B (1) : le rayon RUNES avait ses 17 cases a hauteur ZERO (aucune colonne, tout le contenu absolu) - six colonnes, cases carrees. */
-  #v-collection .grid.runes{grid-template-columns:repeat(6,1fr)}
-  #v-collection .grid.runes .cell{aspect-ratio:1/1}
+  /* S2080 - note 718 (1), runes_v2/vault_runes_v2 (cotes de SON ecran, 2446 x 1141, portees en cqw/cqh) : les 17 runes
+     sur UN ecran, trois colonnes de cartes larges - le pin, le nom, son texte, l'etat a droite. */
+  #v-collection .grid.runes{grid-template-columns:repeat(3,1fr);grid-template-rows:auto;grid-auto-rows:9.8cqh;gap:.7cqh .6cqw;align-items:stretch}
+  #v-collection .grid.runes .rv2-tete{grid-column:1/-1;display:flex;align-items:center;gap:.6cqw;height:4.6cqh;padding:0 .3cqw;margin:0;
+    border-bottom:1px solid rgba(232,223,207,.14);font:inherit;letter-spacing:0}
+  .rv2-tete .rv2-k{font:700 max(11px,1.35cqh)/1 "Alegreya",serif;letter-spacing:.26em;color:#8a8173}
+  .rv2-tete .rv2-v{font:800 max(18px,2.6cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.04em;color:#e8dfcf}
+  .rv2-tete .rv2-s{margin-left:auto;display:flex;align-items:center;gap:.7cqw}
+  .rv2-mini{position:relative;width:3.4cqh;height:3.4cqh}
+  .rv2-mini img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 2px #e3c455,0 0 1.2cqh rgba(227,196,85,.6)}
+  .rv2-mini.vide{border-radius:50%;box-shadow:inset 0 3px 6px rgba(0,0,0,.9),0 0 0 1px rgba(232,223,207,.3)}
+  .rv2-mini i{position:absolute;left:-.6cqh;top:-.5cqh;min-width:1.6cqh;height:1.6cqh;border-radius:.8cqh;background:#0a0807;
+    border:1px solid #e3c455;color:#f6e3a0;font:700 max(9px,1cqh)/1.5cqh "Alegreya",serif;font-style:normal;text-align:center;padding:0 2px}
+  .rv2-carte{position:relative;min-width:0;display:grid;grid-template-columns:7.6cqh minmax(0,1fr) auto;grid-template-rows:max-content 1fr;
+    grid-template-areas:"pin n e" "pin d e";column-gap:.8cqw;row-gap:.5cqh;padding:1cqh .7cqw .6cqh;overflow:hidden;
+    background:rgba(8,7,6,.90);border:1px solid #2b241d;cursor:default;outline:none;box-shadow:inset 0 0 0 1px rgba(232,223,207,.03)}
+  .rv2-carte:focus-visible{border-color:#8a8173}
+  .rv2-pin{grid-area:pin;align-self:center;width:7.6cqh;height:7.6cqh;border-radius:50%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.8))}
+  .rv2-n{grid-area:n;min-width:0;font:800 max(13px,2.1cqh)/1 "Big Shoulders Display",sans-serif;
+    letter-spacing:.05em;color:#e8dfcf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rv2-d{grid-area:d;min-width:0;font:400 max(11px,1.55cqh)/1.16 "Alegreya",serif;color:#cfc5b3}
+  .rv2-e{grid-area:e;align-self:center;display:flex;align-items:center}
+  .rv2-chip{font:700 max(9px,1.15cqh)/1 "Alegreya",serif;letter-spacing:.14em;padding:.4cqh .45cqw .3cqh;white-space:nowrap;
+    background:rgba(0,0,0,.45);color:#8f8672;border:1px solid #5a5142}
+  .rv2-chip.own{color:#cfc5b3;border-color:#8a8173}
+  .rv2-chip.prix{color:#f0dfa8;border-color:#8a7a4a;letter-spacing:.08em}
+  .rv2-carte.locked{background:rgba(6,5,4,.86)}
+  .rv2-carte.locked .rv2-pin{filter:grayscale(.7) brightness(.30)}
+  .rv2-carte.locked .rv2-n{color:#7d7566}
+  .rv2-carte.locked .rv2-d{color:#6a6257}
+  .rv2-carte:not(.locked):hover{border-color:#5a5142}
+  .rv2-carte.eq{border:3px solid #e3c455;
+    background:linear-gradient(100deg,rgba(227,196,85,.34) 0%,rgba(227,196,85,.15) 40%,rgba(28,22,12,.94) 80%);
+    box-shadow:0 0 0 1px #000,0 0 3.6cqh rgba(227,196,85,.45),inset 0 0 2.6cqh rgba(227,196,85,.12)}
+  .rv2-carte.eq .rv2-pin{filter:none;box-shadow:0 0 0 3px #e3c455,0 0 2.2cqh rgba(227,196,85,.8)}
+  .rv2-carte.eq .rv2-n{color:#f8e6a6;text-shadow:0 0 1.2cqh rgba(227,196,85,.35)}
+  .rv2-carte.eq .rv2-d{color:#f1e8d4}
+  .rv2-num{position:absolute;left:.2cqw;top:.2cqh;z-index:2;min-width:2.6cqh;height:2.6cqh;border-radius:1.3cqh;background:#0a0807;
+    border:2px solid #e3c455;color:#f8e6a6;font:700 max(10px,1.45cqh)/2.2cqh "Alegreya",serif;text-align:center;padding:0 4px;box-shadow:0 2px 6px #000}
+  .rv2-tampon{display:inline-block;font:700 max(11px,1.45cqh)/1 "Alegreya",serif;letter-spacing:.16em;padding:.55cqh .55cqw .4cqh .7cqw;
+    color:#08170c;background:#8fe3a0;border:2px solid #d3f7da;border-radius:5px;transform:rotate(-3deg);
+    box-shadow:0 0 1.9cqh rgba(127,208,143,.55),0 3px 8px rgba(0,0,0,.6)}
   /* S2078 - note 717 (3) : chez Croze (2446 px) les cases carrees debordent, la grille defile et l'en-tete passait sous
      le cadre (`border-image` en surplomb, da_fonds.css). Il colle en haut, sur un fond, sous le cadre : toujours entier. */
   #v-collection .grid.runes .rayon-sect{position:sticky;top:0;z-index:20;margin-top:-.6cqh;padding-top:2.4cqh;
@@ -4288,9 +4328,19 @@ function fillGrid(key){
       const possedees=tx(pl&&pl.runes_owned).concat(srv!==null?tx(srv.runes_owned):[]);
       const equipees=pl!==null&&Array.isArray(pl.runes_equipped)?tx(pl.runes_equipped):(srv!==null?tx(srv.runes_equipped):[]);
       let slots=0; (table.emplacements||[]).forEach(e=>{ if(gMax>=e.grade) slots=Math.max(slots,e.slots); });
-      const h=document.createElement('div'); h.className='rayon-sect';
-      h.textContent='RUNES — highest grade reached: '+gMax+' · rune slots: '+equipees.length+' / '+slots+
-        (slots>0?' — click a rune you own to equip it':'');
+      /* S2080 - note 718 (1), runes_v2/vault_runes_v2 : l'en-tete dit le grade et montre les pins poses (RUNE SLOTS) -
+         un pin d'or numerote par emplacement occupe, un creux par emplacement libre. */
+      const ROMAIN=['I','II','III','IV'];
+      const h=document.createElement('div'); h.className='rv2-tete';
+      h.title='Highest grade reached: '+gMax+' · rune slots: '+equipees.length+' / '+slots+(slots>0?' — click a rune you own to equip it':'');
+      let minis='';
+      for(let k=0;k<slots;k++){
+        const id=equipees[k];
+        minis+=id!==undefined?'<span class="rv2-mini"><img alt="" src="/art/runes/128/'+id+'.png"><i>'+ROMAIN[k]+'</i></span>'
+          :'<span class="rv2-mini vide"><i>'+ROMAIN[k]+'</i></span>';
+      }
+      h.innerHTML='<span class="rv2-k">YOUR GRADE</span> <span class="rv2-v">'+gMax+'</span>'+
+        '<span class="rv2-s"><span class="rv2-k">RUNE SLOTS</span>'+(slots>0?minis:'<span class="rv2-k">NONE YET</span>')+'</span>';
       grid.appendChild(h);
       /* equiper / retirer : jamais deux fois la meme, jamais plus que les emplacements (plein : la nouvelle prend
          la place de la derniere) */
@@ -4305,7 +4355,7 @@ function fillGrid(key){
       table.runes.forEach(function(r){
         const ok=gMax>=r.grade, eq=equipees.indexOf(r.id)>=0, own=eq||possedees.indexOf(r.id)>=0;
         const c=document.createElement('div');
-        c.className='cell rune'+(ok?(eq?' eq':''):' locked'); c.tabIndex=0; c.dataset.rune=r.id;
+        c.className='rv2-carte'+(ok?(eq?' eq':''):' locked'); c.tabIndex=0; c.dataset.rune=r.id;
         c.title=r.name+' — '+r.text+(ok?(own&&slots>0?(eq?' · click to unequip':' · click to equip'):''):' · Reach grade '+r.grade);
         if(ok&&own&&slots>0){
           c.addEventListener('click',()=>bascule(r.id));
@@ -4318,13 +4368,20 @@ function fillGrid(key){
           c.addEventListener('click',()=>openSheet('rune',k));
           c.addEventListener('keydown',ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); openSheet('rune',k); } });
         }
-        c.innerHTML='<div class="plate"><img class="peau" alt="" src="/art/runes/128/'+r.id+'.png"></div>'+
-          (!ok?'<div class="hatch"></div><div class="own vseason">REACH GRADE '+r.grade+'</div>'
-            :eq?'<div class="own vowned">EQUIPPED</div>'
-            :own?'<div class="own vowned">OWNED</div>'
-            :aVendre?'<div class="own">'+fmt(r.price)+'</div>'
-            :'<div class="own">PRICE SOON</div>')+
-          '<div class="cap">'+r.name+'</div>';
+        /* S2080 - note 718 (1) : la carte v2 - le pin, le nom, SON texte (runes.json `text`, mot pour mot), l'etat a
+           droite ; la carte EQUIPEE ressort en entier (fond chaud, bord d'or et halo, le pin cercle d'or et son numero
+           d'emplacement, le nom en or, le tampon EQUIPPED plein). Hors beta, les etats de la v1 : OWNED, le prix,
+           REACH GRADE N, PRICE SOON. */
+        const ki=equipees.indexOf(r.id);
+        const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+        c.innerHTML='<img class="rv2-pin" alt="" src="/art/runes/128/'+r.id+'.png">'+
+          (eq&&ki>=0?'<span class="rv2-num">'+(ROMAIN[ki]||String(ki+1))+'</span>':'')+
+          '<div class="rv2-n">'+esc(r.name.toUpperCase())+'</div><div class="rv2-d">'+esc(r.text||'')+'</div>'+
+          '<div class="rv2-e">'+(!ok?'<span class="rv2-chip">REACH GRADE '+r.grade+'</span>'
+            :eq?'<span class="rv2-tampon">EQUIPPED</span>'
+            :own?'<span class="rv2-chip own">OWNED</span>'
+            :aVendre?'<span class="rv2-chip prix">'+fmt(r.price)+'</span>'
+            :'<span class="rv2-chip">PRICE SOON</span>')+'</div>';
         grid.appendChild(c);
       });
     };
