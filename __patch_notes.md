@@ -3,6 +3,7 @@
 
 ## 21 Dec 2026
 
+- **20:45** — **Razor Loop, simpler.** The big ROLL THE DIE? box is gone: against one monster, the combat bar just asks **RAZOR LOOP · 2 HITS — ROLL AGAIN?** with two buttons, **ROLL** and **STOP** — no percentages, no list of hits. Your d20 rolls in the tray, in plain sight, and the damage you've done reads there too (the rule is on the card).
 - **20:15** — **In combat, you read what the monster can do to you.** Against one monster, its attack table sits to the left of its token for the whole fight: e.g. **ITS ATTACKS · ICE BOLT · 6–9 · TO YOU** (a monster with several attacks shows one line per attack, with the die faces that pick it). It fades while the monster strikes — the tray then says which attack it is — and it is no longer repeated inside the tray.
 - **19:41** — **In combat, your own blow reads like the monster's.** When you hit, the tray shows your die and the sum, with the total in gold: e.g. **[4] D6 + 4 STR = 8 DMG** for The Cook's Weapon Attack (a hit on you stays red). **Names and HP on the tokens:** in a fight against one monster, its name sits above its token, and each token carries its HP (♥ 13 / 13) — the monster's token is a little bigger and higher, above the tray.
 - **17:27** — **In combat, you see the monster's die.** When a monster hits, the tray shows its die and the sum: e.g. **[1] D4 + 5 WIS = 6 DMG** for the Frost Imp's Ice Bolt (the attack's own text stays on the monster's card).
