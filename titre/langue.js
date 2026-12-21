@@ -131,6 +131,23 @@
     'le portail est ouvert sur TOUTES les tuiles': 'the portal is open on EVERY Tile',
     'à l’Upkeep : aucun Collapse, aucun portail': 'at Upkeep: no Collapse, no portal',
     'COMMENT ON MARQUE': 'HOW YOU SCORE',
+    /* S2095 · HI_SCORE §8.3 — le panneau du donjon en Arcade (moteur 1636 : `dungeon.hiScore`), les deux langues du classeur */
+    "LE DONJON — ARCADE":
+      "THE DUNGEON — ARCADE",
+    "ARCADE — LES RÈGLES DE CE MODE":
+      "ARCADE — THE RULES OF THIS MODE",
+    "1. Tu joues seul, avec n'importe quel personnage. Une run, 20 tours de donjon.":
+      "1. You play alone, with any character. One run, 20 dungeon turns.",
+    "2. Pas de portail. La run finit à ta mort ou à la fin du tour 20 — mourir garde ton score.":
+      "2. No portal. The run ends when you die or when turn 20 ends — dying keeps your score.",
+    "3. Toujours deux quêtes à chasser : une quête réussie vaut 3 points, et une nouvelle la remplace.":
+      "3. Two quests to chase at all times: a quest done is worth 3 points, and a new one takes its place.",
+    "4. Dès le tour 10, LA BRÈCHE : à chaque Upkeep, le mob le plus faible du paquet vient à toi.":
+      "4. From turn 10, THE BREACH: at every Upkeep, the weakest mob left in the deck comes for you.",
+    "5. Le Collapse est le même que dans toute run — un d20 dès le tour 10.":
+      "5. The Collapse is the same as in every run — a d20 from turn 10.",
+    "6. TON SCORE — kills : 1 (un mob), 3 (un Sub-Boss), 6 (un Boss) ; dans le même tour, deux kills ×1,5, trois ou plus ×2, un Boss ×3 · quêtes : 3 chacune · coffres : chaque carte tirée — Common 1, Uncommon 2, Rare 3, Epic 5, Legendary 8.":
+      "6. YOUR SCORE — kills: 1 (a mob), 3 (a Sub-Boss), 6 (a Boss); in the same turn, two kills ×1.5, three or more ×2, a Boss ×3 · quests: 3 each · chests: every card you pull — Common 1, Uncommon 2, Rare 3, Epic 5, Legendary 8.",
     /* S1410 · note 227 ③ — le Timer et la légende de la fiche v0.999 */
     'COLLAPSE · DÉGÂTS': 'COLLAPSE · DAMAGES',
     'APPARITION DU PORTAIL': 'PORTAL SPAWN',
