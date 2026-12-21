@@ -14372,6 +14372,18 @@
         font-family: var(--display); font-weight: 800; font-size: calc(17px * var(--lisible, 1)); letter-spacing: .03em; text-transform: uppercase; }
       .nouvelle-table .nt-entete-tour .nt-et-chevron { font-size: .8em; opacity: .7; transition: transform .15s; }
       .nouvelle-table .nt-entete-tour.deplie .nt-et-chevron { transform: rotate(180deg); }
+      /* S2093 · 726 ⑤ — la prochaine pioche aux couleurs des raretés, les Ruines, l'icône qui ouvre THE DUNGEON. */
+      .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="COMMON"]    { color: var(--rar-common); }
+      .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="UNCOMMON"]  { color: var(--rar-uncommon); }
+      .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="RARE"]      { color: var(--rar-rare); }
+      .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="EPIC"]      { color: var(--rar-epic); }
+      .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="LEGENDARY"] { color: var(--rar-legendary); }
+      .nouvelle-table .nt-entete-tour .nt-et-ruines { color: #b9a27a; }
+      .nouvelle-table .nt-entete-tour .nt-et-suite { font-family: var(--display); font-weight: 800; letter-spacing: .03em; text-transform: uppercase;
+        font-size: calc(13px * var(--lisible, 1)); text-align: right; white-space: nowrap; }
+      .nouvelle-table .nt-entete-tour .nt-et-info { cursor: pointer; font-size: .85em; opacity: .75; border: 1px solid currentColor;
+        border-radius: 50%; width: 1.25em; height: 1.25em; display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+      .nouvelle-table .nt-entete-tour .nt-et-info:hover { opacity: 1; }
       .nouvelle-table .nt-entete-tour .nt-et-detail { display: none; }
       .nouvelle-table .nt-entete-tour.deplie .nt-et-detail { display: flex; }
       .nouvelle-table .nt-entete-tour .nt-et-detail .bt-tour { display: none; }
@@ -17991,7 +18003,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DURGJ8Wj.js"></script>
+    <script type="module" crossorigin src="./assets/index-luOX-MWs.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

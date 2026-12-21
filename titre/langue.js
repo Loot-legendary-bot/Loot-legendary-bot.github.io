@@ -142,13 +142,13 @@
     'LES 20 CLASSES': 'THE 20 CLASSES',
     '⟵ DONJON': '⟵ DUNGEON',
     'chaque Mob a STR / DEX / WIS / AGI': 'Every Mob has STR / DEX / WIS / AGI',
-    'quête accomplie +1 · joueur tué +1 · Last Out +1 · Boss tué +2 · Sub-Boss 0':
-      'quest done +1 · player killed +1 · Last Out +1 · Boss killed +2 · Sub-Boss 0',
+    'quête accomplie +1 · joueur tué +1 · Last Out +1 · Boss tué +1 · Sub-Boss 0':
+      'quest done +1 · player killed +1 · Last Out +1 · Boss killed +1 · Sub-Boss 0',
     'extraction : tu sors vivant, tes points sont gardés et ton équipement passe au run 2':
       'extraction: you get out alive, your points are kept and your Gear carries into run 2',
     'mourir efface les points du run en cours': 'dying wipes the points of the current run',
-    'au run 1, dès qu’un joueur mène de 3 points ou plus, la partie s’arrête':
-      'in run 1, as soon as a player leads by 3 points or more, the game stops',
+    'au run 1, dès qu’un joueur mène de 4 points ou plus, la partie s’arrête':
+      'in run 1, as soon as a player leads by 4 points or more, the game stops',
     'égalité en tête à la fin : Duel Final': 'tie at the top at the end: Final Duel',
     '⟵ LA TABLE': '⟵ THE TABLE',
     '⟶ LE COMBAT': '⟶ THE COMBAT',
