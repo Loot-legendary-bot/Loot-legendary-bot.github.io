@@ -1288,7 +1288,7 @@
     'DON’T SIT (costs nothing)': 'NE PAS S’ASSEOIR (ne coûte rien)',
     'not answering means not sitting — silence discards nothing (§7.2)':
       'ne pas répondre, c’est ne pas s’asseoir — le silence ne défausse rien (§7.2)',
-    '◎ TARGETING YOU': '◎ TE VISE', 'BACK TO MENU': 'RETOUR AU MENU', 'END TURN': 'FIN DU TOUR',
+    '◎ TARGETING YOU': '◎ TE VISE', 'BACK TO MENU': 'RETOUR AU MENU', 'ABANDON THE GAME?': 'ABANDONNER LA PARTIE ?', 'You can still win.': 'Vous pouvez encore gagner.', 'KEEP PLAYING': 'CONTINUER', 'ABANDON': 'ABANDONNER', 'END TURN': 'FIN DU TOUR',
     'THROW NOTHING (you lose)': 'NE RIEN JOUER (tu perds)',
     'both signs are revealed TOGETHER — nobody sees the other first. A tie is replayed (§6.5.2).':
       'les deux signes se révèlent ENSEMBLE — personne ne voit l’autre d’abord. Une égalité se rejoue (§6.5.2).',
