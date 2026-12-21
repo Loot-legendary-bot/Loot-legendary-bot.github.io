@@ -17320,6 +17320,41 @@
       .ntt-table.pit-v2 .les-choix.est-question .q-coin > .reb { flex-wrap: wrap; row-gap: 6px; }
       .ntt-table.pit-v2 .les-choix.est-question .q-coin > .reb .reb-tx { white-space: nowrap; }
       .ntt-table.pit-v2 .les-choix.est-question .decision > h3 { font-size: 30px; line-height: 1.1; }
+      /* S2098 · note 735 ⓪ (1) — LA BARRE DU COMBAT : UNE place, `[563, 704, 794, 138]` en pixels de composition
+         (`docs/maquettes/combat_scene_2112/LISEZMOI.md §5`) ; `#composition` est le contenant des `fixed` (son
+         `transform`) : la même boîte à ×1,333 et ×2. La question, END TURN et « X'S MOVE » y vivent, à hauteur fixe. */
+      .nouvelle-table .ntt-table.pit-v2.a-barre.a-barre .q-barre { position: fixed; left: 563px; top: 704px; width: 794px; height: 138px;
+        max-width: none; min-height: 0; max-height: none; margin: 0; box-sizing: border-box; z-index: 70; translate: none; }
+      .nouvelle-table .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre { display: flex; flex-direction: column;
+        justify-content: center; overflow: visible; }
+      .nouvelle-table .ntt-table.pit-v2.a-barre .pit-reponse.q-barre { margin: 0; padding: 10px 22px; border-style: solid; border-width: 20px;
+        border-image: url(/art/ui/dicebox/tapis_cadre_noir.webp) 44 fill / 20px stretch; }
+      .nouvelle-table .ntt-table.pit-v2.a-barre .ntt-axe > .cf-dues.q-barre { display: flex; flex-direction: column; justify-content: center; }
+      .nouvelle-table .ntt-table.pit-v2.a-barre .pit-barre-coup { display: flex; align-items: center; justify-content: center;
+        border-style: solid; border-width: 20px; border-image: url(/art/ui/dicebox/tapis_cadre_noir.webp) 44 fill / 20px stretch; }
+      /* le contenu de la barre : UNE rangée (la maquette `1920/1_question.jpg`) — la phrase, les secondes, PAUSE, la
+         réponse ; « NO ANSWER, I PASS FOR YOU IN » se tait (les secondes le disent) ; la mèche dit le temps qui reste. */
+      .ntt-table.pit-v2.a-barre .q-barre .reb-tx, .ntt-table.pit-v2.a-barre .q-barre .reb-off { display: none; }
+      .ntt-table.pit-v2.a-barre .pit-reponse.q-barre { display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+        gap: 18px; flex-wrap: nowrap; }
+      .ntt-table.pit-v2.a-barre .pit-reponse.q-barre > .pit-r-ruban { position: absolute; top: -29px; left: 33px; margin: 0; z-index: 2; }
+      .ntt-table.pit-v2.a-barre .pit-reponse.q-barre > .pit-r-phrase { flex: 1 1 auto; min-width: 0; margin: 0; }
+      .ntt-table.pit-v2.a-barre .q-barre .pit-r-coin, .ntt-table.pit-v2.a-barre .q-barre .q-coin { display: flex; flex-direction: row;
+        align-items: center; gap: 14px; flex: 0 0 auto; margin: 0; }
+      .ntt-table.pit-v2.a-barre .q-barre .pit-r-coin > .reb, .ntt-table.pit-v2.a-barre .q-barre .q-coin > .reb { display: flex;
+        flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 14px; margin: 0; }
+      .ntt-table.pit-v2.a-barre .q-barre .pit-r-coin > button, .ntt-table.pit-v2.a-barre .q-barre .q-coin > button { margin: 0; width: auto;
+        min-width: 200px; }
+      .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre .decision { display: flex; flex-direction: row; align-items: center;
+        gap: 18px; flex-wrap: nowrap; }
+      .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre .decision > * { flex: 0 1 auto; min-width: 0; }
+      .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre .decision > h3 { flex: 1 1 auto; }
+      .ntt-table.pit-v2.a-barre .q-barre.q-serree .pit-r-phrase, .ntt-table.pit-v2.a-barre .q-barre.q-serree .decision > h3 { font-size: 24px;
+        line-height: 1.1; }
+      .ntt-table.pit-v2.a-barre .q-barre[style*="--meche"]::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 6px;
+        height: 4px; background: #c8202a; transform-origin: left center; transform: scaleX(var(--meche, 1)); pointer-events: none; }
+      .pit-barre-coup .pit-barre-mot { font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .12em;
+        text-transform: uppercase; color: #e8dcc2; }
       /* S1886 · 638 ③ (i) — « END TURN, PLAY NOTHING, ACCEPT DEATH : c'est toujours le même bouton, au même endroit, avec le
          temps et PAUSE dans le même coin. » Mesuré : à MON tour de combat sans question, le rail `cf-dues` (`centreDuCombat`)
          courait sur toute la largeur et posait END TURN collé à GAUCHE. Dans la v2 il prend la boîte de la question (82 %,
@@ -18003,7 +18038,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BdIqxSzP.js"></script>
+    <script type="module" crossorigin src="./assets/index-DaL9YVA0.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
