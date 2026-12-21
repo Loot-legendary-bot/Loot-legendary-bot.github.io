@@ -3,6 +3,7 @@
 
 ## 21 Dec 2026
 
+- **12:40** — **In combat, a question box stays where it opened.** The YOU ARE ASKED box no longer moves when your mouse passes over the arena, the inventories or your hand: it keeps its first place until you answer, so the button you aim at is still there when you click.
 - **12:05** — **Arcade ends on turn 20.** At the end of your 20th turn the top band stays on TURN 20 (no TURN 21) and no longer announces a Collapse that will never come: you read FINISHED, then the end screen. **Engine update:** a Ring of the Snake kept in hand at GEAR UP is offered to you on your Final Duel turn, to put on your opponent.
 - **10:45** — **In combat, the dice tray shows the blow you are taking.** When a monster hits you after you have rolled yourself, the tray no longer keeps your previous roll and its line (e.g. HOT STUFF · YOU → FROST IMP): your old die leaves and the band names the monster's attack and its arrow towards you, as it already did on the first blow of a fight.
 - **08:17** — **Arcade: the dungeon panel is the Arcade one.** In an Arcade game, the (i) at the end of the top band (or DUNGEON) now opens **THE DUNGEON — ARCADE**, with the rules of the mode in place of the usual scoring: one run of 20 turns, no portal, two quests worth 3 points each, THE BREACH from turn 10, and the Arcade score (kills, quests, chests). **Engine update:** a Draft game never plays runes — now written in the rules and guarded by the server.
