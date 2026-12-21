@@ -16286,6 +16286,13 @@
       .plein .djt-table td[data-rar="RARE"] { color: var(--rar-rare); }
       .plein .djt-table td[data-rar="EPIC"] { color: var(--rar-epic); }
       .plein .djt-table td[data-rar="LEGENDARY"] { color: var(--rar-legendary); }
+      /* S2099 · 737 ③ — « RARE · 8+ EPIC », « EPIC · 17+ LEGENDARY » : chaque nom de rareté prend SA couleur, celle des
+         cartons ; la cellule à deux raretés ne portait sa couleur que sur le td, et ses deux noms restaient blancs. */
+      .plein .djt-table td span[data-rar="COMMON"] { color: var(--rar-common); }
+      .plein .djt-table td span[data-rar="UNCOMMON"] { color: var(--rar-uncommon); }
+      .plein .djt-table td span[data-rar="RARE"] { color: var(--rar-rare); }
+      .plein .djt-table td span[data-rar="EPIC"] { color: var(--rar-epic); }
+      .plein .djt-table td span[data-rar="LEGENDARY"] { color: var(--rar-legendary); }
       .plein .djt-table tr.djt-courant td { background: rgba(110, 18, 18, .55); color: #f2ede4; }
       .plein .djt-table tr.djt-prochain td { border-bottom-color: var(--stock); }
       .plein .djt-marque { color: var(--stock-dim); font-size: max(14px, calc(11px * var(--lisible, 1))); }
@@ -18040,7 +18047,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-C7oStcDJ.js"></script>
+    <script type="module" crossorigin src="./assets/index-DOcC5qhI.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
