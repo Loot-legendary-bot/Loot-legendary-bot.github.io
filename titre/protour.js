@@ -71,7 +71,7 @@
     document.head.appendChild(s);
   }
 
-  var voile = null, minuteur = null, actif = false, fenetreS = 120;
+  var voile = null, minuteur = null, actif = false, fenetreS = null;
   function session() { return window.LLCompte ? window.LLCompte.session() : null; }
   function appel(m) {
     if (!window.LLCompte) { return Promise.resolve({ ok: false, statut: 0, corps: { error: 'RESEAU' } }); }
@@ -119,9 +119,11 @@
       b.appendChild(c);
       b.appendChild(el('div', 'pt-sous', 'searching… ' + etat.trouves + ' / ' + etat.attendus + ' players · a full table starts at once'));
       var sec = typeof etat.secondes === 'number' ? etat.secondes : null;
-      if (sec !== null && sec > fenetreS) { fenetreS = sec; }
+      /* S2092 - note 734 (3) : le serveur lance au bout de 30 s (212db32e9) ; l'echelle de la jauge est la PREMIERE
+         valeur de `secondes` qu'il rend (plus de 120 ecrit ici) : la jauge part pleine et se vide jusqu'au lancement. */
+      if (sec !== null && (fenetreS === null || sec > fenetreS)) { fenetreS = Math.max(1, sec); }
       var j = el('div', 'pt-jauge'); var barre = el('b'); j.appendChild(barre); b.appendChild(j);
-      barre.style.width = sec === null ? '0%' : Math.max(0, Math.min(100, 100 * sec / fenetreS)) + '%';
+      barre.style.width = sec === null || fenetreS === null ? '0%' : Math.max(0, Math.min(100, 100 * sec / fenetreS)) + '%';
       b.appendChild(el('div', 'pt-sec', sec === null ? '' : sec > 0
         ? sec + ' s — then the table starts with 2 players or more'
         : 'Starting the table…'));
@@ -198,7 +200,7 @@
       return;
     }
     if (actif) { return; }
-    actif = true; fenetreS = 120;
+    actif = true; fenetreS = null;
     peint(null, '', false);
     /* S1799 - note 606 (1), TEMPORAIRE : sans ticket, un ticket est offert, et le profil est pose sur le serveur
        AVANT d'entrer dans la file (le serveur le debite au lancement, comme aujourd'hui). */

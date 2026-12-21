@@ -3,6 +3,7 @@
 
 ## 21 Dec 2026
 
+- **01:11** — **No more game frozen on "RUN 2".** When you died in run 1 of an online game, the end-of-run screen could miss that YOU had a re-draft to make: the white "RUN 2" band stayed over END OF RUN 1 forever and the whole table waited. Your screen now always offers your re-draft ("START RUN 2 → (a re-draft awaits you)"), and run 2 starts once it is made.
 - **00:04** — **Draft: dragging a card holds, and the others make room.** In an online Draft, a card you are dragging at KEEP 20 or GEAR UP no longer drops back when the table refreshes: it follows your pointer to the end and lands where you let go. While you drag, the cards of the row slide apart to open the spot where it will land. **At GEAR UP** you can drag any card between PILE and HAND — gear included (HAND 1 OF 7) — and a piece that fits no slot of your sheet (Ring of the Snake) goes to your hand with one click. **Also online:** Hemlock Dart (The Poisoner) has its icon.
 
 ## 20 Dec 2026
