@@ -3,6 +3,7 @@
 
 ## 21 Dec 2026
 
+- **23:27** — **Watching someone else's fight, your column no longer shows your Reactions** (and the "playable IN their trigger" line is gone): they appear when you are in the fight yourself, or when a window offers you one.
 - **22:19** — **Draft: no more going back to the character select.** After KEEP 20 CARDS, LOCK MY DECK now takes you straight to **GEAR UP** (against bots), or keeps your 20 cards on screen, locked, until the other players have locked theirs — the character select no longer comes back in between. **Abandon:** the ABANDON THE GAME? box now adds **You can still win.** when the game says you still can, and it is the right size at 1440p and 4K (it was half-size there, like the other OK / BACK confirmations).
 - **20:45** — **Razor Loop, simpler.** The big ROLL THE DIE? box is gone: against one monster, the combat bar just asks **RAZOR LOOP · 2 HITS — ROLL AGAIN?** with two buttons, **ROLL** and **STOP** — no percentages, no list of hits. Your d20 rolls in the tray, in plain sight, and the damage you've done reads there too (the rule is on the card).
 - **20:15** — **In combat, you read what the monster can do to you.** Against one monster, its attack table sits to the left of its token for the whole fight: e.g. **ITS ATTACKS · ICE BOLT · 6–9 · TO YOU** (a monster with several attacks shows one line per attack, with the die faces that pick it). It fades while the monster strikes — the tray then says which attack it is — and it is no longer repeated inside the tray.
