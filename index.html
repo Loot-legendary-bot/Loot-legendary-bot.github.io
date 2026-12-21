@@ -17756,6 +17756,8 @@
       .pit-tapis .pit-resultat.pit-resultat-jet { gap: 10px; }
       .pit-resultat.pit-resultat-jet .pit-resultat-n { flex: none; white-space: nowrap; gap: 8px; }
       .pit-resultat.pit-resultat-jet .pit-resultat-n b { font-size: 96px; }
+      /* S2100 · 735 ⓪ (2) — mon coup : le total en or (la cible `combat_scene_2112/1920/7_monjet.jpg`) */
+      .pit-resultat.pit-resultat-mien .pit-resultat-n b { color: #f3c969; text-shadow: 0 4px 0 rgba(0,0,0,.7), 0 0 22px rgba(243, 201, 105, .3); }
       .pit-resultat.pit-resultat-jet .pit-resultat-n span { font-size: 34px; }
       .pit-resultat.pit-resultat-jet .pit-resultat-n .pit-pictos { font-size: 26px; }
       .pit-resultat.pit-resultat-jet .pit-resultat-calc { gap: 10px; }
@@ -17937,6 +17939,24 @@
          « THE NECROMANCER ». Le drapeau descend sur l'épaule de l'anneau, sous le nom. */
       .ntt-table .pit-arene.pit-jetons .pit-face .pit-drap { top: 10px; }
       .ntt-table.pit-v2 .pit-arene.pit-jetons .pit-moi, .ntt-table.pit-v2 .pit-arene.pit-jetons .pit-face > .pit-siege:only-child { transform: none; }
+      /* S2100 · 735 ⓪ (3) — « je lis sur le mob son nom, ses PV » (`combat_scene_2112/LISEZMOI.md §2 et §5`) : dans le combat
+         maquetté (la barre, `a-barre` : moi contre UN mob), le NOM au-dessus du jeton du mob (24) et une PILULE de PV sous
+         chaque jeton (♥ 13 / 13 : 24, « / 13 » en 14). Le 697 ⑤ (« pas de nom ni de barre de vie ») tient ailleurs. */
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-nom { display: block; order: -1;
+        margin: 0 0 8px; max-width: none; font: 400 24px var(--display), sans-serif; letter-spacing: .08em; color: #f0ece2;
+        text-shadow: 0 2px 6px rgba(0,0,0,.9); }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-jeton .pit-anneau-pv > .pit-pv { display: block;
+        bottom: -17px; padding: 1px 12px 2px; white-space: nowrap; font-size: 14px; border-radius: 14px; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-jeton .pit-anneau-pv > .pit-pv > b { font-size: 24px; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-jeton .pit-anneau-pv > .pit-pv::before { content: '♥ ';
+        font-size: 14px; color: #e0323c; }
+      /* les cotes de la cible (§5) : le jeton du mob 110 px à y = 62 (l'anneau × 1,34, remonté), mon jeton 93 px à y = 574 ;
+         `translate` seul (le `transform` des sièges reste à ses règles) */
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton { translate: 0 var(--monte-mob, -105px); }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-anneau-pv { width: 110px; height: 110px; padding: 8px; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-nom { margin-bottom: 24px; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-moi.pit-jeton { translate: 0 var(--monte-moi, -3px); }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-moi.pit-jeton .pit-anneau-pv { width: 93px; height: 93px; padding: 7px; }
       /* S1925 · note 651 ② (3) (a) / 650 ③ (a) — « je vois la salle derrière la fosse » : plus de bloc noir sur toute la
          boîte de l'arène ; seul le SOL de l'anneau s'assombrit, pour que le bac se lise (la maquette : la salle à .56,
          un voile radial). Le voile VERY DARK de l'écran (592 ①) n'est pas touché. */
@@ -18064,7 +18084,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DveFM_WV.js"></script>
+    <script type="module" crossorigin src="./assets/index-BrQPJPHn.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
