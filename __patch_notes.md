@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 21 Dec 2026
+
+- **00:04** — **Draft: dragging a card holds, and the others make room.** In an online Draft, a card you are dragging at KEEP 20 or GEAR UP no longer drops back when the table refreshes: it follows your pointer to the end and lands where you let go. While you drag, the cards of the row slide apart to open the spot where it will land. **At GEAR UP** you can drag any card between PILE and HAND — gear included (HAND 1 OF 7) — and a piece that fits no slot of your sheet (Ring of the Snake) goes to your hand with one click. **Also online:** Hemlock Dart (The Poisoner) has its icon.
+
 ## 20 Dec 2026
 
 - **22:44** — **Fecalome Gift rolls in the middle again.** When everyone rolls together (Fecalome Gift and the like), the dice no longer squeeze into your combat tray: the whole table's roll plays in the middle of the screen, every die whole, each under its name. Only the dice of a fighter in your combat (an attack, a flee, a Reaction) roll in the tray. **Also online:** the new sheets of The Tamarin, The Boltwright, The Golmon, The Aristocrat and The Cook (the rules of 16 Dec were already played, the old sheets were still shown); and when you watch another player, their school rose shows their schools, gauges and numbers, like yours. **Draft online:** when the server refuses your pick, the picks screen now says why ("REFUSED — …") instead of a TAKE IT that does nothing; click again to retry.
