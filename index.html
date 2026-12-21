@@ -17957,6 +17957,31 @@
       .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-nom { margin-bottom: 24px; }
       .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-moi.pit-jeton { translate: 0 var(--monte-moi, -3px); }
       .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-moi.pit-jeton .pit-anneau-pv { width: 93px; height: 93px; padding: 7px; }
+      /* S2101 · 735 ⓪ (3) — « ITS ATTACKS … TO YOU » à gauche du jeton du mob (§5 : finit 24 px avant lui, centrée sur lui) ;
+         une ligne en ligne (14 · 24 · 30 or), plusieurs en table (faces 14 · nom 20 · net 24 or) sur une plaque sombre
+         (l'anneau de l'arène passe dessous, §3 ①). Pendant SON coup elle s'efface. Ailleurs : jamais. */
+      .pit-ses-attaques { display: none; }
+      /* « sortie du bac et posée à côté de son jeton » (§3 ①) : dans le combat de la barre, le bac ne la redit pas */
+      .ntt-table.pit-v2.a-barre .pit-bac .pit-table { display: none; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-ses-attaques { position: absolute;
+        right: calc(100% + 24px); top: 50%; transform: translateY(-50%); z-index: 2; pointer-events: none;
+        white-space: nowrap; color: #f0ece2; text-shadow: 0 2px 6px rgba(0,0,0,.9); transition: opacity .25s; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-ses-attaques.une { display: flex;
+        align-items: baseline; gap: 12px; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-ses-attaques:not(.une) { display: grid;
+        grid-template-columns: auto auto auto; column-gap: 14px; row-gap: 2px; align-items: baseline; padding: 8px 14px 10px;
+        border-radius: 6px; background: rgba(8,6,6,.78); box-shadow: 0 4px 14px rgba(0,0,0,.6); }
+      .pit-ses-attaques .pit-sa-ligne { display: contents; }
+      .pit-ses-attaques .pit-sa-tete { font: 400 14px var(--display), sans-serif; letter-spacing: .16em; color: #9d968a; }
+      .pit-ses-attaques .pit-sa-entete .pit-sa-tete:first-child { grid-column: 1 / 3; }
+      .pit-ses-attaques .pit-sa-droite { text-align: right; }
+      .pit-ses-attaques .pit-sa-faces { font: 400 14px var(--display), sans-serif; color: #9d968a; text-align: right; }
+      .pit-ses-attaques .pit-sa-nom { font: 400 20px var(--display), sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+      .pit-ses-attaques .pit-sa-n { font: 700 24px var(--display), sans-serif; color: #e9c46a; text-align: right; }
+      .pit-ses-attaques .pit-sa-n.rien { color: #6f6a60; }
+      .pit-ses-attaques.une .pit-sa-nom { font-size: 24px; }
+      .pit-ses-attaques.une .pit-sa-n { font-size: 30px; }
+      .ntt-table.pit-v2.a-barre .pit-arene.pit-anneaux-seuls .pit-face .pit-jeton .pit-ses-attaques.pit-efface { opacity: 0; }
       /* S1925 · note 651 ② (3) (a) / 650 ③ (a) — « je vois la salle derrière la fosse » : plus de bloc noir sur toute la
          boîte de l'arène ; seul le SOL de l'anneau s'assombrit, pour que le bac se lise (la maquette : la salle à .56,
          un voile radial). Le voile VERY DARK de l'écran (592 ①) n'est pas touché. */
@@ -18084,7 +18109,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BrQPJPHn.js"></script>
+    <script type="module" crossorigin src="./assets/index-OuOdWRdR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
@@ -18096,6 +18121,6 @@
     -->
     <div id="composition">
       <div id="app"></div>
-    </div>
+    </div>
   </body>
 </html>
