@@ -1083,6 +1083,12 @@
                   transition: margin-left .22s var(--pop), transform .22s var(--pop); }
       /* S1966 · note 670 ③ — la carte qu'on glisse suit le pointeur, au-dessus des autres */
       .handslot.tiree { z-index: 60; pointer-events: none; transition: none; }
+      /* S2107 · note 737 ⑤ — pendant le glisser, les voisines suivent le pointeur sans rebond et ne se lèvent pas
+         au survol : seule la carte tenue bouge sous la main, les autres lui font place (`écartDeVoisine`). */
+      .hand.en-glisse > .handslot:not(.tiree) { transition: transform .12s ease-out; }
+      .hand.en-glisse > .handslot:not(.tiree):hover, .hand.en-glisse > .handslot:not(.tiree):focus-within {
+        z-index: auto !important;
+        transform: translateX(var(--pousse, 0px)) translateY(var(--dy, 0px)) rotate(var(--rot, 0deg)); }
       /*
        * **AU SURVOL, LA CARTE SE LÈVE** — `translateY` + léger `scale`, et elle
        * se redresse (`rotate(0)`) : on la lit à plat, comme on la lirait en
@@ -16916,6 +16922,21 @@
       .fcz-oeil { position: absolute; transform: translate(-50%, -75%); z-index: 6; width: 24px; height: 24px;
         padding: 0; justify-content: center; border-radius: 50%; }
       .fcz-oeil .oeil-mot { display: none; }
+      /*
+       * S2107 · note 737 ⑥ — « j'ouvre ma fiche : c'est mon carton, sans cadres ajoutés ; mes stats sont à jour. »
+       * Ses mots : « plus besoin d'avoir des textes sur encadré, on clique plus sur la fiche … sobre sans cadre
+       * ajouté ». Ce que la fiche posait par-dessus son image sort, partout où elle est peinte (`ficheCliquable`) :
+       * le cadre de chaque ligne (`.fcz`, le tireté rouge de refus, l'ombre, le voile, le scintillement du survol,
+       * le cadre « en cours »), les symboles ▶ ◇ de marge, la loupe d'une ligne et l'œil de la Réaction. Restent les
+       * cinq cases de stats (`calqueDesStats`) et leurs « +n ». Le clic d'une ligne n'est pas retiré (personne ne l'a
+       * demandé) : il ne se voit plus. L'œil de la Réaction vit aussi dans la colonne (le bloc REACTIONS, `lŒil`).
+       */
+      .fcz, .fcz.ok, .fcz.no, .fcz.en-cours,
+      .nouvelle-table .ntt-cb2-fiche.fg-a-toi .fcz.no {
+        border-color: transparent !important; border-style: solid !important; box-shadow: none !important;
+        background: transparent !important; opacity: 1 !important; outline: none !important; animation: none !important; }
+      .fcz.ok::after, .fcz.ok::before, .fcz.en-cours::after, .fcz.en-cours::before { display: none !important; }
+      .fcz-sym, .fcz-oeil, .fcz-loupe { display: none !important; }
       /* note 302 (3) : la sienne, face visible au bout de ses dos, lecture seule. */
       .nouvelle-table .main-en-dos .carte-sig.adverse { width: 170px; flex: none;
         margin-left: 18px; align-self: flex-end; margin-bottom: 6px; pointer-events: none; }
@@ -18122,7 +18143,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BmM3u1WR.js"></script>
+    <script type="module" crossorigin src="./assets/index-Cwt67j-7.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
