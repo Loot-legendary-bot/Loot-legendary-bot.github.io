@@ -6417,8 +6417,10 @@
       .dicelayer .coffre-duo { display: flex; align-items: center; justify-content: center; gap: 56px; }
       .dicelayer .coffre-duo .scene-coffre-carte { margin: 0; height: clamp(240px, calc(var(--uvh, 10.8px) * 46), 520px); }
       .dicelayer .coffre-duo .dgroup.coffre-rangee { margin: 0 0 40px; flex-wrap: nowrap; }
-      body:has(.dicelayer .scene-coffre-carte) .main-basse { transform: translateY(42%); filter: brightness(.38);
-        transition: transform .3s ease, filter .3s ease; }
+      /* S2113 · note 725 ③ (b) — « la main reste à la même place, au pixel près, quoi qu'il s'affiche » : la sonde
+         (S2112) la voyait DESCENDRE de 80 à 99 px pendant la carte de piège (translateY 42 %). Elle ne bouge plus :
+         seul l'assombrissement reste, la scène passe par-dessus. */
+      body:has(.dicelayer .scene-coffre-carte) .main-basse { filter: brightness(.38); transition: filter .3s ease; }
       .dicelayer .rar-sous-de { position: absolute; left: 50%; top: calc(100% + 12px); transform: translateX(-50%);
                                 font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .12em;
                                 white-space: nowrap; color: var(--stock-dim); transition: opacity .25s; }
@@ -18165,7 +18167,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-45lSGVof.js"></script>
+    <script type="module" crossorigin src="./assets/index-BAPEjQ9Q.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
