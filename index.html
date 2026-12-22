@@ -6968,6 +6968,19 @@
       /* S1946 · grille ③ (la case du S1895) — « DRAW 3 COMMON CARD(S) » + son prix « DISCARD 1 » (`.prix`, en bloc) :
          deux lignes dans un cadre haut d'UNE, la seconde débordait sous le pinceau. Le cadre suit son contenu. */
       .les-choix.est-question .decision > button:not(.plaque):has(> .prix) { height: auto; min-height: 44px; padding-block: 16px; }
+      /* S2109 · note 741 ① — THE TABLE RONDE : « les sept Boss dans le cadre, rien ne déborde ». Une réponse-CARTON
+         (`cartonDOption`, `.tuile-tiree`) prenait le gabarit d'un bouton de texte (44 px de haut) : son image de 240 px
+         sortait sous la rangée suivante, puis hors du cadre, sur ANSWER et PAUSE. Ici le carton suit son image, et les
+         cartons d'une question PARTAGENT la largeur du cadre (une rangée), chacun plafonné à sa taille ordinaire : 2 ou 3
+         tuiles tirées gardent leur taille, 7 Boss tiennent côte à côte. Le survol agrandit déjà (`.qtc`). Tout choix dont
+         les réponses sont des cartons (Boss, tuiles, coffres) passe par ici. */
+      .les-choix.est-question .decision > button.tuile-tiree:not(.plaque) { flex: 1 1 0; min-width: 0; max-width: 200px;
+        height: auto; padding: 4px; margin: 0 6px 8px 0; border-image: none; border: 1px solid transparent; }
+      .les-choix.est-question .decision > button.tuile-tiree:not(.plaque) .cz-vignette { width: 100%; height: auto; }
+      /* la rangée des cartons est à eux seuls : le coin (le temps, PAUSE, ANSWER) passe à la ligne d'après */
+      .les-choix.est-question .decision:has(> button.tuile-tiree)::after { content: ""; flex: 1 0 100%; order: 98; height: 0; }
+      .les-choix.est-question .decision > button.tuile-tiree:not(.plaque) .tuile-tiree-nom { max-width: 100%;
+        font-size: 13px; letter-spacing: .04em; overflow-wrap: anywhere; }
       /* S1947 : le pinceau s'étire avec la hauteur du cadre — à 7 px il barrait encore les deux lignes (VU, fiche ouverte) */
       .les-choix.est-question .decision > button:not(.plaque):hover:not(:disabled),
       .les-choix.est-question .fen-boutons > button:not(.plaque):hover:not(:disabled) { background: none; color: var(--rouge-vif); }
@@ -18146,7 +18159,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BElRqs9X.js"></script>
+    <script type="module" crossorigin src="./assets/index-DW27DHv9.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
