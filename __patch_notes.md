@@ -1,6 +1,11 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 22 Dec 2026
+
+- **03:16** — **When another player teleports you, you are told.** On your screen only: **THE MAILMAN TELEPORTS YOU TO THE ARENA**, the card used (Arena Invitation), and how many actions that player has left this turn. And when someone destroys a piece of your gear, the line now reads **X DESTROYS YOUR …** on your screen.
+- **00:19** — **Rock-paper-scissors: a tie is shown.** When both players throw the same sign, you now see both hands (e.g. ROCK and ROCK), then **TIE — PLAY AGAIN**, and the next round starts — before, the game just asked again without saying why.
+
 ## 21 Dec 2026
 
 - **23:27** — **Watching someone else's fight, your column no longer shows your Reactions** (and the "playable IN their trigger" line is gone): they appear when you are in the fight yourself, or when a window offers you one.
