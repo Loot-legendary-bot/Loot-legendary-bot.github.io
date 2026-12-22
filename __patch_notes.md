@@ -3,7 +3,8 @@
 
 ## 22 Dec 2026
 
-- **04:05** — **Dungeon Pro Tour: your turn timer now starts at 60 seconds** (it was 90). **X-Road of the Ruins: Bloodthirsty is greyed out while no other player stands on a revealed tile** — the reason is shown under it, and it lights up again as soon as someone is elsewhere.
+- **04:45** — **Fights: paying a spell with one card is done in your hand.** When a skill asks you to discard 0 or 1 card (Hot Stuff of The Cook…), the question sits in the bar under your token, the cards you can pay with rise in your hand with a gold glow (the others dim), and the dice tray shows the spell and **IF YOU DISCARD** with what the discard adds. Click a card, then **YES — DISCARD 1** — or **NO — DON’T DISCARD**.
+- **03:59** — **Dungeon Pro Tour: your turn timer now starts at 60 seconds** (it was 90). **X-Road of the Ruins: Bloodthirsty is greyed out while no other player stands on a revealed tile** — the reason is shown under it, and it lights up again as soon as someone is elsewhere.
 - **03:16** — **When another player teleports you, you are told.** On your screen only: **THE MAILMAN TELEPORTS YOU TO THE ARENA**, the card used (Arena Invitation), and how many actions that player has left this turn. And when someone destroys a piece of your gear, the line now reads **X DESTROYS YOUR …** on your screen.
 - **00:19** — **Rock-paper-scissors: a tie is shown.** When both players throw the same sign, you now see both hands (e.g. ROCK and ROCK), then **TIE — PLAY AGAIN**, and the next round starts — before, the game just asked again without saying why.
 

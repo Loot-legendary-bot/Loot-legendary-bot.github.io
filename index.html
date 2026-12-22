@@ -1443,6 +1443,15 @@
       /* S1581 · note 418 ① — sélectionnée pour une défausse : un contour franc ; hors des options du coût : éteinte. */
       .card.retenue { outline: 3px solid var(--activable); outline-offset: 2px; }
       .card.hors-du-choix { filter: grayscale(.85) brightness(.55); cursor: not-allowed; }
+      /* S2105 · 735 ⓪ (4) — le choix dans la main (`combat_scene_2112/1920/5_choix.jpg`) : les offertes montent de 26 px,
+         lueur or ; les autres à 38 % ; le bac nomme le sort et dit ce que la défausse rend */
+      .nouvelle-table:has(.q-barre.choix-en-main) .main-basse .card.au-choix { translate: 0 -26px; filter: none !important;
+        box-shadow: 0 0 0 2px rgba(232, 190, 90, .95), 0 0 22px 6px rgba(232, 190, 90, .55) !important; }
+      .nouvelle-table:has(.q-barre.choix-en-main) .main-basse .card:not(.au-choix) { filter: brightness(.38) !important; }
+      .pit-bac .pit-coup.pit-choix-sort .pit-choix-nom { font-weight: 700; letter-spacing: .08em; }
+      .pit-bac .pit-calcul.pit-si-defausse { display: flex; flex-direction: column; gap: 4px; padding: 6px 14px;
+        font-size: 20px; line-height: 1.25; text-align: center; }
+      .pit-bac .pit-calcul.pit-si-defausse .pit-si-mot { font-size: 14px; letter-spacing: .16em; color: rgb(232, 190, 90); }
       .cz-retenue { color: var(--activable); font-weight: 800; letter-spacing: .04em; }
       .cz-a-retenir { color: var(--slate); }
       .card .woke { color: var(--ember); }
@@ -17360,6 +17369,8 @@
         gap: 18px; flex-wrap: nowrap; }
       .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre .decision > * { flex: 0 1 auto; min-width: 0; }
       .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre .decision > h3 { flex: 1 1 auto; }
+      .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre.choix-en-main .decision > button { flex: 0 0 auto; white-space: nowrap; }   /* S2105 · 735 ⓪ (4) */
+      .ntt-table.pit-v2.a-barre .les-choix.est-question.q-barre.choix-en-main .decision > .muted { display: none; }   /* S2105 · la phrase d'aide (Esc) : pas dans la barre */
       .ntt-table.pit-v2.a-barre .q-barre.q-serree .pit-r-phrase, .ntt-table.pit-v2.a-barre .q-barre.q-serree .decision > h3 { font-size: 24px;
         line-height: 1.1; }
       .ntt-table.pit-v2.a-barre .q-barre[style*="--meche"]::after { content: ''; position: absolute; left: 22px; right: 22px; bottom: 6px;
@@ -18111,7 +18122,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BfD_EQUV.js"></script>
+    <script type="module" crossorigin src="./assets/index-9_3HWkdn.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
