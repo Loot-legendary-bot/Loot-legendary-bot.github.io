@@ -4444,6 +4444,12 @@
       /* S1440 · note 295 ① — le jet d'un AUTRE siège : ma main reste au-dessus du voile et
          de la photo figée, vivante (on la lit pendant le tour des autres). */
       body.jet-d-un-autre .main-basse { z-index: var(--z-question-main); }
+      /* S2110 · note 733 ⑩ — « je survole une carte de ma main en combat : END TURN ne passe pas devant elle ».
+         Mesuré (1920, 2560, 3840) : la Signature se lève DANS la main (`.main-basse`, fixe, z 40) et la barre du
+         combat (`.cf-dues.q-barre`, fixe, z 70) est dans le même contexte — la barre lui passait devant. La main
+         passe au-dessus de la barre tant qu'une de ses cartes est survolée ou a le focus. Spécificité d'un seul
+         `.main-basse` (`:where`) : les mains déjà plus hautes (question, jet d'un autre, mort) gardent leur rang. */
+      .main-basse:where(:has(.handslot:hover, .handslot:focus-within)) { z-index: 71; }
       @media (max-width: 1199px) {
         /* Empilé, même remède que ses deux sœurs. */
 :where(html[data-verrou="non"]) .col-gauche { position: static; max-height: none; overflow-y: visible; }
@@ -18159,7 +18165,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DW27DHv9.js"></script>
+    <script type="module" crossorigin src="./assets/index-DZ2Co1cx.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
