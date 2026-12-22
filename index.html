@@ -4864,7 +4864,8 @@
        * est posé par le module, qui la tient de `BORNE.SORTIE` — *un rythme
        * vit à un seul endroit.*
        */
-      .coup-fiche { position: fixed; z-index: 91; pointer-events: none;
+      /* S2108 · 733 ⑦ — z 201 : à 91 le chiffre passait sous le portrait de la colonne et sous une couche de scène (200). */
+      .coup-fiche { position: fixed; z-index: 201; pointer-events: none;
                     display: grid; place-items: center;
                     border: 2px solid var(--stamp); border-radius: 4px;
                     background: color-mix(in srgb, var(--stamp) 16%, transparent);
@@ -4959,7 +4960,9 @@
         animation: vf4-nom 1400ms ease-out forwards;
       }
       @keyframes vf4-nom { 0% { opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; } }
-      .coup-fiche-n { font-family: var(--display); font-weight: 800;
+      /* S2108 · 733 ⑦ — le chiffre ne s'écrit plus sur mon nom ni sur mes PV : il sort à droite de la fiche. */
+      .coup-fiche-n { position: absolute; left: calc(100% + 8px); top: 50%; translate: 0 -50%; white-space: nowrap;
+                      font-family: var(--display); font-weight: 800;
                       font-size: clamp(40px, 5vh, 72px); line-height: 1;
                       color: var(--alert);
                       text-shadow: 0 3px 0 var(--ink), 0 10px 24px rgba(0,0,0,.7);
@@ -18143,7 +18146,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BCE1GMsk.js"></script>
+    <script type="module" crossorigin src="./assets/index-BElRqs9X.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
