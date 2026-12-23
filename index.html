@@ -17358,18 +17358,13 @@
          colonne descend sous les quatre vues (fixées en bas à droite) et la bande LAST : elle s'arrête au-dessus. */
       .ntt-cibles.pit-droite { padding-bottom: 150px; box-sizing: border-box; }
       /* S1877 · 633 ② (c) — la scène refaite : les colonnes repliées, leurs languettes aux bords de l'écran */
-      .nouvelle-table .ntt-table.ntt-cb2.pit-v2.pit-fiche-repliee { grid-template-columns: 0 minmax(0, 1fr) 400px; }
       .nouvelle-table .ntt-table.ntt-cb2.pit-v2.pit-droite-repliee { grid-template-columns: 400px minmax(0, 1fr) 0; }
-      .nouvelle-table .ntt-table.ntt-cb2.pit-v2.pit-fiche-repliee.pit-droite-repliee { grid-template-columns: 0 minmax(0, 1fr) 0; }
-      .ntt-cb2.pit-v2.pit-fiche-repliee > :first-child { visibility: hidden; overflow: hidden; min-width: 0; padding: 0; border: 0; }
       .ntt-cb2.pit-v2.pit-droite-repliee > .ntt-cb2-mobs { visibility: hidden; overflow: hidden; min-width: 0; padding: 0; border: 0; }
       .pit-languettes { position: fixed; top: 72px; z-index: 30; display: flex; flex-direction: column; gap: 10px; }
-      .pit-languettes-g { left: 0; }
       .pit-languettes-d { right: 0; }
       .pit-languette { writing-mode: vertical-rl; padding: 18px 9px; min-height: 110px; cursor: pointer;
         font: 600 14px/1 var(--police-titre, inherit); letter-spacing: .18em; color: var(--ink, #e8dcc4);
         background: rgba(10, 8, 6, .88); border: 1px solid rgba(232, 220, 196, .55); }
-      .pit-languettes-g .pit-languette { border-left: 0; border-radius: 0 8px 8px 0; transform: rotate(180deg); }
       .pit-languettes-d .pit-languette { border-right: 0; border-radius: 8px 0 0 8px; }
       .ntt-table.pit-v2 .pit-languettes .pit-languette { color: #e8dcc4; font-size: 14px; line-height: 1; text-indent: 0;
         opacity: 1; visibility: visible; text-shadow: none; font-family: 'Bebas Neue', 'Oswald', sans-serif; }
@@ -17647,7 +17642,7 @@
       .pit-log { min-height: 0; }
       .pit-log-lignes { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; flex: 1; max-height: 62vh; }
       .pit-log-tour { font: 400 16px var(--display); letter-spacing: .1em; color: rgba(233,228,216,.6); margin-top: 6px; }
-      .pit-log-ligne { display: flex; flex-direction: column; gap: 2px; padding: 4px 6px; font: 15px "EB Garamond", serif; cursor: pointer; border-left: 2px solid transparent; }
+      .pit-log-ligne { display: flex; flex-direction: column; gap: 2px; padding: 4px 6px; font: 17px/1.3 "Alegreya", "Palatino Linotype", Georgia, serif; cursor: pointer; border-left: 2px solid transparent; }
       .pit-log-ligne:hover { background: rgba(255,255,255,.05); }
       .pit-log-ligne.on { border-left-color: #e9c46a; background: rgba(233,196,106,.08); }
       /* S2011 · 694 ⑤ — LE LOG SUR LA PLANCHE log_duel_v1 (« 93. bco mieux merci ») : chaque attaque a SA ligne,
@@ -17656,12 +17651,12 @@
         border-radius: 3px; margin: 5px 0; padding: 3px 8px 4px; }
       .pit-log-atk.lg-a-moi { border-left-color: #e0b341; }
       .pit-log-atk.lg-a-lui { border-left-color: #c0504d; }
-      .pit-log-atk > .pit-log-atk-t { font-weight: 600; font: 15px "EB Garamond", serif; padding: 2px 0; }
-      .pit-log-atk > .pit-log-ligne { margin-left: 18px; font-size: 14px; color: #b9b1a0; }
+      .pit-log-atk > .pit-log-atk-t { font: 17px/1.3 "Alegreya", "Palatino Linotype", Georgia, serif; padding: 2px 0; }
+      .pit-log-atk > .pit-log-ligne { margin-left: 12px; font-size: 16px; color: #cfc6b2; }
       .lg-moi { color: #e0b341; font-weight: 700; }
       .lg-lui { color: #c0504d; font-weight: 700; }
       .lg-arme { color: #b9b1a0; }
-      .pit-log-prive { opacity: .55; font-style: italic; font-size: 13px; cursor: default; }
+      .pit-log-prive { opacity: .7; font-style: italic; font-size: 16px; cursor: default; }
       .pit-log-prive .lg-carte { font-style: normal; }
       .lg-carte { font-weight: 600; }
       .lg-r-common { color: #C9C3B4; } .lg-r-uncommon { color: #7E8C3F; } .lg-r-rare { color: #597DA6; }
@@ -17744,7 +17739,7 @@
         border-left: 3px solid var(--siege, #e9e1cf); border-radius: 8px; pointer-events: auto; text-align: left; }
       /* S2048 · 706 ② — « WHAT THEY DO ne couvre pas la fiche » : sa fiche ouverte (colonne de 400 px), le bloc tient dans
          la fosse — bord gauche à 12 px au moins, bord droit avant le portrait du suivi (centre − 56 px). */
-      .ntt-cb2.pit-v2:not(.pit-fiche-repliee) .pit-gestes { left: max(12px, calc(50% - 636px)); right: calc(50% + 56px);
+      .ntt-cb2.pit-v2 .pit-gestes { left: max(12px, calc(50% - 636px)); right: calc(50% + 56px);
         width: auto; max-width: 560px; }
       /* S2089 · 728 ⓪ (c) — « WHAT THEY DO ne couvre ni la fosse ni les fiches ; rien ne se superpose » (son image 7 : cinq
          gestes, le bloc descendait sur la main et la Signature). Le bloc part à 566 px de composition (50 % + 175 px de
@@ -18151,24 +18146,6 @@
       .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible.fin-de-tour-prete { background: transparent !important;
         color: #1b1510 !important; text-shadow: none; }
       .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible.fin-de-tour-prete::before { background: #ece3d2; }
-      /* S1925 · note 651 ② (4) / ① (c) — « lumière dynamique sur le mur » : la lueur chaude des torches VACILLE sur le
-         haut de la scène (la `#lueur` de la maquette, une ellipse au centre — éteinte DANS sa boîte de 120 px : sans le linteau de
-         pierre, le bord de 76 px de la maquette se voyait en ligne dure), ~3 s, irrégulière entre .72 et 1) ;
-         sous les textes (z-index −1), fixe sous `prefers-reduced-motion`. */
-      @keyframes lueur-vacille { 0%, 100% { opacity: 1; } 7% { opacity: .82; } 13% { opacity: .96; } 22% { opacity: .74; }
-        31% { opacity: .93; } 47% { opacity: .8; } 58% { opacity: 1; } 69% { opacity: .88; } 81% { opacity: .72; } 90% { opacity: .95; } }
-      .nouvelle-table:has(> .ntt-table.pit-v2)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px;
-        z-index: -1; pointer-events: none; animation: lueur-vacille 3.1s linear infinite;
-        background: radial-gradient(ellipse 43% 120px at 50% 0, rgba(255,150,70,.30) 0, rgba(255,150,60,0) 100%); }
-      @media (prefers-reduced-motion: reduce) { .nouvelle-table:has(> .ntt-table.pit-v2)::before { animation: none; } }
-      /* S1926 · note 651 ② (4) — LE LINTEAU : la première des trois pièces de paroi de `combat_pierre_v3` — toute la
-         largeur, 100 px à 1080 (76 dans la maquette : TURN n, posé plus bas ici, y tient entier), le mur peint du jeu (`art/ui/fond_selection.webp`, la part du haut du même mur) désaturé ;
-         la lueur (::before, −1) vacille PAR-DESSUS lui ; les quêtes, ← THE TABLE et TURN n restent devant (−2). */
-      .nouvelle-table:has(> .ntt-table.pit-v2)::after { content: ""; position: absolute; left: 0; right: 0; top: 0;
-        height: calc(var(--uvh) * 100 * 100 / 1080); z-index: -2; pointer-events: none;
-        background: url(/art/ui/fond_selection.webp) 0 0 / calc(var(--uvw) * 100) calc(var(--uvh) * 100);
-        filter: saturate(.34) brightness(1.62) contrast(1.06);
-        box-shadow: inset 0 2px 0 rgba(255,244,222,.17), inset 0 -3px 0 rgba(0,0,0,.72), 0 0 0 1px #020203, 0 18px 40px rgba(0,0,0,.82); }
       /* S1926 · note 651 ② (4) — LA STÈLE DE MA FICHE : la deuxième pièce, la même pierre (sa part du mur : `fixed`),
          sous tout le contenu de la fiche (−1 dans sa boîte isolée) ; ce qui s'y lit garde ses creux sombres. */
       /* S1926 · note 651 ② (4) — LA MARGELLE DE LA FOSSE : la troisième pièce, la même pierre en anneau (26 px partout : une ellipse SVG
@@ -18197,6 +18174,60 @@
         background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh fixed;
         filter: saturate(.34) brightness(1.62) contrast(1.06);
         box-shadow: inset 0 2px 0 rgba(255,244,222,.17), inset 2px 0 0 rgba(255,244,222,.07), inset 0 -3px 0 rgba(0,0,0,.72), inset -3px 0 0 rgba(0,0,0,.55); }
+      /*
+       * S2117 · note 729 ① ② ④ — LA COLONNE DE PIERRE (cible : `docs/maquettes/colonne_pierre_quetes_2012/v2/`). La fiche monte à
+       * 42 px, épinglée à la scène (plus rien au-dessus d'elle ne la pousse) ; ses quêtes dedans ; UN cadre, le portique du kit
+       * (neuf tranches 325 / 244 / 173 / 246, S = 0,17), DEVANT la fiche et la mordant de 3 px. Les colonnes d'à côté gardent
+       * leur place par leur numéro. Le HUD COMPACT garde sa fiche d'une ligne à la table (et son icône QUESTS).
+       */
+      html:not(.hud-compact) .nouvelle-table > .ntt-table > .ntt-toi, html.hud-compact .nouvelle-table > .ntt-table.ntt-cb2 > .ntt-toi {
+        position: absolute; left: 48px; top: var(--col-haut); bottom: 40px; width: var(--col-large); box-sizing: border-box;
+        padding: 0 8px 6px; }
+      .nouvelle-table > .ntt-table { --col-large: 300px; --col-haut: 42px; --S: .17px; }
+      .nouvelle-table > .ntt-table.ntt-cb2 { --col-large: 400px; }
+      /* Daily, campagne : la planche de l'objectif garde le coin du haut, la fiche commence dessous comme avant */
+      html:has(#quetes-coin .qcoin-objectif) .nouvelle-table > .ntt-table { --col-haut: 185px; }
+      html:has(#quetes-coin .qcoin-objectif) .nouvelle-table > .ntt-table.ntt-cb2 { --col-haut: 108px; }
+      .nouvelle-table > .ntt-table:has(> .ntt-toi) > .ntt-axe { grid-column: 2; }
+      .nouvelle-table > .ntt-table:has(> .ntt-toi) > .ntt-cb2-mobs { grid-column: 3; }
+      .nouvelle-table > .ntt-table:has(> .ntt-toi)::before, .nouvelle-table > .ntt-table:has(> .ntt-toi)::after {
+        content: ''; position: absolute; box-sizing: border-box; pointer-events: none; z-index: 1; }
+      .nouvelle-table > .ntt-table:has(> .ntt-toi)::before { left: calc(51px - 246 * var(--S)); top: calc(var(--col-haut) + 3px - 220 * var(--S));
+        width: calc(var(--col-large) - 6px + 490 * var(--S)); bottom: calc(43px - 150 * var(--S)); border-style: solid;
+        border-width: calc(325 * var(--S)) calc(244 * var(--S)) calc(173 * var(--S)) calc(246 * var(--S));
+        border-image: url(/art/hud/pierre_portique.webp) 325 244 173 246 stretch; }
+      .nouvelle-table > .ntt-table:has(> .ntt-toi)::after { left: calc(48px + var(--col-large) / 2 - 103.5 * var(--S));
+        top: calc(var(--col-haut) + 3px - 214 * var(--S)); width: calc(207 * var(--S)); height: calc(215 * var(--S));
+        background: url(/art/hud/pierre_cle.webp) center / contain no-repeat; }
+      html.table-v2.hud-compact .nouvelle-table > .ntt-table:not(.ntt-cb2)::before,
+      html.table-v2.hud-compact .nouvelle-table > .ntt-table:not(.ntt-cb2)::after { content: none; }
+      /* un seul cadre : l'ancien s'en va (le filet et l'anneau, le biseau, le bord du portrait, les barres de gauche) */
+      html.table-v2 body .nouvelle-table > .ntt-table > .ntt-toi { outline: none; box-shadow: none; }
+      .ntt-table.pit-v2 > .ntt-cb2-fiche::before { box-shadow: none; }
+      .nouvelle-table > .ntt-table > .ntt-toi > .bj-bandeau, .nouvelle-table > .ntt-table > .ntt-toi > .ntt-cb2-bandeau {
+        border: 0; border-radius: 0; margin: 0 -8px; }
+      .nouvelle-table > .ntt-table > .ntt-toi > .encadre-perso, .nouvelle-table > .ntt-table > .ntt-toi > .ntt-cb2-bandeau > .encadre-perso { border-left: 0; }
+      .nouvelle-table > .ntt-table:not(.ntt-cb2) > .ntt-toi > .bj-inv { margin: 0 -5px; }
+      .ntt-cb2-bandeau .bd-pv .pv-pastille { white-space: nowrap; flex: none; }
+      .ntt-cb2-bandeau .bd-visage { transform: scale(1.03); }   /* un liseré clair au bord de certains portraits (The Guru) */
+      .nouvelle-table .ntt-cb2-bandeau .ntt-cb2-nom.long { font-size: 31px; letter-spacing: .02em; }
+      /* ses quêtes : une ligne de 25 px chacune, bord à bord sous le portrait */
+      .nq-quetes { flex: none; display: flex; flex-direction: column; margin: -10px -8px 0; padding: 6px 0 5px;
+        background: linear-gradient(180deg, rgba(10,8,7,.82), rgba(10,8,7,.55)); border-bottom: 1px solid rgba(233,225,207,.14); }
+      .ntt-cb2-fiche > .nq-quetes { margin-top: -8px; }
+      .nq-ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 25px; padding: 0 12px;
+        font-family: "Alegreya", "Palatino Linotype", Georgia, serif; text-transform: uppercase; cursor: default; outline: none; }
+      .nq-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; letter-spacing: .04em; color: var(--stock); }
+      .ntt-cb2-fiche .nq-nom { font-size: 17px; letter-spacing: .05em; }
+      .nq-etat { flex: none; white-space: nowrap; font-size: 13px; letter-spacing: .04em; color: #b9b1a5; }
+      .ntt-cb2-fiche .nq-etat { font-size: 15px; }
+      .nq-ligne.faite .nq-etat, .nq-ligne.faite .nq-nom { color: var(--activable); }
+      .nq-ligne:hover, .nq-ligne:focus-visible { background: rgba(233,228,216,.10); box-shadow: inset 2px 0 0 var(--stock); }
+      .nq-carte { display: none; }
+      #zoom-coin > .nq-carte.zc-ouvert { display: block; position: absolute; transform: none; width: 365px; height: auto;
+        border: 2px solid var(--stock); box-shadow: 8px 9px 0 rgba(0,0,0,.6); pointer-events: none; }
+      html:has(.ntt-table > .ntt-toi):not(.hud-compact) #quetes-coin .qcoin:not(.qcoin-objectif),
+      html.hud-compact:has(.ntt-table.ntt-cb2 > .ntt-toi) #quetes-coin .qcoin:not(.qcoin-objectif) { display: none; }
       .ntt-table.pit-v2 .pit-bac .pit-coup.pit-ton-tour { position: relative; isolation: isolate; color: #fff;
         justify-self: center; align-self: center; padding: 4px 34px; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
       /* S1927 · note 651 ② (4) — LE FER DES PETITES PIÈCES (`combat_pierre_v3`, `.fer`) : « tout le reste — onglets,
@@ -18263,7 +18294,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Cpv0Wuiw.js"></script>
+    <script type="module" crossorigin src="./assets/index-c_wkRXcR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
