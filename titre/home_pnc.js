@@ -5,8 +5,8 @@
  * la souris sur la herse, le chariot, le livre, la boite, la stele, l'etal, le mur aux esprits, le
  * gobelin, le chemin ou la lune, l'objet s'eclaire avec son nom ; en cliquant j'arrive en plein
  * ecran dans la bonne partie du menu, et au retour la transition peinture me ramene sur la scene.
- * Seuls les esprits que j'ai deverrouilles sont allumes, et le gobelin n'est la qu'a partir du
- * grade 2. Echap m'ouvre OPTIONS · Menu classique · QUITTER. »
+ * Seuls les esprits que j'ai deverrouilles sont allumes. » (Le gobelin : grade 2 jusqu'au 23/12 ;
+ * note 751 (1), il est la des le premier lancement et sa porte dit TUTORIAL.) « Echap m'ouvre OPTIONS · Menu classique · QUITTER. »
  *
  * La scene se pose PAR-DESSUS le titre (`#v-title`) : l'ancien HOME n'est pas retire, OPTIONS ->
  * CLASSIC MENU le rend tel quel. Les ecrans ouverts sont ceux d'aujourd'hui (`go`), aller ET retour
@@ -101,6 +101,17 @@
       '#pnc .pnc-esprit::before{background:radial-gradient(ellipse at center,var(--esprit) 0%,rgba(0,0,0,0) 70%)}',
       '#pnc .pnc-badge{position:absolute;transform:translateY(-50%);pointer-events:none;white-space:nowrap;font:900 1.6cqh/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;',
       '  color:#f4efe2;background:rgba(10,8,6,.78);border:1px solid rgba(201,162,39,.6);padding:.3cqh .5cqh;letter-spacing:.06em}',
+      /* note 751 (1) : le gobelin brille (halo qui respire, trois eclats de la rosace) */
+      '#pnc .tu-halo,#pnc .tu-ecl{display:none;pointer-events:none;position:absolute}#pnc.tu-brille .tu-halo,#pnc.tu-brille .tu-ecl{display:block}',
+      '#pnc .tu-halo{left:77.5%;top:69%;width:29%;height:40%;border-radius:50%;mix-blend-mode:screen;background:radial-gradient(ellipse at 56% 62%,rgba(255,224,140,.62),rgba(255,180,76,.28) 40%,rgba(255,140,40,0) 70%);animation:tuPulse 2.6s ease-in-out infinite}',
+      '#pnc.tu-brille .pnc-gob{filter:brightness(1.14) drop-shadow(0 0 1.4cqh rgba(255,200,112,.6));transform:translateY(-1.5cqh)}',
+      '@keyframes tuPulse{0%,100%{opacity:.4;transform:scale(.93)}50%{opacity:1;transform:scale(1.05)}}',
+      '#pnc .tu-ecl{width:3cqh;height:3cqh;margin:-1.5cqh 0 0 -1.5cqh;opacity:0;animation:tuScint 2.6s ease-in-out infinite;filter:drop-shadow(0 0 .6cqh #ffd98a)}#pnc .tu-ecl svg{display:block;width:100%;height:100%}',
+      '#pnc .tu-ecl.b{animation-delay:.85s}#pnc .tu-ecl.c{animation-delay:1.7s}',
+      '@keyframes tuScint{0%,100%{opacity:0;transform:scale(.25) rotate(0deg)}18%{opacity:1;transform:scale(1) rotate(30deg)}40%{opacity:0;transform:scale(.3) rotate(60deg)}}',
+      '#pnc.tu-fixe .tu-halo{animation:none;opacity:1}#pnc.tu-fixe .tu-ecl{animation:none;opacity:1;transform:scale(.7) rotate(18deg)}',
+      '#pnc.tu-brille .pnc-z[data-zone="goblin_den"] .pnc-nom{opacity:1;color:#ffe9b4;text-shadow:0 0 .5cqh #000,0 0 1.2cqh #000,0 .2cqh .2cqh #000,0 0 2.4cqh rgba(255,190,90,.75)}',
+      '#pnc.tu-brille .pnc-z[data-zone="goblin_den"] .pnc-sous{color:#ffd98a}',
       '#pnc-esc{position:absolute;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(3,3,5,.55)}',
       '#pnc-esc.on{display:flex}',
       '#pnc-esc .pnc-esc-box{display:flex;flex-direction:column;gap:1.4cqh;padding:3cqh 4cqw;background:rgba(12,10,8,.92);border:1px solid rgba(201,162,39,.45)}',
@@ -153,7 +164,11 @@
     var g = window.go;
     if (typeof g !== 'function') return;
     switch (cle) {
-      case 'dive': g('pve', null, null, false); break;
+      case 'dive': {   /* note 751 (1) : au tout premier DIVE, le gobelin propose sa lecon, une seule fois */
+        var descend = function () { g('pve', null, null, false); };
+        if (!(window.LLGoblinDen && window.LLGoblinDen.question && window.LLGoblinDen.question(descend))) descend();
+        break;
+      }
       case 'codex': g('codex', null, null, false); break;
       case 'rules': g('rules', null, null, false); break;
       case 'boardgame': g('board', null, null, false); break;
@@ -177,8 +192,14 @@
     gob.style.cssText = 'left:' + G.x + '%;top:' + G.y + '%;width:' + G.w + '%';
     var gi = new Image(); gi.alt = ''; gi.src = ART + 'goblin_layer.webp'; gi.style.cssText = 'display:block;width:100%;height:auto';
     gob.appendChild(gi);
+    var halo = document.createElement('div'); halo.className = 'tu-halo'; racine.appendChild(halo);
     var yeux = document.createElement('div'); yeux.className = 'pnc-yeux'; gob.appendChild(yeux);
     racine.appendChild(gob);
+    [['', 86.4, 88.2], [' b', 96.2, 86.6], [' c', 91.4, 97.4]].forEach(function (e) {
+      var i = document.createElement('i'); i.className = 'tu-ecl' + e[0]; i.style.cssText = 'left:' + e[1] + '%;top:' + e[2] + '%';
+      i.innerHTML = '<svg viewBox="-7 -7 14 14"><path d="M0,-7 L1.5,-1.5 L7,0 L1.5,1.5 L0,7 L-1.5,1.5 L-7,0 L-1.5,-1.5 Z" fill="#fff6d8"/></svg>';
+      racine.appendChild(i);
+    });
     /* les voiles et les zones des esprits (§6) */
     Object.keys(ZONES.medaillons_esprits).forEach(function (k) {
       var m = ZONES.medaillons_esprits[k];
@@ -266,10 +287,14 @@
     var profil = null; try { profil = window.LLProfil.lis(); } catch (e) { profil = null; }
     var BW = window.LLBountyWall;
     /* le gobelin */
-    gob.style.display = g2 ? '' : 'none';
-    zonesEl.goblin_den.classList.toggle('inactif', !g2);
-    zonesEl.goblin_den.tabIndex = g2 ? 0 : -1;
-    if (g2 && anime && !memoire('gobelin')) { gob.classList.remove('monte'); void gob.offsetWidth; gob.classList.add('monte'); memoire('gobelin', true); }
+    /* note 751 (1) : il est la des le premier lancement, et il BRILLE tant que la lecon 1 n'est pas faite */
+    var brille = !!(window.LLGoblinDen && window.LLGoblinDen.finie && !window.LLGoblinDen.finie('the_run'));
+    racine.classList.toggle('tu-brille', brille);
+    racine.classList.toggle('tu-fixe', animationsReduites());
+    var nomGob = zonesEl.goblin_den.querySelector('.pnc-nom'), sousGob = nomGob.querySelector('.pnc-sous');
+    if (brille && !sousGob) { sousGob = document.createElement('span'); sousGob.className = 'pnc-sous'; sousGob.textContent = 'START HERE'; nomGob.appendChild(sousGob); }
+    else if (!brille && sousGob) sousGob.remove();
+    if (anime && !memoire('gobelin')) { gob.classList.remove('monte'); void gob.offsetWidth; gob.classList.add('monte'); memoire('gobelin', true); }
     /* le mur : avant le grade 2, ferme, et son survol le dit */
     var mur = zonesEl.bounty_wall;
     var sous = mur.querySelector('.pnc-sous');
@@ -407,6 +432,10 @@
     if (video) { try { var p = video.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* */ } }
     relis(true);
     montreLesNoms();
+    /* note 751 (1) : je sors d'une lecon — le gobelin m'attend avec mes dents (`main.ts`, la cloture) */
+    try {
+      if (window.sessionStorage.getItem('ll.gobelin.retour') === '1' && window.LLGoblinDen) { window.sessionStorage.removeItem('ll.gobelin.retour'); window.LLGoblinDen.ouvre(); relis(false); }
+    } catch (e) { /* stockage refuse : il attend dans son coin */ }
     if (!etait) cligne();
   }
 
@@ -418,7 +447,7 @@
       var ouvert = ['quit', 'drawer', 'burn', 'notes-patch', 'gradepop'].some(function (id) {
         var el = document.getElementById(id); return el && (id === 'notes-patch' || id === 'gradepop' || el.classList.contains('on'));
       });
-      if (document.querySelector('.gd-voile, .pack-voile')) ouvert = true;
+      if (document.querySelector('#gden-voile, #tu-q, .gd-voile, .pack-voile')) ouvert = true;
       if (ouvert) return;
       if (panneau.classList.contains('on')) fermeLePanneau(); else ouvreLePanneau();
     }

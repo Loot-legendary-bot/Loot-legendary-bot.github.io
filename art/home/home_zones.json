@@ -72,7 +72,7 @@
    }
   },
   "goblin_den": {
-   "label": "GOBLIN DEN",
+   "label": "TUTORIAL",
    "objet": "le gobelin (calque goblin_layer.png)",
    "rect": {
     "x": 83.22,

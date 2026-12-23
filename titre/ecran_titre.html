@@ -3266,10 +3266,10 @@ function peinsLesRegles(){
       n.innerHTML=h; page.appendChild(n); box.appendChild(page); return;
     }
     if(r[0]==='tuto'){
-      n.innerHTML='<h3>First steps</h3><p>A real game as the Mailman, run by a dungeon master: he stops you on cards and walks you through every move.</p>';
+      n.innerHTML='<h3>First steps</h3><p>A real run as The Poisoner, guided step by step. The goblin on the home screen teaches it — and pays you once.</p>';
       const go1=document.createElement('button'); go1.type='button'; go1.className='tuto-go'; go1.textContent='PLAY FIRST STEPS';
       /* la meme porte que la fiche FIRST STEPS de DIVE (lEntreeTutoriel) */
-      go1.addEventListener('click',()=>{ const q=new URLSearchParams(window.location.search); q.set('tuto','tuto_1_the_run'); q.delete('perso'); window.location.href='/?'+q.toString(); });
+      go1.addEventListener('click',()=>{ const q=new URLSearchParams(window.location.search); q.set('tuto','lesson_1_the_run'); q.delete('perso'); window.location.href='/?'+q.toString(); });   /* note 751 (1) : la lecon du gobelin */
       n.appendChild(go1);
       const liste=document.createElement('div'); liste.innerHTML='<h4>The dungeon master’s cards</h4><p>…</p>'; n.appendChild(liste);
       fetch('/titre/tuto_fiches.gen.json').then(x=>x.json()).then(d=>{
