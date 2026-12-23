@@ -37,6 +37,7 @@
     '#borne .bn-l .sc{text-align:right;color:#f4ecda;font-size:max(18px,2.8vh)}' +
     '#borne .bn-l .dt{text-align:right;color:#8d8578;font:400 max(14px,1.7vh)/1 "Alegreya",serif}' +
     '#borne .bn-l.moi{background:rgba(163,35,29,.35);outline:2px solid #a3231d}' +
+    '#borne .bn-l.ouvrable .sc::after{content:"\\203A";margin-left:.6vw;color:#f0c95a}' +
     '#borne .bn-l.ouvrable{cursor:pointer}#borne .bn-l.ouvrable:hover,#borne .bn-l.ouvrable:focus-visible{background:rgba(240,201,90,.14);outline:none}' +
     '#bn-fiche{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72)}' +
     '#bn-fiche .bn-f{width:min(56vw,104vh);max-height:84vh;overflow:auto;padding:3.4vh 3vw;background:#0f0c0a;border:2px solid #e9e4d8;color:#e9e4d8;' +
@@ -46,6 +47,13 @@
     '#bn-fiche button{all:unset;cursor:pointer;margin-top:2vh;padding:1vh 1.6vw;border:2px solid #e9e4d8;font:900 max(16px,2.2vh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
     '#bn-fiche button:hover,#bn-fiche button:focus-visible{background:#a3231d;border-color:#a3231d}' +
     '#bn-fiche .bn-d{display:grid;grid-template-columns:auto 1fr auto;gap:.9vh 2vw;align-items:baseline}' +
+    '#bn-fiche .bn-d .bn-fil{grid-column:1/-1;height:0;border-top:2px solid rgba(240,201,90,.35)}' +
+    '#bn-fiche .bn-b{display:grid;grid-template-columns:auto 1fr;gap:1.5vh 2.4vw;align-items:center}' +
+    '#bn-fiche .bn-b .n{font:900 max(20px,3vh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:#f0c95a}' +
+    '#bn-fiche .bn-b .v{display:flex;flex-wrap:wrap;gap:1vh 1.6vw;align-items:baseline}' +
+    '#bn-fiche .bn-b .v span{white-space:nowrap}' +
+    '#bn-fiche .bn-b .v b{margin-left:.5vw;font:900 max(24px,3.8vh)/1 "Big Shoulders Display",sans-serif;color:#fff}' +
+    '#bn-fiche .bn-ex{margin:2.6vh 0 0;padding:1.4vh 1.2vw;border-left:3px solid #f0c95a;background:rgba(240,201,90,.09)}' +
     '#bn-fiche .bn-d .n{font:900 max(18px,2.6vh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:#a39a8a}' +
     '#bn-fiche .bn-d b{text-align:right;font:900 max(20px,3vh)/1 "Big Shoulders Display",sans-serif}' +
     '#bn-fiche .bn-d b.total{color:#f0c95a;font-size:max(28px,5vh)}' +
@@ -118,22 +126,63 @@
   function regles() {
     boite('ARCADE — THE RULES OF THIS MODE', function (b) { REGLES.forEach(function (r) { b.appendChild(el('p', '', r)); }); });
   }
-  /* Ce que le serveur rend de la run (`GAME_ENDED.hiScore[].détail`) : rien n'est recalcule, une ligne vide ne s'ecrit pas. */
-  function detail(x) {
+  /* LE BAREME DE L'ARCADE, ecrit une fois : la fiche HOW YOU SCORE et le detail d'une run le lisent. Ce sont les nombres de
+     `packages/engine/src/hiscore.ts` (POINTS_PAR_RANG, POINTS_PAR_QUETE, POINTS_PAR_RARETE_DE_COFFRE, facteurDeCombo) :
+     `tools/garde_bareme_arcade.test.ts` rougit si l'un des deux bouge sans l'autre. */
+  var BAREME = {
+    rangs: { NORMAL: 1, SUBBOSS: 3, BOSS: 6 }, quete: 3,
+    raretes: { COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 5, LEGENDARY: 8 },
+    combo: { deux: 1.5, trois: 2, boss: 3 }
+  };
+  var RARETES = ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'];
+  var nb = function (v) { return typeof v === 'number' ? v : 0; };
+  var mot = function (r) { return r.charAt(0) + r.slice(1).toLowerCase(); };
+  /* un groupe (« turn 12 ×3 ») ne se coupe jamais en fin de ligne : ses espaces sont insecables */
+  var suite = function (l) { return l.map(function (s) { return s.replace(/ /g, '\u00a0'); }).join('\u00a0· ') || '—'; };
+  /* D'ou viennent les points d'une run (`GAME_ENDED.hiScore[].détail`, tel que le moteur le publie et que le serveur le
+     garde) : la borne ET l'ecran de fin. Les totaux de famille sont les siens ; une ligne « n x valeur » ne s'ecrit que si
+     sa somme retombe sur le total publie, sinon le compte seul. */
+  function tableau(x) {
     var d = x.detail || {}, k = d.kills || {}, c = d.cartesDeCoffres || {};
-    var n = function (v) { return typeof v === 'number' ? v : 0; };
-    boite(String(x.pseudo || '?') + ' — ' + nomDuPerso(x.personnage), function (b) {
-      var t = el('div', 'bn-d');
-      var l = function (nom, quoi, pts) { t.appendChild(el('span', 'n', nom)); t.appendChild(el('span', 'q', quoi)); t.appendChild(el('b', '', pts)); };
-      l('KILLS', [[k.NORMAL, 'mob'], [k.SUBBOSS, 'Sub-Boss'], [k.BOSS, 'Boss']].filter(function (y) { return n(y[0]) > 0; })
-        .map(function (y) { return y[0] + ' ' + y[1] + (y[0] > 1 ? (y[1] === 'mob' ? 's' : 'es') : ''); }).join(' · ') || '—', n(d.pointsDeKills));
-      (Array.isArray(d.combos) ? d.combos : []).forEach(function (y) { l('', 'turn ' + y.tour + ': ' + y.kills + (y.kills > 1 ? ' kills' : ' kill') + ' ×' + y.facteur, ''); });
-      l('QUESTS', String(n(d['quêtes'])), n(d['pointsDeQuêtes']));
-      l('CHESTS', ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'].filter(function (r) { return n(c[r]) > 0; })
-        .map(function (r) { return c[r] + ' ' + r.charAt(0) + r.slice(1).toLowerCase(); }).join(' · ') || '—', n(d.pointsDeCoffres));
-      l('SCORE', x.sortie === 'MORT' ? 'died on turn ' + x.tours : x.sortie === 'TEMPS' ? 'finished turn ' + x.tours : 'left on turn ' + x.tours, x.score);
-      t.lastChild.className = 'total';
-      b.appendChild(t);
+    var t = el('div', 'bn-d');
+    var l = function (nom, quoi, pts) { t.appendChild(el('span', 'n', nom)); t.appendChild(el('span', 'q', quoi)); var p = el('b', '', pts); t.appendChild(p); return p; };
+    var rangs = [['NORMAL', 'mob', 'mobs'], ['SUBBOSS', 'Sub-Boss', 'Sub-Bosses'], ['BOSS', 'Boss', 'Bosses']].filter(function (y) { return nb(k[y[0]]) > 0; });
+    var brut = nb(d.pointsDeKills) - nb(d.bonusDeCombos);
+    var juste = rangs.reduce(function (s, y) { return s + k[y[0]] * BAREME.rangs[y[0]]; }, 0) === brut;
+    l('KILLS', suite(rangs.map(function (y) { return k[y[0]] + ' ' + (k[y[0]] > 1 ? y[2] : y[1]) + (juste ? ' × ' + BAREME.rangs[y[0]] : ''); })), brut);
+    var combos = Array.isArray(d.combos) ? d.combos : [];
+    if (combos.length > 0) {
+      l('COMBOS', suite(combos.map(function (y) { return 'turn ' + y.tour + ' ×' + y.facteur; })), '+' + nb(d.bonusDeCombos));
+    }
+    var q = nb(d['quêtes']), pq = nb(d['pointsDeQuêtes']);
+    l('QUESTS', q === 0 ? '—' : q + (q * BAREME.quete === pq ? ' × ' + BAREME.quete : ''), pq);
+    var rs = RARETES.filter(function (r) { return nb(c[r]) > 0; });
+    var justeC = rs.reduce(function (s, r) { return s + c[r] * BAREME.raretes[r]; }, 0) === nb(d.pointsDeCoffres);
+    l('CHESTS', suite(rs.map(function (r) { return c[r] + ' ' + mot(r) + (justeC ? ' × ' + BAREME.raretes[r] : ''); })), nb(d.pointsDeCoffres));
+    t.appendChild(el('div', 'bn-fil'));
+    l('SCORE', x.sortie === 'MORT' ? 'died on turn ' + x.tours : x.sortie === 'TEMPS' ? 'finished turn ' + x.tours : 'left on turn ' + x.tours, x.score).className = 'total';
+    return t;
+  }
+  function detail(x) {
+    boite(String(x.pseudo || '?') + ' — ' + nomDuPerso(x.personnage), function (b) { b.appendChild(tableau(x)); });
+  }
+  /* « un truc a ouvrir (genre pop up) avant de rentrer strictement en game, ou on voit d'ou viennent les points et donc
+     comment axer sa run » (Croze, 23/12). */
+  function bareme() {
+    boite('HOW YOU SCORE', function (b) {
+      var g = el('div', 'bn-b');
+      var l = function (nom, vals) {
+        g.appendChild(el('span', 'n', nom));
+        var v = el('div', 'v');
+        vals.forEach(function (y) { var s = el('span', '', y[0]); s.appendChild(el('b', '', y[1])); v.appendChild(s); });
+        g.appendChild(v);
+      };
+      l('KILL', [['a mob', BAREME.rangs.NORMAL], ['a Sub-Boss', BAREME.rangs.SUBBOSS], ['a Boss', BAREME.rangs.BOSS]]);
+      l('COMBO', [['2 kills in the same turn', '×' + BAREME.combo.deux], ['3 or more', '×' + BAREME.combo.trois], ['with a Boss', '×' + BAREME.combo.boss]]);
+      l('QUEST', [['each quest done', BAREME.quete]]);
+      l('CHESTS', RARETES.map(function (r) { return [r === 'COMMON' ? 'a Common card' : mot(r), BAREME.raretes[r]]; }));
+      b.appendChild(g);
+      b.appendChild(el('p', 'bn-ex', 'A Boss alone is worth ' + BAREME.rangs.BOSS + ' × ' + BAREME.combo.boss + ' = ' + (BAREME.rangs.BOSS * BAREME.combo.boss) + ' points, and every other kill of that turn counts ×' + BAREME.combo.boss + '.'));
     });
   }
 
@@ -201,12 +250,13 @@
     var retour = el('button', '', 'Back'); retour.type = 'button'; retour.onclick = ferme;
     var start = el('button', 'bn-start', 'PRESS START'); start.type = 'button';
     start.onclick = function () { var f = etat.lancer; ferme(); if (f) { f(); } };
-    bas.appendChild(retour); bas.appendChild(start);
+    var points = el('button', 'bn-points', 'How you score'); points.type = 'button'; points.onclick = bareme;
+    bas.appendChild(retour); bas.appendChild(points); bas.appendChild(start);
     b.appendChild(bas);
     document.body.appendChild(b);
     document.addEventListener('keydown', clavier);
     charge(cadre);
   }
 
-  window.LLBorne = { ouvre: ouvre, ferme: ferme, regles: regles, detail: detail };
+  window.LLBorne = { ouvre: ouvre, ferme: ferme, regles: regles, detail: detail, tableau: tableau, bareme: bareme, BAREME: BAREME };
 })();

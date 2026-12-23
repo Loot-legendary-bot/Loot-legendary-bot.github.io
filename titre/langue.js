@@ -1160,6 +1160,19 @@
     'NAME': 'NOM',
     'CHARACTER': 'PERSONNAGE',
     'PRESS START': 'APPUIE SUR START',
+    /* Note 750 - la fiche HOW YOU SCORE de la page ARCADE */
+    'How you score': 'Comment on marque',
+    'COMBO': 'COMBO', 'COMBOS': 'COMBOS', 'QUEST': 'QUÊTE', 'QUESTS': 'QUÊTES', 'CHESTS': 'COFFRES', 'FINISHED': 'TERMINÉ', 'Close': 'Fermer',
+    'HOW YOU SCORE': 'COMMENT ON MARQUE',
+    '2 kills in the same turn': '2 kills dans le même tour',
+    '3 or more': '3 ou plus',
+    'with a Boss': 'avec un Boss',
+    'each quest done': 'chaque quête réussie',
+    'a Common card': 'une carte Common',
+    'a mob': 'un mob',
+    'a Sub-Boss': 'un Sub-Boss',
+    'a Boss': 'un Boss',
+    'A Boss alone is worth 6 × 3 = 18 points, and every other kill of that turn counts ×3.': 'Un Boss seul vaut 6 × 3 = 18 points, et chaque autre kill de ce tour compte ×3.',
     'Loading the scores…': 'Chargement des scores…',
     'Log in (HOME → your name) to see the scores. You can still play: PRESS START.': 'Connecte-toi (HOME → ton nom) pour voir les scores. Tu peux jouer quand même : APPUIE SUR START.',
     'The server does not answer. You can still play: PRESS START.': 'Le serveur ne répond pas. Tu peux jouer quand même : APPUIE SUR START.',
@@ -1689,6 +1702,13 @@
     'Extract': 'Sortir', 'Trade': 'Troc', 'Fight': 'Combattre', 'Loot the body': 'Fouiller le corps',
     'Break the lock': 'Briser le verrou' };
   EN_FR_MOTIFS = [
+    /* S2120 - note 750 (1) : le detail d'une run d'Arcade (`borne.js::tableau`) ; ses espaces sont insecables. */
+    [/^\d+ (?:mobs?|Sub-Boss(?:es)?|Boss(?:es)?)(?: × \d+)?(?: · \d+ (?:Sub-Boss(?:es)?|Boss(?:es)?)(?: × \d+)?)*$/,
+      function (m) { return m.replace(/Boss(?:es)?/g, 'Boss'); }],
+    [/^turn \d+ ×[\d.]+(?: · turn \d+ ×[\d.]+)*$/, function (m) { return m.replace(/turn/g, 'tour').replace(/(\d)\.(\d)/g, '$1,$2'); }],
+    [/^died on turn (\d+)$/, 'mort au tour $1'],
+    [/^finished turn (\d+)$/, 'tour $1 terminé'],
+    [/^left on turn (\d+)$/, 'parti au tour $1'],
     [/^(\d+)\. (Move|Explore \(1d6\)|Interaction :|Extract|Trade|Fight|Loot the body|Break the lock)$/,
       function (m, n, g) { return n + '. ' + GESTE_FR[g]; }],
     /* S1646 - notes 465 / 470 (8) : les actions de tuile sans numero (l'icone le remplace) */
