@@ -17823,6 +17823,8 @@
       /* le dé seul de combat du bac de CLASSIC : 112 px (S1609) */
       .dicelayer.a-cote.dans-la-fosse .dgroup .die { width: 112px; height: 112px; font-size: 56px; }
       .dicelayer.a-cote.dans-la-fosse .hide-btn { display: none !important; }
+      /* S2118 · 730 ⑨ (c) — au combat regardé, le dé d'avant ne reste pas SOUS celui qui roule */
+      body:has(.dicelayer.dans-la-fosse) .pit-arene.pit-sans-siege .pit-bac .pit-des { visibility: hidden; }
       /* S1768 · note 582 ① — le bac porte son dé : posé à gauche du tapis, 112 px (le dé seul de combat du bac de
          CLASSIC), il roule une passe de sa bande (`pit-de-roule`), puis montre sa face. */
       .pit-tapis .pit-des { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); width: 112px; height: 112px; }
@@ -18312,7 +18314,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-C8C3RK0c.js"></script>
+    <script type="module" crossorigin src="./assets/index-CFbpDUeK.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
