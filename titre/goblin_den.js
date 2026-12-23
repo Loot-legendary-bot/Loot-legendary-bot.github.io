@@ -370,18 +370,25 @@
   function ferme() { if (voile) { voile.remove(); voile = null; occupe = false; } }
 
   /* ── LE TUTORIEL (docs/TUTO.md §16.4 et §17 ; maquettes `docs/maquettes/tuto_gobelin_v2/`) ──────────────────────
-     Trois lecons, toutes en The Poisoner ; la 1 se joue, la 2 et la 3 sont « a suivre ». L'etat vit au profil
+     Trois lecons, toutes en The Poisoner ; elles se jouent toutes (S2128, note 586 (1)). L'etat vit au profil
      (`options.lecons.<cle>.{fini,paye}`), ecrit par la partie a mon extraction (`main.ts::tutoGraveFini`). */
   var LECONS = [
     { cle: 'the_run', nom: 'THE RUN', dit: 'move · loot · get out', tuto: 'lesson_1_the_run' },
-    { cle: 'the_fight', nom: 'THE FIGHT', dit: 'hit · react · read the mob', tuto: null },
-    { cle: 'the_schools', nom: 'THE SCHOOLS', dit: 'the six magics', tuto: null }
+    { cle: 'the_fight', nom: 'THE FIGHT', dit: 'hit · react · read the mob', tuto: 'lesson_2_the_fight' },
+    { cle: 'the_schools', nom: 'THE SCHOOLS', dit: 'the six magics', tuto: 'lesson_3_the_schools' }
   ];
+  /* ce que la derniere lecon finie a appris (TUTO.md 17.1, 18 et 19 : les cartons de cloture) */
+  var APPRIS = {
+    the_run: ['MOVE draws a room. EXPLORE rolls its die.', 'Gear is worn, consumables are played.', 'The portal gets you out.'],
+    the_fight: ['Read the card before you swing.', 'Your Reaction answers a killing blow.', 'Your Signature: once per dungeon turn.'],
+    the_schools: ['Six schools — the flower shows yours.', 'Your points add to every hit of that school.', 'Mobs can be weak or immune — and so can you.']
+  };
   var PRIME = 160;   /* TUTO.md §12.6 : une lecon paie comme une victoire a une table de 4, une seule fois */
   var VOIX = {
     premiere: 'Fresh meat! Sit, adventurer. I teach. I even pay… once.',
     paie: 'Out alive? Tch. Fine — here are your teeth.',
-    finie: 'Back for more? Go play. I’m still writing the next one.'
+    finie: 'Back for more? Go play. I’m still writing the next one.',
+    suite: 'Back for more? Sit.'
   };
   function lecons() { var p = profil(); var l = p && p.options ? p.options.lecons : null; return l && typeof l === 'object' ? l : {}; }
   function finie(cle) { var l = lecons()[cle]; return !!(l && typeof l.fini === 'number'); }
@@ -409,13 +416,16 @@
     style(); ferme();
     var verse = paie();
     var faites = LECONS.filter(function (x) { return finie(x.cle); }).length;
+    /* S2128 - la lecon proposee : la premiere pas encore finie ; toutes finies, THE RUN se rejoue */
+    var suivante = LECONS.filter(function (x) { return !finie(x.cle); })[0] || LECONS[0];
+    var derniere = LECONS.filter(function (x) { return finie(x.cle); }).pop();
     var ecran = document.getElementById('screen') || document.body;
     voile = el('div', 'gd-tuto'); voile.id = 'gden-voile'; voile.tabIndex = -1;
     voile.addEventListener('keydown', function (e) { if (e.key === 'Escape') { ferme(); } e.stopPropagation(); });
     var g = el('div', 'gd-gauche');
     var por = el('div', 'gd-portrait'); por.style.backgroundImage = 'url("/art/gobelin/marchand.webp")';
     g.appendChild(por);
-    g.appendChild(el('div', 'gd-bulle', verse > 0 ? VOIX.paie : faites > 0 ? VOIX.finie : VOIX.premiere));
+    g.appendChild(el('div', 'gd-bulle', verse > 0 ? VOIX.paie : faites === LECONS.length ? VOIX.finie : faites > 0 ? VOIX.suite : VOIX.premiere));
     voile.appendChild(g);
     var d = el('div', 'gd-droite');
     var tete = el('div', 'gd-tete');
@@ -431,7 +441,7 @@
     var pts = el('div', 'tu-points');
     pts.appendChild(el('h4', '', faites > 0 ? 'You now know' : 'Before you go down'));
     (faites > 0
-      ? ['MOVE draws a room. EXPLORE rolls its die.', 'Gear is worn, consumables are played.', 'The portal gets you out.']
+      ? APPRIS[derniere.cle]
       : ['A run is simple: get in, loot, get out — with points.', 'Points win the game.', 'Start with THE RUN: a real run, guided step by step.']
     ).forEach(function (t) { pts.appendChild(el('p', '', t)); });
     d.appendChild(pts);
@@ -444,7 +454,7 @@
     var et = el('div', 'tu-etapes');
     LECONS.forEach(function (l, i) {
       var fait = finie(l.cle), ouverte = l.tuto !== null;
-      var c = el(ouverte ? 'button' : 'div', 'tu-e ' + (fait ? 'fait' : ouverte ? 'cur' : 'clos'));
+      var c = el(ouverte ? 'button' : 'div', 'tu-e ' + (fait ? 'fait' : l === suivante ? 'cur' : ouverte ? '' : 'clos'));
       if (ouverte) { c.type = 'button'; c.addEventListener('click', function () { joue(l.tuto); }); }
       c.appendChild(el('span', 'tu-n', String(i + 1)));
       c.appendChild(el('b', '', l.nom));
@@ -458,10 +468,10 @@
     d.appendChild(el('span', 'gd-vide'));
     var j = el('div', 'tu-jouer');
     var b = el('button'); b.type = 'button';
-    b.appendChild(el('span', '', finie('the_run') ? 'Play again' : 'Play')); b.appendChild(document.createTextNode(' · THE RUN'));
-    b.addEventListener('click', function () { joue('lesson_1_the_run'); });
+    b.appendChild(el('span', '', finie(suivante.cle) ? 'Play again' : 'Play')); b.appendChild(document.createTextNode(' · ' + suivante.nom));
+    b.addEventListener('click', function () { joue(suivante.tuto); });
     j.appendChild(b);
-    if (!finie('the_run')) { var pm = el('span', 'tu-prime'); pm.appendChild(icone('dent')); pm.appendChild(el('b', '', String(PRIME))); pm.appendChild(el('em', '', '— the first time')); j.appendChild(pm); }
+    if (!finie(suivante.cle)) { var pm = el('span', 'tu-prime'); pm.appendChild(icone('dent')); pm.appendChild(el('b', '', String(PRIME))); pm.appendChild(el('em', '', '— the first time')); j.appendChild(pm); }
     d.appendChild(j);
     voile.appendChild(d);
     ecran.appendChild(voile);
