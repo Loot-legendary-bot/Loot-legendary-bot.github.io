@@ -3,6 +3,7 @@
 
 ## 23 Dec 2026
 
+- **17:21** — **Character patch.** **The Robert**: 45 HP, and STR, DEX, WIS and AGI each start at **1d6** — his four dice roll in the tray when the run opens, and their faces stay his for the whole game. **The Guru**: 50 HP, STR 2, WIS 4, AGI 2; Golden Sacrament now gives **+2 in all six Magic Schools** per Golden item worn. **The Necromancer**: 50 HP. **The Tamarin**: Ruins Terror gives +5 DEX and +5 MAX HP; Sugar Rush needs a **5+**. **The Golmon**: Horseborn Rush costs **2 discards**. Aspartame Breath and Doom Aura are now AOE. Their five character sheets are up to date. **The Poisoner**: her four skills can be clicked on her sheet.
 - **16:27** — **The dice of your skills roll.** In a fight, Bald-Jitsu, Aspartame Breath and Ice Bolt used to show their result at once: the die now rolls in the tray, then stops on its face. **The Boss music no longer gives the result away**: when your roll opens a Boss fight, the music waits for the die and starts with the Boss card.
 - **16:24** — **Fights: the word under a percentage says what the roll gives you.** Overspeed and Toxic Vanish: **HIT** (they said “DAMAGE”). Pickpocket: **STEAL**. Fear: **THEY FLEE**. The percentages themselves have not changed.
 - **14:40** — **Fights: the result of your killing blow fits in the dice tray.** “21 TO FROST IMP — FATAL” used to run off the right edge; it now shrinks to fit. **Banana Flee** (The Tamarin) says **86 % FLEE**, no longer “86 % DAMAGE”.
