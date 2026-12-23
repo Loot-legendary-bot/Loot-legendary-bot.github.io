@@ -364,6 +364,11 @@
        * ces douze-là, sous capture. Les autres se migreront écran par écran,
        * chacun avec sa preuve — *un remplacement en masse sur des surfaces
        * qu'on n'a pas ouvertes rend un vert qui ne mesure rien.*
+       *
+       * ⚑ S2118 · note 727 ③ — LE RESTE (82 longueurs) EST MIGRÉ, mesuré surface par surface aux trois tailles
+       * (`tools/sonde_727_3_tailles.mjs`). Dans la composition, une longueur se compte en `--uvh` / `--uvw`,
+       * jamais en `vh` / `vw` ; une garde du banc le tient. Restent les voiles (`vmax`) et le bord rouge du
+       * chrono (`body::after`, hors composition) : sans effet.
        */
       :root { --uvw: 1vw; --uvh: 1vh; }
       #composition { --uvw: 19.2px; --uvh: 10.8px; }
@@ -906,7 +911,7 @@
        * ni `max-width`, ni corps défilant : il n'y a plus de corps.
        */
       .mb-flanc     { justify-self: start; }
-      .mb-tiroir    { justify-self: end;   max-width: min(30vw, 420px); }
+      .mb-tiroir    { justify-self: end;   max-width: min(calc(var(--uvw) * 30), 420px); }
       /*
        * Les deux flancs sont des PLIS : repliés ils ne pèsent qu'une tête,
        * dépliés ils ne doivent pas pousser la main. Le corps défile chez lui.
@@ -920,7 +925,7 @@
        * *Un flanc qui déborde ne pousse pas la main : il pousse l'écran.*
        */
       .mb-tiroir .pli-corps {
-        max-height: min(52vh, 620px); overflow: auto; overscroll-behavior: contain; }
+        max-height: min(calc(var(--uvh) * 52), 620px); overflow: auto; overscroll-behavior: contain; }
       /* Le rail de défausse revient à la ligne au lieu de filer hors champ. */
       .mb-tiroir .rail { flex-wrap: wrap; }
       /*
@@ -1023,7 +1028,7 @@
        */
       .equip-eteint { pointer-events: auto; align-self: center;
                       display: flex; align-items: baseline; gap: 10px;
-                      flex-wrap: wrap; max-width: min(92vw, 900px);
+                      flex-wrap: wrap; max-width: min(calc(var(--uvw) * 92), 900px);
                       margin: 0 0 6px; padding: 6px 12px;
                       background: var(--ink-2);
                       border: 1px solid var(--stamp); border-radius: 4px;
@@ -1521,7 +1526,7 @@
       body.fin-de-mission .main-basse, body.fin-de-mission #quetes-coin, body.fin-de-mission .tv2-vues,
       body.fin-de-mission .bande-timer, body.fin-de-mission .cv-resultat, body.fin-de-mission .nt-tp-bandeau,
       body.fin-de-mission .etoile-bulle { visibility: hidden !important; }
-      .fm-col { width: 1060px; max-width: calc(100vw - 48px); display: flex; flex-direction: column; align-items: center; }
+      .fm-col { width: 1060px; max-width: calc(calc(var(--uvw) * 100) - 48px); display: flex; flex-direction: column; align-items: center; }
       .fm-ou { font-size: 17px; letter-spacing: .42em; text-transform: uppercase; color: var(--stock-dim); white-space: nowrap; }
       .fm-titre { margin-top: 8px; font-family: var(--display); font-weight: 700; font-size: 34px; letter-spacing: .14em; text-transform: uppercase; }
       .fp1-mission .fp1-mission-mot { margin-top: 12px; font-family: var(--display); font-weight: 800; line-height: .94; letter-spacing: .035em; white-space: nowrap; }
@@ -1606,7 +1611,7 @@
                     padding: 6px 0 8px; align-items: flex-end; }
       /* S1618 · note 460 ② — le paquet du Sceau de Salomon : toutes ses cartes, en grille qui défile. */
       .opt-cartes.opt-cartes-grille { flex-wrap: wrap; overflow-x: hidden; overflow-y: auto;
-                                      max-height: 62vh; align-items: flex-start; }
+                                      max-height: calc(var(--uvh) * 62); align-items: flex-start; }
       /* ⛑ S1271 · P-T1 — la carte qui pose la question, en tête de la fenêtre :
          sa vignette (survol = la carte en grand, comme partout) et son nom. */
       .poll-source { display: flex; align-items: center; gap: 14px; margin: 0 0 8px; }
@@ -1617,7 +1622,7 @@
       /* S1414 · BA-3 (note 235 ①) — la tuile d'où naît la question, et l'entrée dite. */
       .poll-source-tuile { flex: 0 0 auto; width: 120px; height: auto; display: block;
                            cursor: zoom-in; border: 1px solid #2a2a2e; }
-      .poll-source-tuile-plein { display: block; max-width: 100%; max-height: 82vh; margin: 0 auto; }
+      .poll-source-tuile-plein { display: block; max-width: 100%; max-height: calc(var(--uvh) * 82); margin: 0 auto; }
       .poll-entree-tuile { font-family: var(--display); font-weight: 700; font-size: calc(15px * var(--lisible, 1));
                            letter-spacing: .06em; color: var(--stock); margin: 0 0 8px; }
       /*
@@ -2176,10 +2181,10 @@
       .frise-onglet.frise { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0 0 14px; text-align: left; }
       .frise-onglet .frise-onglets { display: flex; gap: 10px; justify-content: center; }
       .frise-onglet .frise-onglets button { font-size: 15px; padding: 6px 16px; }
-      .frise-onglet .frise-liste { max-height: 38vh; }
+      .frise-onglet .frise-liste { max-height: calc(var(--uvh) * 38); }
       .fin-sous-totaux { font-family: var(--display); font-weight: 700; letter-spacing: .04em; color: #e8dcc0;
         font-size: 16px; text-align: center; margin: 4px 0 10px; }
-      .frise-liste { width: min(820px, 92vw); max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column;
+      .frise-liste { width: min(820px, calc(var(--uvw) * 92)); max-height: calc(var(--uvh) * 50); overflow-y: auto; display: flex; flex-direction: column;
         gap: 4px; cursor: pointer; padding: 6px 4px; }
       .frise-ligne { display: grid; grid-template-columns: 120px 1fr 80px; align-items: baseline; gap: 14px;
         font-family: var(--mono); font-size: calc(16px * var(--lisible, 1)); color: #efe6cf;
@@ -2243,7 +2248,7 @@
         background: rgba(10, 8, 6, .82);
       }
       .vr-boite {
-        width: min(96vw, 900px); max-height: 82vh;
+        width: min(calc(var(--uvw) * 96), 900px); max-height: calc(var(--uvh) * 82);
         display: flex; flex-direction: column; gap: 8px;
         background: var(--ink-2); border: 1px solid var(--rule); padding: 14px 16px;
       }
@@ -2252,7 +2257,7 @@
         text-transform: uppercase; color: var(--stock-2);
       }
       .vr-zone {
-        flex: 1 1 auto; min-height: 46vh;
+        flex: 1 1 auto; min-height: calc(var(--uvh) * 46);
         font-family: var(--mono); font-size: max(14px, calc(12px * var(--lisible, 1))); line-height: 1.45;
         color: var(--stock); background: var(--ink);
         border: 1px solid var(--rule); padding: 10px;
@@ -2399,14 +2404,14 @@
        * qui l'a dit, jamais la règle.
        */
       .dicelayer.borne.sortie-collective { background: transparent;
-        align-content: start; padding-top: 14vh; }
+        align-content: start; padding-top: calc(var(--uvh) * 14); }
       .dicelayer.borne.sortie-collective .borne-bloc {
         background: linear-gradient(180deg, rgba(10, 8, 6, .92), rgba(10, 8, 6, .78));
         border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
         padding: 18px 42px; box-shadow: 0 18px 40px -18px #000; }
       /* La bande n'est pas un bandeau de tour : son titre tient la moitié. */
       .dicelayer.borne.sortie-collective .borne-titre {
-        font-size: clamp(28px, 3.2vh, 48px); }
+        font-size: clamp(28px, calc(var(--uvh) * 3.2), 48px); }
       /*
        * ═══ ⛑⛑ S1288 · K-T1 — LA MISE À MORT ═════════════════════════
        *
@@ -2431,7 +2436,7 @@
       .mise-a-mort.ecole-fire      { --mam: #FF7A2F; }
       .mise-a-mort.ecole-lightning { --mam: #BFE9FF; }
 
-      .mise-a-mort { grid-template-rows: auto auto auto auto; gap: clamp(6px, 1.2vh, 18px);
+      .mise-a-mort { grid-template-rows: auto auto auto auto; gap: clamp(6px, calc(var(--uvh) * 1.2), 18px);
                      place-content: center; justify-items: center; }
 
       /* ① LE COUP FATAL — le nombre, énorme, dans la couleur de l'école. */
@@ -2739,9 +2744,9 @@
                      transition: opacity .20s ease, transform .34s var(--pop); }
       .dicelayer.tirage.t1 .tirage-bloc, .dicelayer.tirage.fini .tirage-bloc {
         opacity: 1; transform: scale(1); }
-      .tirage-bloc .cz-vignette { width: auto; height: min(46vh, 900px); }
+      .tirage-bloc .cz-vignette { width: auto; height: min(calc(var(--uvh) * 46), 900px); }
       .tirage-nom { font-family: var(--display); font-weight: 800;
-                    font-size: clamp(28px, 3.4vh, 52px); line-height: 1.05;
+                    font-size: clamp(28px, calc(var(--uvh) * 3.4), 52px); line-height: 1.05;
                     letter-spacing: .04em; color: var(--stock); margin-top: 14px;
                     text-shadow: 0 3px 0 var(--ink), 0 14px 30px rgba(0,0,0,.7); }
       .tirage-deck { font-family: var(--display); font-size: calc(15px * var(--lisible, 1));
@@ -2799,13 +2804,13 @@
       .cm-mob { font-size: max(14px, calc(13px * var(--lisible, 1))); letter-spacing: .22em; text-transform: uppercase;
                 color: var(--stock-dim); margin-bottom: 6px; }
       .cm-nom { font-family: var(--display); font-weight: 800;
-                font-size: clamp(34px, 4.2vh, 60px); line-height: 1.05;
+                font-size: clamp(34px, calc(var(--uvh) * 4.2), 60px); line-height: 1.05;
                 letter-spacing: .04em; text-transform: uppercase; color: var(--stock);
                 text-shadow: 0 3px 0 var(--ink), 0 14px 30px rgba(0,0,0,.7); }
       .cm-degats { display: flex; align-items: baseline; justify-content: center;
                    gap: 10px; margin-top: 8px; }
       .cm-n { font-family: var(--display); font-weight: 800;
-              font-size: clamp(56px, 7vh, 104px); line-height: 1; color: var(--stamp);
+              font-size: clamp(56px, calc(var(--uvh) * 7), 104px); line-height: 1; color: var(--stamp);
               text-shadow: 0 3px 0 var(--ink), 0 14px 30px rgba(0,0,0,.7); }
       .cm-lbl { font-size: calc(15px * var(--lisible, 1)); letter-spacing: .24em; color: var(--stock-dim); }
       /* S1437 · note 286 ⑨ — le montant est DÉCLARÉ, pas encore appliqué. */
@@ -3515,7 +3520,7 @@
       .dicelayer .explore-verdict {
         display: block; text-align: center; margin-top: 18px;
         font-family: var(--display); font-weight: 800;
-        font-size: clamp(48px, 5.6vh, 86px); line-height: 1;
+        font-size: clamp(48px, calc(var(--uvh) * 5.6), 86px); line-height: 1;
         letter-spacing: .06em; color: var(--rouge-vif);
         text-shadow: 0 3px 0 var(--ink), 0 14px 30px rgba(0,0,0,.7);
         opacity: 0; transform: scale(1.35); }
@@ -3655,7 +3660,7 @@
       /* S1442 · SEQUENCAGE §4 — le COULOIR D'ÉTAT : coin haut-droite, un message à la fois,
          sous les scènes (--z-couloir 150). */
       #couloir { position: fixed; top: 72px; right: 16px; z-index: var(--z-couloir);
-                 pointer-events: none; max-width: min(420px, calc(100vw - 32px)); }
+                 pointer-events: none; max-width: min(420px, calc(calc(var(--uvw) * 100) - 32px)); }
       #couloir .couloir-msg { padding: 6px 14px; background: rgb(10 10 10 / .88);
                  border: 1px solid var(--stock, #fff); color: var(--stock, #fff);
                  font-family: var(--display); font-weight: 800; letter-spacing: .06em;
@@ -3683,7 +3688,7 @@
        * rendu, exactement comme partout ailleurs.
        */
       .recap { display: flex; flex-direction: column; align-items: center; gap: 14px;
-               max-width: min(1180px, 92vw); }
+               max-width: min(1180px, calc(var(--uvw) * 92)); }
       .recap-quoi { font-family: var(--display); font-size: max(14px, calc(13px * var(--lisible, 1))); letter-spacing: .2em;
                     text-transform: uppercase; color: var(--stock-dim); text-align: center; }
       .recap-siege { display: flex; align-items: baseline; gap: 10px; }
@@ -3692,7 +3697,7 @@
       .recap-perso { font-size: max(14px, calc(12px * var(--lisible, 1))); letter-spacing: .16em; color: var(--slate); }
       .recap-verbe { font-size: max(14px, calc(12px * var(--lisible, 1))); letter-spacing: .26em; color: var(--stock-dim); }
       .recap-cartes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
-                      max-height: 62vh; overflow-y: auto; padding: 2px; }
+                      max-height: calc(var(--uvh) * 62); overflow-y: auto; padding: 2px; }
       .recap-note { font-size: max(14px, calc(11px * var(--lisible, 1))); letter-spacing: .08em; color: var(--slate);
                     text-align: center; }
       .recap-inerte { font-style: italic; }
@@ -4312,8 +4317,8 @@
       /* S1884 · note 638 ⑥ — la question du mort, SURCOUCHE prioritaire : au centre, au-dessus de tout (combat, anneau, panneau du spectateur). */
       .plein.plein-malediction { background: transparent; cursor: default; padding: 0; }
       .les-choix.question-malediction { position: fixed !important; left: 50% !important; top: 50% !important; right: auto !important; bottom: auto !important;
-        transform: translate(-50%, -50%) !important; z-index: 9400 !important; width: min(1100px, 92vw) !important; max-width: none !important;
-        max-height: 88vh !important; overflow: auto !important; margin: 0 !important; box-shadow: 0 0 0 100vmax rgba(0,0,0,.62), 0 18px 60px rgba(0,0,0,.8); }
+        transform: translate(-50%, -50%) !important; z-index: 9400 !important; width: min(1100px, calc(var(--uvw) * 92)) !important; max-width: none !important;
+        max-height: calc(var(--uvh) * 88) !important; overflow: auto !important; margin: 0 !important; box-shadow: 0 0 0 100vmax rgba(0,0,0,.62), 0 18px 60px rgba(0,0,0,.8); }
       .les-choix.sur-autres { order: -1; z-index: 6;
                               margin: 0; overflow: auto;
                               max-height: calc(var(--uvh) * 45);
@@ -4975,7 +4980,7 @@
       /* S2108 · 733 ⑦ — le chiffre ne s'écrit plus sur mon nom ni sur mes PV : il sort à droite de la fiche. */
       .coup-fiche-n { position: absolute; left: calc(100% + 8px); top: 50%; translate: 0 -50%; white-space: nowrap;
                       font-family: var(--display); font-weight: 800;
-                      font-size: clamp(40px, 5vh, 72px); line-height: 1;
+                      font-size: clamp(40px, calc(var(--uvh) * 5), 72px); line-height: 1;
                       color: var(--alert);
                       text-shadow: 0 3px 0 var(--ink), 0 10px 24px rgba(0,0,0,.7);
                       opacity: 0;
@@ -5936,7 +5941,7 @@
        * Le plafond suit : `1536px`, la hauteur RÉELLE du pack — le S119 avait
        * gravé `1516` pour la même raison, sur l'autre corpus.
        */
-      .qtc .cz-grande { aspect-ratio: 1024 / 1536; height: min(37vh, 768px); }
+      .qtc .cz-grande { aspect-ratio: 1024 / 1536; height: min(calc(var(--uvh) * 37), 768px); }
       /*
        * ═══ ⛑ S195 · LES TUILES CANDIDATES — LE MOTIF DE LA PLANCHE 6, EN TUILE
        *
@@ -5965,7 +5970,7 @@
                      transition: transform .12s, border-color .12s; }
       .tuile-tiree:hover, .tuile-tiree:focus-visible {
         transform: translateY(-4px); border-color: var(--activable); }
-      .tuile-tiree .cz-vignette { width: auto; height: min(26vh, 540px);
+      .tuile-tiree .cz-vignette { width: auto; height: min(calc(var(--uvh) * 26), 540px);
                                   aspect-ratio: 1024 / 1536; border-radius: 2px; }
       .tuile-tiree-nom { font-family: var(--display); font-weight: 700; font-size: calc(14px * var(--lisible, 1));
                          letter-spacing: .06em; text-transform: uppercase;
@@ -6175,7 +6180,7 @@
       /* S1642 · 478 ② — Alt + survol = la carte en plein cadre, par-dessus tout. */
       .zoom-alt { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
         background: rgba(0,0,0,.72); pointer-events: none; }
-      .zoom-alt > img { height: 94vh; width: auto; max-width: 94vw; object-fit: contain; border-radius: 14px;
+      .zoom-alt > img { height: calc(var(--uvh) * 94); width: auto; max-width: calc(var(--uvw) * 94); object-fit: contain; border-radius: 14px;
         box-shadow: 0 10px 60px rgba(0,0,0,.9); }
       .zoom-alt > .zoom-alt-copie { flex: none; transform-origin: center; margin: 0; }
       .creneau-carte.arme-socle > .arme-formule { flex: none; font-weight: 700; white-space: nowrap; }
@@ -6291,7 +6296,7 @@
        * première des trois, en 1080 cette fois. `5.4vh` vaut 58 px à 1080 : la
        * taille voulue est conservée, elle cesse seulement d'être gravée.
        */
-      .quete .qtc .cz-vignette { width: clamp(48px, 5.4vh, 110px); }
+      .quete .qtc .cz-vignette { width: clamp(48px, calc(var(--uvh) * 5.4), 110px); }
       .moment-piege .qtc { margin: 0 auto 8px; }
       /*
        * ⛑ **S208 — TRAP ET CHEST : « c'est la même chose », et ce qu'ils
@@ -6305,7 +6310,7 @@
        * facteur — inventer ici un second nombre ferait deux grammaires pour une
        * phrase. `16 → 21,3vh` et `7 → 9,3vh`, bornes basse et haute suivies.
        */
-      .moment-piege .qtc .cz-vignette { width: clamp(186px, 21.3vh, 346px); }
+      .moment-piege .qtc .cz-vignette { width: clamp(186px, calc(var(--uvh) * 21.3), 346px); }
       /*
        * ═══ ⚑ S305 · LA SCÈNE DE PIÈGE DÉPOUILLÉE — note ㉗ ② ══════════════
        *
@@ -6328,10 +6333,10 @@
        *    roulis, le résultat et l'effet tiennent sous elle. Le rapport
        *    1024×1536 est celui du carton : la hauteur suit, on ne la fixe pas.
        */
-      .moment-piege.carte-seule .qtc .cz-vignette { width: clamp(240px, 34vh, 470px); }
+      .moment-piege.carte-seule .qtc .cz-vignette { width: clamp(240px, calc(var(--uvh) * 34), 470px); }
       /* ⛑ S1394 · L-T2 bis (note 215 ③) — la carte du piege une fois, en grand du debut
          a la fin ; le degat sous chaque de, en sang. */
-      .moment-piege .piege-carte { display: block; margin: 0 auto 14px; height: clamp(220px, 36vh, 440px);
+      .moment-piege .piege-carte { display: block; margin: 0 auto 14px; height: clamp(220px, calc(var(--uvh) * 36), 440px);
                                    width: auto; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.7); }
       .moment-piege .piege-des .butin-face { font-size: 34px; }
       .moment-piege .piege-des .piege-dmg { font-family: var(--display); font-weight: 800; font-size: 24px;
@@ -6342,14 +6347,14 @@
        *    sens : la carte redevient une vignette, le déroulé reste lisible, et
        *    le jeu continue dessous.
        */
-      .moment-piege.compacte .qtc .cz-vignette { width: clamp(72px, 8vh, 120px); }
+      .moment-piege.compacte .qtc .cz-vignette { width: clamp(72px, calc(var(--uvh) * 8), 120px); }
       .moment-piege.compacte .mc-atktx,
       .moment-piege.compacte .butin-des { font-size: max(14px, calc(11px * var(--lisible, 1))); }
       .moment-piege .hide-btn { margin-top: 6px; }
       /* Le coffre vit dans le panneau de BUTIN, pas dans la scène de dés. */
       .butin .qtc, .moment-coffre .qtc { float: left; margin: 0 10px 4px 0; }
       .butin .qtc .cz-vignette, .moment-coffre .qtc .cz-vignette {
-        width: clamp(150px, 24vh, 300px); }
+        width: clamp(150px, calc(var(--uvh) * 24), 300px); }
       /* S1389 · L-T2 ① — la carte du coffre EN GRAND, dès la scène des dés. */
       .qtc.scene-coffre { margin: 0 auto 10px; }
       /* ⛑ S1397 · L-T3 (note 212 ②) — l'annonce du butin fixe, en un mot, qui s'efface avec le vol */
@@ -6366,7 +6371,7 @@
       @keyframes bv-annonce { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
       /* ⛑ S1403 · note 212 ③ — le Scarab qui ne trouve rien à voler : un avis au voleur seul, fermé par un geste */
       #vol-a-vide .vav { position: fixed; left: 50%; top: 15%; transform: translateX(-50%); z-index: 40;
-                    max-width: min(640px, calc(100vw - 32px)); padding: 18px 44px 18px 24px; text-align: center;
+                    max-width: min(640px, calc(calc(var(--uvw) * 100) - 32px)); padding: 18px 44px 18px 24px; text-align: center;
                     background: rgb(10 10 10 / .94); border: 2px solid var(--stock); border-radius: 6px;
                     box-shadow: 0 6px 30px rgb(0 0 0 / .8); color: var(--stock); }
       #vol-a-vide .vav-titre { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: .12em; }
@@ -6393,20 +6398,20 @@
       /* ⛑ S1394 · L-T2 bis (note 215 ③) — la carte du coffre une fois, en grand ;
          la rarete sous chaque de, dans sa couleur, une fois le de pose. */
       /* S1797 · note 603 ④ — la carte du piège dans la question qu'il ouvre (la défausse) */
-      .decision .piege-de-la-question { display: flex; flex-direction: column; align-items: center; margin: 0 auto 1.2vh; }
-      .decision .piege-de-la-question .scene-coffre-carte { display: block; height: clamp(200px, 30vh, 380px); width: auto; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.6); }
-      .decision .piege-de-la-question .borne-cause { margin-top: .6vh; font-weight: 700; letter-spacing: .06em; }
-      .dicelayer .scene-coffre-carte { display: block; margin: 0 auto 2vh; height: clamp(220px, 38vh, 460px);
+      .decision .piege-de-la-question { display: flex; flex-direction: column; align-items: center; margin: 0 auto calc(var(--uvh) * 1.2); }
+      .decision .piege-de-la-question .scene-coffre-carte { display: block; height: clamp(200px, calc(var(--uvh) * 30), 380px); width: auto; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.6); }
+      .decision .piege-de-la-question .borne-cause { margin-top: calc(var(--uvh) * .6); font-weight: 700; letter-spacing: .06em; }
+      .dicelayer .scene-coffre-carte { display: block; margin: 0 auto calc(var(--uvh) * 2); height: clamp(220px, calc(var(--uvh) * 38), 460px);
                                        width: auto; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.7); }
-      .dicelayer .dgroup.coffre-rangee { gap: 34px; margin-bottom: 5vh; }
+      .dicelayer .dgroup.coffre-rangee { gap: 34px; margin-bottom: calc(var(--uvh) * 5); }
       /* S1674 · note 494 ① — la tuile d'entrée et son texte, lus AVANT le dé */
       .dicelayer.tuile-entree .borne-bloc { display: flex; flex-direction: column; align-items: center; }
       /* S1801 · note 609 ② — la carte de la tuile et son texte restent au-dessus de son dé d'entrée */
       .dicelayer.avec-sa-tuile > .tuile-du-de { display: flex; flex-direction: column; align-items: center;
                                        opacity: 1; transform: none; margin-bottom: 12px; }
-      .dicelayer.avec-sa-tuile > .tuile-du-de .scene-coffre-carte { max-height: 34vh; }
+      .dicelayer.avec-sa-tuile > .tuile-du-de .scene-coffre-carte { max-height: calc(var(--uvh) * 34); }
       .dicelayer.avec-sa-tuile .tuile-entree-texte,
-      .dicelayer.tuile-entree .tuile-entree-texte { max-width: min(760px, 86vw); margin: 14px auto 0; line-height: 1.4;
+      .dicelayer.tuile-entree .tuile-entree-texte { max-width: min(760px, calc(var(--uvw) * 86)); margin: 14px auto 0; line-height: 1.4;
                                        font-family: var(--serif, Georgia, serif); font-style: italic;
                                        font-size: calc(22px * var(--lisible, 1)); letter-spacing: normal;
                                        text-transform: none; color: #EDE6D4; opacity: 1; text-align: center; }
@@ -6415,8 +6420,8 @@
          plus haut au survol. La scène du coffre s'ancre en HAUT et la carte rétrécit d'un cran : tout
          finit au-dessus de l'apex de la main (~733 px à 1080). */
       .dicelayer:has(.scene-coffre-carte) { place-content: start center; padding-top: calc(var(--uvh, 10.8px) * 8); }
-      .dicelayer .scene-coffre-carte { height: clamp(200px, calc(var(--uvh, 10.8px) * 33), 400px); margin-bottom: 1.4vh; }
-      .dicelayer:has(.scene-coffre-carte) .dgroup.coffre-rangee { margin-bottom: 2vh; }
+      .dicelayer .scene-coffre-carte { height: clamp(200px, calc(var(--uvh, 10.8px) * 33), 400px); margin-bottom: calc(var(--uvh) * 1.4); }
+      .dicelayer:has(.scene-coffre-carte) .dgroup.coffre-rangee { margin-bottom: calc(var(--uvh) * 2); }
       /* S1520 · note 375 ② — LA CARTE EN RÉSOLUTION, UN SEUL EMPLACEMENT : au centre de la zone libre entre le
          bandeau des sièges (~17 % du haut) et le haut de la main (~28 % du bas), jamais sous la main ; ses dés à
          sa DROITE sur une ligne ; un voile qui couvre le menu de la tuile ; la main abaissée et assombrie. */
@@ -6439,7 +6444,7 @@
       .dicelayer .rar-sous-de[data-rar="epic"]      { color: var(--rar-epic); }
       .dicelayer .rar-sous-de[data-rar="legendary"] { color: var(--rar-legendary); }
       .dicelayer .rar-sous-de[data-rar="secret"]    { color: var(--rar-mot-secret); }
-      .qtc.scene-coffre .cz-vignette { width: clamp(150px, 24vh, 300px); }
+      .qtc.scene-coffre .cz-vignette { width: clamp(150px, calc(var(--uvh) * 24), 300px); }
       /* Le `⤢` est DÉJÀ une surface pleine — deux pleins vivants sont interdits. */
       .cz-zoom.cz-sans { display: none; }
       @media (prefers-reduced-motion: reduce) {
@@ -7280,14 +7285,14 @@
       .choix-du-move-titre { font-size: 48px; font-weight: 900; letter-spacing: .14em; }
       .choix-du-move-tx { font-size: 18px; opacity: .9; letter-spacing: .03em; }
       .choix-du-move .tuiles-tirees { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
-                                      align-items: center; max-width: 92vw; max-height: 70vh; overflow: auto; }
+                                      align-items: center; max-width: calc(var(--uvw) * 92); max-height: calc(var(--uvh) * 70); overflow: auto; }
       .choix-du-move-pioche { font-size: 22px; padding: 14px 28px; align-self: center; }
       .choix-du-move-annuler { font-size: 15px; padding: 6px 20px; opacity: .8; }
       /* S1470 · 355 ① — le timer GLOBAL de fin de tour : gros, au centre haut, il pope à l'apparition. */
       .fin-de-tour-global { position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
                      z-index: var(--z-couloir); padding: 10px 26px; background: rgba(0,0,0,.9);
                      border: 3px solid #e0a84a; color: #fff; font-family: var(--display);
-                     font-weight: 800; font-size: clamp(18px, 2.6vw, 30px); letter-spacing: .06em; pointer-events: none;
+                     font-weight: 800; font-size: clamp(18px, calc(var(--uvw) * 2.6), 30px); letter-spacing: .06em; pointer-events: none;
                      white-space: nowrap; animation: fin-de-tour-pope .35s cubic-bezier(.2,1.6,.4,1) both; }
       .fin-de-tour-global.a-moi { border-color: #d24a3a; }
       @keyframes fin-de-tour-pope { from { transform: translateX(-50%) scale(.4); opacity: 0; }
@@ -7311,7 +7316,7 @@
         animation: fdm-voile 1.5s ease-out forwards; }
       @keyframes fdm-voile { 0% { background: rgba(40, 6, 40, 0); } 20% { background: rgba(40, 6, 40, .35); }
         100% { background: rgba(40, 6, 40, 0); } }
-      .fdm-masque { position: absolute; left: 50%; top: 42%; width: min(240px, 22vw); border-radius: 10px;
+      .fdm-masque { position: absolute; left: 50%; top: 42%; width: min(240px, calc(var(--uvw) * 22)); border-radius: 10px;
         box-shadow: 0 0 40px 10px rgba(190, 60, 220, .55); animation: fdm-tombe 1.5s cubic-bezier(.2,.9,.3,1.2) forwards; }
       @keyframes fdm-tombe { 0% { transform: translate(-50%, -160%) rotate(-25deg) scale(.6); opacity: 0; }
         35% { transform: translate(-50%, -50%) rotate(6deg) scale(1.08); opacity: 1; }
@@ -7328,7 +7333,7 @@
         background: #3a0f45; box-shadow: inset 0 0 0 1px #8d3aa0; animation: fdm-confetti 1.2s ease-in forwards; }
       .fdm-confetti:nth-child(3n) { background: #1d1022; }
       .fdm-confetti:nth-child(4n) { background: #5b1a1a; }
-      @keyframes fdm-confetti { to { transform: translate(var(--derive), 110vh) rotate(var(--tour)); opacity: .9; } }
+      @keyframes fdm-confetti { to { transform: translate(var(--derive), calc(var(--uvh) * 110)) rotate(var(--tour)); opacity: .9; } }
       html.fdm-torches .nouvelle-table { animation: fdm-torches .25s steps(2) 6; }
       @keyframes fdm-torches { 0% { filter: brightness(1.15) saturate(1.2); } 50% { filter: brightness(.75); }
         100% { filter: brightness(1.1); } }
@@ -8757,7 +8762,7 @@
                  cursor: pointer; padding: 0; opacity: .85; }
       .tuile-loupe:hover { opacity: 1; }
       .tuile-plein-boite { display: flex; justify-content: center; }
-      .tuile-plein { max-width: 100%; max-height: 88vh; height: auto;
+      .tuile-plein { max-width: 100%; max-height: calc(var(--uvh) * 88); height: auto;
                  image-rendering: auto; }
 
       /*
@@ -8900,7 +8905,7 @@
        * refus (`ECRANS §2`), et un `REFUSÉ` EST un refus. Rien d'autre dans ce
        * panneau ne l'emprunte.
        */
-      .registre { font: 14px/1.5 var(--mono, monospace); max-height: 40vh;
+      .registre { font: 14px/1.5 var(--mono, monospace); max-height: calc(var(--uvh) * 40);
                   overflow-y: auto; border: 1px solid var(--rule);
                   background: var(--ink-2); padding: 4px 6px; }
       .geste { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap;
@@ -9618,7 +9623,7 @@
        * DEDANS — la borne est en unités de VUE, jamais en pixels, pour la raison
        * du S199 : *elle suit l'écran au lieu de le supposer.*
        */
-      .cf-cote > .cf-passifs { max-height: min(34vh, 420px); overflow-y: auto;
+      .cf-cote > .cf-passifs { max-height: min(calc(var(--uvh) * 34), 420px); overflow-y: auto;
                                overscroll-behavior: contain; }
       @media (max-width: 900px) {
         .cf-cote > .cf-passifs { max-height: none; }
@@ -10751,7 +10756,7 @@
        * lignes, et une colonne qui pousse la page rendrait l'ascenseur que la
        * note 72 B ④ vient justement de retirer ailleurs.
        */
-      .log-global .fil { max-height: 42vh; overflow-y: auto; overflow-x: hidden; }
+      .log-global .fil { max-height: calc(var(--uvh) * 42); overflow-y: auto; overflow-x: hidden; }
       /*
        * ⚑ LA COULEUR DU SIÈGE, en liséré. `--siege` est posée en ligne par
        * `renderFil` depuis `colorOf` — **la même palette que `playerTag`**,
@@ -11344,8 +11349,8 @@
       /* S1529 · notes 365 / 382 — le happening plein écran, la mort vue par la table, le portail. */
       .dicelayer.happening { background: #000; }
       .dicelayer.happening .happening-clip { object-fit: contain; }
-      .dicelayer.portail .borne-bloc { align-self: end; margin-bottom: 8vh; }
-      .scene-mort-portrait { display: block; margin: 0 auto 14px; width: clamp(140px, 18vh, 240px);
+      .dicelayer.portail .borne-bloc { align-self: end; margin-bottom: calc(var(--uvh) * 8); }
+      .scene-mort-portrait { display: block; margin: 0 auto 14px; width: clamp(140px, calc(var(--uvh) * 18), 240px);
         aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 18%; border-radius: 10px;
         border: 3px solid #F2F2F2; box-shadow: 0 6px 28px rgba(0,0,0,.8); }
       .dicelayer.mort-vue .scene-mort-portrait { filter: grayscale(1) contrast(1.1); }
@@ -11361,7 +11366,7 @@
       @keyframes poussiere-tombe { 30% { transform: translateY(-8px) rotate(-4deg); }
         to { transform: translateY(300px) rotate(8deg) scale(.45); opacity: 0; } }
       /* S1582 · note 414 ⑤ — la mort jouée : l'atlas du character select (8 × 6 images 16:9), une fois, puis la dernière. */
-      .scene-mort-anim { position: relative; overflow: hidden; margin: 0 auto 14px; width: clamp(260px, 36vh, 460px);
+      .scene-mort-anim { position: relative; overflow: hidden; margin: 0 auto 14px; width: clamp(260px, calc(var(--uvh) * 36), 460px);
         aspect-ratio: 16 / 9; border-radius: 10px; border: 3px solid #F2F2F2; box-shadow: 0 6px 28px rgba(0,0,0,.8); }
       .scene-mort-anim > .ry { position: absolute; top: 0; left: 0; width: 100%; height: 600%;
         animation: nt-sy-mort 1.4s steps(6, jump-none) .3s 1 both; }
@@ -11407,7 +11412,7 @@
       .dicelayer.descente .descente-noir { position: absolute; inset: 0; z-index: 3; background: #000;
         display: grid; place-items: center; pointer-events: none; transition: opacity .4s ease; }
       .dicelayer.descente.noir-fini .descente-noir { opacity: 0; }
-      .descente-logo { width: min(62vw, 1100px); height: auto; animation: descente-logo .6s var(--pop, ease-out) both; }
+      .descente-logo { width: min(calc(var(--uvw) * 62), 1100px); height: auto; animation: descente-logo .6s var(--pop, ease-out) both; }
       @keyframes descente-logo { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: none; } }
       .dicelayer.descente video[data-transition] { z-index: 1; opacity: 0; }
       .dicelayer.descente.run-vient video[data-transition] { opacity: 1; }
@@ -12510,7 +12515,7 @@
         background: rgba(10, 8, 6, .82);
       }
       .porte-popup {
-        width: min(92vw, 560px);
+        width: min(calc(var(--uvw) * 92), 560px);
         display: flex; flex-direction: column; gap: 10px; align-items: center;
         background: var(--ink-2); border: 1px solid var(--rule); padding: 22px 26px;
       }
@@ -12540,7 +12545,7 @@
        * Quatre cases de 132 px + trois gouttières = 576 px : le pop-up de CETTE
        * étape s'élargit pour les tenir, le nom passe à la ligne sous son dé.
        */
-      .porte-popup-des { width: min(92vw, 640px); }
+      .porte-popup-des { width: min(calc(var(--uvw) * 92), 640px); }
       .porte-des {
         display: grid; grid-template-columns: repeat(4, 132px);
         gap: 16px; justify-content: center;
@@ -13314,7 +13319,7 @@
       .maitrise-perso[aria-disabled="true"] { cursor: not-allowed; opacity: .45; }
       /* S1566 · note 400 ③ — en spectateur, la carte cliquée s'ouvre en grand */
       .carte-agrandissable { cursor: zoom-in; }
-      .carte-en-grand { display: block; max-width: min(90vw, 720px); max-height: 80vh; margin: 0 auto; object-fit: contain; }
+      .carte-en-grand { display: block; max-width: min(calc(var(--uvw) * 90), 720px); max-height: calc(var(--uvh) * 80); margin: 0 auto; object-fit: contain; }
       /* S1566 · note 400 ⑤ — STUN : le drapeau à côté des PV, et trois étoiles qui tournent au-dessus, en boucle */
       .drapeau-stun { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px 1px 4px; border-radius: 3px;
         background: #f0c44c; color: #2a1e08; font-family: var(--display); font-weight: 800; font-size: 14px;
@@ -15269,7 +15274,7 @@
       .nouvelle-table .ntt-pov-attend .siege-lbl { color: #e05a4e; }
       .nouvelle-table .ntt-pov-attend-quoi { font-size: max(16px, 1.1em); line-height: 1.3; color: #e9e4d8; }
       .nouvelle-table .tv2-actes { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 12px;
-        max-height: 46vh; overflow-y: auto; overscroll-behavior: contain;
+        max-height: calc(var(--uvh) * 46); overflow-y: auto; overscroll-behavior: contain;
         scrollbar-width: thin; scrollbar-color: rgba(232, 200, 114, .55) rgba(14, 12, 10, .5); }   /* S2025 · 701 ① : tout le tour, il défile — S2060 · 709 ② : l'ascenseur se voit */
       /* S2060 · 709 ② — « rien ne passe sous mes cartes » : capture s2060-709-2, la pile PLAYED du siège regardé
          (`.cj-pile`, fixe, z 60) couvrait le titre du cadre et WHAT THEY DO. Le cadre du siège regardé descend d'autant. */
@@ -15541,7 +15546,7 @@
       /* S1815 · 614 ⑩ (mesuré au S1814 : 1 391 px² à 1366 × 768, 3 828 à 2476 × 1283) — dans la vue d'un
          joueur suivi, la colonne du mob s'arrête au-dessus des boutons DUNGEON · FOLLOWING · LOG · OPTIONS
          (`.tv2-vues`) ; la carte se réduit (`contain`). Mesuré après : 0 px² aux deux tailles. */
-      .nouvelle-table.nt-chez-un-autre .ntt-cb2-mobs { padding-bottom: max(104px, 9vh); box-sizing: border-box; }
+      .nouvelle-table.nt-chez-un-autre .ntt-cb2-mobs { padding-bottom: max(104px, calc(var(--uvh) * 9)); box-sizing: border-box; }
       /* S1816 · 614 ⑩ (mesuré au S1814 : la pile PLAYED du joueur suivi sur la ligne de stats de son rond, et
          127 px² sur « ROUND 1 » à 2476 × 1283) — EN COMBAT, la carte qu'il joue est déjà au centre, sous le dé
          (LE MINIMUM : un seul endroit) : sa pile des cinq se replie. Hors combat elle reste (204 ④). */
@@ -16243,7 +16248,7 @@
       .casino-table-attente { color: #cfc6b4; font-style: italic; }
       /* S1536 · 384 ⑩ / 385 ① — la mort : une pulsation rouge sur les bords, 0,5 s, jamais d'éclaboussure. */
       .pulsation-mort { position: fixed; inset: 0; pointer-events: none; z-index: 1;
-        box-shadow: inset 0 0 14vmin 4vmin rgba(190, 12, 12, .85); opacity: 0; animation: pulsationMort 500ms ease-out 1 forwards; }
+        box-shadow: inset 0 0 calc(var(--uvh) * 14) calc(var(--uvh) * 4) rgba(190, 12, 12, .85); opacity: 0; animation: pulsationMort 500ms ease-out 1 forwards; }
       @keyframes pulsationMort { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
       /* S1533 · 386 — la fenêtre dit sa CAUSE (Mind Game, Primal Path, les « you may »), en anglais. */
       .rps-cause, .offre-question { font-family: var(--display); font-weight: 800; letter-spacing: .03em;
@@ -16256,7 +16261,7 @@
       /* S1823 · Croze, 24/11 (capture Primal Path) : « la tuile s'affiche pas en entier, c'est tronqué ». MESURÉ
          (`jet-oppose`, J4, 1920×1080) : `.decision > * { flex: 1 0 100% }` étirait la tuile à 413×619 dans une boîte
          de 568 px — coupée, à défiler. La tuile garde sa proportion, bornée en HAUTEUR : elle tient entière. */
-      .les-choix.est-question .decision > .offre-tuile { flex: 0 0 auto; width: auto; height: min(300px, 32vh);
+      .les-choix.est-question .decision > .offre-tuile { flex: 0 0 auto; width: auto; height: min(300px, calc(var(--uvh) * 32));
         max-width: 60%; object-fit: contain; }
       .offre-texte { font-size: max(14px, calc(13px * var(--lisible, 1))); color: #cfc6b4; margin: 0 0 10px; font-style: italic; }
       .decision.rps-gros button.rps-choix svg, .decision.rps-gros button.rps-choix img { width: 64px; height: 64px; }
@@ -16283,7 +16288,7 @@
       .tv2-cim-ouvrir { cursor: pointer; }
       .tv2-cim-ouvrir:hover { color: #fff; }
       .tv2-cim-plein { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; align-content: flex-start;
-        max-height: 78vh; overflow-y: auto; padding: 8px 12px 24px; }
+        max-height: calc(var(--uvh) * 78); overflow-y: auto; padding: 8px 12px 24px; }
       .pj-cimetiere { display: block; margin: 0 auto 14px; font-size: 16px; }
       .tv2-cim-plein-carte { width: 230px; border-left: 3px solid var(--siege, var(--rule)); padding-left: 6px; }
       .tv2-cim-plein-carte img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 20px -6px #000; }
@@ -17142,7 +17147,7 @@
         max-width: 340px; box-sizing: border-box; padding: .7em .9em; background: #efe6cf; color: #2b2218; border-radius: 3px;
         pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.55); font: 400 16px/1.3 "Alegreya", Georgia, serif; }
       .tuto-carton { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-.6deg);
-        width: min(520px, 90vw); padding: 1.4em 1.6em; background: #efe6cf; color: #2b2218; pointer-events: auto;
+        width: min(520px, calc(var(--uvw) * 90)); padding: 1.4em 1.6em; background: #efe6cf; color: #2b2218; pointer-events: auto;
         box-shadow: 0 10px 30px rgba(0,0,0,.7); font: 400 18px/1.35 "Alegreya", Georgia, serif; text-align: center; }
       .tuto-carton-titre { font-weight: 700; letter-spacing: .14em; margin-bottom: .5em; }
       .tuto-carton-ligne { text-align: left; }
@@ -17207,7 +17212,7 @@
       .dotation-cartes { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
       /* S1915 · note 648 ② — le temps du butin : les cartes gagnées, une à une, et CONTINUE. */
       .butin-couche .butin-scene { display: flex; flex-direction: column; align-items: center; gap: 12px; pointer-events: auto; }
-      .butin-couche .butin-cartes { gap: 18px; flex-wrap: wrap; max-width: 90vw; }
+      .butin-couche .butin-cartes { gap: 18px; flex-wrap: wrap; max-width: calc(var(--uvw) * 90); }
       .butin-couche .butin-carte { width: 190px; opacity: 0; animation: butin-pose .45s cubic-bezier(.2,1.4,.4,1) forwards; }
       .butin-couche .butin-carte .cz, .butin-couche .butin-carte .cz .cz-vignette { width: 190px; }
       .butin-couche .butin-origine { font-family: var(--display); font-weight: 700; letter-spacing: .08em; color: #e9e4d8;
@@ -17647,7 +17652,7 @@
       .pit-regard-ouvrir:hover { background: rgba(233,228,216,.12); }
       /* S1777 · note 585 ③ — THE PIT P7 : le LOG à droite, et la dernière ligne en bas à droite */
       .pit-log { min-height: 0; }
-      .pit-log-lignes { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; flex: 1; max-height: 62vh; }
+      .pit-log-lignes { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; flex: 1; max-height: calc(var(--uvh) * 62); }
       .pit-log-tour { font: 400 16px var(--display); letter-spacing: .1em; color: rgba(233,228,216,.6); margin-top: 6px; }
       .pit-log-ligne { display: flex; flex-direction: column; gap: 2px; padding: 4px 6px; font: 17px/1.3 "Alegreya", "Palatino Linotype", Georgia, serif; cursor: pointer; border-left: 2px solid transparent; }
       .pit-log-ligne:hover { background: rgba(255,255,255,.05); }
@@ -17685,7 +17690,7 @@
       .pit-log-last .pit-log-last-texte { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical;
         -webkit-line-clamp: 2; line-height: 1.2; }
       .pit-carte-grande { display: flex; justify-content: center; }
-      .pit-carte-grande img { max-height: 86vh; max-width: 90vw; }
+      .pit-carte-grande img { max-height: calc(var(--uvh) * 86); max-width: calc(var(--uvw) * 90); }
       /* S1775 · 584 ③ — THE PIT P4 : sans siège, un clic sur un joueur le suit (sa colonne à gauche) */
       .pit-sans-siege .pit-bas .pit-siege { cursor: pointer; }
       .pit-sans-siege .pit-bas.serre .pit-siege { width: 150px; }
@@ -18121,16 +18126,16 @@
          neuf : la carte du mob et `button_solid.png`, ceux de YOUR MOVE. */
       .dicelayer.fight-annonce { place-content: center; background: radial-gradient(ellipse at center, rgba(0,0,0,.55), rgba(0,0,0,.82)); }
       .fight-annonce .fight-bloc { position: relative; display: grid; place-items: center; }
-      .fight-annonce .fight-carte { position: relative; z-index: 2; height: clamp(260px, 46vh, 620px); width: auto;
+      .fight-annonce .fight-carte { position: relative; z-index: 2; height: clamp(260px, calc(var(--uvh) * 46), 620px); width: auto;
         border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,.85); animation: fight-claque 250ms cubic-bezier(.2,1.6,.4,1) both; }
-      .fight-annonce .fight-pinceau { position: absolute; z-index: 1; left: 50%; top: 58%; width: min(92vw, 1100px); height: 22vh;
+      .fight-annonce .fight-pinceau { position: absolute; z-index: 1; left: 50%; top: 58%; width: min(calc(var(--uvw) * 92), 1100px); height: calc(var(--uvh) * 22);
         transform: translate(-50%, -50%) rotate(-4deg); background: linear-gradient(180deg, #c92b22, #8b0d0d);
         -webkit-mask: url('/art/hud/controls/button_solid.png') center / 100% 100% no-repeat;
         mask: url('/art/hud/controls/button_solid.png') center / 100% 100% no-repeat;
         filter: drop-shadow(0 8px 14px rgba(0,0,0,.75)); transform-origin: left center;
         animation: fight-trait 260ms 120ms ease-out both; }
       .fight-annonce .fight-mot { position: absolute; z-index: 3; left: 50%; top: 58%; transform: translate(-50%, -50%) rotate(-4deg);
-        font: 400 clamp(72px, 13vh, 170px)/1 'Bebas Neue', var(--display), sans-serif; letter-spacing: .14em; color: #F4EFE3;
+        font: 400 clamp(72px, calc(var(--uvh) * 13), 170px)/1 'Bebas Neue', var(--display), sans-serif; letter-spacing: .14em; color: #F4EFE3;
         text-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.6); animation: fight-mot 220ms 300ms ease-out both; }
       .fight-annonce.sort, .fight-annonce.sortie { animation: fight-sortie 250ms ease-in both; }
       @keyframes fight-claque { from { transform: scale(1.9) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -18162,7 +18167,7 @@
         box-shadow: 0 14px 22px -4px rgba(0,0,0,.75), inset 0 0 22px rgba(0,0,0,.5); }
       .ntt-table.pit-v2 .pit-anneau::before, .ntt-table.pit-v2 .pit-anneau::after { content: ""; position: absolute; inset: -3px;
         border-radius: 50%; pointer-events: none; }
-      .ntt-table.pit-v2 .pit-anneau::before { background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh fixed;
+      .ntt-table.pit-v2 .pit-anneau::before { background: url(/art/ui/fond_selection.webp) 0 0 / calc(var(--uvw) * 100) calc(var(--uvh) * 100) fixed;
         filter: saturate(.22) brightness(1.9) contrast(1.05);
         -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='52' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
         mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cellipse cx='50' cy='50' rx='50' ry='50' fill='none' stroke='%23000' stroke-width='52' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
@@ -18178,7 +18183,7 @@
       .ntt-table.pit-v2 .pit-languettes { top: calc(var(--uvh) * 108 * 100 / 1080); }
       .ntt-table.pit-v2 .ntt-cb2-fiche { position: relative; isolation: isolate; }
       .ntt-table.pit-v2 .ntt-cb2-fiche::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-        background: url(/art/ui/fond_selection.webp) 0 0 / 100vw 100vh fixed;
+        background: url(/art/ui/fond_selection.webp) 0 0 / calc(var(--uvw) * 100) calc(var(--uvh) * 100) fixed;
         filter: saturate(.34) brightness(1.62) contrast(1.06);
         box-shadow: inset 0 2px 0 rgba(255,244,222,.17), inset 2px 0 0 rgba(255,244,222,.07), inset 0 -3px 0 rgba(0,0,0,.72), inset -3px 0 0 rgba(0,0,0,.55); }
       /*
@@ -18307,7 +18312,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CBuFuVZb.js"></script>
+    <script type="module" crossorigin src="./assets/index-C8C3RK0c.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
