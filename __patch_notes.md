@@ -1,9 +1,13 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 23 Dec 2026
+
+- **00:05** — **Data update: The Whiff, as printed.** **Shot** is The Whiff's Reaction you roll (1d6: on a 1, 99 Frost to you). **Spectral Roulette** is now its own Reaction: when you would take damage, drink a Shot — on 2 to 6 the hit is halved. **Drunken Bet** is three Shots. **Fortress Mode** (The Guard) reads the type of the hit as printed.
+
 ## 22 Dec 2026
 
-- **22:57** — **The right column no longer shrinks while dice roll in the middle.** When a dice scene plays at the table (rolling for first player, a draw…), your dice tray goes quiet but keeps its place — the column under END TURN no longer collapses and springs back.
+- **22:56** — **The right column no longer shrinks while dice roll in the middle.** When a dice scene plays at the table (rolling for first player, a draw…), your dice tray goes quiet but keeps its place — the column under END TURN no longer collapses and springs back.
 - **22:16** — **Data update.** **The Third Eye** (The Guru) can only be cast on a Boss or a player — against an ordinary monster it is greyed out. **Caltrops now stops a monster that flees.** **Birthday Cake** no longer reaches into the Final Duel. **Scroll of Sub-Boss**: the player who reads it always goes to the fight. **The Whiff's Shot** is the Reaction you roll: it halves the damage. **Fortress Mode at 5 plates** now reads the type of the hit you take, as printed. **All-in**: your cards leave your hand and the fight goes on — no more "YOUR WHOLE HAND GOES" screen.
 - **20:51** — **Leaving a fight against a monster still alive (fleeing a Boss…): the old monster panel no longer appears.** You read COMBAT OVER · YOUR TURN RESUMES and the table comes back — no more "BOSS · THEIR MOVE · … panel hidden" frame in the middle.
 - **20:27** — **Mirror of Reversal (Epic) now turns a monster's WIS spell back on it** (e.g. the Moth Baron's Moonbeam): the screen shows it — **YOU REDIRECT MOONBEAM**, from you to the monster, and what it takes. **A weapon attack with a penalty is reduced, no longer cancelled.** **Trap and chest cards no longer push your hand down**: your hand stays where it is, only dimmed, while the card shows.
