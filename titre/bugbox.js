@@ -11,6 +11,14 @@
  */
 (function () {
   'use strict';
+  /* S2121 - note 750 (5), les trois tailles : `--uz` = la fenêtre contre 1920 × 1080 (1 en 1080, 2 en 4K, jamais
+     moins de 1). Ce qui est écrit en pixels hors de la composition se met à l'échelle par `zoom:var(--uz)`. Ici,
+     parce que le HOME et la partie chargent tous deux ce fichier. */
+  function echelle() {
+    var k = Math.max(1, Math.min(window.innerWidth / 1920, window.innerHeight / 1080));
+    document.documentElement.style.setProperty('--uz', String(Math.round(k * 1000) / 1000));
+  }
+  echelle(); window.addEventListener('resize', echelle);
   var CLE_ATTENTE = 'll.bugs.attente';
   var SERVEUR_DEFAUT = 'https://lootlegendary-api.fly.dev';
 
@@ -133,14 +141,14 @@
     st.textContent = '.bugbox-porte{position:fixed;right:14px;bottom:44px;z-index:9000;padding:3px 9px;font:700 14px/1.2 system-ui,sans-serif;'
       /* S1583 - note 420 : rouge sang PLEIN (l'aplat de la DA, `--rouge` #8B0D0D d'index.html), BUG blanc, opaque ;
          au survol plus clair et bord blanc. Un seul composant : le HOME et la partie chargent ce fichier. */
-      + 'letter-spacing:.12em;color:#fff;background:#8B0D0D;border:1px solid #8B0D0D;border-radius:3px;cursor:pointer;opacity:1;'
+      + 'letter-spacing:.12em;color:#fff;background:#8B0D0D;border:1px solid #8B0D0D;border-radius:3px;cursor:pointer;opacity:1;zoom:var(--uz,1);'
       + 'text-transform:uppercase;box-shadow:0 1px 4px rgba(0,0,0,.6)}'
       + '.bugbox-porte:hover{background:#A81616;border-color:#fff}'
       /* en partie, le coin bas-droit porte DONJON / JOURNAL / SUIVRE / OPTIONS : BUG se range dessous, dans la
          bande du bas, a cote de « 📋 rapport » (mesure : aucun chevauchement a 1920 x 1080) */
       + 'body.bugbox-jeu .bugbox-porte{bottom:2px;right:8px;padding:1px 8px;font-size:14px}'
       + '.bugbox-voile{position:fixed;inset:0;z-index:9500;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}'
-      + '.bugbox-boite{width:min(520px,92vw);background:#16120e;border:2px solid #8c5a54;border-radius:4px;padding:16px 18px;color:#efe6cf;font:15px/1.4 system-ui,sans-serif}'
+      + '.bugbox-boite{zoom:var(--uz,1);width:min(520px,calc(92vw / var(--uz,1)));background:#16120e;border:2px solid #8c5a54;border-radius:4px;padding:16px 18px;color:#efe6cf;font:15px/1.4 system-ui,sans-serif}'
       + '.bugbox-titre{font-weight:800;letter-spacing:.14em;margin-bottom:10px}'
       + '.bugbox-champ{width:100%;box-sizing:border-box;background:#0b0907;color:#efe6cf;border:1px solid #5a4a3a;padding:8px;font:15px/1.4 system-ui,sans-serif;resize:vertical}'
       + '.bugbox-dit{margin:8px 0 12px;font-size:14px;opacity:.8}'

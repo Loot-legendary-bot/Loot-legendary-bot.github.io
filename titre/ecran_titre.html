@@ -193,7 +193,7 @@
   .hud .rank.a-tablier svg.embleme{display:none}
   /* S1565 - note 399 (1), mot de Croze 29/10 « barre au home aussi » : PETITE, a cote du tablier (S1561 etait trop grosse) */
   /* S1578 - note 413 (2) : la petite fenetre du grade, au clic sur le tablier */
-  .gradepop{position:fixed;z-index:60;width:230px;padding:12px 14px;border:1px solid rgba(201,162,39,.55);border-radius:6px;
+  .gradepop{position:fixed;z-index:60;zoom:var(--uz,1);width:230px;padding:12px 14px;border:1px solid rgba(201,162,39,.55);border-radius:6px;
     background:rgba(12,10,8,.96);box-shadow:0 8px 28px rgba(0,0,0,.75);color:var(--bone);font:600 15px/1.25 "Alegreya Sans",system-ui,sans-serif;letter-spacing:.03em}
   .gradepop .gp-tete{display:flex;align-items:center;gap:10px;margin-bottom:10px}
   .gradepop .gp-tab{height:56px;width:auto;filter:drop-shadow(0 0 4px rgba(0,0,0,.9))}
@@ -791,7 +791,7 @@
   .grid.loadout .lo-art img.lo-cur{width:40%;height:auto;image-rendering:auto}
   .grid.loadout .lo-art img.lo-rune{width:46%;height:auto}   /* S2040 - la case RUNES : un ou deux pins */
   .grid.loadout .lo-eq{padding:2px 10px;border:2px solid #7fd17f;border-radius:4px;color:#9fe79f;font:800 max(12px,1.2cqh)/1.2 monospace;letter-spacing:.14em;transform:rotate(-4deg)}
-  .grid.loadout .lo-nom{font:700 max(14px,1.5cqh)/1.2 inherit;color:#efe6d2}
+  .grid.loadout .lo-nom{font-weight:700;font-size:max(14px,1.5cqh);line-height:1.2;color:#efe6d2}
   /* S2081 - note 718 (2), runes_v2/loadout_runes_v2 (cotes de SON ecran x 1920/2384) : la dalle RUNES en tete, pleine
      largeur, un filet de sang en haut ; les alveoles RONDES creusees, numerotees ; le panneau de choix dessous, son bec
      sur l'alveole cliquee, a la place des cosmetiques. */
@@ -1315,7 +1315,7 @@
 /* S1628 - mot de Croze (03/11) : « RULES : la categorie affiche le tuto, en plus du reste » */
 .regles .notes .tuto-go{margin:.6cqh 0 1.4cqh;padding:.9cqh 1.8cqh;cursor:pointer;border:.3cqh solid #a3231d;border-radius:.4cqh;background:transparent;font:900 max(14px, 2.2cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.08em;color:#a3231d}
 .regles .notes .tuto-go:hover,.regles .notes .tuto-go:focus-visible{background:#a3231d;color:#fff;outline:none}
-.profil{position:absolute;left:5.1%;right:5.1%;top:37%;bottom:6%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;align-content:start;font-family:var(--mono,monospace);color:#e9e2d4}
+.profil{zoom:var(--uz,1);position:absolute;left:5.1%;right:5.1%;top:37%;bottom:6%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;align-content:start;font-family:var(--mono,monospace);color:#e9e2d4}
 .pf-bloc{min-width:0}
 .pf-bloc.pf-fichier{grid-column:1 / -1}
 /* S1533 - note 384 (3) : MON COMPTE - le tablier, la barre de GP, LOG OUT */
@@ -1351,6 +1351,16 @@
   .door.d-bots .k{color:#cfc6b6}
   .grid.loadout .lo-eq{font-size:max(14px,1.35cqh)}
   .pf-k,.pf-titre{opacity:.9}
+  /* S2121 : au PROFIL, le choix de la langue et LOG OUT sortaient de l'ecran par le bas (155 px, et rien ne defilait).
+     Les lignes se resserrent pour que tout tienne ; si un profil est plus long, la page defile. */
+  .profil{row-gap:10px;line-height:1.3;overflow-y:auto}
+  .profil .pf-titre{margin-bottom:4px}
+  .profil .pf-ligne{padding:2px 0}
+  .profil .pf-chemin{padding:4px 10px}
+  .profil .pf-gestes{margin-top:6px}
+  .profil .pf-btn{padding-top:4px;padding-bottom:4px}
+  .profil .langue-btn{padding-top:5px;padding-bottom:5px}
+  .profil .pf-logout{margin-top:0}
 </style><script>/* S1466 - note 347 (2) : le HOME ne porte jamais un id de salon (il se recopiait dans la NEW GAME suivante). S1614 - note 457 (3) ALERTE ROUGE : ni la porte d'une AUTRE partie - le retour au menu apres un Today's Dungeon gardait ?daily=<graine>, et CLASSIC (qui repasse la chaine telle quelle) relancait le Daily : plus de quetes ni de points. Meme famille pour ?hiscore=, ?tuto=, ?equipe=. S1732 - note 555 bis (1) (i) : et ?campagne= (+ son ?perso=) - la partie CLASSIC suivante etait le niveau 2. */(function(){try{var q=new URLSearchParams(location.search);var K=['salon','daily','hiscore','tuto','equipe','campagne','perso'];if(K.some(function(k){return q.has(k);})){K.forEach(function(k){q.delete(k);});var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}}catch(e){}})();</script><script src="/titre/curseur.js"></script><script src="/titre/profil.js"></script><script src="/titre/compte.js"></script><script src="/titre/langue.js"></script><script>window.LLLangue.installe('EN');</script><script src="/titre/bugbox.js"></script><script src="/titre/primes.js"></script><script src="/titre/bounty_wall.js"></script><script src="/titre/mur_etoile.js"></script><script src="/titre/fonds_modes.js"></script><script src="/titre/tickets.js"></script><script type="module" src="/titre/defi.js"></script><script src="/titre/salon.js"></script><script src="/titre/protour.js"></script><script src="/titre/blood_shop.js"></script><script src="/titre/goblin_den.js"></script><script src="/titre/deux_fiches.js"></script><script src="/titre/codex.js"></script><script src="/titre/classement.js"></script><script src="/titre/borne.js"></script><script src="/titre/foils.js"></script><script src="/titre/des_foil.js"></script><script src="/titre/bannieres.js"></script><script src="/titre/aventure.js"></script>
 <style>.dnote .dbar{display:block;height:.6cqh;margin:.8cqh 0;background:rgba(233,228,216,.15)}
 .dnote .dbar i{display:block;height:100%;background:#a3231d}</style><link rel="stylesheet" href="/titre/da_fonds.css"></head><body>
@@ -3380,9 +3390,11 @@ function fenetreDuGrade(ancre){
   const tout=mk('button','gp-tout','ALL YOUR STATS'); tout.type='button';
   tout.addEventListener('click',()=>{ f.remove(); go('profil'); }); f.appendChild(tout);
   document.body.appendChild(f);
-  const r=ancre.getBoundingClientRect(), L=f.offsetWidth, H=f.offsetHeight;
-  f.style.left=Math.max(4,Math.min(innerWidth-L-4,r.left))+'px';
-  f.style.top=(r.bottom+6+H>innerHeight-4?Math.max(4,r.top-6-H):r.bottom+6)+'px';
+  /* S2121 : la fenetre est zoomee (--uz) : sa boite se mesure a l'ecran, sa place s'ecrit dans SES pixels */
+  const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--uz'))||1;
+  const r=ancre.getBoundingClientRect(), fb=f.getBoundingClientRect(), L=fb.width, H=fb.height;
+  f.style.left=Math.max(4,Math.min(innerWidth-L-4,r.left))/z+'px';
+  f.style.top=(r.bottom+6+H>innerHeight-4?Math.max(4,r.top-6-H):r.bottom+6)/z+'px';
   const ferme=(ev)=>{ if(ev.type==='keydown'&&ev.key!=='Escape') return; if(ev.type==='pointerdown'&&(f.contains(ev.target)||ancre.contains(ev.target))) return;
     f.remove(); document.removeEventListener('pointerdown',ferme,true); document.removeEventListener('keydown',ferme,true); };
   document.addEventListener('pointerdown',ferme,true); document.addEventListener('keydown',ferme,true);
@@ -3417,7 +3429,7 @@ fetch('/__version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
     const voile=document.createElement('div'); voile.id='notes-patch';
     voile.style.cssText='position:fixed;inset:0;z-index:9400;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center';
     const b=document.createElement('div');
-    b.style.cssText='width:min(720px,92vw);max-height:82vh;overflow:auto;background:#16120e;border:2px solid #5a4a3a;border-radius:4px;padding:18px 24px;color:#efe6cf;font:max(14px, 16px)/1.5 Georgia,serif';
+    b.style.cssText='zoom:var(--uz,1);width:min(720px,calc(92vw / var(--uz,1)));max-height:calc(82vh / var(--uz,1));overflow:auto;background:#16120e;border:2px solid #5a4a3a;border-radius:4px;padding:18px 24px;color:#efe6cf;font:max(14px, 16px)/1.5 Georgia,serif';
     b.innerHTML='<div style="text-align:right"><button type="button" id="notes-patch-x" style="background:transparent;color:#efe6cf;border:1px solid #5a4a3a;padding:4px 12px;cursor:pointer;letter-spacing:.1em">CLOSE</button></div><div class="np-corps">Loading…</div>';
     voile.appendChild(b); document.body.appendChild(voile);
     const ferme=()=>voile.remove();

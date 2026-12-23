@@ -653,7 +653,7 @@
     if (src !== null) {
       var im = document.createElement('img');
       im.src = src; im.alt = s.nom;
-      im.style.cssText = 'max-width:min(62vw,720px);max-height:66vh;object-fit:contain;filter:drop-shadow(0 12px 40px rgba(0,0,0,.8))' +
+      im.style.cssText = 'max-width:min(calc(62vw / var(--uz,1)),720px);max-height:calc(66vh / var(--uz,1));object-fit:contain;filter:drop-shadow(0 12px 40px rgba(0,0,0,.8))' +
         (s.etat === 'ternie' ? ';filter:grayscale(1) brightness(.7)' : '');
       /* le grand portrait manque : le 200 px, plutôt qu'une image cassée */
       im.addEventListener('error', function () { var p = assetDe(s.noeud, false); if (p !== null && im.src.indexOf(p) < 0) { im.src = p; } });
@@ -909,6 +909,11 @@
     couche.setAttribute('role', 'dialog');
     couche.setAttribute('aria-label', 'Bounty Wall — the star');
     couche.style.cssText = 'position:fixed;inset:0;z-index:9000;background:#0b0806';
+    /* S2121 - note 750 (5) : les boutons et les panneaux posés sur l'étoile suivent la fenêtre (`--uz`, bugbox.js) ;
+       la toile, elle, se dessine déjà à la taille de la fenêtre. */
+    var ech = document.createElement('style');
+    ech.textContent = '#mur-etoile>*:not(canvas){zoom:var(--uz,1)}';
+    couche.appendChild(ech);
     toile = document.createElement('canvas');
     toile.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab';
     couche.appendChild(toile);
