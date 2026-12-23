@@ -437,6 +437,22 @@
     23400, 25400, 27400, null];
   /* S1480 · note 314 ② — le grade se lit sur les GP du profil (`gp`, posés à la fin de chaque partie
      comptée, depuis `GAME_ENDED.grades` du moteur) : le plus haut seuil atteint. */
+  /* S2117 - note 734 (2) : les NOMS et les seuils sont ceux de la DONNEE (`grades.json` : `noms_en`, `noms`, `seuils`), le
+     fichier que lisent deja la page Pro Tour et le jeu - la liste ci-dessus en differait sur douze noms anglais (le meme grade 4
+     s'appelait « Master Keyhole-Eye » ici et « Secret Keyhole Master » la-bas). Elle reste le repli si le fichier manque. */
+  try {
+    fetch('/titre/grades.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+      if (!g) return;
+      for (var i = 0; i < GRADES_EN.length; i++) {
+        var k = String(i + 1);
+        if (g.noms_en && typeof g.noms_en[k] === 'string') GRADES_EN[i] = g.noms_en[k];
+        if (g.noms && typeof g.noms[k] === 'string') GRADES_FR[i] = g.noms[k];
+        var s = Array.isArray(g.seuils) ? g.seuils.filter(function (x) { return x.grade === i + 1; })[0] : null;
+        if (s && typeof s.gp === 'number') GRADES_GP[i] = s.gp;
+      }
+    }).catch(function () { /* le repli */ });
+  } catch (e) { /* le repli */ }
+  function enFrancais() { try { return !!(window.LLLangue && window.LLLangue.lis() === 'FR'); } catch (e) { return false; } }
   var MON_GRADE = (function () {
     var gp = 0;
     try { var p = window.LLProfil && window.LLProfil.lis(); if (p && typeof p.gp === 'number') gp = p.gp; } catch (e) { gp = 0; }
@@ -454,7 +470,8 @@
       filtres: [{ cle: 'ou', libelle: 'Earned in', valeurs: ['NORMAL PLAY', 'DUNGEON PRO TOUR', 'VIP TABLES'] }] };
   }
   function carteGrade(it) {
-    var ferme = it.n > 3;
+    /* S2117 - note 738 (6) : « le Codex n'affiche pas son grade deverrouille » - mon grade et ceux d'en dessous s'allument */
+    var ferme = it.n > Math.max(3, MON_GRADE);
     var c = el('div', 'cx-carte cx-grade' + (ferme ? ' ferme' : ' ouvert') + (it.n === MON_GRADE ? ' mien' : ''));
     c.title = it.fr;
     /* S1484 · note 366 ③ — le TABLIER de Croze (ASSETS/tabliers, détouré par tools/tabliers_webp.py) ;
@@ -942,5 +959,5 @@
   window.LLCodex = { peins: peins, charge: charge, progres: progres, noeuds: noeuds, dort: dort, pret: pret,
     touche: touche, prochainDe: prochainDe,
     /* S1628 - mot de Croze (03/11) : « RANKING n'affiche pas le bon nom de grade » - le nom d'un grade 1-33, lu ICI (la table du CODEX) */
-    nomDuGrade: function (n) { n = Number(n); return Number.isInteger(n) && n >= 1 && n <= GRADES_EN.length ? GRADES_EN[n - 1] : null; } };
+    nomDuGrade: function (n) { n = Number(n); return Number.isInteger(n) && n >= 1 && n <= GRADES_EN.length ? (enFrancais() ? GRADES_FR : GRADES_EN)[n - 1] : null; } };
 })();

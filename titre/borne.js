@@ -33,10 +33,22 @@
     'font:700 max(16px,2.4vh)/1.1 "Big Shoulders Display",sans-serif;letter-spacing:.05em;border-bottom:1px solid rgba(233,228,216,.07)}' +
     '#borne .bn-l.tete{color:#a39a8a;font-size:max(14px,1.7vh);letter-spacing:.2em}' +
     '#borne .bn-l .rg{color:#f0c95a}' +
-    '#borne .bn-l img{width:max(34px,5vh);height:max(34px,5vh);object-fit:cover;border-radius:50%;image-rendering:pixelated;border:1px solid rgba(233,228,216,.3)}' +
+    '#borne .bn-l img{width:max(34px,5vh);height:max(34px,5vh);object-fit:cover;object-position:50% 18%;border-radius:50%;border:1px solid rgba(233,228,216,.3)}' +
     '#borne .bn-l .sc{text-align:right;color:#f4ecda;font-size:max(18px,2.8vh)}' +
     '#borne .bn-l .dt{text-align:right;color:#8d8578;font:400 max(14px,1.7vh)/1 "Alegreya",serif}' +
     '#borne .bn-l.moi{background:rgba(163,35,29,.35);outline:2px solid #a3231d}' +
+    '#borne .bn-l.ouvrable{cursor:pointer}#borne .bn-l.ouvrable:hover,#borne .bn-l.ouvrable:focus-visible{background:rgba(240,201,90,.14);outline:none}' +
+    '#bn-fiche{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72)}' +
+    '#bn-fiche .bn-f{width:min(56vw,104vh);max-height:84vh;overflow:auto;padding:3.4vh 3vw;background:#0f0c0a;border:2px solid #e9e4d8;color:#e9e4d8;' +
+    'font:400 max(16px,2.3vh)/1.4 "Alegreya",Georgia,serif}' +
+    '#bn-fiche h2{margin:0 0 2vh;font:900 max(24px,4vh)/1.05 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.05em;color:#f0c95a}' +
+    '#bn-fiche p{margin:0 0 1.2vh}' +
+    '#bn-fiche button{all:unset;cursor:pointer;margin-top:2vh;padding:1vh 1.6vw;border:2px solid #e9e4d8;font:900 max(16px,2.2vh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
+    '#bn-fiche button:hover,#bn-fiche button:focus-visible{background:#a3231d;border-color:#a3231d}' +
+    '#bn-fiche .bn-d{display:grid;grid-template-columns:auto 1fr auto;gap:.9vh 2vw;align-items:baseline}' +
+    '#bn-fiche .bn-d .n{font:900 max(18px,2.6vh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:#a39a8a}' +
+    '#bn-fiche .bn-d b{text-align:right;font:900 max(20px,3vh)/1 "Big Shoulders Display",sans-serif}' +
+    '#bn-fiche .bn-d b.total{color:#f0c95a;font-size:max(28px,5vh)}' +
     '#borne .bn-dit{padding:6vh 2vw;text-align:center;font-size:max(16px,2.2vh);color:#cfc6b4}' +
     '#borne .bn-bas{display:flex;gap:2vw;align-items:center;margin:2.5vh 0 3.5vh}' +
     '#borne .bn-start{font-size:max(22px,3.6vh);padding:1.4vh 3vw;background:#a3231d;border-color:#a3231d;color:#f4ecda;animation:bnClign 1.1s steps(1,end) infinite}' +
@@ -60,14 +72,69 @@
   function ligne(x, i, estMoi) {
     var l = el('div', 'bn-l' + (estMoi ? ' moi' : ''));
     l.appendChild(el('span', 'rg', String(i + 1).padStart(2, '0')));
-    var img = el('img'); img.alt = ''; img.src = '/art/personnages/' + String(x.personnage || '') + '.webp';
+    var img = el('img'); img.alt = ''; img.src = '/art/personnages/grand/' + String(x.personnage || '') + '.webp';   /* S2117 - 726 (6) (d) : le portrait net */
     img.onerror = function () { img.style.visibility = 'hidden'; };
     l.appendChild(img);
     l.appendChild(el('span', 'ps', x.pseudo || '?'));
     l.appendChild(el('span', 'pe', nomDuPerso(x.personnage)));
     l.appendChild(el('span', 'sc', x.score));
     l.appendChild(el('span', 'dt', date(x.at)));
+    /* S2117 - note 726 (6) (d) (« faut pouvoir cliquer pour voir le detail de la run du type ») */
+    if (x.detail && typeof x.detail === 'object') {
+      l.classList.add('ouvrable'); l.tabIndex = 0; l.setAttribute('role', 'button');
+      l.onclick = function () { detail(x); };
+      l.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); detail(x); } };
+    }
     return l;
+  }
+
+  /* S2117 - note 726 (6) (b) (d) : une fiche par-dessus la borne (ou le menu DIVE) - les regles, ou le detail d'une run. */
+  function boite(titre, remplit) {
+    style();
+    var v = el('div'); v.id = 'bn-fiche';
+    var b = el('div', 'bn-f'); b.setAttribute('role', 'dialog');
+    b.appendChild(el('h2', '', titre));
+    remplit(b);
+    var f = el('button', '', 'Close'); f.type = 'button';
+    var part = function () { v.remove(); document.removeEventListener('keydown', touche, true); };
+    var touche = function (e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); part(); } };
+    f.onclick = part;
+    v.onclick = function (e) { if (e.target === v) { part(); } };
+    b.appendChild(f);
+    v.appendChild(b);
+    document.body.appendChild(v);
+    document.addEventListener('keydown', touche, true);
+  }
+  /* docs/HI_SCORE.md 8.3, mot pour mot : le texte du panneau THE DUNGEON en Arcade (main.ts, REGLES_DE_L_ARCADE) ; le
+     francais vit dans langue.js. */
+  var REGLES = [
+    '1. You play alone, with any character. One run, 20 dungeon turns.',
+    '2. No portal. The run ends when you die or when turn 20 ends — dying keeps your score.',
+    '3. Two quests to chase at all times: a quest done is worth 3 points, and a new one takes its place.',
+    '4. From turn 10, THE BREACH: at every Upkeep, the weakest mob left in the deck comes for you.',
+    '5. The Collapse is the same as in every run — a d20 from turn 10.',
+    '6. YOUR SCORE — kills: 1 (a mob), 3 (a Sub-Boss), 6 (a Boss); in the same turn, two kills ×1.5, three or more ×2, a Boss ×3 · quests: 3 each · chests: every card you pull — Common 1, Uncommon 2, Rare 3, Epic 5, Legendary 8.'
+  ];
+  function regles() {
+    boite('ARCADE — THE RULES OF THIS MODE', function (b) { REGLES.forEach(function (r) { b.appendChild(el('p', '', r)); }); });
+  }
+  /* Ce que le serveur rend de la run (`GAME_ENDED.hiScore[].détail`) : rien n'est recalcule, une ligne vide ne s'ecrit pas. */
+  function detail(x) {
+    var d = x.detail || {}, k = d.kills || {}, c = d.cartesDeCoffres || {};
+    var n = function (v) { return typeof v === 'number' ? v : 0; };
+    boite(String(x.pseudo || '?') + ' — ' + nomDuPerso(x.personnage), function (b) {
+      var t = el('div', 'bn-d');
+      var l = function (nom, quoi, pts) { t.appendChild(el('span', 'n', nom)); t.appendChild(el('span', 'q', quoi)); t.appendChild(el('b', '', pts)); };
+      l('KILLS', [[k.NORMAL, 'mob'], [k.SUBBOSS, 'Sub-Boss'], [k.BOSS, 'Boss']].filter(function (y) { return n(y[0]) > 0; })
+        .map(function (y) { return y[0] + ' ' + y[1] + (y[0] > 1 ? (y[1] === 'mob' ? 's' : 'es') : ''); }).join(' · ') || '—', n(d.pointsDeKills));
+      (Array.isArray(d.combos) ? d.combos : []).forEach(function (y) { l('', 'turn ' + y.tour + ': ' + y.kills + (y.kills > 1 ? ' kills' : ' kill') + ' ×' + y.facteur, ''); });
+      l('QUESTS', String(n(d['quêtes'])), n(d['pointsDeQuêtes']));
+      l('CHESTS', ['COMMON', 'UNCOMMON', 'RARE', 'EPIC', 'LEGENDARY'].filter(function (r) { return n(c[r]) > 0; })
+        .map(function (r) { return c[r] + ' ' + r.charAt(0) + r.slice(1).toLowerCase(); }).join(' · ') || '—', n(d.pointsDeCoffres));
+      l('SCORE', x.sortie === 'MORT' ? 'died on turn ' + x.tours : x.sortie === 'TEMPS' ? 'finished turn ' + x.tours : 'left on turn ' + x.tours, x.score);
+      t.lastChild.className = 'total';
+      b.appendChild(t);
+    });
   }
 
   function peinsLaListe(cadre, lignes, dit) {
@@ -113,9 +180,10 @@
     else if (e.key === 'Enter') { var f = etat.lancer; ferme(); if (f) { f(); } }
   }
 
+  function style() { if (!document.getElementById('borne-style')) { var s = el('style'); s.id = 'borne-style'; s.textContent = CSS; document.head.appendChild(s); } }
   function ouvre(lancer) {
     etat.lancer = lancer || null;
-    if (!document.getElementById('borne-style')) { var s = el('style'); s.id = 'borne-style'; s.textContent = CSS; document.head.appendChild(s); }
+    style();
     ferme();
     var b = el('div'); b.id = 'borne';
     b.appendChild(el('h1', 'bn-titre', 'ARCADE')   /* S2078 - note 717 (1) */);
@@ -140,5 +208,5 @@
     charge(cadre);
   }
 
-  window.LLBorne = { ouvre: ouvre, ferme: ferme };
+  window.LLBorne = { ouvre: ouvre, ferme: ferme, regles: regles, detail: detail };
 })();

@@ -53,6 +53,10 @@
   .floorbg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;
     filter:brightness(.5) contrast(1.15);opacity:0;transition:opacity .3s ease}
   .screen.deep .floorbg{opacity:1}
+  /* S2117 - 727 (4) : la nef de DIVE, luminosite 0,6 sous le voile a 0,66 (cotes : docs/maquettes/hud_pierre_kit_2012) */
+  .screen.deep.dive-nef .floorbg{background-image:url('/art/dive/nef.webp') !important;filter:brightness(.6)}
+  .screen.deep.dive-nef .scrim{opacity:.66}
+  html:has(.screen.dive-nef),html:has(.screen.dive-nef) body{background:#060606}
   .scrim{position:absolute;inset:0;transition:background .3s ease;background:
     linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.78) 42%,rgba(0,0,0,.5) 100%),
     radial-gradient(ellipse at 50% 40%,transparent 18%,rgba(0,0,0,.85) 88%)}
@@ -408,6 +412,10 @@
   .d-exp h3{font-size:max(14px, 3.6cqh)}
   .d-ranked .body{bottom:4.6cqh}
   /* S2041 - note 705 (0b) : le drapeau SOLO de HI-SCORE, au gabarit de la pastille du Pro Tour */
+  /* S2117 - note 726 (6) (b) : le "i" de la porte ARCADE, sur la ligne de son titre */
+  .door>.door-i{position:absolute;right:2.2cqw;bottom:10.6cqh;z-index:4;width:4.4cqh;height:4.4cqh;border-radius:50%;padding:0;cursor:pointer;
+    border:2px solid #e9e4d8;background:rgba(12,10,8,.82);color:#f4ecda;font:italic 700 max(16px,2.8cqh)/1 "Alegreya",Georgia,serif}
+  .door>.door-i:hover,.door>.door-i:focus-visible{background:#a3231d;outline:none}
   .d-ranked .chip,.d-hiscore .chip{position:absolute;right:1.4cqw;top:2.2cqh;z-index:3;
     padding:.35cqh .7cqw;border:1px solid var(--blood);border-radius:2px;
     font:900 max(14px, 1.25cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.16em;
@@ -2628,7 +2636,11 @@ function poseLeFondDuPanneau(){
   document.getElementById('floorbg').style.backgroundImage =
     'url(' + (typeof f === 'string' ? f : A.floor) + ')';
   /* S1420 - DA-2 (note 244) : sans fond choisi, la PIERRE (da_fonds.css) a la place du sol commun. */
-  screenEl.classList.toggle('da-pierre', typeof f !== 'string');
+  /* S2117 - note 727 (4) (« 180. ok la nef mais bien bien opacise fonce ») : DIVE a SON fond, la nef de colonnes, tres sombre ;
+     le mur de briques ne passe plus derriere les portes. */
+  const nef = view === 'pve';
+  screenEl.classList.toggle('dive-nef', nef);
+  screenEl.classList.toggle('da-pierre', typeof f !== 'string' && !nef);
 }
 /* S1379 - O-T2 : la ligne LANGUE du panneau Options (note 209 (1)). */
 function peinsLaLangue(){
@@ -2901,7 +2913,7 @@ function peinsLeProfil(){
   var tete=el('div','pf-grade-tete');
   var tab=el('img','pf-tablier'); tab.alt='GRADE '+gNum; tab.src='/art/grades/tablier_'+String(gNum).padStart(2,'0')+'.webp';
   tab.onerror=function(){ tab.remove(); };
-  tete.appendChild(tab); tete.appendChild(el('span','pf-grade-num','GRADE '+gNum)); gr.appendChild(tete);
+  tete.appendChild(tab); tete.appendChild(el('span','pf-grade-num','GRADE '+gNum+nomApres(gNum)));   /* S2117 - 734 (2) */ gr.appendChild(tete);
   var bas=typeof P.gp_bas==='number'?P.gp_bas:null, haut=typeof P.gp_haut==='number'?P.gp_haut:null;
   if(bas!==null&&haut!==null&&haut>bas){
     var barre=el('div','pf-gp-barre'); var plein=el('i'); plein.style.width=Math.max(0,Math.min(100,(gp-bas)/(haut-bas)*100)).toFixed(1)+'%';
@@ -3333,6 +3345,8 @@ document.getElementById('fr').textContent='Dive';
 /* S1578 - note 413 (2) : la petite fenetre du grade, collee sous le tablier. Tout se LIT au profil
    (grade, gp, gp_bas, gp_haut poses par le jeu depuis grades.json) - aucune regle ici. La recompense du
    prochain grade (410 (1)) s'ecrira quand grades.json portera `recompenses` : absente aujourd'hui. */
+/* S2117 - note 734 (2) : « GRADE 4 · SECRET KEYHOLE MASTER » - le nom de la donnee (codex.js), apres le numero */
+function nomApres(n){ let x=null; try{ x=window.LLCodex&&window.LLCodex.nomDuGrade(n); }catch(e){ x=null; } return x?' · '+x:''; }
 function fenetreDuGrade(ancre){
   let f=document.getElementById('gradepop');
   if(f!==null){ f.remove(); return; }
@@ -3343,7 +3357,7 @@ function fenetreDuGrade(ancre){
   const mk=(t,c,x)=>{ const n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n; };
   const img=(n,c)=>{ const i=mk('img',c); i.alt=''; i.src='/art/grades/tablier_'+String(n).padStart(2,'0')+'.webp'; i.onerror=()=>i.remove(); return i; };
   f=mk('div','gradepop'); f.id='gradepop';
-  const tete=mk('div','gp-tete'); tete.appendChild(img(g,'gp-tab')); tete.appendChild(mk('div','gp-num','GRADE '+g)); f.appendChild(tete);
+  const tete=mk('div','gp-tete'); tete.appendChild(img(g,'gp-tab')); tete.appendChild(mk('div','gp-num','GRADE '+g+nomApres(g))); f.appendChild(tete);
   if(bas!==null&&haut!==null&&haut>bas){
     const b=mk('div','gp-barre'); const pl=mk('i'); pl.style.width=Math.max(0,Math.min(100,(gp-bas)/(haut-bas)*100)).toFixed(1)+'%'; b.appendChild(pl); f.appendChild(b);
     f.appendChild(mk('div','gp-n',fmt(gp)+' / '+fmt(haut)+' GP'));
@@ -3444,7 +3458,7 @@ const DOORS=[
   /* S1471 - note 359 (3) : VS BOTS devient CLASSIC (reco du classeur), le chacun-pour-soi a 3, 4 ou 5 ;
      2V2, 2V2V2 et le FFA a six passent dans la porte EXPERIMENTAL (moteur 252 ter), sans classement. */
   /* S1489 - note 368 (6) : « AGAINST BOTS AND/OR PLAYERS » (Croze, capture 4). */
-  ["Against bots and/or players","Classic","Free-for-all against bots and/or players, 3 to 5 players, alone or with friends. Pays out in teeth.",9,()=>setTimeout(()=>{matchCtx='bots';go('match','bots');},300),'d-bots',null],
+  /* S2117 - note 726 (7) (« Faut aussi changer l ordre pour 1.ARCADE 2.CLASSIQUE 3.DUNGEON PRO 4.DRAFT ») */
   /* S2034 - note 704 (0b) (Croze, 14/12 : « mets en ligne en l'etat le HI-SCORE solo stp. retire solo et dungeon ») :
      la porte HI-SCORE revient TELLE QU'ELLE ETAIT (S1568 + S1584, retiree au S1621) - la borne d'abord (borne.js,
      GET /hiscore), PRESS START tire la graine et pose ?hiscore= (main.ts), la run part au serveur a la fin. */
@@ -3458,6 +3472,7 @@ const DOORS=[
     };
     if(window.LLBorne) window.LLBorne.ouvre(lancer); else lancer();
   },300),'d-hiscore','Solo'],
+  ["Against bots and/or players","Classic","Free-for-all against bots and/or players, 3 to 5 players, alone or with friends. Pays out in teeth.",9,()=>setTimeout(()=>{matchCtx='bots';go('match','bots');},300),'d-bots',null],
   ["Ranked ladder","Dungeon Pro Tour","Seats drawn at random, no invite. Your rank moves on every run.",1,()=>setTimeout(()=>{matchCtx='ranked';go('match','ranked');},300),'d-ranked',null]];
   /* S1686 - note 508 (2) (Croze : « ces 4 categories dans DIVE, pas seulement un petit truc ») + 507 : la QUATRIEME
      porte, meme taille et meme poids. Le bouton dit CAMPAIGN, l'interieur THE GREAT WORK, le livre I NIGREDO
@@ -3470,7 +3485,7 @@ const DOORS=[
 /* S1957 - note 666 (2) : ses trois textes ont son mot (« OK POUR TOUT », 07/12). La porte ouvre l'apercu du draft
    (`?draft=picks`), la chaine de requete repassee telle quelle (S789 : la porte ne perd pas la cle). */
 if (window.LLDevUnlock.lit('draft')) {
-  DOORS.splice(1, 0, ["4 seats, bots or players","Draft","Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.",9,()=>setTimeout(()=>{ const q=new URLSearchParams(window.location.search); matchCtx='draft'; go('match','draft'); },300),'d-draft',null]);
+  DOORS.push(["4 seats, bots or players","Draft","Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.",9,()=>setTimeout(()=>{ const q=new URLSearchParams(window.location.search); matchCtx='draft'; go('match','draft'); },300),'d-draft',null]);
 }   /* S1694 - 528 (1) : CAMPAIGN et TODAY'S DUNGEON en tete (DOORS_528), puis CLASSIC, puis PRO TOUR. S1682 - 500 (1) : la pastille Bronze III tombe */
   /* S1621 - note 463 (5) = 445 (4) : DIVE a TROIS portes. La porte EXPERIMENTAL est fondue dans CLASSIC
      (ses trois formats y sont, sous \u00ab being tested - no ranking \u00bb, voir MODES_DU_CTX) ; la porte HI-SCORE
@@ -3490,6 +3505,7 @@ DOORS.forEach(([k,title,line,bg,fn,ident,chip])=>{
   const fond = ident==='d-campaign' ? '/art/titre/fonds/fond_04.jpg'
     : ident==='d-daily' ? '/art/titre/fonds/fond_16.jpg'
     : ident==='d-draft' ? '/art/draft/pile_trois_sachets.webp'
+    : ident==='d-hiscore' ? '/art/dive/porte_arcade.webp'   /* S2117 - 727 (4) (« 179 : 2 ») : la dent */
     : typeof PANNEAU[ident.replace('d-','play_')] === 'string'
     ? PANNEAU[ident.replace('d-','play_')] : BGS[bg];
   d.innerHTML='<img src="'+fond+'" alt="">'+
@@ -3513,6 +3529,13 @@ DOORS.forEach(([k,title,line,bg,fn,ident,chip])=>{
     const cond=document.createElement('div'); cond.className='door-cond';
     cond.textContent = ident==='d-ranked' ? 'Locked — opens with the Pro Tour season' : 'Locked — coming soon';
     d.querySelector('.body').appendChild(cond);
+  }
+  /* S2117 - note 726 (6) (b) (« devrait y avoir un "i" ou on peut voir els regles propre a ce mode ») : le "i" de l'Arcade */
+  if(ident==='d-hiscore' && window.LLBorne && window.LLBorne.regles){
+    const i=document.createElement('button'); i.type='button'; i.className='door-i'; i.textContent='i'; i.setAttribute('aria-label','The rules of this mode');
+    i.addEventListener('click',e=>{ e.stopPropagation(); window.LLBorne.regles(); });
+    i.addEventListener('keydown',e=>e.stopPropagation());
+    d.appendChild(i);
   }
   const fire=()=>{ if(busy||dort)return; d.classList.add('hit');
     setTimeout(()=>d.classList.remove('hit'),300); fn(); };

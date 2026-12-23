@@ -15088,6 +15088,13 @@
         display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
         grid-auto-rows: min-content; align-content: start; column-gap: 28px;
       }
+      /* S2117 — l'écran de fin d'aujourd'hui (`.fp1`) n'a plus de tableau à droite : la seconde colonne restait vide et
+         tout se tassait dans la moitié gauche (mesuré : 780 px sur 1 824). Une colonne, au centre. */
+      .nouvelle-table .ntt-axe > .fp1.ntt-fin:not(:has(> .decision)) { grid-template-columns: minmax(0, 1fr); justify-items: center; padding-bottom: 66px; }
+      .ntt-fin > .fp1-autres > .fp1-autre { width: 260px; }
+      .ntt-fin .fin-gp-moi .fin-gp-detail, .ntt-fin .fin-gp-moi .fin-gp-seuil { font-size: 18px; }
+      .fin-gp-moi { min-width: 380px; padding: 18px 24px; border: 1px solid rgba(201,162,39,.45); background: rgba(0,0,0,.35); }
+      .fin-gp-moi .fin-gp-tablier { height: 96px; }
       .nouvelle-table .ntt-fin > * { grid-column: 1; }
       .nouvelle-table .ntt-fin > .decision { grid-column: 2; grid-row: 1 / span 60; margin: 0; }
       .nouvelle-table .ntt-moment > .cf-cote { grid-column: 2; grid-row: 1 / span 20; }
@@ -18294,7 +18301,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-c_wkRXcR.js"></script>
+    <script type="module" crossorigin src="./assets/index-CEi64NfH.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

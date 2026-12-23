@@ -239,7 +239,8 @@
       tab.onerror = function () { tab.remove(); }; gr.appendChild(tab);
     }
     var nomGr = (typeof gNum === 'number' ? nomDuGrade(gNum) : '') || x.grade || '';
-    if (nomGr) { gr.appendChild(el('span', null, nomGr)); }
+    /* S2117 - note 734 (2) : le NUMERO du grade a cote de son nom, partout ou le nom s'ecrit */
+    if (nomGr) { gr.appendChild(el('span', null, (typeof gNum === 'number' ? Math.round(gNum) + ' · ' : '') + nomGr)); }
     else {
       /* S1654 - note 485 (2) : jamais un « — » muet */
       var vg = el('span', 'rk-vide', '—');
@@ -271,8 +272,8 @@
     if (c.attente) { f.appendChild(el('div', 'rk-dit', 'Asking ' + hote() + '…')); return; }
     if (c.erreur) { var d = el('div', 'rk-dit'); d.innerHTML = c.erreur; f.appendChild(d); return; }
     var p = c.profil || {};
-    var gNom = nomDuGrade(c.pseudo === (moi() || {}).pseudo ? monGrade() : p.grade);
-    if (gNom) { f.appendChild(el('div', 'rk-kv')).append(el('span', null, 'Grade'), el('span', null, gNom)); }
+    var gN = c.pseudo === (moi() || {}).pseudo ? monGrade() : p.grade, gNom = nomDuGrade(gN);
+    if (gNom) { f.appendChild(el('div', 'rk-kv')).append(el('span', null, 'Grade ' + Math.round(gN)), el('span', null, gNom)); }
     /* note 324 ① — sa CARRIERE, quand le serveur porte le bloc ; sinon la phrase d'attente */
     if (estUneCarriere(p.stats)) { f.appendChild(el('div', 'rk-k', 'Career')); f.appendChild(blocCarriere(p.stats)); }
     else { f.appendChild(el('div', 'rk-dit', hote() + ' does not serve the career lines yet.')); }
