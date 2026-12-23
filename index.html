@@ -17377,6 +17377,12 @@
       /* S1775 · 584 ④ — THE PIT P5 : je survole une cible, elle se cadre ; sous elle, ce que mon attaque lui ferait */
       .pit-siege.eligible:hover .pit-medaillon { border-color: #fff3c4; box-shadow: 0 0 0 4px #e9c46a, 0 0 18px rgba(233,196,106,.8); }
       .pit-vise { font: 400 22px "VT323", monospace; letter-spacing: .06em; color: #ffb347; text-shadow: 0 0 4px rgba(255,150,40,.8); white-space: nowrap; }
+      /* S2125 · 731 ③ — le net, sa raison, CAN KILL : empilés AU-DESSUS du portrait (dessous, le bac les coupe à 22 px) */
+      .pit-siege.eligible { position: relative; }
+      .pit-vise { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); text-align: center; line-height: 1; z-index: 5; pointer-events: none; }
+      .pit-vise-ligne { display: flex; flex-direction: column-reverse; align-items: center; gap: 1px; }
+      .pit-vise-net { font-size: 34px; }
+      .pit-vise-raison { font-size: 18px; color: #f0ece2; text-shadow: 0 0 4px rgba(0,0,0,.9); }
       .pit-peut-tuer { color: #ff5a4a; text-shadow: 0 0 5px rgba(255,60,40,.9); }
       /* S1776 · note 585 ② — THE PIT P6 : YOU ARE LOOKING AT, à droite, au clic sur un siège */
       .pit-regardable { cursor: pointer; }
@@ -18357,7 +18363,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-ITIgxMQ6.js"></script>
+    <script type="module" crossorigin src="./assets/index-Bqi6T4Qo.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
