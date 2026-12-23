@@ -3736,7 +3736,8 @@
       .relance-cadres { align-items: center; gap: 18px; }
       .relance-case { display: flex; flex-direction: column; align-items: center;
                       gap: 6px; }
-      .relance-avant { opacity: .48; }
+      .relance-avant { opacity: .72; }
+      .relance-avant .die { scale: .74; }   /* 746 ② — l'ancien : plus petit et barré, le nouveau à sa taille */
       /* S1533 · 386 ④ — le dé changé : par qui (icône de la carte), l'ancien barré, le verdict du check. */
       .relance-par { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 4px 0 8px;
         font-family: var(--display); font-weight: 800; letter-spacing: .03em; color: #f2ede4; }
@@ -3745,6 +3746,9 @@
       .relance-barre .die::after { content: ''; position: absolute; left: -10%; right: -10%; top: 50%; height: 4px;
         background: #c0392b; transform: rotate(-20deg); border-radius: 2px; }
       .relance-barre .die { position: relative; }
+      .die.de-ecarte { opacity: .75; }
+      .die.de-ecarte::after { content: '' !important; position: absolute; left: -12%; right: -12%; top: 50%; bottom: auto; width: auto; height: 5px; inset-inline: -12%;
+        background: #d8301f; transform: rotate(-20deg); border-radius: 3px; z-index: 5; opacity: 1; box-shadow: 0 1px 3px #000; }
       .relance-verdict { margin-top: 10px; font-family: var(--display); font-weight: 800; letter-spacing: .04em; font-size: 18px; }
       .relance-verdict.ok { color: #7fc97f; }
       .relance-verdict.rate { color: #e06a5a; }
@@ -14122,6 +14126,7 @@
         transform: rotate(var(--bd-r, 0deg)); }
       .boite-des .bd-tapis .bd-des.bd-epars { filter: drop-shadow(5px 9px 5px rgba(0, 0, 0, .7)); }
       /* S1982 · 673 ③ — le « + » doré entre deux dés qui s'additionnent (`lecture: SOMME`), au milieu des deux, dès l'arrêt. */
+      .boite-des .bd-tapis .bd-des.bd-epars .die.bd-ancien { --bd-t: calc(.6 * var(--bd-k, .5) * min(100cqh, 140px)); }
       .boite-des .bd-tapis .bd-des.bd-epars .bd-plus { --bd-t: calc(var(--bd-k, .5) * min(100cqh, 140px));
         position: absolute; z-index: 2; width: var(--bd-t); height: var(--bd-t); display: flex; align-items: center;
         justify-content: center; pointer-events: none; font-family: var(--display, inherit); font-weight: 700;
@@ -17828,6 +17833,7 @@
       /* S1991 · 672 ① R4 R6 — le dé qu'une carte change : l'ancienne face s'efface, la nouvelle tourne à sa place ; la
          carte est posée à côté de CE dé ; une relance fait rouler ce dé seul. */
       .pit-tapis .pit-de-touche { position: relative; flex: none; display: flex; align-items: center; gap: 6px; }
+      .pit-tapis .pit-de-touche .pit-ancien { position: relative; flex: none; zoom: .58; align-self: center; }
       .pit-tapis .pit-de-touche .pit-face-avant { position: absolute; left: 0; top: 0; animation: pit-face-part 650ms ease-in both; }
       .pit-tapis .pit-de-touche .pit-face-apres:not(.pit-face-posee) { animation: pit-face-vient 650ms ease-out both; }
       .pit-tapis .pit-des .die:has(> img.die-rendu) { color: transparent; }   /* S1991 — un dé recopié perd son `onload` : sa peau suffit */
@@ -17878,6 +17884,13 @@
       .pit-resultat .pit-resultat-de b { display: grid; place-items: center; width: 80px; height: 84px; border-radius: 10px;
         background: linear-gradient(#f4ecd8, #d9ccb0); color: #1a120c; font: 800 64px var(--display), sans-serif;
         box-shadow: 0 4px 0 rgba(0,0,0,.6), inset 0 -3px 0 rgba(0,0,0,.18); }
+      /* 746 ② — « je vois le premier 10 barré et le second à côté » */
+      .pit-resultat .pit-resultat-ecarte { position: relative; opacity: .8; }
+      .pit-resultat .pit-resultat-ecarte b { width: 50px; height: 52px; font-size: 30px; filter: brightness(.72); }
+      .pit-resultat .pit-resultat-ecarte::after { content: ''; position: absolute; left: -8px; right: -8px; top: 50%; height: 5px; margin-top: -2px;
+        background: #d8301f; border-radius: 3px; transform: rotate(-24deg); box-shadow: 0 1px 3px #000; }
+      /* le calcul porte les dés : ceux du tapis, derrière, dépassaient en fantômes sous les chiffres (le dé relancé et sa carte) */
+      .pit-bac.pit-avec-resultat .pit-tapis:has(> .pit-resultat-jet) > .pit-des { visibility: hidden; }
       .pit-resultat .pit-resultat-de i { font: 400 14px var(--display), sans-serif; font-style: normal; letter-spacing: .14em; color: #e9e4d8; }
       .pit-resultat .pit-resultat-terme { font: 700 30px var(--display), sans-serif; letter-spacing: .06em; color: #f0ece2;
         text-shadow: 0 2px 4px rgba(0,0,0,.9); white-space: nowrap; }
@@ -18200,6 +18213,33 @@
       html:has(.ntt-table.pit-v2) .pit-log-last:hover,
       html:has(.ntt-table.pit-v2) .tv2-vue:hover {
         box-shadow: inset 0 0 0 1px rgba(244,239,227,.7), 0 4px 12px rgba(0,0,0,.75); }
+      /*
+       * 749 ⑥ — LA PASSE LISIBILITÉ : « je lis mes quêtes, mes stats et ce que fait un sort sans me pencher sur l'écran. »
+       * Le plancher du CLASSEUR : 16 px de composition pour ce qui se lit pour décider, un ton qui se détache ; 13 à 15 px pour
+       * une étiquette. Les blocs du HUD gardent leur boîte (mesurée avant / après aux trois tailles) : la place vient des interlignes.
+       */
+      html.table-v2 .qt > b, html.table-v2 .qt b { font-size: 16px; }
+      html.table-v2 .qt .qt-etat { font-size: 16px; color: #d9cfbd; margin-top: .1em; }
+      html.table-v2 .qt.qt-faite .qt-etat { color: var(--activable); }
+      html.table-v2 .sl-sort .sl-chiffre-grand.sl-mot { font-size: 18px; }
+      html.table-v2 .sl-icones .sl-icone-mot, html.table-v2 .sl-sort .sl-chiffre-petit { font-size: 14px; line-height: 1; margin-top: -2px; letter-spacing: .04em; color: #cfc6b6; }
+      html.table-v2 .sl-stat .sl-stat-l { font-size: 16px; line-height: .8; color: #cfc6b6; }
+      html.table-v2 .nouvelle-table .stat-carte .stat-nom { font-size: 15px; font-variant-caps: normal; line-height: 1; letter-spacing: .04em; color: #cfc6b6; }
+      html.table-v2 .fx-effet .fx-nom, html.table-v2 .fx-effet .fx-n { font-size: 16px; color: #e2d9c8; }
+      /* à plusieurs mobs, l'ordre partage le pied avec « → YOU » : 14 px serrés, et la cible ne se coupe jamais */
+      html.table-v2 .pit-ordre, html.table-v2 .pit-ordre .pit-ordre-qui, html.table-v2 .pit-ordre .pit-ordre-tete, html.table-v2 .pit-ordre .pit-ordre-mot { font-size: 14px; letter-spacing: .02em; }
+      html.table-v2 .pit-ordre { gap: 6px; min-width: 0; }
+      html.table-v2 .pit-pied .pit-round.pit-round-avant-ordre { font-size: 14px; letter-spacing: .04em; margin-right: 8px; }
+      html.table-v2 .pit-pied .pit-nombre { white-space: nowrap; flex: none; }
+      html.table-v2 .pit-pied .pit-round { font-size: 16px; opacity: .85; }
+      html.table-v2 .nouvelle-table .creneau .creneau-nom { font-size: 13px; font-variant-caps: normal; line-height: 1; color: #b3a998; }
+      html.table-v2 .nouvelle-table .creneau-carte.vide, html.table-v2 .nouvelle-table .creneau-carte.vide * { color: #9b9281; }
+      html.table-v2 .creneau-carte .arme-formule { font-size: 16px; color: #e2d9c8; text-shadow: none; }
+      html.table-v2 .creneau-carte .arme-nom { font-size: 14px; color: #cfc6b6; }
+      html.table-v2 .fen-mort-source, html.table-v2 .fen-mort-source * { font-size: 17px; }
+      html.table-v2 .pv-pastille .pv-max { font-size: 17px; color: #d9cfbd; }
+      html.table-v2 .reb .reb-tx { font-size: 16px; color: #d9cfbd; }
+      html.table-v2 .pit-regard-stat > span { font-size: 15px; }
     </style>
     <!-- S1289 · CU-T1 (note 178) : le curseur équipé, lu dans le profil local — le même fichier que l'écran titre. -->
     <script src="/titre/curseur.js"></script>
@@ -18221,7 +18261,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BOp2zDgt.js"></script>
+    <script type="module" crossorigin src="./assets/index-rKjasVUT.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
