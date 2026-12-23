@@ -13771,6 +13771,8 @@
       .nouvelle-table .tv2-ligne.choisie { animation: tv2-clignote 120ms steps(1, end) 2; }
       @keyframes tv2-clignote { 0% { opacity: 1; } 50% { opacity: .15; } 100% { opacity: 1; } }
       .nouvelle-table .tv2-ligne:disabled { color: #B23A31; text-shadow: 0 1px 3px rgba(0,0,0,.95); cursor: default; opacity: 1; }
+      /* S2120 · 604 ① — la raison d’une ligne grisée du Casino, sous elle, à lire sans survol. */
+      .nouvelle-table .tv2-ligne .tv2-refus { display: block; margin-top: 4px; font-size: 17px; line-height: 1.3; font-weight: 600; color: #CFC6B2; }
       .nouvelle-table .tv2-ligne:disabled .tv2-faces { filter: grayscale(1) brightness(.6); }
       /* 335 ③ — le texte riche : la rareté à la couleur de son cadre, le boss en rouge, l'école en glyphe */
       /* S1724 · notes 548 + 549 — la fenêtre de tuile ; REVUE LE 14/11 (note 552, « v5 », sur le mot de Croze : « il tombe
@@ -15370,6 +15372,8 @@
          (`.obj-zoom`, par `#zoom-coin`) ; le zoom laisse passer la souris, sinon
          il couvrirait la carte qu'on veut cliquer. */
       .nouvelle-table .ntt-sous-tuile .obj-rangee.grandes .obj-cible { width: 150px; padding: 6px; font-size: max(14px, calc(13px * var(--lisible, 1))); }
+      /* S2120 — une carte levée monte de 12 px : elle couvrait la question « BET 2 CARDS TO SIT AT THE TABLE ». */
+      .nouvelle-table .ntt-sous-tuile .obj-rangee.grandes { padding-top: 14px; }
       .obj-cible > .obj-zoom { display: none; }
       #zoom-coin > .obj-zoom.zc-ouvert { display: flex; pointer-events: none; }
       .nouvelle-table .ntt-sous-tuile .choix-corps.atj {
@@ -18300,6 +18304,30 @@
       html.table-v2 .pv-pastille .pv-max { font-size: 17px; color: #d9cfbd; }
       html.table-v2 .reb .reb-tx { font-size: 16px; color: #d9cfbd; }
       html.table-v2 .pit-regard-stat > span { font-size: 15px; }
+      /*
+       * S2120 · note 750 ⑤ — LISIBILITÉ, LOT 2 : LE CONTRASTE. Ce qui restait gris sur noir, éclairci ; aucune taille, aucune place
+       * ne bouge. Une rareté garde sa teinte, éclaircie vers le blanc : celle du cadre des cartes ne change pas.
+       */
+      html.table-v2 .nq-ligne:not(.faite) .nq-etat { color: #dcd4c6; }
+      html.table-v2 .nouvelle-table .creneau:not(.refuse) .creneau-nom, html.table-v2 .nouvelle-table .bj-lbl { color: #d3cabb; }
+      html.table-v2 .nouvelle-table .creneau-carte.vide, html.table-v2 .nouvelle-table .creneau-carte.vide * { color: #c6bdac; }
+      html.table-v2 .creneau-carte .arme-nom, html.table-v2 .sl-icones .sl-icone-mot, html.table-v2 .sl-sort .sl-chiffre-petit,
+      html.table-v2 .sl-stat .sl-stat-l { color: #e2d9c8; }
+      html.table-v2 .fx-effet .fx-nom, html.table-v2 .fx-effet .fx-n { color: #f4eddc; }
+      html.table-v2 .nouvelle-table .ntt-signal.vise { color: #ff9a92; }
+      html.table-v2 .pit-ses-attaques .pit-sa-tete, html.table-v2 .pit-ses-attaques .pit-sa-faces { color: #cfc6b6; }
+      html.table-v2 .pit-ordre .pit-ordre-qui:not(.maintenant):not(.ensuite) { color: #cfc6b6; }
+      html.table-v2 .decision .ready-compte { color: #cfc6b6; }
+      /* le choix du personnage et le draft ; les quêtes gardent la taille demandée par Croze (414 ③), leur gris s'éclaircit */
+      .sv5 .sv5-stats div { font-size: calc(16 * var(--sv)); letter-spacing: .1em; }
+      .sv5 .sv1-rebours small { font-size: calc(16 * var(--sv)); letter-spacing: .12em; color: #cfc6b6; }
+      .sv5 .sv5-stats b.zero { color: #b9b1a0; }
+      .qt:not(.qt-faite) > b, .qt:not(.qt-faite) .qt-etat { color: #e2d9c8; }
+      html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-ruines { color: #dcc79f; }
+      html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="UNCOMMON"], html.table-v2 .boite-des .bd-pioche[data-rar="uncommon"] { color: #b9c47c; }
+      html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="RARE"], html.table-v2 .boite-des .bd-pioche[data-rar="rare"] { color: #9fbde0; }
+      html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="EPIC"], html.table-v2 .boite-des .bd-pioche[data-rar="epic"] { color: #c0a5ea; }
+      html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="LEGENDARY"], html.table-v2 .boite-des .bd-pioche[data-rar="legendary"] { color: #eeaa62; }
     </style>
     <!-- S1289 · CU-T1 (note 178) : le curseur équipé, lu dans le profil local — le même fichier que l'écran titre. -->
     <script src="/titre/curseur.js"></script>
@@ -18322,7 +18350,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DyyEhMyx.js"></script>
+    <script type="module" crossorigin src="./assets/index--tjrQX4l.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

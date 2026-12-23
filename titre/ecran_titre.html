@@ -1340,6 +1340,17 @@
 .pf-compte .pf-btn{padding:4px 8px;font-size:max(14px, 11px);letter-spacing:.04em}
 .pf-btn:hover{border-color:#fff;background:rgba(255,255,255,.07)}
 .pf-dit{margin-top:8px;font-size:max(14px, 12px);opacity:.75;min-height:1em}
+  /* S2120 - note 750 (5) : lisibilite hors de la partie, le contraste. Ce qui etait gris (ou sang) sur noir, eclairci ;
+     aucune place ne bouge. */
+  .tab:not(.on):not(:hover){color:#b9b0a0}
+  #v-collection .tab i{color:#c6bdac}
+  #v-collection .tab:not(.on) i b{color:#e2d9c8}
+  #v-collection .rail-grp{color:#b3a998}
+  .door p{color:#cfc6b6}
+  .door.d-ranked .k,.door.d-hiscore .k,.d-ranked .chip,.d-hiscore .chip{color:#ff9a92}
+  .door.d-bots .k{color:#cfc6b6}
+  .grid.loadout .lo-eq{font-size:max(14px,1.35cqh)}
+  .pf-k,.pf-titre{opacity:.9}
 </style><script>/* S1466 - note 347 (2) : le HOME ne porte jamais un id de salon (il se recopiait dans la NEW GAME suivante). S1614 - note 457 (3) ALERTE ROUGE : ni la porte d'une AUTRE partie - le retour au menu apres un Today's Dungeon gardait ?daily=<graine>, et CLASSIC (qui repasse la chaine telle quelle) relancait le Daily : plus de quetes ni de points. Meme famille pour ?hiscore=, ?tuto=, ?equipe=. S1732 - note 555 bis (1) (i) : et ?campagne= (+ son ?perso=) - la partie CLASSIC suivante etait le niveau 2. */(function(){try{var q=new URLSearchParams(location.search);var K=['salon','daily','hiscore','tuto','equipe','campagne','perso'];if(K.some(function(k){return q.has(k);})){K.forEach(function(k){q.delete(k);});var s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:'')+location.hash);}}catch(e){}})();</script><script src="/titre/curseur.js"></script><script src="/titre/profil.js"></script><script src="/titre/compte.js"></script><script src="/titre/langue.js"></script><script>window.LLLangue.installe('EN');</script><script src="/titre/bugbox.js"></script><script src="/titre/primes.js"></script><script src="/titre/bounty_wall.js"></script><script src="/titre/mur_etoile.js"></script><script src="/titre/fonds_modes.js"></script><script src="/titre/tickets.js"></script><script type="module" src="/titre/defi.js"></script><script src="/titre/salon.js"></script><script src="/titre/protour.js"></script><script src="/titre/blood_shop.js"></script><script src="/titre/goblin_den.js"></script><script src="/titre/deux_fiches.js"></script><script src="/titre/codex.js"></script><script src="/titre/classement.js"></script><script src="/titre/borne.js"></script><script src="/titre/foils.js"></script><script src="/titre/des_foil.js"></script><script src="/titre/bannieres.js"></script><script src="/titre/aventure.js"></script>
 <style>.dnote .dbar{display:block;height:.6cqh;margin:.8cqh 0;background:rgba(233,228,216,.15)}
 .dnote .dbar i{display:block;height:100%;background:#a3231d}</style><link rel="stylesheet" href="/titre/da_fonds.css"></head><body>
