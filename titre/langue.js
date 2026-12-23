@@ -132,6 +132,7 @@
     'à l’Upkeep : aucun Collapse, aucun portail': 'at Upkeep: no Collapse, no portal',
     'COMMENT ON MARQUE': 'HOW YOU SCORE',
     /* S2095 · HI_SCORE §8.3 — le panneau du donjon en Arcade (moteur 1636 : `dungeon.hiScore`), les deux langues du classeur */
+    'PAS DE RUNES AU DRAFT': 'NO RUNES IN DRAFT',
     "LE DONJON — ARCADE":
       "THE DUNGEON — ARCADE",
     "ARCADE — LES RÈGLES DE CE MODE":

@@ -177,12 +177,16 @@
     var rr = el('div', 'row'); b.appendChild(rr);
     var peint = function () {
       rs.innerHTML = ''; rm.innerHTML = ''; ri.innerHTML = ''; rr.innerHTML = '';
-      if (enDraft) { rs.style.display = 'none'; rm.style.display = 'none'; rr.style.display = 'none'; }
+      if (enDraft) { rs.style.display = 'none'; rm.style.display = 'none'; }
+      /* S2117 - note 730 (7) : a la place du choix des runes */
+      if (enDraft) { rr.appendChild(el('p', '', 'NO RUNES IN DRAFT')); }
+      else {
       /* S2066 - note 713 (0) : la garde `.github.io` du S2064 est retiree - prouve par sonde, Croze est le temoin. */
       rr.appendChild(el('p', '', 'Runes'));
       bouton(rr, 'On', runesOff ? '' : 'sel', function () { runesOff = false; peint(); });
       bouton(rr, 'RUNES OFF', runesOff ? 'sel' : '', function () { runesOff = true; peint(); });
       rr.appendChild(el('p', '', runesOff ? 'Nobody’s runes play in this game.' : 'Each player’s equipped runes play.'));
+      }
       rs.appendChild(el('p', '', 'Seats'));
       /* S1837 - 601 (3) : SIX sieges (le relais en accepte 2 a 6, `app.ts:893`). Un nombre qui ne
          porte pas les equipes du mode choisi le ramene au chacun-pour-soi. */

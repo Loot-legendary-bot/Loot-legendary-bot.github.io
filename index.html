@@ -18208,6 +18208,12 @@
         background: url(/art/hud/pierre_cle.webp) center / contain no-repeat; }
       html.table-v2.hud-compact .nouvelle-table > .ntt-table:not(.ntt-cb2)::before,
       html.table-v2.hud-compact .nouvelle-table > .ntt-table:not(.ntt-cb2)::after { content: none; }
+      /* S2117 · note 749 ⑥, la fin du premier lot — « ce qu'on lit pour décider fait au moins 16 px » : les quatre vues, HAND, les
+         onglets d'un combat, ce que le mob va faire, les noms des sièges, les cases vides. */
+      html.table-v2 body .tv2-vue-nom, html.table-v2 body .hd-onglet, html.table-v2 body .ntt-table.pit-v2 .pit-languettes .pit-languette,
+      html.table-v2 body .pit-onglet-mob, html.table-v2 body .pit-sa-tete, html.table-v2 body .nt-qui,
+      html.table-v2 body .nt-pa-nb, html.table-v2 body .creneau-carte.vide { font-size: 16px; }
+      html.table-v2 body .nouvelle-table .corps-libre.corps-libre > .creneau.creneau > .creneau-nom { font-size: 13px; letter-spacing: .06em; }
       /* un seul cadre : l'ancien s'en va (le filet et l'anneau, le biseau, le bord du portrait, les barres de gauche) */
       html.table-v2 body .nouvelle-table > .ntt-table > .ntt-toi { outline: none; box-shadow: none; }
       .ntt-table.pit-v2 > .ntt-cb2-fiche::before { box-shadow: none; }
@@ -18301,7 +18307,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CEi64NfH.js"></script>
+    <script type="module" crossorigin src="./assets/index-CBuFuVZb.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

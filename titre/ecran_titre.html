@@ -494,6 +494,7 @@
     color:var(--dust);max-width:38cqw}
   /* S1414 - DD-2 bis : au Daily il n'y a ni puces ni sieges a choisir, et le
      defi (sept lignes) prend leur place ; la graine est dans le defi. */
+  .mline .sans-runes{display:block;margin-top:2cqh;font:800 max(16px,2.4cqh)/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.1em;color:#e9e4d8}
   #v-match.daily .mline{top:34cqh}
   #v-match.daily .grank{display:none}
   /* S1682 - note 500 (2) : la page Pro Tour sur la salle aux braseros (DA Dungeon Pro Tour, 14/10) */
@@ -3828,7 +3829,12 @@ function paintMatch(ctx){
        ? ' Seats are drawn at random \u2014 3 to 5.'
        : '');
   /* S1676 - 495 (1) : la table du Pro Tour se fait dans la file (serveur, `protour.ts`). */
-  if(ctx==='draft') document.getElementById('mline').textContent='Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.';   /* le texte de la porte (666 (2)) */
+  if(ctx==='draft'){
+    const ml=document.getElementById('mline');
+    ml.textContent='Open three boosters, take one card and pass the rest. Keep 20 cards, then duel.';   /* le texte de la porte (666 (2)) */
+    /* S2117 - note 730 (7) (« Les runes ne doivent pas marcher en draft et ca doit etre indiquee sur le mode draft ») */
+    const nr=document.createElement('span'); nr.className='sans-runes'; nr.textContent='NO RUNES IN DRAFT'; ml.appendChild(nr);
+  }
   if(ctx==='ranked'){ matchMode='ffa'; document.getElementById('mline').textContent='Free-for-all, 2 to 6 players from the queue — never a bot. A full table starts at once, otherwise after 2 minutes. '+(window.LL_DPT_GRATUIT===true?'Free entry for now.':'Your ticket ('+(window.LLTickets?window.LLTickets.PRIX.dpl:500)+' teeth) is used only when the game starts.'); }
   if(ctx==='daily' && window.LLTickets){
     const T=window.LLTickets, sc=T.duJour(), p=window.LLProfil.lis();
