@@ -3,7 +3,8 @@
 
 ## 23 Dec 2026
 
-- **00:05** — **Data update: The Whiff, as printed.** **Shot** is The Whiff's Reaction you roll (1d6: on a 1, 99 Frost to you). **Spectral Roulette** is now its own Reaction: when you would take damage, drink a Shot — on 2 to 6 the hit is halved. **Drunken Bet** is three Shots. **Fortress Mode** (The Guard) reads the type of the hit as printed.
+- **01:25** — **Your Reaction now rises as a full card.** In a fight, when something hits you and your character's Reaction can answer, its whole card lifts over your character sheet in a red glow: click it and it plays. **If you let the hit through without using it, the game asks ARE YOU SURE?** — BACK or OK. (The timer and AUTO PASS never ask.) The small ↺ line under your skills is gone.
+- **00:01** — **Data update: The Whiff, as printed.** **Shot** is The Whiff's Reaction you roll (1d6: on a 1, 99 Frost to you). **Spectral Roulette** is now its own Reaction: when you would take damage, drink a Shot — on 2 to 6 the hit is halved. **Drunken Bet** is three Shots. **Fortress Mode** (The Guard) reads the type of the hit as printed.
 
 ## 22 Dec 2026
 
