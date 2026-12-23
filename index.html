@@ -1228,8 +1228,10 @@
       }
       /* S1799 · note 606 ② — tenue par une question (ou par H), la main ne se rouvre pas au survol ; devant une
          question dont la réponse est une carte, seules les cartes jouables restent levées. */
-      .main-basse.hd-rangee.hd-tenue .hand > .handslot,
-      .main-basse.hd-partielle .hand > .handslot:not(:has(.card.jouable)) {
+      /* 746 ③ — « on me demande sur qui sauter : … je relis ma main, puis je choisis » : la rangée reste baissée devant la
+         question, mais LA carte survolée se lève et se lit (elle seule), puis redescend quand la souris la quitte. */
+      .main-basse.hd-rangee.hd-tenue .hand > .handslot:not(:hover),
+      .main-basse.hd-partielle .hand > .handslot:not(:has(.card.jouable)):not(:hover) {
         transform: translateX(var(--pousse, 0px)) translateY(var(--hd-reste, 0px));
       }
       .main-basse > .hd-onglet {
@@ -6369,6 +6371,8 @@
       #vol-a-vide .vav-x { position: absolute; top: 6px; right: 8px; background: none; border: 0;
                     color: var(--stock); font-size: 20px; cursor: pointer; }
       /* ⛑ S1395 · S-T5 (note 215 ④) — la volee expliquee : qui lance, la table des issues AVANT le de, l'issue en clair. */
+      /* 746 ④ — ce que ça me coûte se lit d'un coup d'œil (la ligne faisait 16 px sous un titre de 70) */
+      .coup-renvoye-sur-moi .borne-cause { font-size: 34px; letter-spacing: .06em; color: #f4efe3; }
       .scene.volee-expliquee .volee-titre { font-size: 30px; letter-spacing: .1em; }
       .scene.volee-expliquee .volee-qui { font-size: 18px; margin: 4px 0 12px; }
       .dicelayer .aj-issues { display: grid; gap: 6px; justify-content: center; margin: 8px auto 14px;
@@ -15886,6 +15890,12 @@
       .plein-boite:has(.fiche-plein-ecran) { max-height: calc(var(--uvh) * 100); height: calc(var(--uvh) * 100);
         border: 0; background: rgba(10, 8, 6, .96); display: flex; flex-direction: column; }
       .fiche-plein-ecran { width: auto; cursor: zoom-out; }
+      /* 746 ③ — la fiche d'un autre pendant ma question : son carton, et à droite ce qu'il est maintenant */
+      .fge-autre { display: flex; justify-content: center; align-items: flex-start; gap: 28px; cursor: auto; }
+      .fge-autre > .fge-image { margin: 0; flex: none; cursor: zoom-out; }
+      .fge-autre > .fge-table { flex: none; width: 300px; height: calc(var(--uvh) * 88 - 150px); min-height: 0; margin: 0; padding: 0;
+        display: flex; flex-direction: column; background: none; }
+      .fge-autre > .fge-table > .ntt-toi { flex: 1 1 auto; width: 300px; }
       .fge-image { display: block; height: calc(var(--uvh) * 88 - 150px); width: auto; max-width: 100%; margin: 0 auto;
         border: 2px solid var(--stock); border-radius: 4px; }
       .fge-reaction { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 8px 12px;
@@ -16189,6 +16199,7 @@
       .casino-barreau.acquis { opacity: 1; background: var(--teinte); color: #14100a; }
       .casino-barreau.vise { opacity: 1; box-shadow: 0 0 14px 2px var(--teinte); animation: casino-vise 1s ease-in-out infinite alternate; }
       @keyframes casino-vise { from { transform: scale(1); } to { transform: scale(1.06); } }
+      .tv2-texte + .tv2-ou { margin-left: .4em; opacity: .85; }   /* 749 ⑤ — « THE GURU — Umbral Guest Room » */
       .tv2-ligne.casino-option .tv2-texte { color: var(--teinte); font-weight: 800; }
       .tv2-ligne.casino-option { border-color: var(--teinte); }
       .casino-table-boutons { display: flex; gap: 12px; }
@@ -18210,7 +18221,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CoLsTNFl.js"></script>
+    <script type="module" crossorigin src="./assets/index-BOp2zDgt.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
