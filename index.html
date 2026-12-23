@@ -17319,6 +17319,13 @@
         display: grid; place-items: center; border-radius: 11px; font: 800 13px/1 var(--display), sans-serif;
         color: #141416; background: #F6F1E6; box-shadow: 0 2px 0 rgba(0,0,0,.7); }
       .sl-chiffre-haut { display: flex; align-items: center; gap: 8px; }
+      /* S2123 · 732 ① — le pourcentage et le nombre côte à côte, chacun sur son mot */
+      .sl-chance + .sl-chiffre { margin-left: 4px; }
+      .sl-sort:has(> .sl-chance + .sl-chiffre) { gap: 8px; }
+      .sl-sort:has(> .sl-chance + .sl-chiffre) .sl-nom { font-size: 21px; padding-left: 4px; }
+      .sl-sort:has(> .sl-chance + .sl-chiffre) .sl-chiffre-grand { font-size: 26px; }
+      .sl-sort:has(> .sl-chance + .sl-chiffre) .sl-chiffre-haut { gap: 3px; }
+      .sl-sort:has(> .sl-chance + .sl-chiffre) .sl-pastille-ecole { width: 22px; height: 26px; font-size: 16px; }
       .sl-sort .sl-chiffre-grand { color: #F6F1E6; }
       .sl-pastille-ecole { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none;
         font: 20px/1 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
@@ -18350,7 +18357,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-ptMPpBss.js"></script>
+    <script type="module" crossorigin src="./assets/index-BkW0vDKO.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
