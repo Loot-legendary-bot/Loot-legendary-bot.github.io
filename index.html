@@ -6405,13 +6405,13 @@
                                        width: auto; border-radius: 12px; box-shadow: 0 14px 40px rgba(0,0,0,.7); }
       .dicelayer .dgroup.coffre-rangee { gap: 34px; margin-bottom: calc(var(--uvh) * 5); }
       /* S1674 · note 494 ① — la tuile d'entrée et son texte, lus AVANT le dé */
-      .dicelayer.tuile-entree .borne-bloc { display: flex; flex-direction: column; align-items: center; }
+      .dicelayer.piege-carte .borne-bloc, .dicelayer.tuile-entree .borne-bloc { display: flex; flex-direction: column; align-items: center; }
       /* S1801 · note 609 ② — la carte de la tuile et son texte restent au-dessus de son dé d'entrée */
       .dicelayer.avec-sa-tuile > .tuile-du-de { display: flex; flex-direction: column; align-items: center;
                                        opacity: 1; transform: none; margin-bottom: 12px; }
       .dicelayer.avec-sa-tuile > .tuile-du-de .scene-coffre-carte { max-height: calc(var(--uvh) * 34); }
       .dicelayer.avec-sa-tuile .tuile-entree-texte,
-      .dicelayer.tuile-entree .tuile-entree-texte { max-width: min(760px, calc(var(--uvw) * 86)); margin: 14px auto 0; line-height: 1.4;
+      .dicelayer.piege-carte .tuile-entree-texte, .dicelayer.tuile-entree .tuile-entree-texte { max-width: min(760px, calc(var(--uvw) * 86)); margin: 14px auto 0; line-height: 1.4;
                                        font-family: var(--serif, Georgia, serif); font-style: italic;
                                        font-size: calc(22px * var(--lisible, 1)); letter-spacing: normal;
                                        text-transform: none; color: #EDE6D4; opacity: 1; text-align: center; }
@@ -17085,6 +17085,7 @@
       .troc-origine.main { background: #2d4a6b; }
       .troc-origine.gear { background: #6b4a2d; }
       .troc-gestes { display: flex; gap: .6em; }
+      .troc-gestes .troc-oignon { margin-left: auto; background: #a11d1d; border-color: #ff5a4a; color: #fff; }   /* note 753 ④ — l'Oignon s'écrase à tout moment de l'échange */
       .troc-regle { font-size: .75em; opacity: .7; }
       .troc-dos { display: flex; gap: .25em; }
       .troc-dos img { width: 2.6em; aspect-ratio: 5 / 7; object-fit: cover; }
@@ -17890,6 +17891,11 @@
       .pit-pied .pit-nombre { font: 800 30px var(--display), sans-serif; letter-spacing: .06em; color: #f3c969;
         text-shadow: 0 2px 4px rgba(0,0,0,.85); }
       .pit-pied .pit-nombre:empty { display: none; }
+      /* Note 753 ③ — ce qui a réduit le coup, en clair, au bas du tapis */
+      .pit-tapis > .pit-pourquoi { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; justify-content: center; align-items: baseline;
+        gap: 12px; font: 700 24px var(--display), sans-serif; letter-spacing: .04em; color: #ffd27a; text-shadow: 0 1px 3px rgba(0,0,0,.95); white-space: nowrap; }
+      .pit-tapis > .pit-pourquoi.moins { color: #8fd0ff; }
+      .pit-tapis > .pit-pourquoi .pp-brut { color: #e9e2d0; opacity: .75; text-decoration-thickness: 2px; }
       /* S1787 · 594 ③ — THE PIT contre un mob (`pit_v4_mob.jpg`). (c) son attaque se LIT dans le bac : ATTACKS devant le
          bandeau, le dé à gauche du tapis, le texte imprimé de sa ligne et le nombre en grand ; « → YOU » au pied. */
       /* S1790 · 595 ② (b) — « MOTH BARON ATTACKS — MOONBEAM » : le mot est un nœud du bandeau, entre le nom et l'attaque */
@@ -18221,6 +18227,16 @@
       html:not(.hud-compact) .nouvelle-table > .ntt-table > .ntt-toi, html.hud-compact .nouvelle-table > .ntt-table.ntt-cb2 > .ntt-toi {
         position: absolute; left: 48px; top: var(--col-haut); bottom: 40px; width: var(--col-large); box-sizing: border-box;
         padding: 0 8px 6px; }
+      /* note 753 ⑦ — l'effondrement, au-dessus de la scène du dé */
+      .vfx-collapse { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 960; pointer-events: none; }
+      /* note 753 ⑤ — LE BORD DES RUINS : posé derrière la table, il ne couvre ni une carte ni un bouton */
+      html.donjon-en-ruines .nouvelle-table { isolation: isolate; }
+      html.donjon-en-ruines .nouvelle-table::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        background: url(/art/hud/ruines_bord.webp) center / 100% 100% no-repeat; filter: brightness(.54) saturate(.9) drop-shadow(0 0 26px rgba(0,0,0,.9)); }
+      /* note 753 ⑥ — la pierre équipée au Vault (rayon COLUMNS, `equipe.colonne`) : le marbre gris-blanc par défaut ; mêmes tranches. */
+      html { --col-pierre: url(/art/hud/pierre_portique_marbre.webp); --col-cle: url(/art/hud/pierre_cle_marbre.webp); }
+      html[data-colonne="reliquaire"] { --col-pierre: url(/art/hud/pierre_portique.webp); --col-cle: url(/art/hud/pierre_cle.webp); }
+      html[data-colonne="monolithe"] { --col-pierre: url(/art/hud/pierre_portique_monolithe.webp); --col-cle: url(/art/hud/pierre_cle_monolithe.webp); }
       .nouvelle-table > .ntt-table { --col-large: 300px; --col-haut: 42px; --S: .17px; }
       .nouvelle-table > .ntt-table.ntt-cb2 { --col-large: 400px; }
       /* Daily, campagne : la planche de l'objectif garde le coin du haut, la fiche commence dessous comme avant */
@@ -18233,10 +18249,10 @@
       .nouvelle-table > .ntt-table:has(> .ntt-toi)::before { left: calc(51px - 246 * var(--S)); top: calc(var(--col-haut) + 3px - 220 * var(--S));
         width: calc(var(--col-large) - 6px + 490 * var(--S)); bottom: calc(43px - 150 * var(--S)); border-style: solid;
         border-width: calc(325 * var(--S)) calc(244 * var(--S)) calc(173 * var(--S)) calc(246 * var(--S));
-        border-image: url(/art/hud/pierre_portique.webp) 325 244 173 246 stretch; }
+        border-image: var(--col-pierre) 325 244 173 246 stretch; }
       .nouvelle-table > .ntt-table:has(> .ntt-toi)::after { left: calc(48px + var(--col-large) / 2 - 103.5 * var(--S));
         top: calc(var(--col-haut) + 3px - 214 * var(--S)); width: calc(207 * var(--S)); height: calc(215 * var(--S));
-        background: url(/art/hud/pierre_cle.webp) center / contain no-repeat; }
+        background: var(--col-cle) center / contain no-repeat; }
       html.table-v2.hud-compact .nouvelle-table > .ntt-table:not(.ntt-cb2)::before,
       html.table-v2.hud-compact .nouvelle-table > .ntt-table:not(.ntt-cb2)::after { content: none; }
       /* S2117 · note 749 ⑥, la fin du premier lot — « ce qu'on lit pour décider fait au moins 16 px » : les quatre vues, HAND, les
@@ -18363,7 +18379,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Bqi6T4Qo.js"></script>
+    <script type="module" crossorigin src="./assets/index-CQItGVbh.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

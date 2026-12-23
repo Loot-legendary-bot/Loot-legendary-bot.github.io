@@ -118,10 +118,10 @@
   var REGLES = [
     '1. You play alone, with any character. One run, 20 dungeon turns.',
     '2. No portal. The run ends when you die or when turn 20 ends — dying keeps your score.',
-    '3. Two quests to chase at all times: a quest done is worth 3 points, and a new one takes its place.',
+    '3. Two quests to chase at all times: a quest done is worth 15 points, and a new one takes its place.',
     '4. From turn 10, THE BREACH: at every Upkeep, the weakest mob left in the deck comes for you.',
     '5. The Collapse is the same as in every run — a d20 from turn 10.',
-    '6. YOUR SCORE — kills: 1 (a mob), 3 (a Sub-Boss), 6 (a Boss); in the same turn, two kills ×1.5, three or more ×2, a Boss ×3 · quests: 3 each · chests: every card you pull — Common 1, Uncommon 2, Rare 3, Epic 5, Legendary 8.'
+    '6. YOUR SCORE — kills: 5 (a mob), 10 (a Sub-Boss), 25 (a Boss); in the same turn, two kills ×1.5, three or more ×2, a Boss ×3 · quests: 15 each · chests: every card you pull — Common 1, Uncommon 2, Rare 3, Epic 5, Legendary 8.'
   ];
   function regles() {
     boite('ARCADE — THE RULES OF THIS MODE', function (b) { REGLES.forEach(function (r) { b.appendChild(el('p', '', r)); }); });
@@ -130,7 +130,7 @@
      `packages/engine/src/hiscore.ts` (POINTS_PAR_RANG, POINTS_PAR_QUETE, POINTS_PAR_RARETE_DE_COFFRE, facteurDeCombo) :
      `tools/garde_bareme_arcade.test.ts` rougit si l'un des deux bouge sans l'autre. */
   var BAREME = {
-    rangs: { NORMAL: 1, SUBBOSS: 3, BOSS: 6 }, quete: 3,
+    rangs: { NORMAL: 5, SUBBOSS: 10, BOSS: 25 }, quete: 15,
     raretes: { COMMON: 1, UNCOMMON: 2, RARE: 3, EPIC: 5, LEGENDARY: 8 },
     combo: { deux: 1.5, trois: 2, boss: 3 }
   };

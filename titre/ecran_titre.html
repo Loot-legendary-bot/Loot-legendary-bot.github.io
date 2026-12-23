@@ -739,6 +739,18 @@
   .dshot .dosmark{position:absolute;left:26%;right:26%;top:16%;bottom:4%;
     background-size:contain;background-repeat:no-repeat;background-position:center}
   /* S1607 - 445 (2) : un tapis est en paysage (640 x 440) ; grise comme un dos tant qu'il n'est pas a soi. */
+  /* note 753 (6) : la colonne - le portique du jeu en petit, memes neuf tranches (325 / 244 / 173 / 246), sa cle au milieu du linteau */
+  .colmark{--Sc:.052cqw;position:absolute;left:50%;top:6%;height:74%;aspect-ratio:3/4.6;transform:translateX(-50%);box-sizing:border-box;
+    border-style:solid;border-width:calc(325*var(--Sc)) calc(244*var(--Sc)) calc(173*var(--Sc)) calc(246*var(--Sc));border-image:var(--col) 325 244 173 246 stretch}
+  .colmark::after{content:"";position:absolute;left:50%;top:calc(-319*var(--Sc));width:calc(207*var(--Sc));height:calc(215*var(--Sc));transform:translateX(-50%);
+    background:var(--colc) center/contain no-repeat}
+  .dshot .colmark{top:4%;height:92%;--Sc:.024cqw}
+  .grid.inv .slot .colmark{position:relative;left:auto;top:auto;transform:none;height:88%;margin:6% auto 0;--Sc:.03cqw}
+  .lo-case .colmark{--Sc:.035cqw}
+  .grid.cols{grid-template-columns:repeat(3,1fr);grid-auto-rows:26cqw}
+  .grid.cols .cell{height:100%}
+  .grid.cols .cell.locked .colmark{filter:saturate(.95) brightness(.5) contrast(1.04);transition:filter .25s}
+  .grid.cols .cell.locked:hover .colmark,.grid.cols .cell.locked:focus-visible .colmark{filter:none}
   .grid.trays{grid-template-columns:repeat(3,1fr);grid-auto-rows:22cqw}
   .grid.trays .cell{height:100%}
   /* S1620 - notes 458 / 461 (2) : le tapis du Vault = celui du bac en jeu. Meme proportion (252 x 288, mesure a
@@ -1840,7 +1852,7 @@ const UNLOCK_PRICE=PRIX_PERSO.choisi;
    marquerait « Equipped » sur la PREMIERE peau du rayon, qui n'est meme pas
    possedee. -1 ne designe aucune case, et c'est le fait : le rayon n'a rien
    d'equipe tant que Croze n'a rien achete. */
-let equipped={dice:-1,curs:0,backs:0,trays:0};
+let equipped={dice:-1,curs:0,backs:0,trays:0,cols:0};
 
 /* roster : index+1 = bandeau. Mapping measured on the 18 zip files plus the separate
    Necromancer -- zip 1 -> 1, zip k -> k+1 for k>=2, Necromancer -> 2. */
@@ -2150,6 +2162,23 @@ function gardeLesTapis(){
   equipped.trays=k>=0?k:0;
 }());
 const tapisImg=id=>'/art/ui/dicebox/tapis_'+id+'.webp';
+/* note 753 (6) (Croze, 23/12) : « y a d'autres skins equipables via le vault ? si non on peut implementer les autres, par defaut je crois que
+   j'aimerais celui qui est light genre gris blanc » - la colonne de pierre de gauche. Le MARBRE a tous et par defaut (equipe.colonne = null).
+   [nom, id, possede, prix] ; les images : public/art/hud/pierre_portique*.webp (memes tranches). */
+const COLS=[["Marble","marbre",1,0],["Reliquary","reliquaire",0,10000],["Monolith","monolithe",0,10000]];
+const colImg=id=>'/art/hud/pierre_portique'+(id==='reliquaire'?'':'_'+id)+'.webp';
+const cleImg=id=>'/art/hud/pierre_cle'+(id==='reliquaire'?'':'_'+id)+'.webp';
+const colMarque=id=>'<div class="colmark" style="--col:url('+colImg(id)+');--colc:url('+cleImg(id)+')"></div>';
+function gardeLesColonnes(){
+  try{window.LLProfil.modifie(p=>{p.possede.colonnes=COLS.filter(t=>t[2]&&t[1]!=='marbre').map(t=>t[1]);});}catch(e){}
+}
+(function(){
+  let ids=[], eq=null;
+  try{const p=window.LLProfil.lis(); ids=p.possede.colonnes; eq=p.equipe.colonne;}catch(e){ids=[];eq=null;}
+  if(Array.isArray(ids)) COLS.forEach(t=>{if(ids.indexOf(t[1])>=0)t[2]=1;});
+  const k=COLS.findIndex(t=>t[1]===eq&&t[2]);
+  equipped.cols=k>=0?k:0;
+}());
 /* S1289 (CU-T1 / CU-T2, note 178) - L'ACHAT ET L'EQUIPEMENT SE GARDENT.
    Jusqu'ici tout vivait en memoire : un curseur achete s'oubliait au
    rechargement, et l'equipe n'atteignait jamais la partie (une AUTRE page).
@@ -2376,6 +2405,8 @@ const ICONES={
   pot:'<path class="cire" d="M10 10h28v6H10z"/><path d="M12 16h24c2 2 3 5 3 9v13c0 3-2 5-5 5H14c-3 0-5-2-5-5V25c0-4 1-7 3-9z"/>'+
     '<path class="trou" d="M14 25h20v10H14z"/><path class="cire" d="M17 29h14v2H17z"/>',
   /* note 449 (3) - les deux rayons qui n'avaient pas d'icone : le tapis de des (feutre, cadre, un de) et le grade (medaille). */
+  /* note 753 (6) - la colonne de pierre : chapiteau, fut, base */
+  colonne:'<path d="M12 6h24v6H12zM15 12h18v4H15zM17 16h14v22H17zM14 38h20v4H14zM11 42h26v3H11z"/><path class="trou" d="M20 18h2v18h-2zM25 18h2v18h-2z"/>',
   tapis:'<path d="M4 11h40v26H4z"/><path class="cire" d="M8 15h32v18H8z"/><path class="trou" d="M27 19h8v8h-8z"/>',
   medaille:'<path class="cire" d="M15 4h7l2 12-6 3zM33 4h-7l-2 12 6 3z"/><circle cx="24" cy="31" r="12"/>'+
     '<path class="trou" d="M24 23.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z"/>',
@@ -3953,6 +3984,7 @@ const counts=()=>({chars:CHARS.filter(c=>c.owned).length+'/'+TOTAL_CHARS,
   curs:CURSORS.filter(c=>c[2]).length+'/'+CURSORS.length,
   backs:BACKS.filter(b=>b[2]).length+'/'+BACKS.length,
   trays:TRAYS.filter(t=>t[2]).length+'/'+TRAYS.length,
+  cols:COLS.filter(t=>t[2]).length+'/'+COLS.length,
   /* S1357 \u00b7 note 201 (5) - les tickets en poche */
   tick:(()=>{const p=window.LLProfil.lis();const t=window.LLTickets?window.LLTickets.enPoche(p):{dpl:0,daily:0};const ch=window.LLBountyWall&&window.LLBountyWall.chance?window.LLBountyWall.chance(p):null;return String(t.dpl+t.daily+(ch?1:0));})(),
   /* S1418 - le Sang en poche */
@@ -4006,6 +4038,7 @@ function inventaire(){
   }
   DICE.forEach(([nom,dossier,owned],i)=>{ if(owned) possede.push({nom:nom,html:'<div class="plate"><img class="peau" alt="" src="'+IMG_PEAU(dossier)[0]+'"></div>',eq:equipped.dice===i,ouvre:()=>openSheet('dice',i)}); });
   TRAYS.forEach(([nom,id,owned],i)=>{ if(owned) possede.push({nom:nom+' (dice tray)',html:'<div class="dosmark tapismark" style="--tapis:url('+tapisImg(id)+')"></div>',eq:equipped.trays===i,ouvre:()=>openSheet('trays',i)}); });
+  COLS.forEach(([nom,id,owned],i)=>{ if(owned) possede.push({nom:nom+' (column)',html:colMarque(id),eq:equipped.cols===i,ouvre:()=>openSheet('cols',i)}); });
   BACKS.forEach(([nom,id,owned],i)=>{ if(owned) possede.push({nom:nom+' (card back)',html:'<div class="dosmark" style="background-image:url(/art/dos/'+id+'.webp)"></div>',eq:equipped.backs===i,ouvre:()=>openSheet('backs',i)}); });
   CURSORS.forEach(([nom,id,owned],i)=>{ if(owned) possede.push({nom:nom+' cursor',html:'<div class="curmark" style="background-image:url('+IMG_CURSEUR(id)+')"></div>',eq:equipped.curs===i,ouvre:()=>openSheet('curs',i)}); });
   CHARS.forEach(c=>{ if(c.owned) possede.push({nom:c.name,html:'<div class="plate"><img alt="" src="/art/personnages/all_ico_webp_CORRECTED_ALL/200px/'+idDuPerso(c.name)+'_200px.webp"></div>',eq:false,ouvre:null}); });
@@ -4031,7 +4064,7 @@ function inventaire(){
 /* S1431 - note 272 (5) : l'onglet INVENTORY, a part, en cases de RPG : ce que j'ai (consommables, possedes). */
 /* note 328 ② (Croze, 19/10) : le premier rayon est l'inventaire, et il s'appelle MY VAULT ; le reste = la boutique. */
 /* S1461 - note 341 (3) (Croze, 23/10 : « OK pour le Sang ») : l'onglet BLOOD se REVEILLE, en dernier. */
-const TABS=[['MY LOADOUT','loadout'],['MY VAULT','inv'],['Characters','chars'],['Dice sets','dice'],['Dice trays','trays'],['Card backs','backs'],['Cursors','curs'],['Supplies','tick'],['Blood','blood'],['Grade','grade'],['Runes','runes']];   /* S1540 - note 385 (2c) : le rayon GRADE ; S2035 - B (1) : le rayon RUNES */
+const TABS=[['MY LOADOUT','loadout'],['MY VAULT','inv'],['Characters','chars'],['Dice sets','dice'],['Dice trays','trays'],['Columns','cols'],['Card backs','backs'],['Cursors','curs'],['Supplies','tick'],['Blood','blood'],['Grade','grade'],['Runes','runes']];   /* S1540 - note 385 (2c) : le rayon GRADE ; S2035 - B (1) : le rayon RUNES */
 /* S2036 - BLOCAGE S2035 : le rayon RUNES etait ferme au public faute de capture. S2040 - « go now » de Croze (15/12) :
    capture prise avec un profil qui a deja son premier personnage (--stockage), le rayon RUNES s'ouvre a tous. */
 /* S1418 - note 239 (3), MONNAIE.md 10 - LE RAYON BLOOD : les quatre rayons du Sang et
@@ -4083,7 +4116,7 @@ const tabsEl=document.getElementById('tabs'), grid=document.getElementById('grid
 /* note 449 (3) (Croze, 01/11 : « Oui, code-le » sur la maquette `maquettes/vault_rail.html`) - LE RAIL :
    les rayons en colonne a gauche, regroupes (MY VAULT · COSMETICS · SUPPLIES · BLOOD · GRADE),
    la grille a droite. Les en-tetes de groupe vivent DANS #tabs : tout parcours des onglets lit `.tab`. */
-const RAYONS_COSMETIQUES=['chars','dice','trays','backs','curs'];
+const RAYONS_COSMETIQUES=['chars','dice','trays','cols','backs','curs'];
 TABS.forEach(([label,key],i)=>{
   if(key==='chars'){ const g=document.createElement('div'); g.className='rail-grp'; g.textContent='Cosmetics'; tabsEl.appendChild(g); }
   if(key==='tick'){ const g=document.createElement('div'); g.className='rail-gap'; tabsEl.appendChild(g); }
@@ -4091,7 +4124,7 @@ TABS.forEach(([label,key],i)=>{
   b.className='tab'+(i===0?' on':'')+(RAYONS_COSMETIQUES.indexOf(key)>=0?' sub':''); b.dataset.key=key;
   /* S1408 - IC-1 : chaque rayon porte son icone */
   /* note 449 (4) : CHARMS -> SUPPLIES (tout ce qu'on achete pour son donjon) : un sac, pas un bocal. */
-  const ICO_RAYON={loadout:'perso',chars:'perso',dice:'des',trays:'tapis',curs:'curseur',backs:'dos',tick:'sac',blood:'fiole',inv:'coffre',grade:'medaille'};
+  const ICO_RAYON={loadout:'perso',chars:'perso',dice:'des',trays:'tapis',cols:'colonne',curs:'curseur',backs:'dos',tick:'sac',blood:'fiole',inv:'coffre',grade:'medaille'};
   b.innerHTML='<svg class="besace-sil tab-ic" viewBox="0 0 48 48" aria-hidden="true">'+(ICONES[ICO_RAYON[key]]||'')/* S1552 : le rayon GRADE n'a pas d'icone - rien, jamais « undefined » */+'</svg>'+
     label+'<i></i><span class="rule"></span>';
   b.querySelector('.rule').style.backgroundImage='url('+A.bar+')';
@@ -4253,6 +4286,10 @@ function etatVault(kind,i){
     if(SANG_SEULEMENT[DICE[i][1]]!==undefined) return {e:'buy',prix:SANG_SEULEMENT[DICE[i][1]],sang:true};
     return {e:'buy',prix:prix};
   }
+  if(kind==='cols'){
+    if(COLS[i][2]) return {e:equipped.cols===i?'eq':'own'};
+    return {e:'buy',prix:COLS[i][3]};
+  }
   if(kind==='trays'){
     if(TRAYS[i][2]) return {e:equipped.trays===i?'eq':'own'};
     return {e:'buy',prix:TRAYS[i][3]};
@@ -4394,6 +4431,7 @@ function fillGrid(key){
     const de=DICE[equipped.dice], tp=TRAYS[equipped.trays], dos=BACKS[equipped.backs], cu=CURSORS[equipped.curs];
     [['Dice set',de?de[0]:'\u2014',de?'<img alt="" src="'+IMG_PEAU(de[1])[0]+'">':'','dice'],
      ['Dice tray',tp?tp[0]:'\u2014',tp?'<img alt="" src="'+tapisImg(tp[1])+'">':'','trays'],
+     ['Column',COLS[equipped.cols][0],colMarque(COLS[equipped.cols][1]),'cols'],
      ['Cursor',cu?cu[0]:'\u2014',cu?'<img class="lo-cur" alt="" src="'+IMG_CURSEUR(cu[1])+'">':'','curs'],
      ['Card back',dos?dos[0]:'\u2014',dos?'<img alt="" src="/art/dos/'+dos[1]+'.webp">':'','backs'],
      /* S2081 - note 718 (2) : la case Runes sort de la rangee (la dalle RUNES est en tete) ; CHARACTER FRAME rejoint les cosmetiques */
@@ -4642,6 +4680,16 @@ function fillGrid(key){
       c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c.click();}});
       grid.appendChild(c);
     });
+  } else if(key==='cols'){
+    trieParEtat('cols',COLS).forEach(([[name,id],i])=>{
+      const st=etatVault('cols',i);
+      const c=document.createElement('div');
+      c.className=classeVault(st); c.tabIndex=0;
+      c.innerHTML=colMarque(id)+badgeVault(st)+'<div class="cap">'+name+'</div>';
+      c.addEventListener('click',()=>openSheet('cols',i));
+      c.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c.click();}});
+      grid.appendChild(c);
+    });
   } else if(key==='trays'){
     /* S1607 - 445 (2) : le rayon DICE TRAYS, meme grammaire que les dos. */
     trieParEtat('trays',TRAYS).forEach(([[name,id],i])=>{
@@ -4851,6 +4899,12 @@ function openSheet(kind,i){
     kick='Blood · '+o[2];
     name=o[0];
     body='<div class="rows">'+row('What',o[3])+row('Your blood',fmt(window.LLProfil.lis().sang||0))+'</div>';
+  } else if(kind==='cols'){
+    const t=COLS[i]; owned=t[2];
+    shot='<div class="dshot">'+colMarque(t[1])+'</div>';
+    kick='Column \u00b7 '+(owned?(equipped.cols===i?'Equipped':'Owned'):'Locked');
+    name=t[0];
+    body='<div class="rows">'+row('Used for','The stone around your sheet, in game')+row('Default','Marble')+'</div>';
   } else if(kind==='trays'){
     const t=TRAYS[i]; owned=t[2];
     shot='<div class="dshot"><div class="dosmark tapismark" style="--tapis:url('+tapisImg(t[1])+')"></div></div>';
@@ -4904,6 +4958,7 @@ function openSheet(kind,i){
                : kind==='curs' ? PRIX_CURSEURS.choisi
                : kind==='backs' ? BACKS[i][3]
                : kind==='trays' ? TRAYS[i][3]
+               : kind==='cols' ? COLS[i][3]
                : kind==='tdpl' ? ((window.LL_DPT_GRATUIT===true) ? 0 : window.LLTickets.PRIX.dpl)
                : kind==='tdaily' ? window.LLTickets.PRIX.daily : UNLOCK_PRICE;
     const can=PROFILE.gold>=prix;
@@ -4967,7 +5022,7 @@ function openSheet(kind,i){
       note='No dice skin is open yet: every one waits for its exploit in the Bounty Wall.'; warn=false;
     }
   } else if(kind!=='chars'){
-    const eq=(kind==='dice'?equipped.dice:kind==='backs'?equipped.backs:kind==='trays'?equipped.trays:equipped.curs)===i;
+    const eq=(kind==='dice'?equipped.dice:kind==='backs'?equipped.backs:kind==='trays'?equipped.trays:kind==='cols'?equipped.cols:equipped.curs)===i;
     cta='<button class="cta" id="dbtn"'+(eq?' disabled':'')+'>'+(eq?'Equipped':'Equip')+'</button>';
     /* S1795 - note 600 (8) : le bouton Foil d'un set de des et sa note sont SUPPRIMES ; des_foil.js reste sans porte. */
   }
@@ -5140,7 +5195,7 @@ function act(kind,i){
     fillGrid(tab); refreshTabs(); openSheet('curs',k);
     return;
   }
-  const owned = kind==='chars'?ALPHA[i].owned:(kind==='dice'?DICE[i][2]:kind==='backs'?BACKS[i][2]:kind==='trays'?TRAYS[i][2]:CURSORS[i][2]);
+  const owned = kind==='chars'?ALPHA[i].owned:(kind==='dice'?DICE[i][2]:kind==='backs'?BACKS[i][2]:kind==='trays'?TRAYS[i][2]:kind==='cols'?COLS[i][2]:CURSORS[i][2]);
   /* S1347 - le cadenas tient aussi ici : le bouton est grise, et l'achat refuse. */
   if(!owned && kind==='dice'){ const ex=exploitDeLaPeau(DICE[i][1]); if(ex!==null && !ex.ouverte) return; }
   if(!owned && kind==='curs' && verrouDuMur(CURSORS[i][1],'u')!==null) return;   /* S1428 - note 265 (2) */
@@ -5150,6 +5205,7 @@ function act(kind,i){
     const prix = kind==='dice' ? prixDeLaPeau(i)
                : kind==='curs' ? PRIX_CURSEURS.choisi
                : kind==='backs' ? BACKS[i][3]
+               : kind==='cols' ? COLS[i][3]
                : kind==='trays' ? TRAYS[i][3] : UNLOCK_PRICE;
     if(prix===null) return;
     /* S1487 · note 367 ② — l'objet en Sang seulement se paie en Sang, jamais en dents. */
@@ -5166,6 +5222,7 @@ function act(kind,i){
     else if(kind==='dice')DICE[i][2]=1;
     else if(kind==='backs'){ BACKS[i][2]=1; gardeLesDos(); }
     else if(kind==='trays'){ TRAYS[i][2]=1; gardeLesTapis(); }
+    else if(kind==='cols'){ COLS[i][2]=1; gardeLesColonnes(); }
     else { CURSORS[i][2]=1; gardeLesCurseurs(); }
     gardeLesPossessions();
     paintHUD(true);
@@ -5179,6 +5236,10 @@ function act(kind,i){
       equipped.backs=i;
       /* S1407 - note 224 : equipe = ECRIT (lick_floor = null, le defaut). */
       try{window.LLProfil.modifie(p=>{p.equipe.dos=BACKS[i][1]==='lick_floor'?null:BACKS[i][1];});}catch(e){}
+    }
+    else if(kind==='cols'){
+      equipped.cols=i;
+      try{window.LLProfil.modifie(p=>{p.equipe.colonne=COLS[i][1]==='marbre'?null:COLS[i][1];});}catch(e){}
     }
     else if(kind==='trays'){
       equipped.trays=i;
