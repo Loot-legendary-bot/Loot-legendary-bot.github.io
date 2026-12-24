@@ -13246,6 +13246,16 @@
                         box-shadow: inset 0 3px 8px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,244,222,.12), 0 0 0 1px rgba(0,0,0,.85); }
       .sv5 .sv1-siege .de { background: var(--os); color: #141416; border-radius: calc(5 * var(--sv)); box-shadow: 0 2px 0 rgba(0,0,0,.7); }
       .sv5 .sv1-siege .etat { color: var(--dim); }
+      /* S2140 - a cinq et six joueurs, l'ordre du choix passait sous mes deux quetes : les cases se serrent, sans la vignette */
+      .sv5 .sv1-sieges:has(> :nth-child(5)) { gap: calc(8 * var(--sv)); width: calc(1108 * var(--sv)); }
+      .sv5 .sv1-sieges:has(> :nth-child(5)) .sv1-siege { flex: 1 1 0; min-width: 0; padding-right: calc(8 * var(--sv)); }
+      .sv5 .sv1-sieges:has(> :nth-child(5)) .sv1-siege > div:not(.de) { min-width: 0; }
+      .sv5 .sv1-sieges:has(> :nth-child(5)) .sv1-siege > .de { flex: 0 0 auto; }
+      .sv5 .sv1-sieges:has(> :nth-child(5)) .sv1-siege .qui,
+      .sv5 .sv1-sieges:has(> :nth-child(5)) .sv1-siege .etat { overflow: hidden; text-overflow: ellipsis; }
+      .sv5 .sv1-sieges:has(> :nth-child(5)) .sv1-siege img { display: none; }
+      .sv5 .sv1-sieges:has(> :nth-child(6)) .sv1-siege { padding: 0 calc(3 * var(--sv)) 0 calc(6 * var(--sv)); gap: calc(7 * var(--sv)); }
+      .sv5 .sv1-sieges:has(> :nth-child(6)) .sv1-siege .etat { font-size: calc(13 * var(--sv)); }
       .sv5 .sv1-siege.attend { opacity: .55; }
       .sv5 .sv1-siege.choisit { background: rgba(3,3,4,.82); color: var(--os); }
       .sv5 .sv1-siege.choisit .de { background: var(--os); color: #141416; }
@@ -16167,6 +16177,16 @@
       body.jet-d-un-autre .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible { z-index: calc(var(--z-question-main) + 1); }
       .tv2-vue-autopass { grid-column: 1; grid-row: 1 / span 2; height: auto; text-align: center; }
       .tv2-vue-autopass .tv2-vue-nom { white-space: normal; line-height: 1.15; }
+      /* note 759 - CHAT prend la moitie de la case d'AUTO PASS (maquette `chat_en_partie.jpg`) */
+      .tv2-vues:has(.tv2-vue-chat) { grid-template-columns: repeat(3, 70px); }
+      .tv2-vues .tv2-vue-chat { grid-column: 1; grid-row: 2; position: relative; }
+      .tv2-vues:has(.tv2-vue-chat) .tv2-vue-autopass { grid-row: 1; height: 60px; gap: 0; }
+      .tv2-vues:has(.tv2-vue-chat) .tv2-vue-autopass .tv2-vue-ico { font-size: 17px; line-height: 20px; }
+      .tv2-vues:has(.tv2-vue-chat) .tv2-vue-autopass .tv2-vue-nom { font-size: 13px; line-height: 1; letter-spacing: .04em; }
+      .tv2-vue-chat .tv2-vue-ico svg { display: block; width: 24px; height: 22px; margin: 2px auto 4px; }
+      .tv2-vue-chat s { position: absolute; right: -7px; top: -9px; min-width: 24px; padding: 0 6px; border-radius: 12px; text-align: center; text-decoration: none;
+        background: #c22a20; color: #fff; font: 800 16px/24px var(--display); }
+      .tv2-vue-chat.on { border-color: #e0b45a; box-shadow: inset 0 0 0 1px #e0b45a; }
       .tv2-vue-autopass.on { color: #1a1206; background: #e0a83a; border-color: #f3c76a;
         box-shadow: 0 0 12px 2px rgba(224, 168, 58, .55); animation: tv2-autopass 2s ease-in-out infinite; }
       @keyframes tv2-autopass { 0%, 100% { box-shadow: 0 0 6px 1px rgba(224, 168, 58, .35); }
@@ -18511,6 +18531,8 @@
       html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="EPIC"], html.table-v2 .boite-des .bd-pioche[data-rar="epic"] { color: #c0a5ea; }
       html.table-v2 .nouvelle-table .nt-entete-tour .nt-et-rar[data-rar="LEGENDARY"], html.table-v2 .boite-des .bd-pioche[data-rar="legendary"] { color: #eeaa62; }
     </style>
+    <!-- note 759 : le chat. Le premier : pendant que j'écris, aucune touche du jeu ne part. -->
+    <script src="/titre/chat.js"></script>
     <!-- S1289 · CU-T1 (note 178) : le curseur équipé, lu dans le profil local — le même fichier que l'écran titre. -->
     <script src="/titre/curseur.js"></script>
     <script src="/titre/profil.js"></script>
@@ -18532,7 +18554,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-CfSVhIaj.js"></script>
+    <script type="module" crossorigin src="./assets/index-BE5XE5kl.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

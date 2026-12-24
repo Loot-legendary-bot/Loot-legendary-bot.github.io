@@ -1160,6 +1160,11 @@
     'NAME': 'NOM',
     'CHARACTER': 'PERSONNAGE',
     'PRESS START': 'APPUIE SUR START',
+    /* Note 759 - le chat */
+    'EVERYONE': 'TOUT LE MONDE', 'TEAM': 'ÉQUIPE', 'PRIVATE': 'PRIVÉ', 'MESSAGE': 'ÉCRIRE', 'MUTE': 'FAIRE TAIRE', 'UNMUTE': 'NE PLUS TAIRE', 'REPORT': 'SIGNALER',
+    'PLAYED WITH YOU': 'ONT JOUÉ AVEC TOI', 'LOOKING FOR A GAME': 'CHERCHENT UNE PARTIE', 'home': 'accueil', 'open table': 'table ouverte', 'in queue': 'en file', 'in a game': 'en partie', 'muted': 'muet',
+    'Nobody has said anything yet.': 'Personne n’a encore parlé.', 'Say hello to the table.': 'Dis bonjour à la table.', 'You are the first one here.': 'Tu es le premier ici.',
+    'Say something to the table': 'Dis quelque chose à la table', 'Say something to everyone': 'Dis quelque chose à tout le monde', 'You are watching: read only': 'Tu regardes : lecture seule', 'Reconnecting…': 'Reconnexion…', 'Find a player…': 'Chercher un joueur…',
     /* Note 750 - la fiche HOW YOU SCORE de la page ARCADE */
     'How you score': 'Comment on marque',
     'COMBO': 'COMBO', 'COMBOS': 'COMBOS', 'QUEST': 'QUÊTE', 'QUESTS': 'QUÊTES', 'CHESTS': 'COFFRES', 'FINISHED': 'TERMINÉ', 'Close': 'Fermer',
@@ -2235,6 +2240,8 @@
     var t = dico === EN_FR && s === 'BACK' && n.parentElement !== null && n.parentElement.closest('button') !== null
       ? 'RETOUR' : traduisLaChaine(s);
     if (t === s) return;
+    /* note 759 - le chat : ce qu'un joueur a ecrit, et son nom, ne se traduisent pas */
+    if (n.parentElement !== null && n.parentElement.closest('[data-brut]') !== null) return;
     originaux.set(n, brut);
     n.nodeValue = brut.replace(s, t);
   }

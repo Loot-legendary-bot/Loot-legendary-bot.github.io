@@ -3,6 +3,10 @@
 
 ## 24 Dec 2026
 
+- **18:23** — **A chat is ready: TABLE, TEAM, EVERYONE, or one player in private.** On the home screen you will see who is online under the moon; in a game, CHAT sits next to FOLLOW. It lights up by itself with the next server update.
+- **18:23** — **Tables of five and six**: while you choose your character, the pick order no longer runs under your two quests.
+- **18:23** — **Fixed: at the end of an Arcade run that reaches turn 20**, the score display covered FINISHED and the GAME, REWARDS and BOUNTY WALL tabs. It now leaves when the run ends.
+- **18:23** — **Fixed: clicking EXPLORE twice** while the die was still rolling showed a refusal in French. The second click now does nothing.
 - **15:14** — **Arcade: a pinball score display.** It takes the top of the screen. Kill a mob and its picture lights up in orange dots, the tongue licks the board, the score climbs; two kills in a turn and COMBO appears, and the flames grow. In combat it sits at the top right.
 - **15:14** — **Arcade, HOW YOU SCORE**: a pay table. Every thing has its picture and its points, and a combo reads from left to right: a Boss and a mob in the same turn, ×3 = 90.
 - **15:14** — **New emotes: eight goblins.** Click your portrait: Lick it!, Ha ha!, Argh!, I am dying, Well played, Mercy!, Deal?, Your turn, hurry. The last three show up online with the next server update.
