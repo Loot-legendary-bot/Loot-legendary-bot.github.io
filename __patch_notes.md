@@ -1,6 +1,11 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 24 Dec 2026
+
+- **00:39** — **Facing death: the game no longer asks you to accept it once you have answered.** After a Reaction that rolls a die (Toxic Bomb), the window came back with ACCEPT DEATH, although that button was the one that healed you. It now says what you rolled, and YOU PLAYED TOXIC BOMB — NOTHING MORE?
+- **00:39** — **The goblin's lessons wait for you.** No question answers itself and no turn ends on its own during a lesson, however long you read. When a lesson asks for one answer (POISON, TOXIC BOMB), only that one can be clicked.
+
 ## 23 Dec 2026
 
 - **23:53** — **Fixed: a game could freeze** when a player who was fleeing played a die card before leaving (The Mailman's Used to Run, then Vulture Chestguard, for example). They now finish the roll, then leave.
