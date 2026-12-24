@@ -3,6 +3,8 @@
 
 ## 24 Dec 2026
 
+- **08:18** — **When a player rolls against you** (Shackles, for example), your dice tray on the table shows both dice and both totals, yours in gold. It only showed yours.
+- **07:55** — **Bots playing The Tamarin** know that Tiny takes 10 off the Collapse: close to death, they no longer waste a potion on a Collapse that would barely hurt them.
 - **06:36** — **Shackles and other player-versus-player rolls, in the middle of a monster fight**: the tray now shows both dice and both totals (6 against 22), not only yours, so you see who won.
 - **04:07** — **Brain cards work on your own attacks.** With Wizard Intern’s Brain or Pre Burnout Brain in hand, the game stops before your hit leaves and offers the card: change the attack type (or its school with Pre Burnout Brain) until the end of your turn, or press ATTACK AS IT IS.
 - **04:07** — **Razor Loop rolls on its own**: no more question between two dice.

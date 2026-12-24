@@ -14146,6 +14146,16 @@
         font-size: calc(var(--bd-t) * .34); color: #f2c14e; text-shadow: 0 1px 3px rgba(0, 0, 0, .9);
         left: calc(var(--bd-x, .5) * (100cqw - var(--bd-t))); top: calc(var(--bd-y, .5) * (100cqh - var(--bd-t))); }
       .boite-des.bd-roule .bd-tapis .bd-des.bd-epars .bd-plus { visibility: hidden; }
+      /* S2133 · note 754 ④ — un jet opposé au bac de la table : les deux dés face à face, le total publié sous chacun ;
+         le mien en or, celui d'en face en clair ; cachés pendant le roulé. */
+      .boite-des .bd-tapis .bd-des.bd-oppose { position: absolute; inset: 6px; display: flex; flex-wrap: nowrap; max-width: none;
+        align-items: center; justify-content: space-evenly; gap: 0; container-type: size; filter: drop-shadow(5px 9px 5px rgba(0, 0, 0, .7)); }
+      .boite-des .bd-tapis .bd-face-a-face { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .boite-des .bd-tapis .bd-des.bd-oppose .die { --bd-t: min(42cqw, 56cqh, 90px); width: var(--bd-t); height: var(--bd-t);
+        font-size: calc(var(--bd-t) * .5); margin: 0; }
+      .boite-des .bd-face-a-face .bd-total { font-size: 24px; }
+      .boite-des .bd-face-a-face .bd-total.bd-den-face { color: #efe6cf; }
+      .boite-des.bd-roule .bd-face-a-face .bd-total { visibility: hidden; }
       /* S1607 · notes 436 ⑤ / 445 ② — le tapis PEINT de Croze (640 × 440 : cadre bois ~28 px, coins laiton ~37 px) :
          en `border-image`, les coins gardent leur forme quelle que soit la taille du bac, le feutre s'étire au centre.
          Remplace le bord bois et le dégradé de feutre dessinés en CSS (433 ①). */
@@ -18407,7 +18417,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-vhyTUiFC.js"></script>
+    <script type="module" crossorigin src="./assets/index-CDQb5h96.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
