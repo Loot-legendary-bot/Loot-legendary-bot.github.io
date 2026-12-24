@@ -3,6 +3,12 @@
 
 ## 24 Dec 2026
 
+- **04:07** — **Brain cards work on your own attacks.** With Wizard Intern’s Brain or Pre Burnout Brain in hand, the game stops before your hit leaves and offers the card: change the attack type (or its school with Pre Burnout Brain) until the end of your turn, or press ATTACK AS IT IS.
+- **04:07** — **Razor Loop rolls on its own**: no more question between two dice.
+- **04:07** — **LICK THE FLOOR in the Ruins**: the dice roll together and you take one hit, their sum.
+- **04:07** — **Goblin Casino in the Ruins**: a bust costs you the loot at stake, not your turn.
+- **04:07** — **Final Duel, GEAR UP**: gear waiting in LEFT OUT can be worn straight away; drag it onto its slot, or click it.
+- **04:07** — **Difficulty**: The Aristocrat is now 4, The Boltwright 5, The Cleric 3.
 - **02:15** — **Final Duel: gear up first.** Before the first fight you get the draft’s GEAR UP screen: sort your hand, drag your gear onto its slots, then READY. What does not fit in your hand waits in LEFT OUT.
 - **02:15** — **Fights hit harder.** The health of whoever you hit, monster or player, drops at the exact moment your blow lands; whoever is hit flashes and recoils; effects and numbers are bigger. The bubble of a skill no longer covers the die after you click.
 - **02:15** — **Razor Loop**: every die stays on the tray, side by side, each with what it added, and the total grows. **Shackles**: when it fails, you read SHACKLES FAILS and who gets the card. **Reactions** such as Sugar Rush are marked ↺ REACTION, with what they healed or NO EFFECT.
