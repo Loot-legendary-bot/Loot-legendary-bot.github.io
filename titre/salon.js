@@ -304,7 +304,7 @@
     var pleins = etat.seats.every(function (x) { return x.pseudo !== null && x.ready && x.connected !== false; });
     if (!pleins) { return; }
     autoLance = true;
-    w.send(JSON.stringify({ t: 'start', setup: { mode: 'FFA', idleTimer: true, protour: true, timer: auto.timer, chrono: punitifOuvert() ? null : 'RELAX' } }));
+    w.send(JSON.stringify({ t: 'start', setup: { mode: auto.mode === '2V2' || auto.mode === '2V2V2' ? auto.mode : 'FFA', idleTimer: true, protour: true, timer: auto.timer, chrono: punitifOuvert() ? null : 'RELAX' } }));
   }
 
   function peintLeSalon(code, mode, message) {
@@ -325,8 +325,8 @@
     rc.appendChild(el('p', '', 'Give it to your friends: Play with friends → Join.'));
     var hote = moi && moi.host === true;
     if (hote && mode && punitifOuvert()) { b.appendChild(el('p', '', chronoVoulu === 'PUNITIF' ? 'Timer: Punitive' : 'Timer: Relax')); }
-    else if (hote && mode) { b.appendChild(el('p', '', idleVoulu ? 'Idle timer: on — 60 s per action, 3 timeouts in a row = disconnected.' : 'Idle timer: off.')); }
-    if (hote && mode && mode !== 'DRAFT') { b.appendChild(el('p', '', mode === '2V2' ? 'Mode: 2 vs 2 — seats 1 + 2 against seats 3 + 4.' : mode === '2V2V2' ? 'Mode: 2 vs 2 vs 2 — seats 1 + 2, seats 3 + 4, seats 5 + 6.' : 'Mode: free-for-all.')); }
+    else if (hote && mode && !auto) { b.appendChild(el('p', '', idleVoulu ? 'Idle timer: on — 60 s per action, 3 timeouts in a row = disconnected.' : 'Idle timer: off.')); }
+    if (!auto && hote && mode && mode !== 'DRAFT') { b.appendChild(el('p', '', mode === '2V2' ? 'Mode: 2 vs 2 — seats 1 + 2 against seats 3 + 4.' : mode === '2V2V2' ? 'Mode: 2 vs 2 vs 2 — seats 1 + 2, seats 3 + 4, seats 5 + 6.' : 'Mode: free-for-all.')); }
     /* S2063 - moteur 1609 : RUNES OFF se lit chez TOUS les sieges (`room.runesOff`, publie par le serveur).
        S2066 - note 713 (0) : la ligne dit « RUNES OFF », sans phrase derriere (LE MINIMUM). */
     if (etat && etat.runesOff === true) { b.appendChild(el('p', '', 'RUNES OFF')); }
@@ -336,9 +336,9 @@
       tousPrets = true;
       etat.seats.forEach(function (x) {
         var li = el('li', moi && moi.seat === x.seat ? 'moi' : '');
-        li.appendChild(el('b', '', 'Seat ' + (x.seat + 1)));
+        li.appendChild(el('b', '', auto && (mode === '2V2' || mode === '2V2V2') ? 'Team ' + (Math.floor(x.seat / 2) + 1) : 'Seat ' + (x.seat + 1)));
         if (x.pseudo === null) {
-          li.appendChild(el('span', 'vide', 'empty — a bot plays it'));
+          li.appendChild(el('span', 'vide', auto ? 'joining…' : 'empty — a bot plays it'));   /* 756 ⑨ : jamais un bot en Pro Tour */
         } else {
           assis += 1;
           if (!x.ready) { tousPrets = false; }

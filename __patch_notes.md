@@ -3,6 +3,19 @@
 
 ## 24 Dec 2026
 
+- **11:58** — **Fixed: your Reaction came up only once.** After you had played it, the card never rose again, for any character (Doom Aura, for example). It now rises on every hit it can answer.
+- **11:58** — **Fixed: NEXT GAME after an Arcade run opens another Arcade run.** It used to open a Classic game with one seat: two quests only, and no end at turn 20.
+- **11:58** — **You can leave a lesson**: LEAVE, top right, at any moment (or Escape), then YES.
+- **11:58** — **A card shows once, and the dice roll next to it.** When a trap or a tile acts on its own (Hypno-Eye, The Coffin Lounge, The Cell), its card stays on the left, its text on the right, and the line you rolled lights up. TURN END now names what ended your turn. On EXPLORE, the result of your die lights up too.
+- **11:58** — **Weapons with two attacks**: CHOOSE YOUR ATTACK shows the weapon and one plate per attack, with its type, its formula and its price.
+- **11:58** — **Arcade: a new cabinet.** Eight scores per page, an arrow for the rest, and two new tables: MOST DAMAGE in one shot, and in one run. These two start filling up with the next update. HOW YOU SCORE explains the combo with three examples, and COMBO appears when yours goes up.
+- **11:58** — **Quests**: a finished quest is announced with its points, and the new one with its card.
+- **11:58** — **The Collapse grows with its die**: a little dust at 1d4, the whole screen cracks at 1d20.
+- **11:58** — **RULES**: three new pages, GOOD TO KNOW, CHARACTER FAQ, and every patch note day by day.
+- **11:58** — **DRAW A TILE**: however many tiles you draw, they all fit on the screen.
+- **11:58** — **Dungeon Pro Tour**: the 2V2(V2) page is here, with INVITE FRIEND. Teams of two open with the next server update.
+- **11:58** — **The Red Library**: the damage you take for reading now says READ THE RED CODEX, not your own name.
+- **11:58** — **Goblin Casino**: rolling a 1 costs you the loot at stake, not your turn. **The Arena, The Doom Compass and The Nexus Gate in the Ruins**: arrive while someone fights the Boss there, and you join the fight.
 - **08:18** — **When a player rolls against you** (Shackles, for example), your dice tray on the table shows both dice and both totals, yours in gold. It only showed yours.
 - **07:55** — **Bots playing The Tamarin** know that Tiny takes 10 off the Collapse: close to death, they no longer waste a potion on a Collapse that would barely hurt them.
 - **06:36** — **Shackles and other player-versus-player rolls, in the middle of a monster fight**: the tray now shows both dice and both totals (6 against 22), not only yours, so you see who won.

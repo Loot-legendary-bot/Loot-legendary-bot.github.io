@@ -500,6 +500,26 @@
   /* S1682 - note 500 (2) : la page Pro Tour sur la salle aux braseros (DA Dungeon Pro Tour, 14/10) */
   #v-match.ranked::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(90deg,rgba(8,6,5,.82) 0%,rgba(8,6,5,.45) 48%,rgba(8,6,5,.2) 100%),url(/art/da/fonds/protour/salle_aux_braseros.webp) center/cover no-repeat}
+  /* Note 756 (9) - le Pro Tour en 2V2(V2) : mon equipe en grand (moi, mon ami ou la place a inviter), les autres dans l'ombre */
+  .duo-eq{position:absolute;display:flex;justify-content:center;gap:1.6cqw}
+  .duo-eq.moi{left:2%;top:15%;width:44%}
+  .duo-eq.lui{right:2%;width:40%}
+  .duo-eq.lui.un{top:12%} .duo-eq.lui.deux{top:56%;opacity:.62}
+  .duo-mot{position:absolute;font:900 max(15px,2cqh)/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center;text-shadow:0 2px 6px #000}
+  .duo-j{all:unset;box-sizing:border-box;position:relative;display:block;width:9.4cqw;padding:2.2cqh .6cqw 1.8cqh;text-align:center;background:linear-gradient(rgba(24,17,13,.86),rgba(9,7,6,.94));border:.18cqh solid #6d5327;box-shadow:0 1.6cqh 4cqh rgba(0,0,0,.75),inset 0 0 4cqh rgba(0,0,0,.55)}
+  .duo-j img{display:block;height:17cqh;margin:0 auto 1.4cqh;filter:drop-shadow(0 .8cqh 1cqh #000)}
+  .duo-j b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 max(16px,2.7cqh)/1.05 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.03em;color:var(--bone)}
+  .duo-j i{display:block;margin-top:.7cqh;font:400 max(14px,1.75cqh)/1 "Alegreya",Georgia,serif;color:#d9b36a}
+  .duo-j.loin img{filter:brightness(.4) grayscale(1)} .duo-j.loin i{color:#cf5a4c}
+  .duo-j.vide{cursor:pointer;border:.22cqh dashed #b98a3c;background:rgba(12,9,8,.72);transition:border-color .15s,background .15s,transform .15s}
+  .duo-j.vide:hover,.duo-j.vide:focus-visible{border-color:#e9c46a;background:rgba(46,30,16,.82);transform:translateY(-.4cqh)}
+  .duo-j.vide u{display:grid;place-items:center;height:17cqh;margin-bottom:1.4cqh;text-decoration:none;font:300 11cqh/1 "Big Shoulders Display","Arial Black",sans-serif;color:#e9c46a}
+  .duo-eq.lui .duo-j{width:6.2cqw;padding:1.4cqh .4cqw 1.2cqh;border-color:#4a1f1a}
+  .duo-eq.lui .duo-j u{display:grid;place-items:center;height:8.6cqh;margin-bottom:.9cqh;text-decoration:none;font:900 7.4cqh/1 "Big Shoulders Display","Arial Black",sans-serif;color:#a3231d;text-shadow:0 0 1.6cqh rgba(163,35,29,.7)}
+  .duo-eq.lui .duo-j b{font-size:max(13px,1.7cqh);color:#cf5a4c}
+  #v-match.ranked .golaunch .invite.online{border:1px solid #b98a3c;color:#f0dcae;background:rgba(12,9,8,.72)}
+  #v-match.ranked .golaunch .invite.online:hover{border-color:#e9c46a;color:#fff}
+  .duo-vs{position:absolute;left:52%;top:50%;transform:translate(-50%,-50%);font:900 9cqh/1 "Big Shoulders Display","Arial Black",sans-serif;color:var(--bone);text-shadow:0 0 3cqh rgba(163,35,29,.95),0 .5cqh 0 #000}
   /* S1682 - note 500 (1) : le RANK = le tablier, son numero, son nom, et la barre vers le grade suivant */
   #v-match.ranked .grank{top:56cqh;display:flex;align-items:center;gap:1.6cqh}
   .pt-tab{height:13cqh;width:auto;filter:drop-shadow(0 .6cqh 1cqh rgba(0,0,0,.8))}
@@ -1326,7 +1346,9 @@
 .regles .notes li{margin:0 0 .5cqh}
 /* Note 754 (6) - les pages natives : cheat sheet, timer, classes. A l'encre sur le parchemin de la page, qui monte a cote du titre. */
 #v-rules .hsep{display:none}
-#v-rules .regles{grid-template-columns:30cqh minmax(0,1fr)} #v-rules .regles .page:has(.rg-native){margin-top:-19cqh}
+/* 755 (3) - neuf entrees : le menu tient sur la hauteur de la page */
+#v-rules .regles{top:33%} #v-rules .regles nav{gap:.7cqh} #v-rules .regles nav button{padding:.7cqh 1.2cqw} #v-rules .regles nav small{margin-top:.3cqh}
+#v-rules .regles{grid-template-columns:30cqh minmax(0,1fr)} #v-rules .regles .page:has(.rg-native){margin-top:-17cqh}
 .regles .rg-native{font-size:max(15px, 1.8cqh);line-height:1.34;color:#2a1d10;scrollbar-width:thin;scrollbar-color:#7d1610 transparent}
 #v-rules .regles .rg-native{border-width:1.2cqh 1.6cqh;padding:1.4cqh 1.4cqw 2cqh}
 #v-rules .regles .rg-native::-webkit-scrollbar{display:block;width:.8cqh} #v-rules .regles .rg-native::-webkit-scrollbar-thumb{background:#7d1610;border-radius:1cqh}
@@ -1354,6 +1376,13 @@
 .regles .page .rg-classes img{width:8.4cqh;height:8.4cqh;max-width:none;object-fit:cover;object-position:50% 18%;border-radius:50%;border:.4cqh solid var(--dc);background:#111;cursor:default;box-shadow:0 .4cqh 1cqh rgba(0,0,0,.45)}
 .rg-classes b{display:block;font:900 max(17px, 2.4cqh)/1.05 "Big Shoulders Display",sans-serif;letter-spacing:.04em;text-transform:uppercase} .rg-classes i{display:block;font-style:normal;margin:.2cqh 0} .rg-classes small{display:block;color:#5c4629;font-size:.92em}
 /* S1628 - mot de Croze (03/11) : « RULES : la categorie affiche le tuto, en plus du reste » */
+.regles .rg-native .rg-bon ul{list-style:none;padding:0;margin:0} .regles .rg-native .rg-bon li{margin:0 0 .9cqh}
+.rg-faq{columns:2;column-gap:2.4cqw} .rg-faq article{display:grid;grid-template-columns:9cqh 1fr;gap:1.1cqw;break-inside:avoid;margin:0 0 2.4cqh}
+.regles .page .rg-faq img{width:9cqh;height:9cqh;max-width:none;object-fit:cover;object-position:50% 18%;border-radius:50%;border:.4cqh solid #7d1610;background:#111;cursor:default;box-shadow:0 .4cqh 1cqh rgba(0,0,0,.45)}
+.rg-faq h5{margin:.3cqh 0 .7cqh;font:900 max(18px, 2.7cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7d1610} .rg-faq p b{display:block}
+.rg-jour{margin:0 0 .4cqh} .rg-jour summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;justify-content:space-between;padding:.9cqh 0;border-bottom:.2cqh solid #7d1610;font:900 max(18px, 2.7cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#7d1610}
+.rg-jour summary::-webkit-details-marker{display:none} .rg-jour summary:hover,.rg-jour summary:focus-visible{color:#120a04;outline:none} .rg-jour summary small{font:700 max(14px, 1.9cqh)/1 "Big Shoulders Display",sans-serif;color:#5c4629}
+.regles .rg-native .rg-jour ul{margin:1.2cqh 0 2cqh;padding:0;list-style:none} .regles .rg-native .rg-jour li{margin:0 0 .9cqh}
 .regles .notes .tuto-go{margin:.6cqh 0 1.4cqh;padding:.9cqh 1.8cqh;cursor:pointer;border:.3cqh solid #a3231d;border-radius:.4cqh;background:transparent;font:900 max(14px, 2.2cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.08em;color:#a3231d}
 .regles .notes .tuto-go:hover,.regles .notes .tuto-go:focus-visible{background:#a3231d;color:#fff;outline:none}
 .profil{zoom:var(--uz,1);position:absolute;left:5.1%;right:5.1%;top:37%;bottom:6%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;align-content:start;font-family:var(--mono,monospace);color:#e9e2d4}
@@ -3225,8 +3254,11 @@ const REGLES=[
      png de la page de regle ». Ces trois pages sont ecrites ici, plus une image : elles se corrigent d'un mot. */
   ['cheat','Cheat sheet','one game on one page',null],
   ['timer','Dungeon Timer','collapse · portal · draw',null],
+  /* Note 755 (3) - Croze, 24/12 : « degat lignhtning c est x2 contre plate et d autrre subtilite » ; « les FAQ propre a certains perso » ; « la log que est sur la mooon en verison fulll histo ». */
+  ['bon','Good to know','the fine print',null],
   ['classes','The 20 classes','difficulty · strong for · quick read',null],
-  ['patch','Patch notes','what changed, version by version',null],
+  ['faq','Character FAQ','questions, one character at a time',null],
+  ['patch','Patch notes','everything that changed, day by day',null],
   /* S1427 - note 257 (4) : le mode d'emploi du jeu en ligne, une page, pour les amis (OU_ON_EN_EST 12/10 (3)). */
   ['online','How to play online','friends · a room · a code',null],
   /* S1447 - note 306 (8) : les phrases d'aide du panneau WHAT YOU CAN DO, retire de la table, vivent ici. */
@@ -3318,13 +3350,84 @@ const PAGES_NATIVES={
   cheat:()=>'<div class="rg-cheat">'+CHEAT.map(c=>'<section><h4>'+c[0]+'</h4>'+c[1]+'</section>').join('')+'</div>',
   timer:()=>'<p class="rg-tete">One die does three things: its number is the damage you take, it can open a Portal on your Tile, and from turn 7 it decides the card you draw.</p><div class="rg-timers">'
     +tableDuTimer('Run 1','the Ruins replace the dungeon on turn 10',TIMER_DES_REGLES.run1)+tableDuTimer('Run 2','starts on turn 7, in the Ruins',TIMER_DES_REGLES.run2)+'</div>',
+  bon:()=>'<div class="rg-cheat rg-bon">'+BON_A_SAVOIR.map(c=>'<section><h4>'+c[0]+'</h4><ul>'+c[1].map(l=>'<li>'+l+'</li>').join('')+'</ul></section>').join('')+'</div>',
+  faq:()=>'<div class="rg-faq">'+[...new Set(FAQ_DES_PERSOS.map(q=>q[0]))].map(n=>'<article><img alt="" src="/art/personnages/grand/'+idDuPerso(n)+'.webp"><div><h5>'+n+'</h5>'
+    +FAQ_DES_PERSOS.filter(q=>q[0]===n).map(q=>'<p><b>'+q[1]+'</b>'+q[2]+'</p>').join('')+'</div></article>').join('')+'</div>',
   classes:()=>tableDesClasses()};
 window.LLRegles={ ouvre:function(k){ reglesOuverte=k||'cheat'; go('rules'); } };
-const PATCH_NOTES=[
-  ['v0.999 — the 20 character sheets (09/10/2026)',[
-    'RULES — Start: reroll your starting Tile if it has an effect or another player is on it. · Combat: removed "out-of-combat Consumable dmg lets you use your Reaction". · Run 2: dead players may reroll their Quest(s) only (no Character reroll). · Final Duel: Quests are removed. · Legend: + School value, + Splash/AoE definition. Good to know: + TP, + every Mob has STR/DEX/WIS/AGI. · Timer: + Portal Spawn / Damages labels. Character template made generic.',
-    'CHARACTERS — ManBearPig: First Strike reworded. Opportunistic Feeder: +1 STR kept in run 2. · Cook: Hot Stuff reworked: 1d6+WIS Fire; Discard 1 consumable → add STR, hits all Mobs on your Tile. New ↺ Wow what is this? (replaces Starving Dungeon). · Green: Entangle = Stun + no Flee this combat (no more Weapon Attack). New ↺ Backlash (replaces Poisonous Bark). · Guard: Growth Spike → Bulwark, next hit only. Guard Stance: next opp. turn only. Fortress: once per combat. · Turd: Fecalome 3 + Chaos dmg. Flee Flush: targets 1d10, 6+ dodge + TP. Trash: mid-turn only, "ignore its effects" removed. Bono Bono heals HP. · Necromancer: Fear hits players only. Doom Aura 1 → 1d6 Chaos, on being targeted, before dmg. Twist Fate: on another player’s turn. · Dredger: All-in = next attack only. Overconfident heals HP. Trap → Sticky Fingers. · Aristocrat: Silver Tongue = +1 rarity (max Legendary). · Poisoner: Poison resistant → Poison Immune. Venom reworked: use a consumable → +1 Poison permanently. Toxic Bomb "before" removed. Luck Bloom = one die. · Golmon: Wild Swing heal only on a 15+ kill. Rage once per combat. Primal Path "may" removed. · Cleric: Holy Grease reworded. Divine Intervention: any player. Voices: +x Arcane (not dmg). · Robert: Bady Rock & Cake reworded. Dents du Bonheur: draw 1 Rare. · Wizard: Modify Reality vs a player. Lightning Ray x2 also vs Mobs weak to Lightning. Hat Said So: on pick. Ice Block once per combat. · Boltwright: Weapon Attack added back. Live Wire: deals ⚡ (no more 1d6). Setup → Overspeed: Opposed 1d20 + AGI, deal (Success) or take (Fail) the difference as Lightning dmg. Ground Yourself → Overcharge. · Rogue: Razor Loop needs a DEX/AGI Melee weapon. Toxic Vanish: kill → loot. Pickpocket = Opposed roll. · Guru: Genjutsu = Opposed roll. Contagious Fanaticism heals HP on your Tile. · Tamarin: Tiny through Turn 9 (included). Banana Flee = Opposed roll. · Vampire: Sanguine Strike = missing HP − target STR (reworded). · Whiff: Happy Hour heals HP. Not Pleasant Smell = meet a player (Tile/combat).',
-    'WORDING (all sheets) — damage → dmg · tile/gear/mob → Tile/Gear/Mob · "1d20AGI check → Win" / "VS 1d20" → "Opposed 1d20 + AGI → Success" · "in tile" → "on your Tile" · fight → combat · typos fixed.']]];
+/* ---- GOOD TO KNOW ----  Source : `SPEC.md` (6.2, 6.6, 6.6.2, 6.7.5, 8, 8.1, 8.2) et `docs/RULES.md`. Une regle qui change se corrige ici d'un mot. */
+const BON_A_SAVOIR=[
+  ["Damage",[
+    "<b>Lightning vs Plate: ×2.</b> A player wearing at least one Plate piece takes double Lightning damage. One piece is enough, more pieces change nothing.",
+    "<b>Your schools add up.</b> An attack with a school adds your number in that school. A generic attack adds nothing.",
+    "<b>The order</b>: dice and stats, then your school, then the ×2 and ×3, then what the target takes off. An immune target takes 0.",
+    "<b>One roll for everyone</b> when an attack hits several targets. Each one takes off their own resistances.",
+    "<b>AoE is a damage type</b>, not an area: the card says who is hit.",
+    "<b>A stat never drops below 0.</b> With 3 DEX and a −10 DEX ring, you have 0 DEX.",
+    "<b>The hit still lands</b> if its author dies before you take it."]],
+  ["Dice",[
+    "<b>Natural 20 and natural 1</b> decide on their own, whatever the bonuses. In an opposed roll, only the die of the one who acts counts for that.",
+    "<b>“On 6”</b> on a card reads the die itself, before any bonus.",
+    "<b>A die changed by a card</b> counts at its new face: a 6 turned into a 3 is a 3.",
+    "<b>Reroll</b>: you keep the second result, even a worse one, unless the card says to keep the best."]],
+  ["Collapse and traps",[
+    "<b>The Collapse has no type and no school.</b> Armor, resistances and immunities do nothing. A card that names it, or that absorbs or redirects a hit, still works.",
+    "<b>Reactions only work in a fight</b>: never on a trap, never on the Collapse.",
+    "<b>A trap cannot be dodged by leaving</b>: its damage follows you."]],
+  ["Fights",[
+    "<b>The order is set when the fight starts</b> and does not change if someone’s AGI moves later.",
+    "<b>Arriving on a Tile does not put you in the fight</b> going on there, except in the Ruins on The Arena, The Doom Compass and The Nexus Gate: their Boss takes you in.",
+    "<b>Leave before the hit lands</b>, with a card, a Reaction or your Signature, and you do not take it. If your escape fails, you do.",
+    "<b>Stunned</b>: you skip your skill, you keep your cards and your Signature. A stunned Mob skips its whole turn.",
+    "<b>Fleeing several players</b>: one roll against each. A single failure keeps you there, and everyone who beat you hits you.",
+    "<b>Killed while fleeing</b>: you die on the spot, you do not get away.",
+    "<b>Changing gear in a fight</b> costs your skill, but you change as many pieces as you want that turn.",
+    "<b>After 33 rounds</b> a fight stops, with no winner."]],
+  ["Tiles",[
+    "<b>Every arrival plays the entry effect</b>: Move, teleport, swap, flee. Only a card that says “no entry effect” skips it.",
+    "<b>The Cell</b>: you are locked in. One Action to try: a Rusty Key, your whole hand, or 1d20 + STR (15+, or 20+ in the Ruins; one roll per turn). A teleport frees you too.",
+    "<b>A corpse holds its Tile in play.</b> One Action takes as many cards as you want from it."]],
+  ["Loot",[
+    "<b>Secret cards</b> only come from Bosses, 1 time in 10. An effect that raises the rarity stops at Legendary.",
+    "<b>Your own weapon</b>, the one on your sheet, can never be stolen or destroyed."]]];
+/* ---- LA FAQ DES PERSONNAGES ----  [personnage, question, reponse, capacite dont elle parle] : `garde_regles_natives` verifie que la capacite est encore sur la fiche. */
+const FAQ_DES_PERSOS=[
+  ["The ManBearPig", "Can he heal?", "Never during a run: heals, Max HP and Boss kills do nothing. He is back to full HP after a run. If he dies, he does not come back before the next one.", "No Second Helpings"],
+  ["The ManBearPig", "Can he flee?", "No, he has no Flee skill. He is the only one who cannot leave a fight that way.", "Charge"],
+  ["The ManBearPig", "Who acts before him?", "The Tamarin, anyone whose First Strike comes from an item, and whoever won the Rock-Paper-Scissors.", "First Strike"],
+  ["The Cook", "Who does Hot Stuff hit with a discard?", "Everyone on the Tile but him, with one roll. Without a discard, one target.", "Hot Stuff"],
+  ["The Mailman", "Do I take the hit if Used to Run works?", "No, you are gone before it lands. It counts as a Flee, so what stops a Flee stops it.", "Used to Run"],
+  ["The Mailman", "Invitations in the Final Duel?", "No. The duel is on no Tile: cards that only move you stay greyed out.", "Postal Authority"],
+  ["The Green", "Who does Ancient Overgrowth stun?", "Everyone else in the fight. Each one skips their next turn. You cannot play it before the fight starts.", "Ancient Overgrowth"],
+  ["The Green", "Why is Toxic Vapes greyed out?", "Nobody is Stunned.", "Toxic Vapes"],
+  ["The Guard", "Does Fortress Mode work on the Collapse?", "Yes, the −1 is on all damage, Collapse included.", "Fortress Mode"],
+  ["The Guard", "Can I parry a trap?", "No. A Reaction only works in a fight. Bulwark does work on a trap or on the Collapse.", "Guard's Parry"],
+  ["The Turd", "Fecalome Gift: what if I roll a natural 1?", "A natural 1 is always the lowest, whatever the DEX. A rerolled die replaces the first one.", "Fecalome Gift"],
+  ["The Dredger", "All-in and a critical?", "The ×3 comes last: ((4 + 4) + 3 DEX) × 3 = 33. It works with an empty hand.", "All-in"],
+  ["The Dredger", "Burnt Butt Toss kills the one who flees?", "They die on the spot, they do not get away.", "Burnt Butt Toss"],
+  ["The Aristocrat", "Make It Rain with King’s Crown?", "The dice and your Chaos are both tripled: (7 + 5) × 3 = 36.", "Make It Rain"],
+  ["The Poisoner", "Does Toxic Bomb save me?", "You heal first, then the blow lands. You live if the heal covers it.", "Toxic Bomb"],
+  ["The Poisoner", "Do I keep my Poison?", "Venom starts again from 0 in run 2. What you gain in run 2 stays for the Final Duel.", "Venom"],
+  ["The Poisoner", "Luck Bloom on a Flee?", "Yes. It works on your very next roll, whatever it is.", "Luck Bloom"],
+  ["The Golmon", "How often can I try Rage?", "Every time you take damage in a fight, until it works once.", "Rage"],
+  ["The Cleric", "Can I save someone else?", "Yes, any player on your Tile who would die in a fight. Once per run.", "Divine Intervention"],
+  ["The Cleric", "Do I keep the Arcane of Sky Help?", "Yes, for the whole game.", "Sky Help"],
+  ["The Robert", "Which dice can Fake Unlucky change?", "Your own. Never the Collapse, never a die already on 1.", "Fake Unlucky"],
+  ["The Wizard", "Modify Reality: do entry effects play?", "Yes, for both of you: you each arrive on the other’s Tile.", "Modify Reality"],
+  ["The Rogue", "When am I hidden?", "With 2 cards or fewer in hand. Mobs and area hits still reach you. In a fight, you show yourself with your first skill.", "Stealth Threat"],
+  ["The Rogue", "Is Toxic Vanish a Flee?", "No. What stops a Flee does not stop it, except Uncommon and Rare Caltrops.", "Toxic Vanish"],
+  ["The Guru", "What do I guess with Third Eye?", "The number of their next attack, as listed on their card. If you are right, that attack does not happen.", "Third Eye"],
+  ["The Guru", "What can Forbidden Genjutsu pick?", "Any of the target’s combat skills, Flee included. If it deals no damage, they only take your Chaos.", "Forbidden Genjutsu"],
+  ["The Tamarin", "Do I lose Ruins Terror when I leave the Ruins?", "No. Once you have it, you keep it for the rest of the game.", "Ruins Terror"],
+  ["The Vampire", "When does Mist Form work?", "On the Move action only. Not on a teleport, a card or a Flee.", "Mist Form"],
+  ["The Whiff", "What happens on a 1 with Spectral Roulette?", "You take 99 Frost and the whole hit. On 2 to 6 the hit is halved, rounded down.", "Spectral Roulette"],
+  ["The Whiff", "Drunken Bet: who drinks first?", "You do, three Shots in a row. If you are still standing, your opponent drinks three.", "Drunken Bet"],
+  ["The Whiff", "Is a 20 set by Glitch a natural 20?", "Yes, a critical success.", "Glitch"],
+  ["The Necromancer", "Who must kill the Skeleton for Grave Robber?", "You. Its loot goes up one rarity and you heal 1 + your Chaos.", "Grave Robber"],
+  ["The Necromancer", "Can someone resist Fear?", "They roll 1d20 + WIS each. It is a real Flee: Caltrops stop it.", "Fear"],
+  ["The Boltwright", "Which dice trigger Static Electricity?", "Any test die on its highest face, from anyone in your fight. Damage dice do not count. It hits you too.", "Static Electricity"],
+  ["The Boltwright", "When can I give someone Plate?", "Any time, even on their turn, if the slot is empty. They cannot refuse, and your Lightning then hits them twice as hard.", "Conductive Armor"],
+  ["The Boltwright", "Do I keep Overcharge?", "It starts again from 0 in run 2. What you gain in run 2 stays for the Final Duel.", "Overcharge"]];
 /* S1414 - BG-1 (note 235 (4), BOARDGAME.md) - Phrase de Croze : « Au HOME j'ouvre BOARDGAME,
    je mets mon mail, je clique, et on me dit que je serai le premier informe. » Le jeu n'a
    pas de serveur : l'adresse est gardee au profil (`preorder.email`) ; l'envoi au collecteur
@@ -3402,7 +3505,7 @@ function peinsLesRegles(){
   } else {
     const n=document.createElement('div');
     n.className='notes';
-    let h='<h3>Patch notes</h3>';
+    let h='';
     if(PAGES_NATIVES[r[0]]){ n.className='notes rg-native'; n.innerHTML=PAGES_NATIVES[r[0]](); page.appendChild(n); box.appendChild(page); return; }
     if(r[0]==='tour'){
       h='<h3>Your turn</h3>'+TON_TOUR.map(([tete,ls])=>'<h4>'+tete+'</h4><ul>'+ls.map(l=>'<li>'+l+'</li>').join('')+'</ul>').join('');
@@ -3425,15 +3528,11 @@ function peinsLesRegles(){
       h='<h3>How to play online</h3>'+COMMENT_EN_LIGNE.map(([tete,ls])=>'<h4>'+tete+'</h4><ol>'+ls.map(l=>'<li>'+l+'</li>').join('')+'</ol>').join('');
       n.innerHTML=h; page.appendChild(n); box.appendChild(page); return;
     }
-    PATCH_NOTES.forEach(([v,ls])=>{
-      h+='<h4>'+v+'</h4>'+ls.map(l=>{
-        const m=/^([A-Z][A-Z ()]+) — (.*)$/.exec(l); const tete=m?m[1]:''; const corps=m?m[2]:l;
-        return '<p><b>'+tete+'</b></p><ul>'+corps.split(' · ').map(x=>'<li>'+x+'</li>').join('')+'</ul>';
-      }).join('');
-    });
-    h+='<h4>This build</h4><p id="regles-build">'+(document.getElementById('version').textContent||'—')+'</p>';
-    n.innerHTML=h;
-    page.appendChild(n);
+    /* 755 (3) - le meme journal que la version en bas du HOME, du premier jour a aujourd'hui : un jour par volet, les deux derniers ouverts */
+    n.className='notes rg-native'; n.innerHTML='<p>…</p>'; page.appendChild(n);
+    window.LLPatchNotes.lis().then(jours=>{
+      n.innerHTML=jours.map((j,i)=>'<details class="rg-jour"'+(i<2?' open':'')+'><summary>'+j.titre+'<small>'+j.n+'</small></summary>'+j.html+'</details>').join('');
+    }).catch(()=>{ n.innerHTML='<p>The patch notes could not be loaded.</p>'; });
   }
   box.appendChild(page);
 }
@@ -3566,6 +3665,9 @@ fetch('/__version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json(
     if(liste) h+='</ul>';
     return h;
   }
+  /* 755 (3) - le journal, un element par jour (`## 24 Dec 2026`), pour RULES > PATCH NOTES */
+  window.LLPatchNotes={ lis:function(){ return fetch('/__patch_notes.md',{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('patch notes'); return r.text(); }).then(function(md){
+    return md.split(/^## /m).slice(1).map(function(b){ const k=b.indexOf('\n'), corps=b.slice(k+1); return { titre:ligne(b.slice(0,k).trim()), n:(corps.match(/^- /gm)||[]).length, html:rendu(corps) }; }); }); } };
   v.addEventListener('click',function(ev){
     ev.stopPropagation();
     if(document.getElementById('notes-patch')) return;
@@ -3777,6 +3879,8 @@ const MODES=[['ffa','Free-for-all','One winner. Everything funnels into the Fina
 const MODES_DU_CTX = {bots:['ffa','2v2','2v2v2','ffa6'], exp:['2v2','2v2v2','ffa6'], draft:['ffa']};
 const MODES_EN_TEST = ['2v2','2v2v2','ffa6'];
 const mchips=document.getElementById('mchips'), arena=document.getElementById('arena');
+/* Note 756 (9) (Croze, 24/12) : « dungeon pro tour faut qu'on puisse y acceder en 2V2 » - le format de la file */
+let formatProTour='FFA';
 /* seat order is always [you, ally-or-slot, foe, foe] */
 const FFA =[[22,24],[78,24],[22,76],[78,76]];
 /* note 136 - le FFA se joue a 3, 4 ou 5 sieges, TIRES AU SORT. Quatre garde
@@ -3817,7 +3921,38 @@ function seat(x,y,col,label,slot){
   return '<div class="seat'+(slot?' slot':'')+'" style="left:'+x+'%;top:'+y+'%;color:'+col+
     '"><u></u>'+label+'</div>';
 }
+/* Note 756 (9) - YOUR TEAM : moi et mon ami (ou la place a inviter), et les equipes de la file */
+function drawDuo(){
+  const D=window.LLProTour&&window.LLProTour.duo?window.LLProTour.duo():{ami:null,envoyee:null};
+  let p=null; try{ p=window.LLProfil.lis(); }catch(e){ p=null; }
+  const mk=(t,c,x)=>{ const n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n; };
+  const tab=g=>{ const i=mk('img'); i.alt=''; i.src='/art/grades/tablier_'+String(typeof g==='number'&&g>=1&&g<=33?Math.round(g):1).padStart(2,'0')+'.webp'; return i; };
+  const joueur=(nom,g,dit,cls)=>{ const d=mk('div','duo-j'+(cls||'')); d.appendChild(tab(g)); d.appendChild(mk('b',null,nom)); if(dit) d.appendChild(mk('i',null,dit)); return d; };
+  const mot=(x,c,st)=>{ const n=mk('div','duo-mot',x); n.style.cssText=st+';color:'+c; return n; };
+  arena.innerHTML='';
+  arena.appendChild(mot('Your team',MOI_COL,'left:2%;width:44%;top:7%'));
+  const eq=mk('div','duo-eq moi'); arena.appendChild(eq);
+  const mg=p&&typeof p.grade==='number'?p.grade:1;
+  eq.appendChild(joueur(PROFILE.pseudo,mg,'GRADE '+mg));
+  if(D.ami) eq.appendChild(joueur(D.ami.pseudo,D.ami.grade,D.ami.la?'GRADE '+(D.ami.grade||1):'not back yet',D.ami.la?'':' loin'));
+  else {
+    const v=mk('button','duo-j vide'); v.type='button'; v.id='duo-invite';
+    v.appendChild(mk('u',null,'+')); v.appendChild(mk('b',null,D.envoyee&&!D.envoyee.non?D.envoyee.pseudo:'Invite friend')); if(D.envoyee) v.appendChild(mk('i',null,D.envoyee.non?'said no':'invited…'));
+    v.addEventListener('click',()=>{ if(window.LLProTour) window.LLProTour.invite(); });
+    eq.appendChild(v);
+  }
+  arena.appendChild(mk('div','duo-vs','VS'));
+  [['un','Team 2',4],['deux','Team 3',48]].forEach(([k,nom,haut])=>{
+    arena.appendChild(mot(nom,'#cf5a4c','right:2%;width:40%;top:'+haut+'%'));
+    const e=mk('div','duo-eq lui '+k); [0,1].forEach(()=>{ const q=mk('div','duo-j'); q.appendChild(mk('u',null,'?')); q.appendChild(mk('b',null,'Player')); e.appendChild(q); }); arena.appendChild(e);
+  });
+}
+/* le HOME ouvre la page a deux (l'invitation acceptee) ; le duo change : la page se repeint */
+window.LLOuvreLeDuo=()=>{ formatProTour='DUO'; go('match','ranked'); };
+if(window.LLProTour&&window.LLProTour.surDuo) window.LLProTour.surDuo(()=>{ if(matchCtx==='ranked'&&formatProTour==='DUO') paintMatch('ranked'); });
+else window.addEventListener('load',()=>{ if(window.LLProTour&&window.LLProTour.surDuo) window.LLProTour.surDuo(()=>{ if(matchCtx==='ranked'&&formatProTour==='DUO') paintMatch('ranked'); }); });
 function drawArena(){
+  if(matchCtx==='ranked' && formatProTour==='DUO'){ drawDuo(); return; }
   const ffa = matchMode==='ffa' || matchMode==='ffa6';
   const trois = matchMode==='2v2v2';
   const pts = ffa ? placesFFA(siegesFFA) : trois ? P2V2V2 : P2V2;
@@ -3954,7 +4089,7 @@ function paintMatch(ctx){
   const t=document.getElementById('mtitle');
   t.textContent = TITRE_DU_MATCH[ctx];
   t.classList.toggle('serif', ctx==='ranked');
-  document.getElementById('golaunch').textContent = ctx==='ranked' ? 'Find match' : 'Start';
+  document.getElementById('golaunch').textContent = ctx==='ranked' ? (formatProTour==='DUO'?'Find 2V2(V2) match':'Find match') : 'Start';
   document.getElementById('grank').innerHTML = ctx==='ranked'
     ? '<i>Rank</i>'   /* S1682 - note 500 (1) : plus de « Bronze III » - le tablier, peint par rangProTour() */
     : ctx==='daily'
@@ -3982,6 +4117,12 @@ function paintMatch(ctx){
     b.addEventListener('click',()=>{matchMode=k;paintMatch(matchCtx);});
     parent.appendChild(b);
   });
+  /* Note 756 (9) : le Pro Tour a deux files - chacun pour soi, ou 2V2(V2) */
+  if(ctx==='ranked') [['FFA','Free-for-all'],['DUO','2V2(V2)']].forEach(([k,title])=>{
+    const b=document.createElement('button'); b.className='mchip'+(k===formatProTour?' sel':''); b.textContent=title; b.dataset.format=k;
+    b.addEventListener('click',()=>{ formatProTour=k; paintMatch('ranked'); if(k==='DUO'&&window.LLProTour) window.LLProTour.passeDuo(); });
+    mchips.appendChild(b);
+  });
   /* S1413 - DD-2 (note 233 (2)) : le Daily est une table FIXE (DAILY_DUNGEON 0 (3)) -
      chacun pour soi, 4 sieges ; et l'enveloppe du jour se lit AVANT de payer. */
   /* S1414 - DD-2 bis (note 235 (5)) : la table est CELLE DU DEFI (sieges + mode),
@@ -4001,7 +4142,7 @@ function paintMatch(ctx){
     /* S2117 - note 730 (7) (« Les runes ne doivent pas marcher en draft et ca doit etre indiquee sur le mode draft ») */
     const nr=document.createElement('span'); nr.className='sans-runes'; nr.textContent='NO RUNES IN DRAFT'; ml.appendChild(nr);
   }
-  if(ctx==='ranked'){ matchMode='ffa'; document.getElementById('mline').textContent='Free-for-all, 2 to 6 players from the queue — never a bot. A full table starts at once, otherwise after 2 minutes. '+(window.LL_DPT_GRATUIT===true?'Free entry for now.':'Your ticket ('+(window.LLTickets?window.LLTickets.PRIX.dpl:500)+' teeth) is used only when the game starts.'); }
+  if(ctx==='ranked'){ matchMode='ffa'; document.getElementById('mline').textContent=(formatProTour==='DUO'?'Teams of two, 4 or 6 players from the queue — never a bot. Six players start at once, otherwise after 30 seconds. ':'Free-for-all, 2 to 6 players from the queue — never a bot. A full table starts at once, otherwise after 30 seconds. ')+(window.LL_DPT_GRATUIT===true?'Free entry for now.':'Your ticket ('+(window.LLTickets?window.LLTickets.PRIX.dpl:500)+' teeth) is used only when the game starts.'); }
   if(ctx==='daily' && window.LLTickets){
     const T=window.LLTickets, sc=T.duJour(), p=window.LLProfil.lis();
     const poche=T.enPoche(p).daily;
@@ -4071,9 +4212,13 @@ function paintMatch(ctx){
   }
   /* S1425 - NET-1 (2) : Play with friends ouvre le salon (salon.js) ; en VS BOTS seulement. */
   const gon=document.getElementById('goonline');
-  gon.style.display = ctx==='bots' || ctx==='draft' ? '' : 'none';
+  const duo = ctx==='ranked' && formatProTour==='DUO';   /* 756 (9) : INVITE FRIEND, a cote de FIND 2V2(V2) MATCH */
+  const lui = duo && window.LLProTour && window.LLProTour.duo ? window.LLProTour.duo().ami : null;
+  gon.style.display = ctx==='bots' || ctx==='draft' || duo ? '' : 'none';
+  gon.textContent = duo ? (lui ? 'Leave '+lui.pseudo : 'Invite friend') : 'Play with friends';
+  gon.title = duo ? '' : 'Online: a room code for your friends';
   /* S1978 - train 1502 : depuis la porte DRAFT, le salon se cree en DRAFT (le relais impose les quatre sieges) */
-  gon.onclick=()=>{ if(window.LLSalon) window.LLSalon.ouvre(ctx==='draft' ? { draft: true } : undefined); };
+  gon.onclick = duo ? ()=>{ if(window.LLProTour) (lui ? window.LLProTour.quitteLAmi : window.LLProTour.invite)(); } : ()=>{ if(window.LLSalon) window.LLSalon.ouvre(ctx==='draft' ? { draft: true } : undefined); };
   const inv=document.getElementById('invite');
   /* note 136 - « pour FFA on doit pas pouvoir invite a friend » : les places
      sont tirees au sort, donc il n'y a personne a inviter. On le RETIRE au
@@ -5501,7 +5646,7 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
     }
     /* S1676 - note 495 (1) : FIND MATCH entre dans la file du serveur (`protour.js`). */
     if (e.ctx === 'ranked' && window.LLProTour && !window.LL_DPT_ENDORMI) {
-      window.LLProTour.cherche();
+      window.LLProTour.cherche(typeof formatProTour === 'string' ? formatProTour : 'FFA');   /* 756 (9) */
       return;
     }
     /* S1968 - note 670 (4) : START du draft ouvre la boucle de picks (`?draft=picks`), la chaine de requete
