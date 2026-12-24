@@ -1164,6 +1164,8 @@
     'How you score': 'Comment on marque',
     'COMBO': 'COMBO', 'COMBOS': 'COMBOS', 'QUEST': 'QUÊTE', 'QUESTS': 'QUÊTES', 'CHESTS': 'COFFRES', 'FINISHED': 'TERMINÉ', 'Close': 'Fermer',
     'HOW YOU SCORE': 'COMMENT ON MARQUE',
+    'each one you finish': 'chaque quête finie', 'kills in the same turn': 'dans le même tour', 'every card you pull': 'chaque carte tirée',
+    '3 KILLS OR MORE': '3 KILLS OU PLUS', 'A BOSS TRIPLES THE TURN': 'UN BOSS TRIPLE LE TOUR',
     '2 kills in the same turn': '2 kills dans le même tour',
     '3 or more': '3 ou plus',
     'with a Boss': 'avec un Boss',

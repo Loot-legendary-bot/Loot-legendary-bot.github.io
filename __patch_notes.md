@@ -3,6 +3,11 @@
 
 ## 24 Dec 2026
 
+- **15:14** — **Arcade: a pinball score display.** It takes the top of the screen. Kill a mob and its picture lights up in orange dots, the tongue licks the board, the score climbs; two kills in a turn and COMBO appears, and the flames grow. In combat it sits at the top right.
+- **15:14** — **Arcade, HOW YOU SCORE**: a pay table. Every thing has its picture and its points, and a combo reads from left to right: a Boss and a mob in the same turn, ×3 = 90.
+- **15:14** — **New emotes: eight goblins.** Click your portrait: Lick it!, Ha ha!, Argh!, I am dying, Well played, Mercy!, Deal?, Your turn, hurry. The last three show up online with the next server update.
+- **15:14** — **Painted icons everywhere**: every attack type and every magic school has its own, on your sheet, in the card texts, in the log and in RULES.
+- **15:14** — **Fixed: BIGGEST HIT**, at the end of an Arcade run, now gives the plain name of the weapon.
 - **14:48** — **Fixed: The Mailman could freeze the game** by playing Used to Run twice during the same hit. He now leaves and the game goes on.
 - **14:48** — **The Goblin Casino**: once you have answered, PLAY / LEAVE no longer stays on screen behind the dice and behind YOU BUST.
 - **14:48** — **The Big Needle**: in CHOOSE YOUR ATTACK, the type of the attack no longer touches the edges of its plate.

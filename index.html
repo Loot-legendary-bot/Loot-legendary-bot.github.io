@@ -28,6 +28,9 @@
       /* S1574 · note 394 ① — « je lis tout sans plisser les yeux » : AUCUN texte du jeu sous 14 px. Toute taille de corps
          plus petite (les 396 `calc(Npx * var(--lisible, 1))`, les littéraux et les raccourcis `font:`) passe par
          `max(14px, …)` : au-dessus de 14 rien ne bouge, en dessous tout monte à 14. */
+      /* note 755 (4) - LES ICONES PEINTES : la police LL Icons ne contient que ces signes (fabrique : docs/outils_classeur/fais_la_police.py) ;
+         en tete de chaque famille, elle remplace les emojis du systeme, les memes partout, sans toucher aux textes */
+      @font-face { font-family: "LL Icons"; src: url(/art/ui/ll_icons.woff2) format("woff2"); font-display: block; unicode-range: U+1F300, U+1F381, U+1F3AF, U+1F3B2, U+1F3B4, U+1F3C3, U+1F3C6, U+1F3F9, U+1F441, U+1F451, U+1F479, U+1F480, U+1F4A5, U+1F4A8, U+1F4AB, U+1F4DC, U+1F525, U+1F52E, U+1F575, U+1F5DD, U+1F5E1, U+1F6AA, U+1F6E1, U+1F91D, U+1F9B7, U+1F9EA, U+1F9ED, U+1F9F0, U+1FA78, U+2316, U+2620, U+2694, U+2699, U+26A1, U+2744; }
       :root { --lisible: 1.15; }
 
       /*
@@ -249,9 +252,9 @@
         --ec-lightning: #D9C15E;
         --ec-poison:    #7FB069;
         --rule:      #2F2F2F;
-        --display:   "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;
-        --serif:     "Alegreya", "Palatino Linotype", Georgia, serif;   /* 754 (11) : jamais definie, douze textes tombaient en Times (la bulle des sorts, les refus) */
-        --mono:      "Courier Prime", "Courier New", monospace;
+        --display:   "LL Icons", "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;
+        --serif:     "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif;   /* 754 (11) : jamais definie, douze textes tombaient en Times (la bulle des sorts, les refus) */
+        --mono:      "LL Icons", "Courier Prime", "Courier New", monospace;
         --pop:       cubic-bezier(.2, 1.5, .35, 1);
         /*
          * ⛑ S192 — **LA COUCHE DU ZOOM, UN SEUL NOMBRE POUR TOUTE LA FAMILLE.**
@@ -1365,7 +1368,7 @@
         display: flex; gap: .7em; align-items: baseline; padding: .55em 1.2em; border: 1px solid #B57BFF;
         background: rgba(20, 10, 34, .92); box-shadow: 0 0 24px rgba(181, 123, 255, .45); animation: nt-tp-bandeau 3.2s ease-out 1 both; }
       .nt-tp-bandeau-lib { font: 600 12px/1 var(--display); letter-spacing: .12em; color: #B57BFF; }
-      .nt-tp-bandeau-texte { font: 400 20px/1.2 'Alegreya', Georgia, serif; color: #F1E6FF; }
+      .nt-tp-bandeau-texte { font: 400 20px/1.2 "LL Icons", 'Alegreya', Georgia, serif; color: #F1E6FF; }
       @keyframes nt-tp-bandeau { 0% { opacity: 0; transform: translate(-50%, -8px); } 10%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
       .nouvelle-table .nt-presence.nt-mort-joue .nt-vp > .ry { animation: nt-sy-mort 1s steps(6, jump-none) 1 both; animation-delay: var(--fondu-age, 0ms); }
       .nouvelle-table .nt-presence.nt-mort-joue .nt-vp .rx { animation: nt-sx-mort calc(1s / 6) steps(8, jump-none) 6 both; animation-delay: var(--fondu-age, 0ms); }
@@ -3787,7 +3790,7 @@
       .scene-cadre.lanceur { border-color: var(--slate); }
       /* S1659 · note 464 ④ — Fear : un fuyard s'encadre en rouge et porte FLEES */
       .scene-cadre.fuit { border-color: #c0392b; box-shadow: 0 0 0 3px #c0392b, 0 0 22px rgba(192,57,43,.65); }
-      .scene-fuit { font: 800 26px/1 "Big Shoulders Display","Arial Black",sans-serif; letter-spacing: .1em;
+      .scene-fuit { font: 800 26px/1 "LL Icons", "Big Shoulders Display","Arial Black",sans-serif; letter-spacing: .1em;
         color: #fff; background: #c0392b; padding: 4px 12px; border-radius: 4px; }
       /* S1439 · note 287 ② (capture 06) — LE GAGNANT D'UN JET À PLUSIEURS S'ENTOURE : les coins
          arcade animés du character select (283 ①), même langage, au lieu du seul petit « WIN » perdu
@@ -13074,7 +13077,7 @@
       /* S1917 · note 648 ⑤ (a) — `select_v1` (docs/maquettes/select_v1.html), ses valeurs au pixel de la composition
          1920 × 1080 : `--sv` vaut 1 px de la maquette. */
       .sv1 { --sv: calc(var(--uvw) / 19.2); --stock: #F2F2F2; --dim: #A1A1A1; --vif: #EE4B4B; --ink: #0B0B0B;
-             --dsp: "Big Shoulders Display", "Arial Narrow", sans-serif; --srf: "Alegreya", Georgia, serif;
+             --dsp: "LL Icons", "Big Shoulders Display", "Arial Narrow", sans-serif; --srf: "LL Icons", "Alegreya", Georgia, serif;
              background: var(--ink); color: var(--stock); font-family: var(--srf); text-align: left; }
       .sv1 button { all: unset; box-sizing: border-box; cursor: pointer; }
       .sv1 button:disabled { cursor: default; }
@@ -13757,12 +13760,12 @@
       .nouvelle-table .tv2-liste {
         align-self: stretch; width: min(100%, 900px); padding: 18px 28px 22px 40px;
         background: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,.62), rgba(0,0,0,.28) 70%, transparent);
-        font-family: "Alegreya", "Palatino Linotype", Georgia, serif; color: #8F8A80; text-shadow: 0 1px 3px rgba(0,0,0,.95);
+        font-family: "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; color: #8F8A80; text-shadow: 0 1px 3px rgba(0,0,0,.95);
       }
       .nouvelle-table .tv2-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 18px;
         padding-bottom: 8px; border-bottom: 1px solid transparent;
         border-image: linear-gradient(90deg, rgba(242,196,107,.85), rgba(242,196,107,.35) 60%, transparent) 1; }
-      .nouvelle-table .tv2-titre { font-family: "Alegreya", "Palatino Linotype", Georgia, serif; font-weight: 700;
+      .nouvelle-table .tv2-titre { font-family: "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; font-weight: 700;
         font-size: calc(28px * var(--lisible, 1)); letter-spacing: .05em; text-transform: none; color: #EDE3CC; }
       .nouvelle-table .tv2-replique { font-size: calc(16px * var(--lisible, 1)); font-style: italic; text-align: right; max-width: 55%; color: #C9C3B4; }
       .nouvelle-table .tv2-lignes { display: flex; flex-direction: column; gap: 14px; }
@@ -13926,7 +13929,7 @@
       /* S1726 · note 546 ② — DEUX VOIX (défaut) : `--mono` est le serif partout, la LED du bac prend le moderne */
       html[data-voix="deux"] { --mono: "Alegreya", "Palatino Linotype", Georgia, serif; }
       html[data-voix="deux"] .boite-des .bd-bandeau { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .1em; }
-      html[data-voix="deux"] #tuto-canson .tc-titre { font-family: "Alegreya", "Palatino Linotype", Georgia, serif !important; font-weight: 700 !important; }
+      html[data-voix="deux"] #tuto-canson .tc-titre { font-family: "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif !important; font-weight: 700 !important; }
       /* S1469 · note 357 ④ — « une seule famille de polices » : le verdict 338 ⑬ PARTOUT. Audit : huit déclarations
          en dur (Georgia, system-ui, Courier Prime ×3, Arial Black ×3) ramenées sur `--display` (titres, boutons,
          gros chiffres) ou `--mono` (= Alegreya sous TABLE v2 : ce qui se lit). Hors champ : le bandeau ADMIN
@@ -14231,7 +14234,7 @@
       .boite-des .bd-cause { flex: none; }
       /* S1672 · note 492 ④ — LE BANDEAU DE BORNE : afficheur à LEDs, le jet en fixe puis un défilé lent, en boucle */
       .boite-des .bd-bandeau { position: relative; align-self: stretch; overflow: hidden; height: 30px;
-        font-family: "VT323", monospace; font-weight: 400; font-size: 24px; letter-spacing: .08em; line-height: 30px;
+        font-family: "LL Icons", "VT323", monospace; font-weight: 400; font-size: 24px; letter-spacing: .08em; line-height: 30px;
         color: #ffb347; text-shadow: 0 0 4px rgba(255, 150, 40, .85), 0 0 10px rgba(255, 110, 20, .45);
         background: radial-gradient(circle, rgba(255, 140, 30, .10) 1px, transparent 1.4px) 0 0 / 4px 4px, #120b06;
         border: 1px solid #3a2a16; border-radius: 3px; box-shadow: inset 0 0 8px rgba(0, 0, 0, .9); }
@@ -14532,7 +14535,7 @@
       /* S1461 · note 342 ④ — END TURN sur une ligne, le compte à défausser en pastille rouge au coin */
       .a-pastille-defausse { position: relative; white-space: nowrap; overflow: visible !important; }
       .pastille-defausse { position: absolute; top: -9px; right: -9px; min-width: 20px; height: 20px; padding: 0 5px;
-        box-sizing: border-box; border-radius: 10px; background: #C8261C; color: #fff; font: 700 14px/20px "Alegreya", Georgia, serif;
+        box-sizing: border-box; border-radius: 10px; background: #C8261C; color: #fff; font: 700 14px/20px "LL Icons", "Alegreya", Georgia, serif;
         text-align: center; letter-spacing: 0; box-shadow: 0 0 0 2px rgba(0,0,0,.85), 0 0 8px rgba(200,38,28,.6); pointer-events: none; }
       .pastille-defausse.pulse { animation: pastille-defausse-pulse 520ms ease-out 1; }
       @keyframes pastille-defausse-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
@@ -14599,7 +14602,7 @@
       /* Note 750 ① — le détail d'une run d'Arcade (`borne.js::tableau`), en pixels de composition. */
       .fp1 .bn-d { display: grid; grid-template-columns: auto 1fr auto; gap: 9px 26px; align-items: baseline; min-width: 660px; max-width: 820px; margin: 4px 0 6px; }
       .fp1 .bn-d .n { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1; letter-spacing: .08em; color: var(--stock-dim); }
-      .fp1 .bn-d .q { font-family: Alegreya, Georgia, serif; font-size: 20px; line-height: 1.3; }
+      .fp1 .bn-d .q { font-family: "LL Icons", Alegreya, Georgia, serif; font-size: 20px; line-height: 1.3; }
       .fp1 .bn-d b { font-family: var(--display); font-weight: 900; font-size: 26px; line-height: 1; text-align: right; }
       .fp1 .bn-d b.total { font-size: 40px; color: #e8c46a; }
       .fp1 .bn-d .bn-fil { grid-column: 1 / -1; border-top: 2px solid rgb(232 196 106 / .35); }
@@ -15343,7 +15346,7 @@
          (`.cj-pile`, fixe, z 60) couvrait le titre du cadre et WHAT THEY DO. Le cadre du siège regardé descend d'autant. */
       .nouvelle-table .ntt-pov-iso .ntt-axe > .ntt-question-cadre { padding-top: 48px; }
       .nouvelle-table .tv2-acte { display: flex; align-items: center; gap: 12px; color: #f2ede4;
-        font-family: "Alegreya", "Palatino Linotype", Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; }
+        font-family: "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.2; }
       .nouvelle-table .tv2-acte-img { height: 84px; width: auto; border-radius: 4px; box-shadow: 0 4px 12px #000; flex: 0 0 auto; }
       /* S1468 · note 354 ⑤ — aucune transparence sur l'information : le « passé » se distingue par la taille. */
       .nouvelle-table .tv2-suivi-sous { font-size: .86em; }
@@ -15367,14 +15370,14 @@
       .nouvelle-table .tv2-cim-carte { position: relative; margin-bottom: -250px; transition: transform .18s;
         border-left: 3px solid var(--siege, var(--rule)); padding-left: 6px; }
       .nouvelle-table .tv2-cim-carte:hover { transform: translateX(-14px); z-index: 999 !important; }
-      .nouvelle-table .tv2-cim-legende { font-family: "Alegreya", "Palatino Linotype", Georgia, serif; font-size: 14px;
+      .nouvelle-table .tv2-cim-legende { font-family: "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; font-size: 14px;
         line-height: 1.2; color: #f2ede4; background: rgba(10, 8, 6, .86); padding: 2px 6px; }
       .nouvelle-table .tv2-cim-qui { color: var(--siege, #f2ede4); font-weight: 700; }
       .nouvelle-table .tv2-cim-tour { color: var(--stock-dim); }
       .nouvelle-table .tv2-cim-reaction { color: #c9c2b4; font-style: italic; }
       .nouvelle-table .tv2-cim-art { display: block; width: 100%; max-width: 210px; height: auto; border-radius: 6px;
         box-shadow: 0 6px 16px -4px #000; }
-      .nouvelle-table .tv2-cim-nom { font-family: "Alegreya", serif; color: #f2ede4; padding: 6px; background: rgba(0,0,0,.6); }
+      .nouvelle-table .tv2-cim-nom { font-family: "LL Icons", "Alegreya", serif; color: #f2ede4; padding: 6px; background: rgba(0,0,0,.6); }
       /* S1468 · note 354 ④ — « le cimetière est discret » : une pile de VIGNETTES étroite (110 px, collée
          à droite, chaque carte ne montre que sa tête), la carte en grand seulement au survol. */
       .nouvelle-table .tv2-cimetiere .tv2-cim-liste { align-items: flex-end; padding-bottom: 60px; }
@@ -15688,10 +15691,14 @@
       .ll-emote {
         position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center;
         border-radius: 50%; background: #0e0c0a; font-size: 52px; line-height: 1; pointer-events: none;
-        font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+        font-family: "LL Icons", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
         animation: ll-emote 2s ease-out both;
       }
       .nouvelle-table .nt-rond > .ll-emote { font-size: 44px; }
+      /* Note 757 (2) - les emotes peintes : le gobelin deborde du rond, il se lit de loin */
+      .ll-emote { background: radial-gradient(circle, #2a1a10, #0c0806); box-shadow: 0 0 0 3px #b98a3c, 0 8px 22px #000; }
+      .ll-emote > img { width: 118%; height: 118%; object-fit: contain; flex: none; }
+      .nouvelle-table .nt-rond > .ll-emote { inset: -14px; }
       @keyframes ll-emote { 0% { opacity: 0; transform: scale(.3); } 12% { opacity: 1; transform: scale(1.25); } 22% { transform: scale(1); } 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
       @media (prefers-reduced-motion: reduce) { .ll-emote { animation: none; } }
       .nouvelle-table .nt-presence.moi > .nt-rond, .pit-medaillon.ll-emote-ancre { cursor: pointer; }
@@ -15708,11 +15715,12 @@
       }
       .ll-emotes.ll-emotes-dessus { transform: translate(-50%, -100%); }
       .ll-emote-choix {
-        all: unset; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+        all: unset; cursor: pointer; width: 62px; height: 62px; display: flex; align-items: center; justify-content: center;
         border-radius: 50%; font-size: 28px; line-height: 1; transition: transform .1s, background .1s;
-        font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+        font-family: "LL Icons", "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
       }
-      .ll-emote-choix:hover { background: rgba(240,236,226,.16); transform: scale(1.18); }
+      .ll-emote-choix > img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 5px #000); }
+      .ll-emote-choix:hover, .ll-emote-choix:focus-visible { background: rgba(233,196,106,.2); transform: scale(1.22); }
       /* S2021 · note 694 ⑦ — Salmon Cloak : une carte d'un autre saute son porteur (`FISH_SKIPPED`). La pièce brille sur
          sa fiche, son rond brille au bandeau chez les autres : un éclat d'écaille argentée, deux battements, aucun mot. */
       .creneau[data-schling] { position: relative; animation: ll-schling .8s ease-out 2; }
@@ -16021,7 +16029,7 @@
         height: 60px; padding: 4px 2px; cursor: pointer; color: var(--stock);
         background: rgba(10, 10, 10, .78); border: 1px solid rgba(233, 228, 216, .45); border-radius: 4px; }
       .tv2-vue:hover { border-color: var(--stock); background: rgba(30, 28, 24, .9); }
-      .tv2-vue-ico { font-size: 24px; line-height: 26px; }
+      .tv2-vue-ico { font-family: var(--display); font-size: 26px; line-height: 28px; }
       .tv2-vue-nom { font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: .08em; }
       .tv2-vue-suivre.on { color: var(--ink); background: var(--stock); border-color: var(--stock);
         box-shadow: 0 0 12px 2px rgba(233, 228, 216, .55); animation: tv2-suivi 2s ease-in-out infinite; }
@@ -16106,7 +16114,7 @@
       .hc-matuile > .tv2-vignette { position: relative; flex: none; width: 104px; height: 140px; margin: 0; padding: 0; }
       .hc-matuile > .tv2-vignette > img:not(.tv2-vignette-grand) { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
       .hc-matuile-droite { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-      .hc-matuile-nom { font: 22px 'Alegreya', serif; color: #e9e4d8; }
+      .hc-matuile-nom { font: 22px "LL Icons", 'Alegreya', serif; color: #e9e4d8; }
       .hc-matuile-opts { display: flex; gap: 10px; margin-top: 14px; }
       .hc-matuile-opts img { width: 42px; height: 42px; opacity: .9; }
       .hc-matuile-opts img.non { opacity: .22; }
@@ -16305,7 +16313,7 @@
       .boucle-issue { display: grid; grid-template-columns: 70px 52px 1fr; align-items: baseline; gap: 8px; font-family: var(--display); }
       .boucle-issue .bi-mot { font-weight: 800; font-size: 15px; letter-spacing: .08em; text-align: right; }
       .boucle-issue .bi-pct { font-weight: 800; font-size: 15px; color: #f2ede4; text-align: right; }
-      .boucle-issue .bi-quoi { font: italic 400 14px 'Alegreya', Georgia, serif; color: #c9c1b2; }
+      .boucle-issue .bi-quoi { font: italic 400 14px "LL Icons", 'Alegreya', Georgia, serif; color: #c9c1b2; }
       .boucle-issue.bonus .bi-mot { color: #f0c44c; }
       .boucle-issue.ok .bi-mot { color: #f2ede4; }
       .boucle-issue.echec .bi-mot { color: #ff5a4a; }
@@ -16357,7 +16365,7 @@
       .pj-cimetiere { display: block; margin: 0 auto 14px; font-size: 16px; }
       .tv2-cim-plein-carte { width: 230px; border-left: 3px solid var(--siege, var(--rule)); padding-left: 6px; }
       .tv2-cim-plein-carte img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 8px 20px -6px #000; }
-      .tv2-cim-plein-carte .tv2-cim-legende { font-family: "Alegreya", "Palatino Linotype", Georgia, serif; font-size: 14px;
+      .tv2-cim-plein-carte .tv2-cim-legende { font-family: "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; font-size: 14px;
         color: #f2ede4; background: rgba(10, 8, 6, .86); padding: 3px 6px; margin-bottom: 4px; }
       /* S1472 · 360 ① — la fenêtre de réponse : la tête de qui joue, sa carte en grand. */
       .fen-provoque { display: flex; align-items: center; gap: 16px; margin: 8px 0 10px; }
@@ -16393,7 +16401,7 @@
         box-shadow: 0 12px 50px rgba(0,0,0,.8); }
       .cv-confirme-texte { font: 900 22px/1.25 var(--display, "Big Shoulders Display"), sans-serif; letter-spacing: .04em; color: #e9e4d8; }
       /* S2098 · 736 ② — la seconde phrase de l'abandon (« You can still win. »), plus petite, sous la question */
-      .cv-confirme-sous { font: 400 20px/1.3 'Alegreya', Georgia, serif; color: #c9c1b2; margin-top: 6px; }
+      .cv-confirme-sous { font: 400 20px/1.3 "LL Icons", 'Alegreya', Georgia, serif; color: #c9c1b2; margin-top: 6px; }
       .cv-confirme-boutons { display: flex; gap: 12px; margin-top: 18px; justify-content: flex-end; }
       .cv-confirme-boutons button { font: 900 18px/1 var(--display, "Big Shoulders Display"), sans-serif; letter-spacing: .08em;
         padding: 12px 24px; color: #e9e4d8; background: #1c1814; border: 1px solid rgba(233,228,216,.35); cursor: pointer; }
@@ -17207,6 +17215,41 @@
       .annonce-quete.combo { left: 50%; top: 588px; width: 620px; margin-left: -310px; }
       .annonce-quete.combo .annonce-quete-titre { font-size: 64px; margin: 0; color: #ff6a3c; }
       .annonce-quete.combo .annonce-quete-points { font-size: 150px; margin: -6px 0 0; }
+      /* Note 757 (1) - LE COMPTEUR DE L'ARCADE : un afficheur a points dans un panneau de flipper, a la place du bandeau des joueurs */
+      .compteur-arcade { position: absolute; left: 521px; top: -5px; width: 878px; aspect-ratio: 1720 / 410; z-index: 30; pointer-events: none;
+        background: url(/art/arcade/marqueur.webp) center / 100% 100% no-repeat; filter: drop-shadow(0 10px 22px rgba(0,0,0,.85)); }
+      .compteur-arcade[hidden] { display: none; }
+      .compteur-arcade > canvas { position: absolute; left: 20.85%; top: 13.3%; width: 58.3%; height: 73.2%; display: block; box-shadow: inset 0 0 20px #000; }
+      .compteur-arcade::after { content: ''; position: absolute; left: 20.85%; top: 13.3%; width: 58.3%; height: 73.2%;
+        background: linear-gradient(168deg, rgba(255,240,225,.10), rgba(255,240,225,.03) 34%, transparent 35%), radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(0,0,0,.5)); }
+      .compteur-arcade > i { position: absolute; width: 1.5%; aspect-ratio: 1; margin: -.75% 0 0 -.75%; border-radius: 50%; opacity: 0;
+        background: radial-gradient(circle, #ffd9c4 0 22%, #ff3b22 45%, rgba(255,40,20,.0) 100%); box-shadow: 0 0 12px 5px rgba(255,50,25,.65); }
+      .compteur-arcade > i:nth-of-type(1) { left: 25.93%; top: 8.78%; }
+      .compteur-arcade > i:nth-of-type(2) { left: 39.48%; top: 8.78%; }
+      .compteur-arcade > i:nth-of-type(3) { left: 60.52%; top: 8.78%; }
+      .compteur-arcade > i:nth-of-type(4) { left: 74.01%; top: 8.78%; }
+      .compteur-arcade > i:nth-of-type(5) { left: 80.23%; top: 31.22%; }
+      .compteur-arcade > i:nth-of-type(6) { left: 80.23%; top: 68.78%; }
+      .compteur-arcade > i:nth-of-type(7) { left: 69.88%; top: 90.98%; }
+      .compteur-arcade > i:nth-of-type(8) { left: 60.52%; top: 90.98%; }
+      .compteur-arcade > i:nth-of-type(9) { left: 39.48%; top: 90.98%; }
+      .compteur-arcade > i:nth-of-type(10) { left: 30.06%; top: 90.98%; }
+      .compteur-arcade > i:nth-of-type(11) { left: 19.77%; top: 68.78%; }
+      .compteur-arcade > i:nth-of-type(12) { left: 19.77%; top: 31.22%; }
+      .compteur-arcade > b { position: absolute; top: 14%; width: 16.4%; aspect-ratio: 1; border-radius: 50%; opacity: .0; mix-blend-mode: screen;
+        background: radial-gradient(circle, rgba(255,72,14,.75), rgba(214,34,6,.42) 40%, transparent 68%); }
+      .compteur-arcade > b.g { left: 2.2%; } .compteur-arcade > b.d { right: 2.2%; }
+      .compteur-arcade.vit > i { animation: compteur-lampe .72s steps(1) infinite; animation-delay: calc(var(--n) * -.06s); }
+      .compteur-arcade.vit > b { animation: compteur-voix .36s ease-out infinite alternate; }
+      @keyframes compteur-lampe { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+      @keyframes compteur-voix { from { opacity: .12; transform: scale(.9); } to { opacity: .62; transform: scale(1.06); } }
+      /* en combat, le haut de l'ecran est au mob : le compteur garde son afficheur seul. S2138 : a gauche du cercle il couvrait
+         ITS ATTACKS et la premiere attaque d'un mob seul (Dark Knight) ; il va entre THE TABLE et TURN, ou rien ne vit */
+      .compteur-arcade.en-combat { left: 1349px; top: 6px; width: 340px; clip-path: inset(0 18.4% 0 18.4%); }
+      /* sur l'ecran VICTORY, il passe au-dessus du voile, entier */
+      .compteur-arcade.victoire { left: 521px; top: -5px; width: 878px; clip-path: none; z-index: 204; }
+      html.arcade .nouvelle-table .nt-presences { visibility: hidden; min-height: 142px; }
+      @media (prefers-reduced-motion: reduce) { .compteur-arcade.vit > i, .compteur-arcade.vit > b { animation: none; opacity: .7; } }
       .annonce-combo-quoi { font: 700 34px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: #f6eedd; text-shadow: 0 3px 0 #000, 0 0 18px #000; }
       .annonce-quete-points { font: 900 64px/1 var(--display); color: #e9c46a; margin-top: -34px; text-shadow: 0 4px 0 #000, 0 0 22px #000; }
       @keyframes annonce-quete { 0% { opacity: 0; transform: translateX(-60px) scale(.8); } 9% { opacity: 1; transform: none; } 88% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-40px) scale(.94); } }
@@ -17219,22 +17262,22 @@
         filter: drop-shadow(0 0 2px rgba(239,230,207,.8)); }
       .tuto-etiquette { position: fixed; width: 300px; max-height: 150px; box-sizing: border-box; padding: .7em .9em;
         background: #efe6cf; color: #2b2218; border-radius: 3px; transform: rotate(-1.2deg); pointer-events: auto;
-        box-shadow: 0 6px 18px rgba(0,0,0,.55); font: 400 15px/1.3 "Alegreya", Georgia, serif; }
+        box-shadow: 0 6px 18px rgba(0,0,0,.55); font: 400 15px/1.3 "LL Icons", "Alegreya", Georgia, serif; }
       .tuto-quand { font-size: .72em; letter-spacing: .12em; text-transform: uppercase; color: #8a3b2a; }
       .tuto-texte { margin-top: .2em; }
       .tuto-verbe { margin-top: .25em; font-weight: 700; }
       /* S1711 · note 540 ④ — les trois bulles du tuto 2 : une étiquette de papier, JAMAIS un verrou (aucun clic pris) */
       .tuto2-bulle { position: fixed; left: 50%; bottom: 24%; transform: translate(-50%, 0) rotate(-1.2deg); z-index: 9000;
         max-width: 340px; box-sizing: border-box; padding: .7em .9em; background: #efe6cf; color: #2b2218; border-radius: 3px;
-        pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.55); font: 400 16px/1.3 "Alegreya", Georgia, serif; }
+        pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.55); font: 400 16px/1.3 "LL Icons", "Alegreya", Georgia, serif; }
       .tuto-carton { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-.6deg);
         width: min(520px, calc(var(--uvw) * 90)); padding: 1.4em 1.6em; background: #efe6cf; color: #2b2218; pointer-events: auto;
-        box-shadow: 0 10px 30px rgba(0,0,0,.7); font: 400 18px/1.35 "Alegreya", Georgia, serif; text-align: center; }
+        box-shadow: 0 10px 30px rgba(0,0,0,.7); font: 400 18px/1.35 "LL Icons", "Alegreya", Georgia, serif; text-align: center; }
       .tuto-carton-titre { font-weight: 700; letter-spacing: .14em; margin-bottom: .5em; }
       .tuto-carton-ligne { text-align: left; }
       .tuto-carton-recompense { margin-top: .7em; font-weight: 700; color: #8a3b2a; }
       .tuto-carton button { margin-top: .9em; padding: .55em 1.6em; background: #2b2218; color: #f3dc9a; border: 2px solid #b8913f;
-        border-radius: 4px; font: 700 .95em/1.2 "Alegreya", Georgia, serif; letter-spacing: .12em; cursor: pointer;
+        border-radius: 4px; font: 700 .95em/1.2 "LL Icons", "Alegreya", Georgia, serif; letter-spacing: .12em; cursor: pointer;
         box-shadow: 0 3px 0 #120d08; }   /* 392 ③ : le premier bouton lisible, jamais un rectangle blanc */
       .tuto-carton button:hover { background: #3d3022; color: #fff1c4; }
       /* note 442 — LES BRAIN CARDS EN PARCOURS GUIDÉ (maquette validée par Croze, 01/11) */
@@ -17266,7 +17309,7 @@
       .cv-gros button, .cv-valeurs button { font: 900 20px/1 var(--display, "Big Shoulders Display"), sans-serif; letter-spacing: .06em;
         color: #e9e4d8; background: #1c1814; border: 1px solid rgba(233,228,216,.3); padding: 16px 8px; cursor: pointer; }
       .cv-gros button:hover, .cv-valeurs button:hover:not(:disabled) { background: #8a1c16; border-color: #e05a4e; }
-      .cv-gros button small, .cv-valeurs button small { display: block; font: 400 14px "Alegreya", Georgia, serif; letter-spacing: 0;
+      .cv-gros button small, .cv-valeurs button small { display: block; font: 400 14px "LL Icons", "Alegreya", Georgia, serif; letter-spacing: 0;
         color: #a39a8a; margin-top: 6px; text-transform: none; }
       .cv-valeurs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }   /* une rangée : le cadre ne rétrécit pas */
       .cv-valeurs button { padding: 12px 2px; font-size: 16px; }
@@ -17398,7 +17441,7 @@
       .sl-sort:has(> .sl-chance + .sl-chiffre) .sl-pastille-ecole { width: 22px; height: 26px; font-size: 16px; }
       .sl-sort .sl-chiffre-grand { color: #F6F1E6; }
       .sl-pastille-ecole { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none;
-        font: 20px/1 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
+        font: 20px/1 "LL Icons", 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif;
         /* S1926 · Croze, 04/12 : « les icônes entourées et en surbrillance c'est trop, laisse juste l'emoji » — plus de rond, plus de halo. */
         background: none; box-shadow: none; filter: drop-shadow(0 1px 2px rgba(0,0,0,.9)); }
       /* le type d'attaque, la même pastille que l'école, à l'os (Croze : l'école ne pèse pas plus que le type) */
@@ -17446,7 +17489,7 @@
       .pit-siege.eligible { cursor: pointer; }
       /* S1775 · 584 ④ — THE PIT P5 : je survole une cible, elle se cadre ; sous elle, ce que mon attaque lui ferait */
       .pit-siege.eligible:hover .pit-medaillon { border-color: #fff3c4; box-shadow: 0 0 0 4px #e9c46a, 0 0 18px rgba(233,196,106,.8); }
-      .pit-vise { font: 400 22px "VT323", monospace; letter-spacing: .06em; color: #ffb347; text-shadow: 0 0 4px rgba(255,150,40,.8); white-space: nowrap; }
+      .pit-vise { font: 400 22px "LL Icons", "VT323", monospace; letter-spacing: .06em; color: #ffb347; text-shadow: 0 0 4px rgba(255,150,40,.8); white-space: nowrap; }
       /* S2125 · 731 ③ — le net, sa raison, CAN KILL : empilés AU-DESSUS du portrait (dessous, le bac les coupe à 22 px) */
       .pit-siege.eligible { position: relative; }
       .pit-vise { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); text-align: center; line-height: 1; z-index: 5; pointer-events: none; }
@@ -17473,7 +17516,7 @@
         background: rgba(10, 8, 6, .88); border: 1px solid rgba(232, 220, 196, .55); }
       .pit-languettes-d .pit-languette { border-right: 0; border-radius: 8px 0 0 8px; }
       .ntt-table.pit-v2 .pit-languettes .pit-languette { color: #e8dcc4; font-size: 14px; line-height: 1; text-indent: 0;
-        opacity: 1; visibility: visible; text-shadow: none; font-family: 'Bebas Neue', 'Oswald', sans-serif; }
+        opacity: 1; visibility: visible; text-shadow: none; font-family: "LL Icons", 'Bebas Neue', 'Oswald', sans-serif; }
       .ntt-table.pit-v2 .pit-languettes .pit-languette.ouverte { color: #f0c060; border-color: #f0c060; }
       /* S1878 · 633 ② (a) — le bac de la scène refaite : en haut l'ACTION (Big Shoulders, sans le bandeau lumineux),
          qui → qui à droite (Alegreya) ; en bas le résultat et ses modificateurs (la chaîne de Razor Loop y vit). */
@@ -17487,7 +17530,7 @@
       /* Note 754 ② — « ↺ REACTION » devant le nom, au bandeau du bac */
       .pit-coup .pit-reaction { flex: none; align-self: center; margin-right: 14px; padding: 5px 10px 4px; border-radius: 4px; background: #b3251c; color: #fff; font-size: .62em; line-height: 1; letter-spacing: .08em; white-space: nowrap; }
       .pit-coup .pit-reaction + .pit-coup-action { margin-right: auto; }
-      .ntt-table.pit-v2 .pit-coup-qui { font: italic 400 19px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; white-space: nowrap; }
+      .ntt-table.pit-v2 .pit-coup-qui { font: italic 400 19px "LL Icons", 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; white-space: nowrap; }
       /* S1923 · note 651 ② (1) — le round, petit, au pied du bac (en os). */
       /* S2013 · 697 ⑥ — NO PVP tenu sur le bac tant que la trêve de Birthday Cake tient */
       .pit-bac > .pit-no-pvp { position: absolute; right: 12px; top: 8px; z-index: 4; padding: 3px 8px 2px; border-radius: 3px;
@@ -17536,7 +17579,7 @@
       .pit-pied-chaine .ppc-calc { font-size: 19px; letter-spacing: .03em; color: #c9c1b2; }
       .pit-pied-chaine .ppc-verdict { font-size: 30px; }
       .pit-pied-chaine .ppc-total { font-size: 40px; font-weight: 800; }
-      .pit-pied-chaine .ppc-pourquoi { font: italic 400 16px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; }
+      .pit-pied-chaine .ppc-pourquoi { font: italic 400 16px "LL Icons", 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; }
       /* S1882 · 633 ② (b) — UNE boîte, SOUS l'anneau (planche `scene_combat_v2_a.jpg`). Mesuré au S1881 à 1850 × 1043 :
          l'anneau finissait à y 676, la main commence à 831, la boîte (357 px) était levée SUR l'anneau, à gauche.
          L'anneau remonte et se resserre (les médaillons À CHEVAL sur sa ligne, le nom et les PV à leur droite) ; la
@@ -17662,13 +17705,13 @@
       .main-basse.mb-a-onglets .mb-onglets { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%);
         display: flex; align-items: center; gap: 12px; padding: 0 0 6px; white-space: nowrap; z-index: 5; }
       .mb-onglets .mb-onglet { display: inline-flex; align-items: baseline; gap: 12px; padding: 7px 16px; cursor: pointer;
-        font: 600 18px/1 'Bebas Neue', 'Oswald', sans-serif; letter-spacing: .12em; color: #e8dcc4;
+        font: 600 18px/1 "LL Icons", 'Bebas Neue', 'Oswald', sans-serif; letter-spacing: .12em; color: #e8dcc4;
         background: rgba(10, 8, 6, .9); border: 1px solid rgba(232, 220, 196, .7); border-radius: 2px; }
       .mb-onglets .mb-onglet > b { color: #e9c46a; font-weight: 600; }
       .mb-onglets .mb-onglet.ouvert { background: #efe6d2; color: #14110e; border-color: #efe6d2; }
       .mb-onglets .mb-onglet.ouvert > b { color: #14110e; }
       .mb-onglets .mb-onglet:disabled { opacity: .4; cursor: default; }
-      .mb-onglets .mb-pages { margin-left: 30px; font: 600 18px/1 'Bebas Neue', 'Oswald', sans-serif; letter-spacing: .12em; color: #a9a194; }
+      .mb-onglets .mb-pages { margin-left: 30px; font: 600 18px/1 "LL Icons", 'Bebas Neue', 'Oswald', sans-serif; letter-spacing: .12em; color: #a9a194; }
       .mb-onglets .mb-page { width: 38px; height: 34px; cursor: pointer; font: 700 22px/1 sans-serif; color: #e8dcc4;
         background: rgba(10, 8, 6, .9); border: 1px solid rgba(232, 220, 196, .7); }
       .mb-onglets .mb-page:disabled { opacity: .35; cursor: default; }
@@ -17767,19 +17810,19 @@
       .pit-regard-onglet { flex: 1; background: none; border: none; color: rgba(233,228,216,.6); cursor: pointer;
         font: 400 20px var(--display); letter-spacing: .14em; padding: 6px 0; }
       .pit-regard-onglet.actif { color: #14100c; background: #e9e1cf; }
-      .pit-regard-feuille { display: flex; flex-direction: column; gap: 6px; font: 400 15px/1.35 "Alegreya", serif; }
+      .pit-regard-feuille { display: flex; flex-direction: column; gap: 6px; font: 400 15px/1.35 "LL Icons", "Alegreya", serif; }
       .pit-regard-capa > b { font-weight: 700; color: #f4efe2; }
       .pit-regard-ligne { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid rgba(233,228,216,.25); background: rgba(255,255,255,.03); }
       .pit-regard-ligne .pit-faces { min-width: 34px; font: 400 20px var(--display); }
       .pit-regard-corps { display: flex; flex-direction: column; flex: 1; min-width: 0; }
       .pit-regard-atk { font: 400 19px var(--display); letter-spacing: .04em; }
-      .pit-regard-texte { font: italic 13px "EB Garamond", serif; opacity: .8; }
-      .pit-regard-moi { font: 400 18px "VT323", monospace; color: #ffb347; }
+      .pit-regard-texte { font: italic 13px "LL Icons", "EB Garamond", serif; opacity: .8; }
+      .pit-regard-moi { font: 400 18px "LL Icons", "VT323", monospace; color: #ffb347; }
       .pit-regard-chiffre { display: flex; flex-direction: column; align-items: flex-end; }
       .pit-regard-grand { font: 400 30px var(--display); }
-      .pit-regard-passif { display: flex; flex-direction: column; gap: 2px; font: 14px "EB Garamond", serif; }
+      .pit-regard-passif { display: flex; flex-direction: column; gap: 2px; font: 14px "LL Icons", "EB Garamond", serif; }
       .pit-regard-passif b { font: 400 17px var(--display); letter-spacing: .05em; }
-      .pit-regard-butin { font: 15px "EB Garamond", serif; }
+      .pit-regard-butin { font: 15px "LL Icons", "EB Garamond", serif; }
       .pit-regard-pastilles { display: flex; flex-wrap: wrap; gap: 6px; }
       .pit-regard-dos { display: flex; gap: 4px; flex-wrap: wrap; }
       .pit-regard-ouvrir { align-self: flex-start; margin-top: 6px; padding: 6px 14px; font: 400 18px var(--display); letter-spacing: .08em;
@@ -17789,7 +17832,7 @@
       .pit-log { min-height: 0; }
       .pit-log-lignes { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; flex: 1; max-height: calc(var(--uvh) * 62); }
       .pit-log-tour { font: 400 16px var(--display); letter-spacing: .1em; color: rgba(233,228,216,.6); margin-top: 6px; }
-      .pit-log-ligne { display: flex; flex-direction: column; gap: 2px; padding: 4px 6px; font: 17px/1.3 "Alegreya", "Palatino Linotype", Georgia, serif; cursor: pointer; border-left: 2px solid transparent; }
+      .pit-log-ligne { display: flex; flex-direction: column; gap: 2px; padding: 4px 6px; font: 17px/1.3 "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; cursor: pointer; border-left: 2px solid transparent; }
       .pit-log-ligne:hover { background: rgba(255,255,255,.05); }
       .pit-log-ligne.on { border-left-color: #e9c46a; background: rgba(233,196,106,.08); }
       /* S2011 · 694 ⑤ — LE LOG SUR LA PLANCHE log_duel_v1 (« 93. bco mieux merci ») : chaque attaque a SA ligne,
@@ -17798,7 +17841,7 @@
         border-radius: 3px; margin: 5px 0; padding: 3px 8px 4px; }
       .pit-log-atk.lg-a-moi { border-left-color: #e0b341; }
       .pit-log-atk.lg-a-lui { border-left-color: #c0504d; }
-      .pit-log-atk > .pit-log-atk-t { font: 17px/1.3 "Alegreya", "Palatino Linotype", Georgia, serif; padding: 2px 0; }
+      .pit-log-atk > .pit-log-atk-t { font: 17px/1.3 "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; padding: 2px 0; }
       .pit-log-atk > .pit-log-ligne { margin-left: 12px; font-size: 16px; color: #cfc6b2; }
       .lg-moi { color: #e0b341; font-weight: 700; }
       .lg-lui { color: #c0504d; font-weight: 700; }
@@ -17808,10 +17851,10 @@
       .lg-carte { font-weight: 600; }
       .lg-r-common { color: #C9C3B4; } .lg-r-uncommon { color: #7E8C3F; } .lg-r-rare { color: #597DA6; }
       .lg-r-epic { color: #876EB0; } .lg-r-legendary { color: #D2802A; } .lg-r-secret { color: #C04853; }
-      .pit-log-calcul { font: 400 17px "VT323", monospace; color: #ffb347; }
+      .pit-log-calcul { font: 400 17px "LL Icons", "VT323", monospace; color: #ffb347; }
       .pit-log-rappel { display: flex; gap: 8px; align-items: center; padding: 6px 0; }
       .pit-log-rappel img { width: 120px; cursor: zoom-in; }
-      .pit-log-pied { font: italic 12px "EB Garamond", serif; opacity: .65; }
+      .pit-log-pied { font: italic 12px "LL Icons", "EB Garamond", serif; opacity: .65; }
       .pit-log-last { position: fixed; right: 170px; bottom: 30px; z-index: 47; width: 340px; display: flex; flex-direction: column; gap: 2px;
         padding: 6px 10px; text-align: left; cursor: pointer; color: #e9e4d8; background: rgba(10,10,10,.78); border: 1px solid rgba(233,228,216,.45); }
       .pit-log-last:hover { border-color: #e9e4d8; }
@@ -17819,7 +17862,7 @@
          LAST se posait à 170 px et passait 64 px sous AUTO PASS (`2026-12-03_s1918-v8-avant.png`). */
       html:has(.tv2-vue-autopass) .pit-log-last { right: 246px; }
       .pit-log-last-mot { font: 400 13px var(--display); letter-spacing: .14em; color: rgba(233,228,216,.6); }
-      .pit-log-last-texte { text-transform: none; font: 14px "EB Garamond", serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .pit-log-last-texte { text-transform: none; font: 14px "LL Icons", "EB Garamond", serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       /* S1938 · 657 ① (audit du combat à plusieurs) — « THE WIZARD deals 13 Fire DMG to Cra… » : la CIBLE tombait sous
          l'ellipse, et c'est la seule ligne qui dit ce qui vient de se passer. Deux lignes, ancrées en bas (la boîte monte). */
       .pit-log-last .pit-log-last-texte { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical;
@@ -17934,7 +17977,7 @@
       .pit-fleche.vers-bas::after { border-top-color: var(--de, #c0392b); }
       .pit-fleche.vers-haut::after { border-bottom-color: var(--de, #e9c46a); }
       .pit-bac .pit-coup { flex: none; height: 34px; line-height: 34px; min-height: 0; padding: 0 8px; overflow: hidden;
-        white-space: nowrap; text-overflow: clip; font-family: "VT323", monospace; font-weight: 400; font-size: 26px;
+        white-space: nowrap; text-overflow: clip; font-family: "LL Icons", "VT323", monospace; font-weight: 400; font-size: 26px;
         letter-spacing: .08em; color: #ffb347; text-shadow: 0 0 4px rgba(255, 150, 40, .85), 0 0 10px rgba(255, 110, 20, .45);
         background: radial-gradient(circle, rgba(255, 140, 30, .10) 1px, transparent 1.4px) 0 0 / 4px 4px, #120b06;
         border: 1px solid #3a2a16; border-radius: 3px; box-shadow: inset 0 0 8px rgba(0, 0, 0, .9); }
@@ -18013,7 +18056,7 @@
       .pit-bac.pit-avec-resultat .pit-tapis .pit-des { left: 22px; transform: translateY(-50%); }
       .pit-tapis .pit-resultat { position: absolute; left: 150px; right: 14px; top: 50%; transform: translateY(-50%);
         display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; pointer-events: none; }
-      .pit-resultat .pit-resultat-texte { font: italic 400 24px Georgia, "Times New Roman", serif; color: #f3ead6;
+      .pit-resultat .pit-resultat-texte { font: italic 400 24px "LL Icons", Georgia, "Times New Roman", serif; color: #f3ead6;
         text-shadow: 0 2px 4px rgba(0,0,0,.9); max-width: 100%; }
       .pit-resultat .pit-resultat-n { display: flex; align-items: baseline; gap: 12px; line-height: .9; }
       .pit-resultat .pit-resultat-n b { font: 800 112px var(--display), sans-serif; color: #ff6b5a;
@@ -18124,7 +18167,7 @@
       /* S1755 · note 573 ② (b) — sous le nombre : école, type, puis DAMAGE (ou le mot de la ligne). */
       .sl-icones { display: inline-flex; align-items: center; gap: 3px; font: 600 10px/1.6 var(--display), sans-serif;
         letter-spacing: .14em; color: #a9a194; white-space: nowrap; }
-      .sl-icone { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; font-size: 16px; letter-spacing: 0; }
+      .sl-icone { font-family: "LL Icons", 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif; font-size: 21px; line-height: 1; letter-spacing: 0; }
       .sl-icone-mot { font-size: 11px; margin-left: 2px; }
       .sl-tuiles .sl-sort > .sl-icones { justify-content: center; margin-top: 2px; }
       /* S1755 · 573 ⑤ — la colonne d'un autre : la même peau, rien ne se clique. */
@@ -18386,7 +18429,7 @@
         background: linear-gradient(180deg, rgba(10,8,7,.82), rgba(10,8,7,.55)); border-bottom: 1px solid rgba(233,225,207,.14); }
       .ntt-cb2-fiche > .nq-quetes { margin-top: -8px; }
       .nq-ligne { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 25px; padding: 0 12px;
-        font-family: "Alegreya", "Palatino Linotype", Georgia, serif; text-transform: uppercase; cursor: default; outline: none; }
+        font-family: "LL Icons", "Alegreya", "Palatino Linotype", Georgia, serif; text-transform: uppercase; cursor: default; outline: none; }
       .nq-nom { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; letter-spacing: .04em; color: var(--stock); }
       .ntt-cb2-fiche .nq-nom { font-size: 17px; letter-spacing: .05em; }
       .nq-etat { flex: none; white-space: nowrap; font-size: 13px; letter-spacing: .04em; color: #b9b1a5; }
@@ -18489,7 +18532,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BnBk3zXt.js"></script>
+    <script type="module" crossorigin src="./assets/index-CfSVhIaj.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

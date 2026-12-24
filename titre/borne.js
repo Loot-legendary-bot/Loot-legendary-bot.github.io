@@ -70,18 +70,49 @@
     '#bn-fiche button:hover,#bn-fiche button:focus-visible{background:#a3231d;border-color:#a3231d}' +
     '#bn-fiche .bn-d{display:grid;grid-template-columns:auto 1fr auto;gap:.9vh 2vw;align-items:baseline}' +
     '#bn-fiche .bn-d .bn-fil{grid-column:1/-1;height:0;border-top:2px solid rgba(240,201,90,.35)}' +
-    '#bn-fiche .bn-b{display:grid;grid-template-columns:auto 1fr;gap:1.5vh 2.4vw;align-items:center}' +
-    '#bn-fiche .bn-b .n{font:900 max(20px,3vh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:#f0c95a}' +
-    '#bn-fiche .bn-b .v{display:flex;flex-wrap:wrap;gap:1vh 1.6vw;align-items:baseline}' +
-    '#bn-fiche .bn-b .v span{white-space:nowrap}' +
-    '#bn-fiche .bn-b .v b{margin-left:.5vw;font:900 max(24px,3.8vh)/1 "Big Shoulders Display",sans-serif;color:#fff}' +
-    '#bn-fiche .bn-ex{margin:2.6vh 0 0;padding:1.4vh 1.2vw;border-left:3px solid #f0c95a;background:rgba(240,201,90,.09)}' +
     '#bn-fiche .bn-d .n{font:900 max(18px,2.6vh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.08em;color:#a39a8a}' +
     '#bn-fiche .bn-d b{text-align:right;font:900 max(20px,3vh)/1 "Big Shoulders Display",sans-serif}' +
     '#bn-fiche .bn-d b.total{color:#f0c95a;font-size:max(28px,5vh)}' +
-    '#bn-fiche .bn-c{display:grid;grid-template-columns:auto auto 1fr;gap:1.1vh 1.6vw;align-items:baseline}' +
-    '#bn-fiche .bn-c b{font:900 max(24px,3.8vh)/1 "Big Shoulders Display",sans-serif;color:#fff}' +
-    '#bn-fiche .bn-c i{font-style:normal;color:#c9ab74}';
+    '#bn-fiche .bm{position:relative;width:min(90vw,152vh);aspect-ratio:1800/1016;container-type:size;color:#f3e6c8;background:url(/art/arcade/bareme.webp) center/100% 100% no-repeat;filter:drop-shadow(0 3vh 6vh #000);animation:bmTombe .42s cubic-bezier(.2,1.25,.4,1) both}' +
+    '@keyframes bmTombe{from{transform:translateY(-9vh) rotate(-.6deg);opacity:0}}' +
+    '#bn-fiche .bm h2{position:absolute;left:0;right:0;top:15.6%;margin:0;text-align:center;font:900 3.5cqw/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.09em;color:#ffd36a;text-shadow:0 0 1.6cqw rgba(255,150,40,.55)}' +
+    '#bn-fiche .bm-dans{position:absolute;left:7.1%;right:7.1%;top:23.2%;bottom:11.4%;display:grid;grid-template:1fr 1.02fr/1.62fr 1fr;gap:1.1cqw 1.3cqw}' +
+    '#bn-fiche .bm-pan{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;padding:.75cqw 1cqw .7cqw;border-radius:.5cqw;background:linear-gradient(180deg,rgba(255,196,110,.1),rgba(255,196,110,.03));box-shadow:inset 0 0 0 .1cqw rgba(201,150,70,.38)}' +
+    '#bn-fiche .bm-pan h3{display:flex;align-items:baseline;gap:.9cqw;margin:0 0 .55cqw;font:400 max(14px,1.4cqw)/1 "Alegreya",Georgia,serif;color:#d8bf92}' +
+    '#bn-fiche .bm-pan h3 b{font:900 2.1cqw/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.08em;color:#ffd36a}' +
+    '#bn-fiche .bm-trois{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}' +
+    '#bn-fiche .bm-art{position:relative;background-size:cover;background-position:50% 30%;border-radius:.35cqw}' +
+    '#bn-fiche .bm-art.mob{background-size:121%;background-position:50% 27.6%}' +
+    '#bn-fiche .bm-gain{min-height:0;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:.5cqw;animation:bmPose .34s cubic-bezier(.2,1.5,.4,1) var(--q) both}' +
+    '@keyframes bmPose{from{transform:scale(.6);opacity:0}}' +
+    '#bn-fiche .bm-gain .bm-art{width:100%;box-shadow:inset 0 0 0 .16cqw var(--c),0 .3cqw 1.2cqw rgba(0,0,0,.6)}' +
+    '#bn-fiche .bm{--c:#c9a36a;outline:0}#bn-fiche .bm-gain.sous{--c:#ff9d8f}#bn-fiche .bm-gain.boss,#bn-fiche .bm-art.gros{--c:#ff4a3a}' +
+    '#bn-fiche .bm-gain em{position:absolute;left:0;right:0;bottom:0;padding:1.6cqw 0 .45cqw;text-align:center;font:900 1.65cqw/1 "Big Shoulders Display",sans-serif;letter-spacing:.09em;color:var(--c);background:linear-gradient(0deg,rgba(0,0,0,.92) 25%,transparent);border-radius:0 0 .35cqw .35cqw}' +
+    '#bn-fiche .bm-pts{display:block;height:3.5cqw;filter:drop-shadow(0 0 .55cqw rgba(255,120,20,.65))}' +
+    '#bn-fiche .bm-pts canvas{display:block;height:100%;width:auto}' +
+    '#bn-fiche .bm-pts.grand{height:6.4cqw}#bn-fiche .bm-pts.court{height:2.7cqw}#bn-fiche .bm-pts.total{height:3.7cqw}#bn-fiche .bm-signe{font:900 2.4cqw/1 "Big Shoulders Display",sans-serif;color:#d8bf92;animation:bmPose .2s var(--q) both}' +
+    '#bn-fiche .bm-quete{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:2.2cqw;animation:bmPose .34s cubic-bezier(.2,1.5,.4,1) .55s both}' +
+    '#bn-fiche .bm-quete img{height:13.2cqw;border-radius:.4cqw;transform:rotate(-4deg);box-shadow:0 .5cqw 1.6cqw rgba(0,0,0,.75)}' +
+    '#bn-fiche .bm-pan.combo{background:radial-gradient(60% 90% at 50% 118%,rgba(255,84,20,.42),transparent 72%),linear-gradient(180deg,rgba(255,90,40,.1),rgba(120,16,6,.28));box-shadow:inset 0 0 0 .1cqw rgba(255,110,60,.55)}' +
+    '#bn-fiche .bm-combo{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between}' +
+    '#bn-fiche .bm-combo+.bm-combo::before{content:"";position:absolute;left:-.5cqw;top:4%;bottom:4%;width:.1cqw;background:rgba(255,150,90,.32)}' +
+    '#bn-fiche .bm-nom{font:900 1.45cqw/1 "Big Shoulders Display",sans-serif;letter-spacing:.07em;color:#ffe9c4;white-space:nowrap}' +
+    '#bn-fiche .bm-morts{display:flex;justify-content:center;gap:.3cqw;margin-top:-.2cqw}' +
+    '#bn-fiche .bm-art.petit{width:5.1cqw;height:6.4cqw;background-size:auto 221%;background-position:50% 27.8%;box-shadow:inset 0 0 0 .13cqw var(--c);animation:bmTue .3s cubic-bezier(.2,1.6,.4,1) var(--q) both}' +
+    '#bn-fiche .bm-art.gros{width:7.2cqw}' +
+    '@keyframes bmTue{from{transform:scale(1.9) rotate(9deg);opacity:0}}' +
+    '#bn-fiche .petit i{position:absolute;left:50%;transform:translateX(-50%);bottom:-.7cqw;min-width:1.9cqw;padding:.16cqw .3cqw .12cqw;text-align:center;font:900 1.5cqw/1 "Big Shoulders Display",sans-serif;color:#1c0d04;background:#ffb544;border-radius:.3cqw;box-shadow:0 0 0 .12cqw #140903}' +
+    '#bn-fiche .bm-egal{display:flex;align-items:center;justify-content:center;gap:.7cqw}' +
+    '#bn-fiche .bm-egal b{font:900 3.5cqw/.9 "Big Shoulders Display","Arial Black",sans-serif;color:#ff5a36;text-shadow:0 0 1.1cqw rgba(255,60,20,.75);animation:bmFrappe .32s cubic-bezier(.2,1.7,.4,1) var(--q) both,bmBat 4.5s ease-in-out calc(3s + var(--n)*1.5s) infinite}' +
+    '@keyframes bmFrappe{from{transform:scale(2.6);opacity:0}}@keyframes bmBat{0%,34%,100%{transform:none}12%{transform:scale(1.22)}}' +
+    '#bn-fiche .bm-cinq{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.6cqw}' +
+    '#bn-fiche .bm-carte{--c:#cfc8ba;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:bmPose .3s cubic-bezier(.2,1.5,.4,1) var(--q) both}' +
+    '#bn-fiche .bm-carte.uncommon{--c:#6fd66f}#bn-fiche .bm-carte.rare{--c:#6ea8ff}#bn-fiche .bm-carte.epic{--c:#c07bff}#bn-fiche .bm-carte.legendary{--c:#ffa53a}' +
+    '#bn-fiche .bm-carte .bm-art{width:100%;height:7.6cqw;box-shadow:inset 0 0 0 .2cqw var(--c),0 0 1cqw color-mix(in srgb,var(--c) 40%,transparent)}' +
+    '#bn-fiche .bm-carte span:not(.bm-pts){font:800 max(13px,1.15cqw)/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--c);white-space:nowrap}' +
+    '#bn-fiche button.bm-ferme{position:absolute;right:7.1%;top:14.4%;width:3.6cqw;height:3.6cqw;margin:0;padding:0;box-sizing:border-box;border:.14cqw solid rgba(217,179,106,.55);border-radius:.4cqw;background:linear-gradient(45deg,transparent 47%,#e8c98a 47% 53%,transparent 53%) center/56% 56% no-repeat,linear-gradient(-45deg,transparent 47%,#e8c98a 47% 53%,transparent 53%) center/56% 56% no-repeat,rgba(8,5,4,.72)}' +
+    '#bn-fiche button.bm-ferme:hover,#bn-fiche button.bm-ferme:focus-visible{border-color:#ffd36a;background-color:#a3231d}' +
+    '@media (prefers-reduced-motion:reduce){#bn-fiche *,#bn-fiche .bm{animation-duration:.01s!important;animation-delay:0s!important}}';
 
   var PERIODES = [['tout', 'All time'], ['semaine', 'This week'], ['jour', 'Today']];
   /* Note 756 (7) - « il faut absolument un onglet most damage dealt in one shot et in one run » : trois tableaux, le meme ecran. */
@@ -94,6 +125,8 @@
 
   function el(t, cls, txt) { var e = document.createElement(t); if (cls) { e.className = cls; } if (txt !== undefined && txt !== null) { e.textContent = String(txt); } return e; }
   function moi() { try { var p = window.LLProfil ? window.LLProfil.lis() : null; return p && p.pseudo ? String(p.pseudo) : ''; } catch (e) { return ''; } }
+  /* S2138 - le moteur publie « weapon:Rusty Dagger » (detail.coupAvec) : l'etiquette de machine ne se montre pas. */
+  function sansEtiquette(s) { return String(s || '').replace(/^[a-z_]+:/, ''); }
   function nomDuPerso(id) {
     return String(id || '').replace(/^the_/, 'the ').replace(/_/g, ' ').toUpperCase();
   }
@@ -105,7 +138,7 @@
     img.onerror = function () { img.style.visibility = 'hidden'; };
     l.appendChild(img);
     l.appendChild(el('span', 'ps', x.pseudo || '?'));
-    l.appendChild(el('span', 'pe', etat.tri === 'coup' && (x.detail || {}).coupAvec ? x.detail.coupAvec : nomDuPerso(x.personnage).replace(/\w\S*/g, function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); })));
+    l.appendChild(el('span', 'pe', etat.tri === 'coup' && (x.detail || {}).coupAvec ? sansEtiquette(x.detail.coupAvec) : nomDuPerso(x.personnage).replace(/\w\S*/g, function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); })));
     l.appendChild(el('span', 'sc', tableauOuvert()[2](x)));
     /* S2117 - note 726 (6) (d) (« faut pouvoir cliquer pour voir le detail de la run du type ») */
     if (x.detail && typeof x.detail === 'object') {
@@ -181,7 +214,7 @@
     l('CHESTS', suite(rs.map(function (r) { return c[r] + ' ' + mot(r) + (justeC ? ' × ' + BAREME.raretes[r] : ''); })), nb(d.pointsDeCoffres));
     t.appendChild(el('div', 'bn-fil'));
     if (nb(d.plusGrosCoup) > 0) {
-      l('BIGGEST HIT', (d.coupAvec || '') + (d.coupSur ? ' on ' + String(d.coupSur).replace(/_/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); }) : ''), d.plusGrosCoup + ' dmg');
+      l('BIGGEST HIT', sansEtiquette(d.coupAvec) + (d.coupSur ? ' on ' + String(d.coupSur).replace(/_/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); }) : ''), d.plusGrosCoup + ' dmg');
       l('DAMAGE DEALT', 'in the whole run', nb(d.degatsDeLaRun) + ' dmg');
       t.appendChild(el('div', 'bn-fil'));
     }
@@ -192,29 +225,82 @@
     boite(String(x.pseudo || '?') + ' — ' + nomDuPerso(x.personnage), function (b) { b.appendChild(tableau(x)); });
   }
   /* « un truc a ouvrir (genre pop up) avant de rentrer strictement en game, ou on voit d'ou viennent les points et donc
-     comment axer sa run » (Croze, 23/12). */
+     comment axer sa run » (Croze, 23/12). Note 758 (24/12) - « j aimerais qu il s affiche de maniere plus jolie et surtout
+     plus clair » : le tableau de gains d'un flipper. Une chose = une image et ses points, en points lumineux comme au
+     compteur ; un combo = les mobs tues, le multiplicateur, le total. Tous les nombres viennent de BAREME. */
+  var CARTES_DES_RARETES = { COMMON: 'apple_common', UNCOMMON: 'antimonium_uncommon', RARE: 'golden_fork_rare', EPIC: 'mana_orb_epic', LEGENDARY: 'king_s_crown_legendary' };
+  /* un nombre en points : le texte est dessine tout petit, chaque pixel devient un point ; `v` peut monter image par image */
+  function points(cls) {
+    var e = el('span', 'bm-pts ' + (cls || '')), c = document.createElement('canvas'), p = document.createElement('canvas'), HAUT = 19, PAS = 8;
+    c.setAttribute('aria-hidden', 'true'); e.appendChild(c);
+    e.peins = function (v, signe, fin) {
+      var g = p.getContext('2d', { willReadFrequently: true }), t = signe + v;
+      g.font = '900 ' + (HAUT + 5) + 'px "Big Shoulders Display","Arial Black",sans-serif';
+      p.width = Math.ceil(g.measureText(signe + fin).width) + 2; p.height = HAUT;   /* la place du nombre final : rien ne bouge pendant qu'il monte */
+      g.font = '900 ' + (HAUT + 5) + 'px "Big Shoulders Display","Arial Black",sans-serif'; g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(t, p.width / 2, HAUT - 1);
+      var d = g.getImageData(0, 0, p.width, HAUT).data, x, y, a;
+      c.width = p.width * PAS; c.height = HAUT * PAS;
+      var k = c.getContext('2d');
+      for (y = 0; y < HAUT; y += 1) { for (x = 0; x < p.width; x += 1) {
+        a = d[(y * p.width + x) * 4 + 3] / 255; if (a < .34) { continue; }
+        k.fillStyle = 'rgb(255,' + Math.round(96 + 128 * a - 34 * y / HAUT) + ',' + Math.round(20 + 70 * a * a) + ')'; k.globalAlpha = .35 + .65 * a;
+        k.beginPath(); k.arc((x + .5) * PAS, (y + .5) * PAS, PAS * (.3 + .15 * a), 0, 6.29); k.fill();
+      } }
+      e.setAttribute('aria-label', v + ' points'); e.setAttribute('role', 'img');
+    };
+    return e;
+  }
   function bareme() {
-    boite('HOW YOU SCORE', function (b) {
-      var g = el('div', 'bn-b');
-      var l = function (nom, vals) {
-        g.appendChild(el('span', 'n', nom));
-        var v = el('div', 'v');
-        vals.forEach(function (y) { var s = el('span', '', y[0]); s.appendChild(el('b', '', y[1])); v.appendChild(s); });
-        g.appendChild(v);
-      };
-      l('KILL', [['a mob', BAREME.rangs.NORMAL], ['a Sub-Boss', BAREME.rangs.SUBBOSS], ['a Boss', BAREME.rangs.BOSS]]);
-      l('QUEST', [['each quest done', BAREME.quete]]);
-      l('CHESTS', RARETES.map(function (r) { return [r === 'COMMON' ? 'a Common card' : mot(r), BAREME.raretes[r]]; }));
-      b.appendChild(g);
-      /* Note 756 (7) - « faut expliciter le bonus de combo » : la regle en une phrase, puis trois comptes faits */
-      b.appendChild(el('p', 'bn-ex', 'COMBO — all the kills you make in the SAME turn are added, then multiplied:'));
-      var R = BAREME.rangs, C = BAREME.combo, c = el('div', 'bn-c');
-      [['2 kills', C.deux, '2 mobs: (' + R.NORMAL + ' + ' + R.NORMAL + ') × ' + C.deux + ' = ' + Math.floor(2 * R.NORMAL * C.deux)],
-        ['3 or more', C.trois, '3 mobs: (' + R.NORMAL + ' + ' + R.NORMAL + ' + ' + R.NORMAL + ') × ' + C.trois + ' = ' + 3 * R.NORMAL * C.trois],
-        ['a Boss', C.boss, 'a Boss alone: ' + R.BOSS + ' × ' + C.boss + ' = ' + R.BOSS * C.boss + ' · a Boss and a mob: (' + R.BOSS + ' + ' + R.NORMAL + ') × ' + C.boss + ' = ' + (R.BOSS + R.NORMAL) * C.boss]
-      ].forEach(function (y) { c.appendChild(el('span', '', y[0])); c.appendChild(el('b', '', '×' + y[1])); c.appendChild(el('i', '', y[2])); });
-      b.appendChild(c);
+    style();
+    var R = BAREME.rangs, C = BAREME.combo, calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var v = el('div'), t = el('div', 'bm'), dans = el('div', 'bm-dans'), nombres = [];
+    v.id = 'bn-fiche'; t.setAttribute('role', 'dialog'); t.setAttribute('aria-label', 'HOW YOU SCORE');
+    var pts = function (combien, quand, cls, signe) { var e = points(cls); nombres.push([e, combien, quand, signe === undefined ? '+' : signe]); return e; };
+    var art = function (chemin, cls) { var a = el('div', 'bm-art ' + (cls || '')); a.style.backgroundImage = 'url(' + chemin + ')'; return a; };
+    var pan = function (cls, titre, dit) { var p = el('section', 'bm-pan ' + cls), h = el('h3'); h.appendChild(el('b', '', titre)); if (dit) { h.appendChild(el('span', '', dit)); } p.appendChild(h); dans.appendChild(p); return p; };
+    t.appendChild(el('h2', '', 'HOW YOU SCORE'));
+
+    var kill = pan('kill', 'KILL'), g = el('div', 'bm-trois'); kill.appendChild(g);
+    [['magicrap', 'MOB', R.NORMAL, 'normal'], ['golden_knight', 'SUB-BOSS', R.SUBBOSS, 'sous'], ['gladiator', 'BOSS', R.BOSS, 'boss']].forEach(function (y, i) {
+      var c = el('div', 'bm-gain ' + y[3]); c.style.setProperty('--q', (.15 + i * .12) + 's');
+      var a = art('/art/mobs/' + y[0] + '.webp', 'mob'); a.appendChild(el('em', '', y[1])); c.appendChild(a); c.appendChild(pts(y[2], .3 + i * .12)); g.appendChild(c);
     });
+
+    var quete = pan('quete', 'QUEST', 'each one you finish'), q = el('div', 'bm-quete'), carte = el('img'); carte.alt = ''; carte.src = '/art/quetes/blessed.webp';
+    q.appendChild(carte); q.appendChild(pts(BAREME.quete, .66, 'grand')); quete.appendChild(q);
+
+    var combo = pan('combo', 'COMBO', 'kills in the same turn'), h = el('div', 'bm-trois'); combo.appendChild(h);
+    [[[['skeleton_duellist', R.NORMAL], ['trapdoor_creeper', R.NORMAL]], '2 KILLS', C.deux],
+      [[['coin_flip_demon', R.NORMAL], ['eyebat', R.NORMAL], ['mimic', R.NORMAL]], '3 KILLS OR MORE', C.trois],
+      [[['gladiator', R.BOSS], ['lizards', R.NORMAL]], 'A BOSS TRIPLES THE TURN', C.boss]   /* Croze, 24/12 : un combo a un seul mob ne se lisait pas ; le Boss et ce qu'on tue avec lui */
+    ].forEach(function (y, i) {
+      var c = el('div', 'bm-combo'), l = el('div', 'bm-morts'), depart = .95 + i * .42;
+      y[0].forEach(function (m, k) { var a = art('/art/mobs/' + m[0] + '.webp', 'mob petit' + (m[1] === R.BOSS ? ' gros' : '')); a.style.setProperty('--q', (depart + k * .1) + 's'); a.appendChild(el('i', '', m[1])); l.appendChild(a); });
+      c.appendChild(el('span', 'bm-nom', y[1])); c.appendChild(l);
+      var e = el('div', 'bm-egal'), x = el('b', '', '×' + y[2]); x.style.setProperty('--q', (depart + .3) + 's'); e.appendChild(x); var egal = el('span', 'bm-signe', '='); egal.style.setProperty('--q', (depart + .4) + 's'); e.appendChild(egal); e.appendChild(pts(Math.floor(y[0].reduce(function (t, m) { return t + m[1]; }, 0) * y[2]), depart + .42, 'total', '')); c.appendChild(e);
+      c.style.setProperty('--n', i); h.appendChild(c);
+    });
+
+    var coffre = pan('coffre', 'CHESTS', 'every card you pull'), r = el('div', 'bm-cinq'); coffre.appendChild(r);
+    RARETES.forEach(function (n, i) {
+      var c = el('div', 'bm-carte ' + n.toLowerCase()); c.style.setProperty('--q', (.75 + i * .08) + 's');
+      c.appendChild(art('/art/loots/' + CARTES_DES_RARETES[n] + '.webp')); c.appendChild(el('span', '', mot(n))); c.appendChild(pts(BAREME.raretes[n], .85 + i * .08, 'court')); r.appendChild(c);
+    });
+
+    t.appendChild(dans);
+    var part = function () { vivant = false; v.remove(); document.removeEventListener('keydown', touche, true); }, vivant = true;
+    var touche = function (e) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); part(); } };
+    var f = bouton('bm-ferme', '', part, 'Close'); t.appendChild(f);
+    v.onclick = function (e) { if (e.target === v) { part(); } };
+    v.appendChild(t); document.body.appendChild(v); document.addEventListener('keydown', touche, true); t.tabIndex = -1; t.focus({ preventScroll: true });
+    /* les nombres montent l'un apres l'autre ; mouvement reduit : tout est la d'un coup */
+    var t0 = performance.now(), monte = function () {
+      if (!vivant) { return; }
+      var s = calme ? 99 : (performance.now() - t0) / 1000, fini = true;
+      nombres.forEach(function (y) { y[0].style.visibility = s < y[2] ? 'hidden' : ''; var k = Math.max(0, Math.min(1, (s - y[2]) / .35)), n = Math.max(1, Math.round(y[1] * k)); if (k < 1) { fini = false; } if (y[4] !== n) { y[4] = n; y[0].peins(n, y[3], y[1]); } });
+      if (!fini) { requestAnimationFrame(monte); }
+    };
+    (document.fonts && document.fonts.load ? document.fonts.load('900 24px "Big Shoulders Display"', '0123456789+') : Promise.resolve()).then(monte, monte);
   }
 
   /* Note 756 (8) - « faire en sorte que ca defile pas vers le bas si on clic pas : on affiche juste le high score et
