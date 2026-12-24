@@ -3,6 +3,7 @@
 
 ## 24 Dec 2026
 
+- **12:12** — **The home screen is alive.** Day, dusk or night, by the clock of your computer; snow by day too on 24 and 25 December. Lose a game and the dungeon burns; win one and the gate opens on the light, until you close the game.
 - **11:58** — **Fixed: your Reaction came up only once.** After you had played it, the card never rose again, for any character (Doom Aura, for example). It now rises on every hit it can answer.
 - **11:58** — **Fixed: NEXT GAME after an Arcade run opens another Arcade run.** It used to open a Classic game with one seat: two quests only, and no end at turn 20.
 - **11:58** — **You can leave a lesson**: LEAVE, top right, at any moment (or Escape), then YES.

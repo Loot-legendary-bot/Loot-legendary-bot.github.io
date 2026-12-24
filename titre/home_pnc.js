@@ -23,52 +23,63 @@
   var ESPRITS = { arcane: 'arcane', poison: 'poison', chaos: 'chaos', spirit_of_the_dungeon: 'neutre', lightning: 'foudre', fire: 'feu', frost: 'givre' };
   var COULEURS = { arcane: '#8a5cf0', poison: '#4cbb3a', chaos: '#d8409e', spirit_of_the_dungeon: '#e9e4d8', lightning: '#f2c230', fire: '#f0612a', frost: '#3cb4ea' };
   var NOMS = { arcane: 'ARCANE', poison: 'POISON', chaos: 'CHAOS', spirit_of_the_dungeon: 'SPIRIT OF THE DUNGEON', lightning: 'LIGHTNING', fire: 'FIRE', frost: 'FROST' };
-  /* Note 754 (0) - LE HOME VIVANT, lot 1 (Croze, 24/12 : « Scene validee par moi. A implementer parfaitement »).
-     UNE SCENE = UNE LIGNE. `fichier` : les trois fichiers de /art/home/ (`<fichier>_loop_2K.mp4`, `_loop_4K.mp4`, `_poster.jpg`) ;
-     `chance(d)` : 0 = jamais ce jour-la, 1 = a coup sur, entre les deux = la chance a chaque lancement (d = la date de
-     l'ordinateur du joueur) ; `froid` : le gobelin, calque a part eclaire pour la nuit, est refroidi. La premiere ligne est
-     la scene de repli : elle sort quand aucune autre ne sort, et quand un fichier manque. */
+  /* Note 754 (0) puis 756 (10) - LE HOME VIVANT, lots 1 et 2 (docs/NOTE_HOME_VIVANT_LOT2_2026-12-24.md).
+     UNE SCENE = UNE LIGNE. `fichier` : les trois fichiers de /art/home/ (`<fichier>_loop_2K.mp4`, `_loop_4K.mp4`, `_poster.jpg`).
+     La premiere ligne est la scene de repli : elle sort quand un fichier manque. La teinte du gobelin : `.g-<cle>` au style.
+     Ce qui choisit, dans cet ordre : la derniere partie finie depuis l'ouverture du jeu (perdue, gagnee), puis la neige si le
+     lancement l'a tiree, puis l'heure de l'ordinateur du joueur. */
   function entre(d, m1, j1, m2, j2) {   /* du j1/m1 au j2/m2 compris, d'une annee sur l'autre s'il le faut */
     var x = (d.getMonth() + 1) * 100 + d.getDate(), a = m1 * 100 + j1, b = m2 * 100 + j2;
     return a <= b ? x >= a && x <= b : x >= a || x <= b;
   }
   var SCENES = [
-    { cle: 'nuit', nom: 'NIGHT', fichier: 'HOME_FINAL_LF', chance: function () { return 0; } },
-    { cle: 'neige_nuit', nom: 'SNOW · NIGHT', fichier: 'HOME_NEIGE_NUIT', froid: true,
-      chance: function (d) { return entre(d, 12, 24, 12, 25) ? 1 : entre(d, 12, 1, 2, 29) ? 1 / 3 : 0; } }
+    { cle: 'nuit', nom: 'NIGHT', fichier: 'HOME_FINAL_LF' },
+    { cle: 'neige_nuit', nom: 'SNOW · NIGHT', fichier: 'HOME_NEIGE_NUIT' },
+    { cle: 'neige_jour', nom: 'SNOW · DAY', fichier: 'HOME_NEIGE_JOUR' },
+    { cle: 'jour', nom: 'DAY', fichier: 'HOME_JOUR' },
+    { cle: 'crepuscule', nom: 'DUSK', fichier: 'HOME_CREPUSCULE' },
+    { cle: 'defaite', nom: 'DEFEAT', fichier: 'HOME_DEFAITE' },
+    { cle: 'victoire', nom: 'VICTORY', fichier: 'HOME_VICTOIRE' }
   ];
-  var CLE_SCENE = 'll.home.scene', CLE_SCENE_DEV = 'll.dev.home.scene';
+  var CLE_SCENE = 'll.home.neige', CLE_SCENE_DEV = 'll.dev.home.scene', CLE_ISSUE = 'll.home.issue';
   function parCle(cle) { return SCENES.filter(function (s) { return s.cle === cle; })[0] || null; }
-  /* le choix, sans rien lire ni ecrire : la date, un hasard entre 0 et 1, la scene deja tiree a ce lancement */
-  function scenePour(d, hasard, tiree) {
-    var sure = SCENES.filter(function (s) { return s.chance(d) >= 1; })[0];
-    if (sure) return sure;
-    var deja = tiree ? parCle(tiree) : null;
-    if (deja && (deja === SCENES[0] || deja.chance(d) > 0)) return deja;
-    var h = hasard;
-    for (var i = 1; i < SCENES.length; i++) { var c = SCENES[i].chance(d); if (h < c) return SCENES[i]; h -= c; }
-    return SCENES[0];
+  function hiver(d) { return entre(d, 12, 1, 2, 29); }
+  function chanceDeNeige(d) { return entre(d, 12, 24, 12, 25) ? 1 : hiver(d) ? 1 / 3 : 0; }
+  /* l'hiver : jour 8 h - 17 h, crepuscule 17 h - 19 h ; le reste de l'annee : jour 6 h - 18 h, crepuscule 18 h - 21 h */
+  function moment(d) {
+    var h = d.getHours(), b = hiver(d) ? [8, 17, 19] : [6, 18, 21];
+    return h >= b[0] && h < b[1] ? 'jour' : h >= b[1] && h < b[2] ? 'crepuscule' : 'nuit';
   }
-  /* le tirage tient jusqu'a la fermeture du jeu : `sessionStorage` survit a une partie, pas a la fenetre */
+  /* le choix, sans rien lire ni ecrire : la date, la neige tiree a ce lancement (oui / non), l'issue de la derniere partie */
+  function scenePour(d, neige, issue) {
+    if (issue === 'defaite' || issue === 'victoire') return parCle(issue);
+    var c = chanceDeNeige(d), m = moment(d);
+    if (c >= 1 || (neige && c > 0)) return parCle(m === 'jour' ? 'neige_jour' : 'neige_nuit');
+    return parCle(m);
+  }
+  /* le tirage et l'issue tiennent jusqu'a la fermeture du jeu : `sessionStorage` survit a une partie, pas a la fenetre.
+     L'issue est posee par `compteLaPartieAuProfil` (main.ts), une fois par partie finie. */
   function tireLaScene() {
-    var force = null, tiree = null;
-    try { force = parCle(window.localStorage.getItem(CLE_SCENE_DEV)); tiree = window.sessionStorage.getItem(CLE_SCENE); } catch (e) { /* */ }
+    var force = null, tiree = null, issue = null, d = new Date();
+    try { force = parCle(window.localStorage.getItem(CLE_SCENE_DEV)); } catch (e) { /* */ }
     if (force) return force;
-    var s = scenePour(new Date(), Math.random(), tiree);
-    try { window.sessionStorage.setItem(CLE_SCENE, s.cle); } catch (e) { /* stockage refuse : on retirera au prochain chargement */ }
-    return s;
+    try { tiree = window.sessionStorage.getItem(CLE_SCENE); issue = window.sessionStorage.getItem(CLE_ISSUE); } catch (e) { /* */ }
+    if (tiree === null) {
+      tiree = NEIGE_TIREE || (Math.random() < chanceDeNeige(d) ? 'oui' : 'non');
+      NEIGE_TIREE = tiree;   /* stockage refuse : le tirage tient au moins le temps de la page */
+      try { window.sessionStorage.setItem(CLE_SCENE, tiree); } catch (e) { /* */ }
+    }
+    return scenePour(d, tiree === 'oui', issue);
   }
+  var NEIGE_TIREE = null, manquent = {};
   var SCENE = tireLaScene();
-  function habilleLeGobelin() { if (racine) racine.classList.toggle('froid', SCENE.froid === true); }
   /* un fichier manque ou ne se lit pas : la nuit d'aujourd'hui, image et video */
-  function repli() {
-    if (SCENE === SCENES[0]) return false;
-    SCENE = SCENES[0];
-    var p = racine && racine.querySelector('.pnc-poster'); if (p) p.src = ART + SCENE.fichier + '_poster.jpg';
-    habilleLeGobelin(); poseLaVideo();
-    return true;
+  function repli(s) {
+    manquent[s.cle] = true;
+    if (s === SCENES[0] || s !== SCENE) return;
+    SCENE = SCENES[0]; poseLaScene(false);
   }
-  var ZONES = null, racine = null, video = null, gob = null, panneau = null;
+  var ZONES = null, racine = null, fond = null, video = null, gob = null, gobImage = null, panneau = null;
   var zonesEl = {}, voiles = {}, badges = {};
   var minuterieNoms = 0, minuterieCligne = 0;
 
@@ -118,15 +129,25 @@
       '.screen.pnc-on .bgw,.screen.pnc-on .scrim,.screen.pnc-on #bboard,.screen.pnc-on #gdenbtn{display:none!important}',
       /* S1646 — l'aide de l'ancien HOME (« esc goes back · backgrounds cycle ») ment sur la scène : Échap y ouvre le panneau */
       'body:has(.screen.pnc-on) .hint{visibility:hidden}',
+      '#pnc .pnc-fond{position:absolute;inset:0;opacity:1;transition:opacity 2.5s ease}',
+      '#pnc .pnc-fond.vient,#pnc .pnc-gob img.vient{opacity:0}',
       '#pnc .pnc-poster,#pnc video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}',
       '#pnc video{opacity:0;transition:opacity .3s ease}',
       '#pnc video.pret{opacity:1}',
       '#pnc .pnc-gob{position:absolute;pointer-events:none;filter:brightness(.72);transition:transform .22s ease,filter .22s ease;transform-origin:50% 100%}',
       /* note 754 (0) - et S2130 : le calque est peint pour une nuit noire (front translucide, haut coupe droit) ; sur la
          neige claire on voyait au travers. Un fond sombre sous le front et un haut de capuche arrondi, le fichier intact. */
-      '#pnc.froid .pnc-gob img{filter:url(#pnc-froid);background:radial-gradient(ellipse 27% 46% at 50% 22%,#1c100c 72%,transparent 100%) no-repeat;'
+      '#pnc .pnc-gob img{display:block;width:100%;height:auto;transition:opacity 2.5s ease}#pnc .pnc-gob img+img{position:absolute;left:0;top:0}',
+      '#pnc .pnc-gob img:not(.g-nuit){background:radial-gradient(ellipse 27% 46% at 50% 22%,#1c100c 72%,transparent 100%) no-repeat;'
         + '-webkit-mask-image:var(--pnc-capuche);mask-image:var(--pnc-capuche);'
         + '--pnc-capuche:linear-gradient(to right,#000 13%,transparent 15%),linear-gradient(to bottom,transparent 42%,#000 50%),radial-gradient(ellipse 40% 58% at 45% 60%,#000 93%,transparent 101%)}',
+      /* 756 (10) - le calque est eclaire pour la nuit : une teinte par scene */
+      '#pnc .pnc-gob img.g-neige_nuit{filter:url(#pnc-froid)}',
+      '#pnc .pnc-gob img.g-neige_jour{filter:url(#pnc-froid) brightness(2) contrast(.9)}',
+      '#pnc .pnc-gob img.g-jour{filter:brightness(1.95) sepia(.18) saturate(1.05)}',
+      '#pnc .pnc-gob img.g-crepuscule{filter:sepia(.35) saturate(1.5) hue-rotate(-12deg) brightness(1.3)}',
+      '#pnc .pnc-gob img.g-defaite{filter:grayscale(.55) brightness(.78)}',
+      '#pnc .pnc-gob img.g-victoire{filter:brightness(1.7) saturate(.95)}',
       '#pnc .pnc-gob.monte{animation:pncMonte .6s ease-out both}',
       '@keyframes pncMonte{from{transform:translateY(60%)}to{transform:translateY(0)}}',
       '#pnc .pnc-gob.eveil{filter:brightness(1);transform:translateY(-1.5cqh)}',
@@ -197,16 +218,49 @@
   function poseLaVideo() {
     if (video) { video.remove(); video = null; }
     if (animationsReduites()) return;
-    var v = document.createElement('video');
-    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+    var v = document.createElement('video'), s = SCENE;
+    v.muted = true; v.loop = true; v.autoplay = actif(); v.playsInline = true; v.preload = 'auto';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.poster = ART + SCENE.fichier + '_poster.jpg';
-    v.src = ART + SCENE.fichier + (hauteQualite() ? '_loop_4K.mp4' : '_loop_2K.mp4');
+    v.poster = ART + s.fichier + '_poster.jpg';
+    v.src = ART + s.fichier + (hauteQualite() ? '_loop_4K.mp4' : '_loop_2K.mp4');
     v.addEventListener('canplay', function () { v.classList.add('pret'); });
-    v.addEventListener('error', function () { v.remove(); if (video === v) { video = null; repli(); } });
-    racine.insertBefore(v, racine.children[1] || null);
+    v.addEventListener('error', function () { v.remove(); if (video === v) { video = null; repli(s); } });
+    fond.appendChild(v);
     video = v;
+    if (!actif()) return;
     try { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refuse : le poster reste */ }); } catch (e) { /* */ }
+  }
+  /* La scene courante : son image, sa video, son gobelin. `fondu` : par-dessus la precedente, en 2,5 s, quand l'image est la. */
+  function poseLaScene(fondu) {
+    var vieux = fond, vieuxGob = gobImage, s = SCENE;
+    fond = document.createElement('div'); fond.className = 'pnc-fond' + (fondu ? ' vient' : ''); fond.dataset.scene = s.cle;
+    var poster = new Image(); poster.className = 'pnc-poster'; poster.alt = '';
+    poster.addEventListener('error', function () { repli(s); });
+    gobImage = new Image(); gobImage.alt = ''; gobImage.src = ART + 'goblin_layer.webp'; gobImage.className = 'g-' + s.cle + (fondu ? ' vient' : '');
+    if (vieuxGob) vieuxGob.insertAdjacentElement('afterend', gobImage); else gob.insertBefore(gobImage, gob.firstChild);
+    if (vieux) vieux.insertAdjacentElement('afterend', fond); else racine.insertBefore(fond, racine.firstChild);
+    var moi = fond, monGob = gobImage;
+    var part = function () {   /* il ne reste que la scene courante */
+      racine.querySelectorAll('.pnc-fond').forEach(function (x) { if (x !== fond) x.remove(); });
+      gob.querySelectorAll('img').forEach(function (x) { if (x !== gobImage) x.remove(); });
+    };
+    if (fondu) {
+      poster.addEventListener('load', function () {
+        void moi.offsetWidth; moi.classList.remove('vient'); monGob.classList.remove('vient');
+        setTimeout(part, 2700);
+      });
+    } else part();
+    fond.appendChild(poster);
+    if (fondu) video = null;   /* la video d'avant joue sous le fondu, elle part avec son fond */
+    poster.src = ART + s.fichier + '_poster.jpg';
+    poseLaVideo();
+  }
+  /* l'heure a tourne, ou je reviens d'une partie sans que la page se recharge */
+  function suisLHeure() {
+    if (!racine || document.hidden) return;
+    var s = tireLaScene();
+    if (s === SCENE || manquent[s.cle]) return;
+    SCENE = s; poseLaScene(actif() && !animationsReduites());
   }
 
   /* S1628 - mot de Croze (03/11) : « la transition, c'est quand on BACK d'un menu, pas quand on clique DIVE / CODEX : la, direct » - tout aller depuis la scene passe `paint=false` */
@@ -233,19 +287,12 @@
 
   function bâtis() {
     racine = document.createElement('div'); racine.id = 'pnc';
-    var poster = new Image(); poster.className = 'pnc-poster'; poster.alt = '';
-    poster.addEventListener('error', function () { repli(); });
-    poster.src = ART + SCENE.fichier + '_poster.jpg';
-    racine.appendChild(poster);
     racine.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pnc-froid" color-interpolation-filters="sRGB"><feColorMatrix values=".74 .06 .02 0 0  .03 .82 .06 0 .004  .05 .12 .96 0 .018  0 0 0 1 0"/></filter></svg>');
-    habilleLeGobelin();
     /* S1628 - note 468 (2), mot de Croze (03/11) : « vire le logo LICK FLOOR » - le HOME n'a plus de logo */
     /* le gobelin (§7) */
     var G = ZONES.gobelin;
     gob = document.createElement('div'); gob.className = 'pnc-gob';
     gob.style.cssText = 'left:' + G.x + '%;top:' + G.y + '%;width:' + G.w + '%';
-    var gi = new Image(); gi.alt = ''; gi.src = ART + 'goblin_layer.webp'; gi.style.cssText = 'display:block;width:100%;height:auto';
-    gob.appendChild(gi);
     var halo = document.createElement('div'); halo.className = 'tu-halo'; racine.appendChild(halo);
     var yeux = document.createElement('div'); yeux.className = 'pnc-yeux'; gob.appendChild(yeux);
     racine.appendChild(gob);
@@ -309,7 +356,8 @@
     panneau.addEventListener('click', function (e) { if (e.target === panneau) fermeLePanneau(); });
     scr.appendChild(panneau);
     poseLEngrenage();
-    poseLaVideo();
+    poseLaScene(false);
+    setInterval(suisLHeure, 20000);
   }
 
   /* l'engrenage = OPTIONS, a cote de la deconnexion (§8) */
@@ -483,6 +531,7 @@
     var etait = s.classList.contains('pnc-on');
     s.classList.toggle('pnc-on', on);
     if (!on) { fermeLePanneau(); if (video) video.pause(); return; }
+    suisLHeure();
     if (video) { try { var p = video.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* */ } }
     relis(true);
     montreLesNoms();
@@ -529,7 +578,7 @@
     });
   }
 
-  var api = { SCENES: SCENES, scenePour: scenePour, scene: function () { return SCENE.cle; }, CLE_SCENE_DEV: CLE_SCENE_DEV, surLaVue: surLaVue, lignesOptions: lignesOptions, relis: relis, espritDemande: null, actif: actif };
+  var api = { SCENES: SCENES, scenePour: scenePour, chanceDeNeige: chanceDeNeige, suisLHeure: suisLHeure, CLE_ISSUE: CLE_ISSUE, scene: function () { return SCENE.cle; }, CLE_SCENE_DEV: CLE_SCENE_DEV, surLaVue: surLaVue, lignesOptions: lignesOptions, relis: relis, espritDemande: null, actif: actif };
   window.LLHomePnc = api;
   style();
   fetch(ART + 'home_zones.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (z) {
