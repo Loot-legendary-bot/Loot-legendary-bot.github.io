@@ -23,6 +23,51 @@
   var ESPRITS = { arcane: 'arcane', poison: 'poison', chaos: 'chaos', spirit_of_the_dungeon: 'neutre', lightning: 'foudre', fire: 'feu', frost: 'givre' };
   var COULEURS = { arcane: '#8a5cf0', poison: '#4cbb3a', chaos: '#d8409e', spirit_of_the_dungeon: '#e9e4d8', lightning: '#f2c230', fire: '#f0612a', frost: '#3cb4ea' };
   var NOMS = { arcane: 'ARCANE', poison: 'POISON', chaos: 'CHAOS', spirit_of_the_dungeon: 'SPIRIT OF THE DUNGEON', lightning: 'LIGHTNING', fire: 'FIRE', frost: 'FROST' };
+  /* Note 754 (0) - LE HOME VIVANT, lot 1 (Croze, 24/12 : « Scene validee par moi. A implementer parfaitement »).
+     UNE SCENE = UNE LIGNE. `fichier` : les trois fichiers de /art/home/ (`<fichier>_loop_2K.mp4`, `_loop_4K.mp4`, `_poster.jpg`) ;
+     `chance(d)` : 0 = jamais ce jour-la, 1 = a coup sur, entre les deux = la chance a chaque lancement (d = la date de
+     l'ordinateur du joueur) ; `froid` : le gobelin, calque a part eclaire pour la nuit, est refroidi. La premiere ligne est
+     la scene de repli : elle sort quand aucune autre ne sort, et quand un fichier manque. */
+  function entre(d, m1, j1, m2, j2) {   /* du j1/m1 au j2/m2 compris, d'une annee sur l'autre s'il le faut */
+    var x = (d.getMonth() + 1) * 100 + d.getDate(), a = m1 * 100 + j1, b = m2 * 100 + j2;
+    return a <= b ? x >= a && x <= b : x >= a || x <= b;
+  }
+  var SCENES = [
+    { cle: 'nuit', nom: 'NIGHT', fichier: 'HOME_FINAL_LF', chance: function () { return 0; } },
+    { cle: 'neige_nuit', nom: 'SNOW · NIGHT', fichier: 'HOME_NEIGE_NUIT', froid: true,
+      chance: function (d) { return entre(d, 12, 24, 12, 25) ? 1 : entre(d, 12, 1, 2, 29) ? 1 / 3 : 0; } }
+  ];
+  var CLE_SCENE = 'll.home.scene', CLE_SCENE_DEV = 'll.dev.home.scene';
+  function parCle(cle) { return SCENES.filter(function (s) { return s.cle === cle; })[0] || null; }
+  /* le choix, sans rien lire ni ecrire : la date, un hasard entre 0 et 1, la scene deja tiree a ce lancement */
+  function scenePour(d, hasard, tiree) {
+    var sure = SCENES.filter(function (s) { return s.chance(d) >= 1; })[0];
+    if (sure) return sure;
+    var deja = tiree ? parCle(tiree) : null;
+    if (deja && (deja === SCENES[0] || deja.chance(d) > 0)) return deja;
+    var h = hasard;
+    for (var i = 1; i < SCENES.length; i++) { var c = SCENES[i].chance(d); if (h < c) return SCENES[i]; h -= c; }
+    return SCENES[0];
+  }
+  /* le tirage tient jusqu'a la fermeture du jeu : `sessionStorage` survit a une partie, pas a la fenetre */
+  function tireLaScene() {
+    var force = null, tiree = null;
+    try { force = parCle(window.localStorage.getItem(CLE_SCENE_DEV)); tiree = window.sessionStorage.getItem(CLE_SCENE); } catch (e) { /* */ }
+    if (force) return force;
+    var s = scenePour(new Date(), Math.random(), tiree);
+    try { window.sessionStorage.setItem(CLE_SCENE, s.cle); } catch (e) { /* stockage refuse : on retirera au prochain chargement */ }
+    return s;
+  }
+  var SCENE = tireLaScene();
+  function habilleLeGobelin() { if (racine) racine.classList.toggle('froid', SCENE.froid === true); }
+  /* un fichier manque ou ne se lit pas : la nuit d'aujourd'hui, image et video */
+  function repli() {
+    if (SCENE === SCENES[0]) return false;
+    SCENE = SCENES[0];
+    var p = racine && racine.querySelector('.pnc-poster'); if (p) p.src = ART + SCENE.fichier + '_poster.jpg';
+    habilleLeGobelin(); poseLaVideo();
+    return true;
+  }
   var ZONES = null, racine = null, video = null, gob = null, panneau = null;
   var zonesEl = {}, voiles = {}, badges = {};
   var minuterieNoms = 0, minuterieCligne = 0;
@@ -77,6 +122,11 @@
       '#pnc video{opacity:0;transition:opacity .3s ease}',
       '#pnc video.pret{opacity:1}',
       '#pnc .pnc-gob{position:absolute;pointer-events:none;filter:brightness(.72);transition:transform .22s ease,filter .22s ease;transform-origin:50% 100%}',
+      /* note 754 (0) - et S2130 : le calque est peint pour une nuit noire (front translucide, haut coupe droit) ; sur la
+         neige claire on voyait au travers. Un fond sombre sous le front et un haut de capuche arrondi, le fichier intact. */
+      '#pnc.froid .pnc-gob img{filter:url(#pnc-froid);background:radial-gradient(ellipse 27% 46% at 50% 22%,#1c100c 72%,transparent 100%) no-repeat;'
+        + '-webkit-mask-image:var(--pnc-capuche);mask-image:var(--pnc-capuche);'
+        + '--pnc-capuche:linear-gradient(to right,#000 13%,transparent 15%),linear-gradient(to bottom,transparent 42%,#000 50%),radial-gradient(ellipse 40% 58% at 45% 60%,#000 93%,transparent 101%)}',
       '#pnc .pnc-gob.monte{animation:pncMonte .6s ease-out both}',
       '@keyframes pncMonte{from{transform:translateY(60%)}to{transform:translateY(0)}}',
       '#pnc .pnc-gob.eveil{filter:brightness(1);transform:translateY(-1.5cqh)}',
@@ -150,10 +200,10 @@
     var v = document.createElement('video');
     v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
     v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.poster = ART + 'HOME_FINAL_LF_poster.jpg';
-    v.src = ART + (hauteQualite() ? 'HOME_FINAL_LF_loop_4K.mp4' : 'HOME_FINAL_LF_loop_2K.mp4');
+    v.poster = ART + SCENE.fichier + '_poster.jpg';
+    v.src = ART + SCENE.fichier + (hauteQualite() ? '_loop_4K.mp4' : '_loop_2K.mp4');
     v.addEventListener('canplay', function () { v.classList.add('pret'); });
-    v.addEventListener('error', function () { v.remove(); if (video === v) video = null; });
+    v.addEventListener('error', function () { v.remove(); if (video === v) { video = null; repli(); } });
     racine.insertBefore(v, racine.children[1] || null);
     video = v;
     try { var p = v.play(); if (p && p.catch) p.catch(function () { /* autoplay refuse : le poster reste */ }); } catch (e) { /* */ }
@@ -183,8 +233,12 @@
 
   function bâtis() {
     racine = document.createElement('div'); racine.id = 'pnc';
-    var poster = new Image(); poster.className = 'pnc-poster'; poster.alt = ''; poster.src = ART + 'HOME_FINAL_LF_poster.jpg';
+    var poster = new Image(); poster.className = 'pnc-poster'; poster.alt = '';
+    poster.addEventListener('error', function () { repli(); });
+    poster.src = ART + SCENE.fichier + '_poster.jpg';
     racine.appendChild(poster);
+    racine.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pnc-froid" color-interpolation-filters="sRGB"><feColorMatrix values=".74 .06 .02 0 0  .03 .82 .06 0 .004  .05 .12 .96 0 .018  0 0 0 1 0"/></filter></svg>');
+    habilleLeGobelin();
     /* S1628 - note 468 (2), mot de Croze (03/11) : « vire le logo LICK FLOOR » - le HOME n'a plus de logo */
     /* le gobelin (§7) */
     var G = ZONES.gobelin;
@@ -475,7 +529,7 @@
     });
   }
 
-  var api = { surLaVue: surLaVue, lignesOptions: lignesOptions, relis: relis, espritDemande: null, actif: actif };
+  var api = { SCENES: SCENES, scenePour: scenePour, scene: function () { return SCENE.cle; }, CLE_SCENE_DEV: CLE_SCENE_DEV, surLaVue: surLaVue, lignesOptions: lignesOptions, relis: relis, espritDemande: null, actif: actif };
   window.LLHomePnc = api;
   style();
   fetch(ART + 'home_zones.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (z) {

@@ -2874,6 +2874,20 @@ function peinsLeDev(box){
     });
     labj.appendChild(sel); d.appendChild(labj);
   }
+  /* note 754 (0) - HOME SCENE : forcer une scene du HOME (`home_pnc.js::SCENES`), pour la voir n'importe quand. AUTO = la regle. */
+  if(window.LLHomePnc && window.LLHomePnc.SCENES){
+    var labs=document.createElement('label'); labs.className='langue-btn dev-scene'; labs.style.cssText='display:inline-flex;align-items:center;gap:.8cqh';
+    labs.appendChild(document.createTextNode('HOME SCENE → '));
+    var ss=document.createElement('select'); ss.dataset.devScene='1';
+    [['','AUTO']].concat(window.LLHomePnc.SCENES.map(function(s){ return [s.cle,s.nom]; })).forEach(function(x){ var o=document.createElement('option'); o.value=x[0]; o.textContent=x[1]; ss.appendChild(o); });
+    try{ ss.value=localStorage.getItem(window.LLHomePnc.CLE_SCENE_DEV)||''; }catch(e){}
+    ss.addEventListener('change',function(){
+      try{ if(ss.value==='') localStorage.removeItem(window.LLHomePnc.CLE_SCENE_DEV); else localStorage.setItem(window.LLHomePnc.CLE_SCENE_DEV,ss.value); }
+      catch(e){ var m0=document.getElementById('dev-msg'); if(m0) m0.textContent='This browser refuses to store it.'; return; }
+      setTimeout(function(){ window.location.reload(); },300);
+    });
+    labs.appendChild(ss); d.appendChild(labs);
+  }
   var fin=function(msg){ if(typeof paintHUD==='function') paintHUD(true); var m=document.getElementById('dev-msg'); if(m) m.textContent=msg; };
   [['RESET OFFERINGS','Every essence you own and every offering burning goes back to zero.',function(){
       P.modifie(function(p){ p.offrandes=[]; if(p.mur&&typeof p.mur==='object') p.mur.offertes=[]; }); return 'Offerings reset.'; }],

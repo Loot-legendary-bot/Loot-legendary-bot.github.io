@@ -3,6 +3,7 @@
 
 ## 24 Dec 2026
 
+- **01:50** — **It snows on the dungeon.** On 24 and 25 December the home screen is under the snow, every time you open the game. The rest of the winter it comes back about one launch in three, by the date of your computer.
 - **00:39** — **Facing death: the game no longer asks you to accept it once you have answered.** After a Reaction that rolls a die (Toxic Bomb), the window came back with ACCEPT DEATH, although that button was the one that healed you. It now says what you rolled, and YOU PLAYED TOXIC BOMB — NOTHING MORE?
 - **00:39** — **The goblin's lessons wait for you.** No question answers itself and no turn ends on its own during a lesson, however long you read. When a lesson asks for one answer (POISON, TOXIC BOMB), only that one can be clicked.
 
