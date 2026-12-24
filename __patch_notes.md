@@ -3,6 +3,9 @@
 
 ## 24 Dec 2026
 
+- **14:48** — **Fixed: The Mailman could freeze the game** by playing Used to Run twice during the same hit. He now leaves and the game goes on.
+- **14:48** — **The Goblin Casino**: once you have answered, PLAY / LEAVE no longer stays on screen behind the dice and behind YOU BUST.
+- **14:48** — **The Big Needle**: in CHOOSE YOUR ATTACK, the type of the attack no longer touches the edges of its plate.
 - **12:27** — **Fixed: The Vampire could not change tile with a huge Chaos.** When Mist Form draws more tiles than the deck holds, you now see the whole deck and pick one.
 - **12:27** — **The Arena in the Ruins**: when The Gladiator is dead, you stay on the tile. **Super Missiles** (Superior Arcane Book) is a ranged attack, as printed.
 - **12:27** — **Arcade**: your biggest hit and your total damage are now counted, and shown at the end of the run.
