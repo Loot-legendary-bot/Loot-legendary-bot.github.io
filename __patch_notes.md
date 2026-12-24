@@ -4,7 +4,7 @@
 ## 24 Dec 2026
 
 - **02:15** — **Final Duel: gear up first.** Before the first fight you get the draft’s GEAR UP screen: sort your hand, drag your gear onto its slots, then READY. What does not fit in your hand waits in LEFT OUT.
-- **02:15** — **Fights hit harder.** A monster’s health drops at the exact moment your blow lands; whoever is hit flashes and recoils; effects and numbers are bigger. The bubble of a skill no longer covers the die after you click.
+- **02:15** — **Fights hit harder.** The health of whoever you hit, monster or player, drops at the exact moment your blow lands; whoever is hit flashes and recoils; effects and numbers are bigger. The bubble of a skill no longer covers the die after you click.
 - **02:15** — **Razor Loop**: every die stays on the tray, side by side, each with what it added, and the total grows. **Shackles**: when it fails, you read SHACKLES FAILS and who gets the card. **Reactions** such as Sugar Rush are marked ↺ REACTION, with what they healed or NO EFFECT.
 - **02:15** — **A new tutorial screen**: the goblin, his lantern, three lessons, PLAY.
 - **02:15** — **RULES, rewritten**: the cheat sheet, the Dungeon Timer and the 20 classes are now real pages, sharp on every screen.
