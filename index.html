@@ -250,6 +250,7 @@
         --ec-poison:    #7FB069;
         --rule:      #2F2F2F;
         --display:   "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;
+        --serif:     "Alegreya", "Palatino Linotype", Georgia, serif;   /* 754 (11) : jamais definie, douze textes tombaient en Times (la bulle des sorts, les refus) */
         --mono:      "Courier Prime", "Courier New", monospace;
         --pop:       cubic-bezier(.2, 1.5, .35, 1);
         /*
@@ -4927,8 +4928,9 @@
       /* S1964 · 668 ④ (a) — à côté du médaillon d'un autre joueur : ancré à gauche, il monte sans glisser sur lui */
       .vf4-chiffre.vf4-chiffre-cote { transform: translate(0, -50%); animation-name: vf4-chiffre-cote; }
       @keyframes vf4-chiffre-cote {
-        0%   { opacity: 0; transform: translate(0, -30%) scale(.7); }
-        15%  { opacity: 1; transform: translate(0, -50%) scale(1.1); }
+        0%   { opacity: 0; transform: translate(0, -50%) scale(2.1); }
+        12%  { opacity: 1; transform: translate(0, -50%) scale(.92); }
+        20%  { opacity: 1; transform: translate(0, -50%) scale(1); }
         70%  { opacity: 1; transform: translate(0, -80%) scale(1); }
         100% { opacity: 0; transform: translate(0, -110%) scale(1); }
       }
@@ -17417,6 +17419,9 @@
       .ntt-table.pit-v2 .pit-bac .pit-coup.pit-ton-tour { color: #e9c46a; letter-spacing: .12em; }
       .ntt-table.pit-v2 .pit-bac .pit-coup .pit-mot-attaque { text-shadow: none; }
       .ntt-table.pit-v2 .pit-coup-action { white-space: nowrap; }
+      /* Note 754 ② — « ↺ REACTION » devant le nom, au bandeau du bac */
+      .pit-coup .pit-reaction { flex: none; align-self: center; margin-right: 14px; padding: 5px 10px 4px; border-radius: 4px; background: #b3251c; color: #fff; font-size: .62em; line-height: 1; letter-spacing: .08em; white-space: nowrap; }
+      .pit-coup .pit-reaction + .pit-coup-action { margin-right: auto; }
       .ntt-table.pit-v2 .pit-coup-qui { font: italic 400 19px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; white-space: nowrap; }
       /* S1923 · note 651 ② (1) — le round, petit, au pied du bac (en os). */
       /* S2013 · 697 ⑥ — NO PVP tenu sur le bac tant que la trêve de Birthday Cake tient */
@@ -17445,6 +17450,27 @@
       .chaine-jets .cj-verdict { font-size: 26px; font-weight: 800; letter-spacing: .08em; }
       .chaine-jets.cj-brise .cj-de, .chaine-jets.cj-brise .cj-total { text-decoration: line-through 3px #c8372d; opacity: .7; }
       .pit-pied-chaine .ppc-total { color: #f3c969; font-size: 26px; }
+      /* Note 754 ⑤ — la boucle : les dés d'avant restent, chacun son « +4 » dessous ; au pied, le calcul en petit, le verdict, la SOMME en grand */
+      .pit-tapis .pit-des.pit-boucle, .pit-bac.pit-arrete .pit-tapis .pit-des.pit-boucle { left: 50%; transform: translate(-50%, -50%) scale(var(--boucle, 1)); height: auto; gap: 12px; }
+      .pit-boucle-jet { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+      .pit-boucle-jet.passe .die { filter: brightness(.82); }
+      .pit-bac.pit-de-roule .pit-des.pit-boucle .passe .die-rendu { opacity: 1; }
+      .pit-boucle-coup { height: 40px; font: 800 38px/40px var(--display), sans-serif; letter-spacing: .02em; color: #f3c969; text-shadow: 0 2px 4px rgba(0,0,0,.9); }
+      .pit-bac.pit-de-roule .pit-boucle-jet:not(.passe) .pit-boucle-coup { visibility: hidden; }
+      .pit-bac:not(.pit-de-roule) .pit-boucle.rate .pit-boucle-coup, .pit-boucle.rate-tenu .pit-boucle-coup { color: #c8372d; text-decoration: line-through 4px #c8372d; opacity: .8; }
+      .pit-bac.pit-avec-chaine .pit-round { display: none; }
+      .pit-pied-chaine { justify-content: space-between; align-items: center; flex-wrap: nowrap; padding: 0 4px; }
+      .pit-pied-chaine .ppc-jet { flex-wrap: nowrap; align-items: center; white-space: nowrap; justify-content: flex-start; margin-right: auto; }
+      .pit-pied-chaine.ppc-brise .ppc-calc { display: none; }
+      /* rien ne se dit avant que le dé s'arrête — sauf quand il roule le 1d6 de l'échec, déjà dit */
+      .pit-pied-chaine .ppc-somme-avant { display: none; }
+      .pit-bac.pit-de-roule:not(:has(.rate-tenu)) .pit-pied-chaine .ppc-jet { visibility: hidden; }
+      .pit-bac.pit-de-roule:not(:has(.rate-tenu)) .pit-pied-chaine .ppc-somme { display: none; }
+      .pit-bac.pit-de-roule:not(:has(.rate-tenu)) .pit-pied-chaine .ppc-somme-avant { display: inline; }
+      .pit-pied-chaine.ppc-brise .ppc-total { text-decoration: none; opacity: 1; color: #ff5a4a; }
+      .pit-pied-chaine .ppc-calc { font-size: 19px; letter-spacing: .03em; color: #c9c1b2; }
+      .pit-pied-chaine .ppc-verdict { font-size: 30px; }
+      .pit-pied-chaine .ppc-total { font-size: 40px; font-weight: 800; }
       .pit-pied-chaine .ppc-pourquoi { font: italic 400 16px 'Alegreya', Georgia, serif; letter-spacing: 0; color: #c9c1b2; }
       /* S1882 · 633 ② (b) — UNE boîte, SOUS l'anneau (planche `scene_combat_v2_a.jpg`). Mesuré au S1881 à 1850 × 1043 :
          l'anneau finissait à y 676, la main commence à 831, la boîte (357 px) était levée SUR l'anneau, à gauche.
@@ -17941,8 +17967,8 @@
       .dicelayer.borne.coup-au-siege { inset: auto; width: auto; height: auto; background: none !important;
         pointer-events: none; place-content: start; transform: translateY(-50%); }
       .coup-au-siege .coup-au-siege-n { font: 800 88px var(--display), sans-serif; color: #ff5a4a; line-height: 1;
-        text-shadow: 0 4px 0 rgba(0,0,0,.8), 0 0 18px rgba(255, 70, 50, .55); opacity: 0; transform: translateY(14px);
-        transition: opacity 120ms ease-out, transform 220ms ease-out; }
+        text-shadow: 0 4px 0 rgba(0,0,0,.8), 0 0 18px rgba(255, 70, 50, .55); opacity: 0; transform: scale(2.1);
+        transform-origin: 0 50%; transition: opacity 60ms linear, transform 210ms cubic-bezier(.2, 1.5, .4, 1); }   /* 754 (11) : le nombre tombe */
       .coup-au-siege.t1 .coup-au-siege-n, .coup-au-siege.fini .coup-au-siege-n { opacity: 1; transform: none; }
       /* S1838 · 595 ② (a) — « rien n'est écrit sur lui » : le HIDE que `poseLeHide` met dans chaque scène est en
          `fixed` ; dans cette couche mise à l'échelle et sans taille, il tombait SUR le chiffre (mesuré au DOM :
@@ -18381,7 +18407,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-B7dF7jXD.js"></script>
+    <script type="module" crossorigin src="./assets/index-I5OjciCU.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

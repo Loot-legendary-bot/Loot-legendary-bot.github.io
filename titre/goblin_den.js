@@ -158,39 +158,37 @@
       '#gdenbtn .gd-sous.secoue{animation:gd-secoue .12s linear 4}' +
       /* ── les lecons ── */
       '#gden-voile .tu-ico{display:inline-flex}#gden-voile .tu-ico svg{width:1.05em;height:1.05em}' +
-      '#gden-voile .tu-prog{font:900 2.4cqh/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.08em;color:#1b1206;background:#d9b65a;padding:.5cqh .9cqw;border-radius:.4cqh;transform:rotate(-3deg)}' +
-      '#gden-voile .tu-solde{display:inline-flex;align-items:center;gap:.5cqw}#gden-voile .tu-solde i{font-style:normal;color:#8fd46b;margin-left:.3cqw}' +
-      '#gden-voile .tu-points{padding:2.2cqh 2cqw 2.6cqh;border:.3cqh solid #4a3a1c;background:linear-gradient(180deg,rgba(34,25,11,.8),rgba(12,9,6,.88))}' +
-      '#gden-voile .tu-points h4{margin:0 0 1.3cqh;font:900 2.3cqh/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d9b65a}' +
-      '#gden-voile .tu-points p{position:relative;margin:.9cqh 0 0;padding-left:2cqw;font:400 2.75cqh/1.28 "Alegreya",Georgia,serif;color:#efe9da}' +
-      '#gden-voile .tu-points p::before{content:"";position:absolute;left:.45cqw;top:1.05cqh;width:1cqh;height:1cqh;background:#d9b65a;transform:rotate(45deg)}' +
-      '#gden-voile .tu-heros{display:flex;align-items:center;gap:1.6cqw;padding:1.2cqh 1.4cqw;border:.2cqh solid rgba(217,182,90,.45);background:linear-gradient(90deg,rgba(58,42,18,.75),rgba(13,11,8,.2))}' +
-      '#gden-voile .tu-heros .tu-pp{position:relative;flex:none;width:12cqh;height:12cqh;overflow:hidden;border:.2cqh solid #6b4f24;background:radial-gradient(90% 90% at 50% 100%,#4a3516 0%,#15100a 72%)}' +
-      '#gden-voile .tu-heros .tu-pp img{position:absolute;left:50%;bottom:0;height:96%;transform:translateX(-50%);image-rendering:pixelated}' +
-      '#gden-voile .tu-heros small{display:block;font:900 2cqh/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d9b65a}' +
-      '#gden-voile .tu-heros b{display:block;margin-top:.7cqh;font:900 4.4cqh/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#f2ead6}' +
-      '#gden-voile .tu-etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw}' +
-      '#gden-voile .tu-e{display:flex;flex-direction:column;align-items:flex-start;gap:.7cqh;min-width:0;box-sizing:border-box;padding:1.6cqh 1.2cqw 1.4cqh;border:.2cqh solid rgba(233,228,216,.26);background:#0d0b08;text-align:left;text-transform:none;letter-spacing:0}' +
-      '#gden-voile .tu-e .tu-n{width:3.6cqh;height:3.6cqh;border-radius:50%;display:grid;place-items:center;font:900 2.3cqh/1 "Big Shoulders Display","Arial Black",sans-serif;background:#1b1206;color:#d9b65a;border:.2cqh solid #6b4f24}' +
-      '#gden-voile .tu-e b{font:900 3.4cqh/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.03em;color:#f2ead6;white-space:nowrap}' +
-      '#gden-voile .tu-e i{font:400 2.2cqh/1.2 "Alegreya",Georgia,serif;font-style:normal;color:#cfc6b4}' +
-      '#gden-voile .tu-e .tu-prix{display:flex;align-items:center;gap:.4cqw;width:100%;margin-top:.5cqh;padding-top:1cqh;border-top:.15cqh solid rgba(233,228,216,.16);font:900 2.5cqh/1 "Big Shoulders Display","Arial Black",sans-serif;color:#f2ead6}' +
-      '#gden-voile .tu-e .tu-suivre{font-size:2.1cqh;letter-spacing:.1em;text-transform:uppercase;color:#d9b65a}' +
-      '#gden-voile .tu-e.cur{border-color:#d9b65a;box-shadow:0 0 2.6cqh rgba(217,182,90,.5)}#gden-voile .tu-e.cur .tu-n{background:#d9b65a;color:#1b1206;border-color:#d9b65a}' +
-      '#gden-voile .tu-e.fait{border-color:rgba(143,212,107,.55)}' +
-      '#gden-voile .tu-e.clos{cursor:default}#gden-voile .tu-e.clos b{color:#b9ae98}#gden-voile .tu-e.clos i{color:#a89f8d}' +
-      '#gden-voile .tu-jouer{display:flex;align-items:center;gap:2cqw}' +
-      '#gden-voile .tu-jouer>button{background:#a3231d;border-color:#a3231d;color:#f4ecda;padding:1.9cqh 3.4cqw;font-size:3.3cqh;letter-spacing:.06em;box-shadow:0 0 2.4cqh rgba(163,35,29,.55)}' +
-      '#gden-voile .tu-jouer>button:hover{background:#b92b24;color:#fff}' +
-      '#gden-voile .tu-prime{display:flex;align-items:center;gap:.5cqw;font:400 2.3cqh/1.3 "Alegreya",Georgia,serif;color:#cfc6b4}#gden-voile .tu-prime b{color:#f2ead6}#gden-voile .tu-prime em{font-style:normal}' +
-      /* ── la question du premier DIVE ── */
+      '#gden-voile.gx{position:absolute;inset:0;z-index:76;overflow:hidden;background:#000;display:block;padding:0;outline:none;animation:gx-vient .5s ease-out both}' +
+      '#gden-voile .gx-peinture{position:absolute;inset:0;background:#000 url("/art/gobelin/tutoriel.webp") 30% 50%/cover no-repeat;transform-origin:81% 60%;animation:gx-pousse 26s ease-in-out infinite alternate;transition:transform 1.15s cubic-bezier(.6,0,.9,.4),filter 1.15s}' +
+      '#gden-voile .gx-lueur{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(38cqh 38cqh at 15.6% 38%,rgba(255,176,74,.34),rgba(255,140,40,.1) 45%,rgba(0,0,0,0) 72%),radial-gradient(16cqh 16cqh at 63.6% 37%,rgba(255,150,50,.26),rgba(0,0,0,0) 70%),radial-gradient(11cqh 11cqh at 70.8% 51%,rgba(255,150,50,.2),rgba(0,0,0,0) 70%);animation:gx-flamme 3.1s steps(9) infinite}' +
+      '#gden-voile .gx-ombre{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0) 44%,rgba(0,0,0,.46) 60%,rgba(0,0,0,.6) 100%),linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 26%)}' +
+      '#gden-voile .gx-col{position:absolute;left:58%;right:6%;top:50%;transform:translateY(-50%);animation:gx-monte .7s .12s ease-out both}' +
+      '#gden-voile .gx-dit{margin:0 0 5cqh;font:italic 400 max(18px,3.7cqh)/1.28 "Alegreya",Georgia,serif;color:#efe3c4;text-shadow:0 .2cqh .8cqh #000;text-wrap:balance}' +
+      '#gden-voile .gx-lecons{display:flex;flex-direction:column;gap:.6cqh;margin:0 0 5cqh}' +
+      '#gden-voile .gx-l,#gden-voile .gx-l:hover{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:4.6cqh 1fr auto;align-items:center;gap:1.2cqw;padding:1.3cqh 1.2cqw 1.3cqh 0;color:#e9e4d8;opacity:.62;transition:opacity .18s,transform .18s}' +
+      '#gden-voile .gx-l .gx-n{font:900 6.6cqh/.9 "Big Shoulders Display","Arial Black",sans-serif;color:#e9e4d8;text-align:left}' +
+      '#gden-voile .gx-l b{display:block;font:900 4.6cqh/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.035em;text-transform:uppercase}' +
+      '#gden-voile .gx-l i{display:block;margin-top:.5cqh;font:400 max(15px,2.3cqh)/1.15 "Alegreya",Georgia,serif;font-style:normal;color:#cfc6b4}' +
+      '#gden-voile .gx-l:hover:not(.clos),#gden-voile .gx-l:focus-visible{opacity:1}' +
+      '#gden-voile .gx-l.la{opacity:1}#gden-voile .gx-l.la .gx-n{color:#d8301f}#gden-voile .gx-l.clos{cursor:default;opacity:.4}' +
+      '#gden-voile .gx-l .tu-ico svg{width:3.4cqh;height:3.4cqh}' +
+      '#gden-voile .gx-bas{display:flex;align-items:center;gap:2cqw}' +
+      '#gden-voile .gx-go{all:unset;box-sizing:border-box;cursor:pointer;min-width:17cqw;text-align:center;padding:2.1cqh 3cqw;background:#a3231d;color:#f6eedd;font:900 max(20px,4.2cqh)/1 "Big Shoulders Display","Arial Black",sans-serif;letter-spacing:.07em;text-transform:uppercase;box-shadow:0 0 3cqh rgba(190,40,30,.5);transition:background .15s,transform .15s}' +
+      '#gden-voile .gx-go:hover{background:#c22d25;transform:scale(1.03)}#gden-voile .gx-go:focus-visible{outline:.3cqh solid #f6eedd;outline-offset:.5cqh}' +
+      '#gden-voile .gx-prime{display:inline-flex;align-items:center;gap:.6cqw;font:900 max(18px,3.4cqh)/1 "Big Shoulders Display",sans-serif;color:#f6eedd}#gden-voile .gx-prime[hidden]{display:none}#gden-voile .gx-prime.flash{color:#8fd46b}' +
+      '#gden-voile .gx-x{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:2.6%;top:3.4%;padding:1.2cqh 1.4cqw;background:rgba(0,0,0,.55);border:.15cqh solid rgba(233,228,216,.35);font:900 max(14px,2.1cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#e9e4d8}#gden-voile .gx-x:hover{border-color:#e9e4d8}' +
+      '#gden-voile .gx-noir{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .75s .4s ease-in}' +
+      '#gden-voile.part .gx-noir{opacity:1;pointer-events:auto}#gden-voile.part .gx-peinture{animation:none;transform:scale(3.1)}#gden-voile.part .gx-col,#gden-voile.part .gx-x,#gden-voile.part .gx-lueur{animation:none;opacity:0;transition:opacity .25s}' +
+      '@keyframes gx-pousse{from{transform:scale(1)}to{transform:scale(1.055)}}@keyframes gx-vient{from{opacity:0}to{opacity:1}}@keyframes gx-monte{from{opacity:0;transform:translateY(calc(-50% + 2.4cqh))}to{opacity:1;transform:translateY(-50%)}}' +
+      '@keyframes gx-flamme{0%{opacity:.75}12%{opacity:1}22%{opacity:.62}37%{opacity:.95}48%{opacity:.7}61%{opacity:1}74%{opacity:.58}88%{opacity:.92}100%{opacity:.75}}' +
+      '@media (prefers-reduced-motion:reduce){#gden-voile.gx,#gden-voile.gx *{animation:none!important;transition:none!important}}' +
       '#tu-q{position:absolute;inset:0;z-index:78;display:grid;place-items:center;background:rgba(0,0,0,.72)}' +
       '#tu-q.tard{background:radial-gradient(ellipse 15cqw 24cqh at 91.5% 91%,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 52%,rgba(0,0,0,.8) 100%)}' +
       '#tu-q .tu-bte{display:flex;gap:2.4cqw;align-items:center;padding:3.2cqh 3cqw;background:#0e0c0a;border:.25cqh solid #a3231d;max-width:58cqw;box-shadow:0 2cqh 6cqh rgba(0,0,0,.7)}' +
       '#tu-q .tu-pp{width:19cqh;height:19cqh;flex:none;border:.3cqh solid #6b4f24;background:#0b0907 center 18%/cover no-repeat}' +
       '#tu-q h3{margin:0 0 1.1cqh;font:900 max(14px,3.8cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#e9e4d8}' +
       '#tu-q p{margin:0 0 2.4cqh;font:400 max(14px,2.4cqh)/1.35 "Alegreya",Georgia,serif;color:#cfc6b4}' +
-      '#tu-q p.dit{font:700 max(14px,2.5cqh)/1.35 Georgia,"Times New Roman",serif;font-style:italic;color:#efe3c4}' +
+      '#tu-q p.dit{font:italic 500 max(15px,2.9cqh)/1.3 "Alegreya",Georgia,serif;color:#efe3c4}' +
       '#tu-q button{all:unset;cursor:pointer;margin:0 1.2cqw 0 0;padding:1.3cqh 2.2cqw;font:900 max(14px,2.3cqh)/1 "Big Shoulders Display","Arial Black",sans-serif;text-transform:uppercase;letter-spacing:.05em}' +
       '#tu-q .oui{background:#a3231d;color:#f4ecda}#tu-q .non{color:#cfc6b4;border:.2cqh solid rgba(233,228,216,.3)}#tu-q button:focus-visible{outline:.25cqh solid #d9b65a;outline-offset:.3cqh}';
     document.head.appendChild(s);
@@ -377,12 +375,6 @@
     { cle: 'the_fight', nom: 'THE FIGHT', dit: 'hit · react · read the mob', tuto: 'lesson_2_the_fight' },
     { cle: 'the_schools', nom: 'THE SCHOOLS', dit: 'the six magics', tuto: 'lesson_3_the_schools' }
   ];
-  /* ce que la derniere lecon finie a appris (TUTO.md 17.1, 18 et 19 : les cartons de cloture) */
-  var APPRIS = {
-    the_run: ['MOVE draws a room. EXPLORE rolls its die.', 'Gear is worn, consumables are played.', 'The portal gets you out.'],
-    the_fight: ['Read the card before you swing.', 'Your Reaction answers a killing blow.', 'Your Signature: once per dungeon turn.'],
-    the_schools: ['Six schools — the flower shows yours.', 'Your points add to every hit of that school.', 'Mobs can be weak or immune — and so can you.']
-  };
   var PRIME = 160;   /* TUTO.md §12.6 : une lecon paie comme une victoire a une table de 4, une seule fois */
   var VOIX = {
     premiere: 'Fresh meat! Sit, adventurer. I teach. I even pay… once.',
@@ -412,70 +404,53 @@
     q.set('tuto', tuto); q.delete('perso');
     window.location.href = '/?' + q.toString();
   }
+  /* Note 754 (7) - Croze, 23/12 : « l'interface tutorial est confusante, laide et pas dans la DA ; le perso en pixel va pas ;
+     faudrait guider le joueur, peut-etre un truc plus spectaculaire ». Une peinture, trois lecons, UN bouton. Au clic, la camera
+     descend l'escalier et la partie s'ouvre. Plus de cadre, plus de portrait en pixels, plus de solde. */
   function ouvre() {
     style(); ferme();
     var verse = paie();
     var faites = LECONS.filter(function (x) { return finie(x.cle); }).length;
-    /* S2128 - la lecon proposee : la premiere pas encore finie ; toutes finies, THE RUN se rejoue */
-    var suivante = LECONS.filter(function (x) { return !finie(x.cle); })[0] || LECONS[0];
-    var derniere = LECONS.filter(function (x) { return finie(x.cle); }).pop();
-    var ecran = document.getElementById('screen') || document.body;
-    voile = el('div', 'gd-tuto'); voile.id = 'gden-voile'; voile.tabIndex = -1;
+    var suivante = LECONS.filter(function (x) { return !finie(x.cle); })[0] || LECONS[0];   /* S2128 */
+    var choisie = suivante, parti = false;
+    voile = el('div', 'gx'); voile.id = 'gden-voile'; voile.tabIndex = -1;
     voile.addEventListener('keydown', function (e) { if (e.key === 'Escape') { ferme(); } e.stopPropagation(); });
-    var g = el('div', 'gd-gauche');
-    var por = el('div', 'gd-portrait'); por.style.backgroundImage = 'url("/art/gobelin/marchand.webp")';
-    g.appendChild(por);
-    g.appendChild(el('div', 'gd-bulle', verse > 0 ? VOIX.paie : faites === LECONS.length ? VOIX.finie : faites > 0 ? VOIX.suite : VOIX.premiere));
-    voile.appendChild(g);
-    var d = el('div', 'gd-droite');
-    var tete = el('div', 'gd-tete');
-    tete.appendChild(el('h2', '', 'Tutorial'));
-    tete.appendChild(el('span', 'tu-prog', faites + ' / ' + LECONS.length));
-    tete.appendChild(el('span', 'gd-vide'));
-    var so = el('span', 'gd-solde tu-solde'); so.appendChild(icone('dent')); so.appendChild(el('b', '', fmt(solde())));
-    if (verse > 0) { so.appendChild(el('i', '', '+' + verse)); so.classList.add('flash'); }
-    tete.appendChild(so);
-    var x = el('button', '', 'Close'); x.type = 'button'; x.addEventListener('click', ferme);
-    tete.appendChild(x);
-    d.appendChild(tete);
-    var pts = el('div', 'tu-points');
-    pts.appendChild(el('h4', '', faites > 0 ? 'You now know' : 'Before you go down'));
-    (faites > 0
-      ? APPRIS[derniere.cle]
-      : ['A run is simple: get in, loot, get out — with points.', 'Points win the game.', 'Start with THE RUN: a real run, guided step by step.']
-    ).forEach(function (t) { pts.appendChild(el('p', '', t)); });
-    d.appendChild(pts);
-    d.appendChild(el('span', 'gd-vide'));
-    var h = el('div', 'tu-heros');
-    var pp = el('div', 'tu-pp'); var im = document.createElement('img'); im.alt = '';
-    im.src = '/art/personnages/all_ico_webp_CORRECTED_ALL/200px/the_poisoner_200px.webp'; pp.appendChild(im); h.appendChild(pp);
-    var ht = el('div'); ht.appendChild(el('small', '', 'You play')); ht.appendChild(el('b', '', 'The Poisoner')); h.appendChild(ht);
-    d.appendChild(h);
-    var et = el('div', 'tu-etapes');
-    LECONS.forEach(function (l, i) {
-      var fait = finie(l.cle), ouverte = l.tuto !== null;
-      var c = el(ouverte ? 'button' : 'div', 'tu-e ' + (fait ? 'fait' : l === suivante ? 'cur' : ouverte ? '' : 'clos'));
-      if (ouverte) { c.type = 'button'; c.addEventListener('click', function () { joue(l.tuto); }); }
-      c.appendChild(el('span', 'tu-n', String(i + 1)));
-      c.appendChild(el('b', '', l.nom));
-      c.appendChild(el('i', '', l.dit));
-      var pr = el('div', 'tu-prix');
-      if (fait) { pr.appendChild(icone('coche')); } else if (ouverte) { pr.appendChild(icone('dent')); pr.appendChild(el('span', '', String(PRIME))); } else { pr.appendChild(el('span', 'tu-suivre', 'To be continued')); }
-      c.appendChild(pr);
-      et.appendChild(c);
+    voile.appendChild(el('div', 'gx-peinture'));
+    voile.appendChild(el('div', 'gx-lueur'));
+    voile.appendChild(el('div', 'gx-ombre'));
+    var c = el('div', 'gx-col');
+    c.appendChild(el('p', 'gx-dit', verse > 0 ? VOIX.paie : faites === LECONS.length ? VOIX.finie : faites > 0 ? VOIX.suite : VOIX.premiere));
+    var l = el('div', 'gx-lecons');
+    LECONS.forEach(function (x, k) {
+      var ouverte = x.tuto !== null, fait = finie(x.cle);
+      var b = el('button', 'gx-l' + (fait ? ' fait' : '') + (ouverte ? '' : ' clos')); b.type = 'button'; b.disabled = !ouverte;
+      b.appendChild(el('span', 'gx-n', String(k + 1)));
+      var t = el('span', 'gx-t'); t.appendChild(el('b', '', x.nom)); t.appendChild(el('i', '', ouverte ? x.dit : 'soon')); b.appendChild(t);
+      if (fait) { b.appendChild(icone('coche')); }
+      b.addEventListener('click', function () { if (choisie === x) { pars(); } else { choisie = x; peins(); } });
+      l.appendChild(b);
     });
-    d.appendChild(et);
-    d.appendChild(el('span', 'gd-vide'));
-    var j = el('div', 'tu-jouer');
-    var b = el('button'); b.type = 'button';
-    b.appendChild(el('span', '', finie(suivante.cle) ? 'Play again' : 'Play')); b.appendChild(document.createTextNode(' · ' + suivante.nom));
-    b.addEventListener('click', function () { joue(suivante.tuto); });
-    j.appendChild(b);
-    if (!finie(suivante.cle)) { var pm = el('span', 'tu-prime'); pm.appendChild(icone('dent')); pm.appendChild(el('b', '', String(PRIME))); pm.appendChild(el('em', '', '— the first time')); j.appendChild(pm); }
-    d.appendChild(j);
-    voile.appendChild(d);
-    ecran.appendChild(voile);
-    voile.focus();
+    c.appendChild(l);
+    var bas = el('div', 'gx-bas');
+    var go = el('button', 'gx-go', ''); go.type = 'button'; go.addEventListener('click', pars); bas.appendChild(go);
+    c.appendChild(bas);
+    voile.appendChild(c);
+    var x = el('button', 'gx-x', '\u25c0 Back'); x.type = 'button'; x.addEventListener('click', ferme);
+    voile.appendChild(x);
+    voile.appendChild(el('div', 'gx-noir'));
+    function peins() {
+      [].forEach.call(l.children, function (b, k) { b.classList.toggle('la', LECONS[k] === choisie); });
+      go.textContent = finie(choisie.cle) ? 'Play again' : 'Play';
+    }
+    function pars() {
+      if (parti) { return; } parti = true;
+      voile.classList.add('part');
+      var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { joue(choisie.tuto); }, calme ? 0 : 1150);
+    }
+    peins();
+    (document.getElementById('screen') || document.body).appendChild(voile);
+    go.focus({ preventScroll: true });
   }
   /* la question du premier lancement (« 169 : les 2 ») : une seule fois, au premier DIVE d'un joueur qui n'a encore rien
      joue. `suite` = ce que DIVE aurait fait. Rend vrai si elle s'est posee. */
@@ -494,7 +469,7 @@
     function clos(k) { v.remove(); if (k) { k(); } }
     function boutons(l) { l.forEach(function (y) { var b = el('button', y[0], y[1]); b.type = 'button'; b.addEventListener('click', y[2]); tx.appendChild(b); }); var f = tx.querySelector('button'); if (f) { f.focus(); } }
     tx.appendChild(el('h3', '', 'First time down here?'));
-    tx.appendChild(el('p', '', 'The goblin teaches you the basics in a few minutes — and he pays teeth for it.'));
+    tx.appendChild(el('p', '', 'The goblin teaches you the basics in a few minutes.'));
     boutons([['oui', 'Tutorial', function () { clos(ouvre); }], ['non', 'Later', function () {
       tx.textContent = ''; v.className = 'tard';
       tx.appendChild(el('p', 'dit', 'Suit yourself. I won’t ask twice. Lost down there? Find me, bottom right.'));

@@ -116,3 +116,5 @@ draculas_discotheque,MUSIC,music/draculas_discotheque.mp3,PHASE_TODO,BOSS - tour
 the_boss_s_dancefloor_2,MUSIC,music/the_boss_s_dancefloor_2.mp3,PHASE_TODO,BOSS - tourne avec la synchro (636 4),0,TODO_BOUCLE,,,,The Boss's Dancefloor 2.mp3,BOSS
 le_masque_du_pouvoir,MUSIC,music/le_masque_du_pouvoir.mp3,PHASE_TODO,,0,TODO_BOUCLE,,,,Le Masque du Pouvoir.mp3,DUEL
 cape_schling_01,SFX,sfx/sfx_cape_schling_1.mp3,FISH_SKIPPED,SALMON CLOAK bloque - le schling entendu de toute la table (note 716 1 - 694 7),0,non,1,,,sfx_cape_schling_1.mp3 (Higgsfield 18/12),
+cruising_through_the_dungeon,MUSIC,music/cruising_through_the_dungeon.mp3,PHASE_TODO,HOME jusqu'au 27/12 puis RUN 1 (note 754 (10)),-0.9,TODO_BOUCLE,206,-15.1,-3.8,Cruising_Through_the_Dungeon_-_HOME_et_run1.mp3,HOME>RUN1@2026-12-28
+maze_cruzing,MUSIC,music/maze_cruzing.mp3,PHASE_TODO,RUINS (note 754 (10)),-0.7,TODO_BOUCLE,164,-15.3,-4.2,Maze_Cruzing_-_RUINS.mp3,RUINS

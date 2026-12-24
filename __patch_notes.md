@@ -3,6 +3,13 @@
 
 ## 24 Dec 2026
 
+- **02:15** — **Final Duel: gear up first.** Before the first fight you get the draft’s GEAR UP screen: sort your hand, drag your gear onto its slots, then READY. What does not fit in your hand waits in LEFT OUT.
+- **02:15** — **Fights hit harder.** A monster’s health drops at the exact moment your blow lands; whoever is hit flashes and recoils; effects and numbers are bigger. The bubble of a skill no longer covers the die after you click.
+- **02:15** — **Razor Loop**: every die stays on the tray, side by side, each with what it added, and the total grows. **Shackles**: when it fails, you read SHACKLES FAILS and who gets the card. **Reactions** such as Sugar Rush are marked ↺ REACTION, with what they healed or NO EFFECT.
+- **02:15** — **A new tutorial screen**: the goblin, his lantern, three lessons, PLAY.
+- **02:15** — **RULES, rewritten**: the cheat sheet, the Dungeon Timer and the 20 classes are now real pages, sharp on every screen.
+- **02:15** — **MY LOADOUT**: your column stays in its slot (it covered the runes), and the six slots fit on one row.
+- **02:15** — **Two new tracks**: Cruising Through the Dungeon on the home screen (in run 1 from 28 December), and Maze Cruzing in the Ruins.
 - **01:50** — **It snows on the dungeon.** On 24 and 25 December the home screen is under the snow, every time you open the game. The rest of the winter it comes back about one launch in three, by the date of your computer.
 - **00:39** — **Facing death: the game no longer asks you to accept it once you have answered.** After a Reaction that rolls a die (Toxic Bomb), the window came back with ACCEPT DEATH, although that button was the one that healed you. It now says what you rolled, and YOU PLAYED TOXIC BOMB — NOTHING MORE?
 - **00:39** — **The goblin's lessons wait for you.** No question answers itself and no turn ends on its own during a lesson, however long you read. When a lesson asks for one answer (POISON, TOXIC BOMB), only that one can be clicked.

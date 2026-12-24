@@ -746,7 +746,7 @@
     background:var(--colc) center/contain no-repeat}
   .dshot .colmark{top:4%;height:92%;--Sc:.024cqw}
   .grid.inv .slot .colmark{position:relative;left:auto;top:auto;transform:none;height:88%;margin:6% auto 0;--Sc:.03cqw}
-  .lo-case .colmark{--Sc:.035cqw}
+  .lo-case .colmark{top:3%;height:94%;--Sc:.0125cqw}
   .grid.cols{grid-template-columns:repeat(3,1fr);grid-auto-rows:26cqw}
   .grid.cols .cell{height:100%}
   .grid.cols .cell.locked .colmark{filter:saturate(.95) brightness(.5) contrast(1.04);transition:filter .25s}
@@ -793,12 +793,12 @@
   /* S1431 - note 272 (5) : l'INVENTAIRE, des cases de RPG (dix de front, carrees). */
   .grid.inv{grid-template-columns:repeat(12,1fr);gap:.7cqw}
   /* S1644 - 479 (1) : MY LOADOUT, cinq cases sur une rangee, sans defilement */
-  .grid.loadout{grid-template-columns:repeat(5,1fr);gap:1.2cqw;align-content:start}
+  .grid.loadout{grid-template-columns:repeat(6,1fr);gap:1cqw;align-content:start}   /* note 754 (9) : six cases sur une rangee - la sixieme sortait du cadre */
   .grid.loadout .lo-case{display:flex;flex-direction:column;align-items:center;gap:.8cqh;padding:1.2cqh .8cqw;border:2px solid rgba(214,180,110,.55);border-radius:8px;background:rgba(10,8,6,.72);cursor:pointer;text-align:center}
   .grid.loadout .lo-case:hover,.grid.loadout .lo-case:focus{border-color:#f0cf7a;box-shadow:0 0 14px rgba(240,207,122,.45);outline:none}
   .grid.loadout .lo-case.lo-soon{cursor:default;opacity:.5;border-style:dashed}
   .grid.loadout .lo-cat{font:900 max(14px,1.6cqh)/1.1 "Big Shoulders Display","Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#f0cf7a}
-  .grid.loadout .lo-art{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;background:rgba(0,0,0,.35)}
+  .grid.loadout .lo-art{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;background:rgba(0,0,0,.35)}
   .grid.loadout .lo-art img{max-width:100%;max-height:100%;object-fit:contain;display:block}
   .grid.loadout .lo-art img.lo-cur{width:40%;height:auto;image-rendering:auto}
   .grid.loadout .lo-art img.lo-rune{width:46%;height:auto}   /* S2040 - la case RUNES : un ou deux pins */
@@ -1324,6 +1324,35 @@
 .regles .notes p{margin:0 0 .6cqh}
 .regles .notes ul{margin:0 0 1.6cqh;padding-left:2.2cqh}
 .regles .notes li{margin:0 0 .5cqh}
+/* Note 754 (6) - les pages natives : cheat sheet, timer, classes. A l'encre sur le parchemin de la page, qui monte a cote du titre. */
+#v-rules .hsep{display:none}
+#v-rules .regles{grid-template-columns:30cqh minmax(0,1fr)} #v-rules .regles .page:has(.rg-native){margin-top:-19cqh}
+.regles .rg-native{font-size:max(15px, 1.8cqh);line-height:1.34;color:#2a1d10;scrollbar-width:thin;scrollbar-color:#7d1610 transparent}
+#v-rules .regles .rg-native{border-width:1.2cqh 1.6cqh;padding:1.4cqh 1.4cqw 2cqh}
+#v-rules .regles .rg-native::-webkit-scrollbar{display:block;width:.8cqh} #v-rules .regles .rg-native::-webkit-scrollbar-thumb{background:#7d1610;border-radius:1cqh}
+.regles .rg-native h4{margin:0 0 .7cqh;color:#7d1610;font-size:max(18px, 2.6cqh);letter-spacing:.05em;border-bottom:.25cqh solid #7d1610;padding-bottom:.6cqh}
+.regles .rg-native p{margin:0 0 .7cqh} .regles .rg-native b{color:#120a04;font-weight:700}
+.rg-cheat{columns:3;column-gap:2.2cqw} .rg-cheat section{break-inside:avoid;margin:0 0 2.2cqh}
+.rg-pts{display:grid;grid-template-columns:repeat(5,1fr);gap:.4cqw;margin:0 0 1cqh;text-align:center;font:700 max(12px, 1.4cqh)/1.1 "Big Shoulders Display",sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#3b2a18}
+.rg-pts b{display:block;font:900 4.4cqh/1 "Big Shoulders Display",sans-serif;color:#7d1610 !important;margin-bottom:.2cqh}
+.regles .rg-native .rg-act{list-style:none;padding:0;margin:0 0 .8cqh}
+.rg-act li{display:grid;grid-template-columns:3.4cqh 1fr;gap:.7cqw;align-items:center;margin:0 0 .6cqh !important}
+.regles .page .rg-act img{width:3.4cqh;height:3.4cqh;max-width:none;object-fit:contain;filter:invert(1);mix-blend-mode:multiply;cursor:default;box-shadow:none}
+.rg-act b{display:block;font:900 max(14px, 1.9cqh)/1.1 "Big Shoulders Display",sans-serif !important;letter-spacing:.05em;text-transform:uppercase}
+.rg-leg{display:grid;grid-template-columns:1fr 1fr;gap:.4cqh 1cqw;margin:0 0 1cqh} .rg-leg b{display:inline-block;width:3.2cqh;text-align:center}
+.rg-leg span:nth-child(-n+3){grid-column:1 / -1}
+.regles .rg-native .rg-tete{font-size:max(17px, 2.4cqh);margin-bottom:2.6cqh}
+.rg-timers{display:grid;grid-template-columns:1fr 1fr;gap:3cqw} .rg-timer h4 small{margin-left:1cqw;font:400 max(14px, 1.8cqh)/1 "Alegreya",serif;letter-spacing:0;text-transform:none;color:#4a3820}
+.rg-timer table{width:100%;border-collapse:collapse} .rg-timer th{text-align:left;padding:.8cqh .6cqw;font:700 max(13px, 1.6cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#5c4629}
+.rg-timer td{padding:1.1cqh .6cqw;border-top:.1cqh solid rgba(60,36,14,.35);vertical-align:middle} .rg-timer tr.ruines td{background:rgba(125,22,16,.12)}
+.rg-timer .t{font:900 max(20px, 3.3cqh)/1 "Big Shoulders Display",sans-serif;color:#120a04;white-space:nowrap} .rg-timer .d,.rg-timer .p{font:800 max(18px, 2.7cqh)/1 "Big Shoulders Display",sans-serif;letter-spacing:.03em;white-space:nowrap}
+.rg-timer .d{color:#a51d14} .rg-timer .d em{font:400 max(14px, 1.8cqh)/1 "Alegreya",serif;color:#5c4629} .rg-timer .r{display:block;font-weight:700} .rg-timer .r u{text-decoration:none;font-weight:400;color:#3b2a18}
+.rg-timer .common{color:#3a3a3a} .rg-timer .uncommon{color:#1d6b26} .rg-timer .rare{color:#174b96} .rg-timer .epic{color:#5d249b} .rg-timer .legendary{color:#a34900}
+.rg-classes{margin:0 0 2.4cqh} .regles .rg-native .rg-classes h4{color:var(--dc);border-color:var(--dc)}
+.rg-classes>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3cqh 1.4cqw}
+.rg-classes article{display:grid;grid-template-columns:8.4cqh 1fr;gap:.9cqw;align-items:center;min-width:0}
+.regles .page .rg-classes img{width:8.4cqh;height:8.4cqh;max-width:none;object-fit:cover;object-position:50% 18%;border-radius:50%;border:.4cqh solid var(--dc);background:#111;cursor:default;box-shadow:0 .4cqh 1cqh rgba(0,0,0,.45)}
+.rg-classes b{display:block;font:900 max(17px, 2.4cqh)/1.05 "Big Shoulders Display",sans-serif;letter-spacing:.04em;text-transform:uppercase} .rg-classes i{display:block;font-style:normal;margin:.2cqh 0} .rg-classes small{display:block;color:#5c4629;font-size:.92em}
 /* S1628 - mot de Croze (03/11) : « RULES : la categorie affiche le tuto, en plus du reste » */
 .regles .notes .tuto-go{margin:.6cqh 0 1.4cqh;padding:.9cqh 1.8cqh;cursor:pointer;border:.3cqh solid #a3231d;border-radius:.4cqh;background:transparent;font:900 max(14px, 2.2cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.08em;color:#a3231d}
 .regles .notes .tuto-go:hover,.regles .notes .tuto-go:focus-visible{background:#a3231d;color:#fff;outline:none}
@@ -1523,7 +1552,7 @@
 </script>
 
 
-<p class="hint">click a menu entry &middot; esc goes back &middot; backgrounds cycle on their own</p>
+<p class="hint" aria-hidden="true">&nbsp;</p><!-- note 754 (9) : la ligne d'aide du prototype (« click a menu entry... ») est retiree ; sa hauteur reste, le cadre ne bouge pas -->
 
 <div class="frame"><div class="screen" id="screen">
   <div class="bgw" id="bgw"></div>
@@ -1865,21 +1894,21 @@ const ROSTER=[
  ["The Guard",3,"You don't die. People get tired before you do.","Dungeon Cleaner, Sneakers Addict"],
  ["The Turd",3,"You annoy everyone. It's working.","Spa Kick, Dungeon Cleaner"],
  ["The Dredger",3,"Wait. Charge. One big hit. No second chance.","Executioner, Confirmed Cruzer"],
- ["The Aristocrat",3,"More cards, more power. Stay rich, fight last.","Relic Hunter, Sneakers Addict"],
+ ["The Aristocrat",4,"More cards, more power. Stay rich, Fight last.","Relic Hunter, Sneakers Addict"],
  ["The Poisoner",3,"Lucky and slippery. Somehow still alive.","Mosquito, Blessed, Sneakers Addict"],
  ["The Golmon",3,"Hits like a truck. Crashes like one too.","Executioner, Spa Kick"],
- ["The Cleric",4,"Heal, buff, revive. Death waits its turn.","Executioner, Confirmed Cruzer, Close Call"],
+ ["The Cleric",3,"Heal, buff, revive. Death waits its turn.","Executioner, Confirmed Cruzer, Close Call"],
  ["The Robert",4,"Looks unlucky. Wins anyway. Don't ask why.","Close Call, Confirmed Cruzer"],
  ["The Wizard",4,"Big brain plays. No room for mistakes.","Red Library, Dungeon Cleaner"],
  ["The Rogue",4,"If it's fair, you did it wrong.","Relic Hunter, Mosquito"],
  ["The Guru",4,"If you can't predict, don't pick.","Red Codex, Close Call, Blessed"],
- ["The Tamarin",5,"15 HP. Talks big. Dies fast.","Sneakers Addict, Mosquito, Blessed"],
- ["The Vampire",5,"30 HP. Bleeding is a feature. Kill, grow, repeat.","Executioner, Close Call"],
- ["The Whiff",5,"30 HP. Six schools, one liver. Roll and pray.","Blessed, Sneakers Addict, Relic Hunter"],
+ ["The Tamarin",5,"20 HP. Talks big. Dies fast.","Sneakers Addict, Mosquito, Blessed"],
+ ["The Vampire",5,"35 HP. Bleeding is a feature. Kill, grow, repeat.","Executioner, Close Call"],
+ ["The Whiff",5,"Six schools, one liver. Roll and pray.","Blessed, Sneakers Addict, Relic Hunter"],
  /* S1413 - note 233 (4) : le 20e, dans la donnee depuis v148 (`characters.json` : tier 4,
     quickRead) ; ses quetes fortes (`strong_for`) ne sont pas exportees par l importeur.
     Bandeau 20 = `grand/the_boltwright.webp` reduit au format des 19. */
- ["The Boltwright",4,"Loot plate, stack volts. Shocks everyone.",""]];
+ ["The Boltwright",5,"Loot plate, stack volts. Shocks everyone.","Confirmed Cruzer, Executioner"]];
 /* S1340 - PR-1 (note 194) : *« il faut que mes perso debloques apparaissent
    dans le character select et uniquement ceux-la, pareil pour de et curseur »*.
    La possession se LIT dans le profil (`possede.persos`, ids du jeu : « The
@@ -2407,6 +2436,8 @@ const ICONES={
   /* note 449 (3) - les deux rayons qui n'avaient pas d'icone : le tapis de des (feutre, cadre, un de) et le grade (medaille). */
   /* note 753 (6) - la colonne de pierre : chapiteau, fut, base */
   colonne:'<path d="M12 6h24v6H12zM15 12h18v4H15zM17 16h14v22H17zM14 38h20v4H14zM11 42h26v3H11z"/><path class="trou" d="M20 18h2v18h-2zM25 18h2v18h-2z"/>',
+  /* note 754 (9) - RUNES etait le seul rayon sans icone */
+  rune:'<path d="M24 4l17 10v20L24 44 7 34V14z"/><path class="trou" d="M22 12h4v9l7-6v5l-7 6v10h-4z"/>',
   tapis:'<path d="M4 11h40v26H4z"/><path class="cire" d="M8 15h32v18H8z"/><path class="trou" d="M27 19h8v8h-8z"/>',
   medaille:'<path class="cire" d="M15 4h7l2 12-6 3zM33 4h-7l-2 12 6 3z"/><circle cx="24" cy="31" r="12"/>'+
     '<path class="trou" d="M24 23.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z"/>',
@@ -3190,9 +3221,11 @@ setTimeout(peinsLeBlocDuMur, 0);
    rien sous QUIT. » Les trois pages sont celles de son document v0.999 (p.1-3, posees en
    `art/regles/`) ; le patch note est le sien, mot pour mot (PATCH_FICHES_v0999 0). */
 const REGLES=[
-  ['cheat','Cheat sheet','rules · legend · patch note','/art/regles/cheat_sheet.webp'],
-  ['classes','The 20 classes','class · strong for · quick read','/art/regles/recap_classes.webp'],
-  /* S1815 - 613 (1) (train 1341) : la page du Dungeon timer porte l'ANCIENNE table - retiree jusqu'a ce que Croze la refasse. */
+  /* Note 754 (6) - Croze, 23/12 : « recree le menu que j'importe manuellement avec les regles, mais en natif ; on va virer le vieux
+     png de la page de regle ». Ces trois pages sont ecrites ici, plus une image : elles se corrigent d'un mot. */
+  ['cheat','Cheat sheet','one game on one page',null],
+  ['timer','Dungeon Timer','collapse · portal · draw',null],
+  ['classes','The 20 classes','difficulty · strong for · quick read',null],
   ['patch','Patch notes','what changed, version by version',null],
   /* S1427 - note 257 (4) : le mode d'emploi du jeu en ligne, une page, pour les amis (OU_ON_EN_EST 12/10 (3)). */
   ['online','How to play online','friends · a room · a code',null],
@@ -3222,6 +3255,70 @@ const COMMENT_EN_LIGNE=[
     'Wait for the host to start. If your connection drops, open the page again: you are back where you were.']],
   ['If it says \u201cNo answer from \u2026\u201d',[
     'The message names the server. \u201cthis PC (localhost)\u201d: OPTIONS \u2192 Ctrl+Shift+D \u2192 <b>SERVER: FLY</b>. \u201clootlegendary-api.fly.dev\u201d: check your connection, or play offline.']]];
+/* ---- LA CHEAT SHEET ----  Source : `docs/RULES.md` (Rules v2 de Croze) et `SPEC.md` la ou une decision est venue apres. */
+const ACTIONS_DU_TOUR=[
+  ['move','Move','Draw a Tile and go there.'],
+  ['explore','Explore','Roll 1d6 on the Tile. Once per Tile.'],
+  ['interact','Interact','Use what the Tile offers. Once per Tile.'],
+  ['portal_extract','Use Portal','Leave the dungeon with your loot. The first one to use it closes it.'],
+  ['fight_player','Fight a player','On your Tile.'],
+  ['loot_corpse','Loot a corpse','Take anything you want from one corpse on your Tile.'],
+  ['lick_the_floor','Lick the floor','Draw 1 Uncommon, then take one Collapse die. In the Ruins, 1 to 3 licks: Uncommon, Epic, Legendary, and as many dice. Once per turn.']];
+const CHEAT=[
+  ['The goal','<div class="rg-pts"><span><b>1</b>Quest</span><span><b>1</b>Player killed</span><span><b>1</b>Boss killed</span><span><b>1</b>Last Out</span><span><b>3</b>Final Duel</span></div>'
+    +'<p>Two runs in the same dungeon. <b>Run 1</b> stops if someone leads by 3. After <b>run 2</b>, a lead of 2 wins; otherwise the leaders fight the <b>Final Duel</b>.</p>'
+    +'<p><b>Last Out</b>: the only one left in the dungeon leaves by himself and scores.</p>'],
+  ['Your turn','<p><b>First, for everyone</b>: roll the Collapse die, draw a card, take the damage.</p>'
+    +'<p><b>Then 2 Actions</b> (1 on turn 1):</p><ul class="rg-act">'+ACTIONS_DU_TOUR.map(a=>'<li><img alt="" src="/art/actions/'+a[0]+'.png"><span><b>'+a[1]+'</b>'+a[2]+'</span></li>').join('')+'</ul>'
+    +'<p><b>Free</b>: your cards, your Signature, trading, inviting to a fight, changing gear out of combat.</p>'
+    +'<p><b>End of turn</b>: discard down to 7 cards.</p>'],
+  ['Combat','<p>Highest <b>AGI</b> starts. First Strike goes before everyone. On a tie against a Mob, you start.</p>'
+    +'<p><b>Your turn</b>: one skill, plus any cards and your Signature. Changing gear uses up the skill.</p>'
+    +'<p><b>Their turn</b>: answer with your Reaction, a card or your Signature.</p>'
+    +'<p><b>Natural 20</b> always succeeds, <b>natural 1</b> always fails.</p>'
+    +'<p><b>Lightning</b> hits twice as hard on someone wearing Plate.</p>'
+    +'<p><b>Killing a Boss</b> heals everyone on the Tile to full.</p>'],
+  ['Flee','<p><b>1d20 + AGI</b> against theirs. A tie is an escape.</p><p><b>Success</b>: you land on another Tile; if it was your turn, it ends. <b>Failure</b>: you take their Weapon Attack.</p>'],
+  ['Death','<p><b>Run 1, turns 1 to 3</b>: you come back next turn with 70% of your HP, no gear, no cards. Once.</p>'
+    +'<p><b>After that</b> you are dead for the run, and you lose the points you made in it.</p>'
+    +'<p><b>Your killer</b> takes one piece of gear and one card at random (everything, on turns 1 to 3). The rest stays on your corpse.</p>'],
+  ['Fake Coop','<p>Invite the players on your Tile before you explore or interact; each one accepts or refuses.</p>'
+    +'<p>The loot is shared at random. With 2 fighters both score, with 3 or more nobody does.</p>'],
+  ['Run 2','<p>Everyone is healed and draws a Common, an Uncommon and a Rare. It starts on turn 7, in the <b>Ruins</b>.</p>'
+    +'<p><b>Survivors</b> keep gear and hand. <b>The dead</b> lose their hand, keep half of the gear nobody took, and may change character.</p>'
+    +'<p>Whoever dies in run 2 <b>curses the living</b>.</p>'],
+  ['Final Duel','<p>For everyone within 2 points of the leader. Two: a duel. Three or five: all against all. Four: two duels, then a final.</p>'
+    +'<p>Full HP, no Flee. Before the first fight, set your gear and pick 7 cards.</p>'],
+  ['Legend','<div class="rg-leg"><span><b>\u2727</b>Signature, once per dungeon turn</span><span><b>\u21ba</b>Reaction, on their turn</span><span><b>\u2726</b>Passive, always on</span>'
+    +'<span><b>\ud83d\udde1\ufe0f</b>Melee</span><span><b>\ud83c\udff9</b>Ranged</span><span><b>\ud83d\udca5</b>AoE</span><span><b>\u2694\ufe0f</b>Generic</span><span><b>\ud83d\udca8</b>Flee</span>'
+    +'<span><b>\ud83d\udd25</b>Fire</span><span><b>\u2744\ufe0f</b>Frost</span><span><b>\u26a1</b>Lightning</span><span><b>\ud83e\uddea</b>Poison</span><span><b>\ud83d\udd2e</b>Arcane</span><span><b>\ud83c\udf00</b>Chaos</span></div>'
+    +'<p>A school icon in a text is <b>your number</b> in that school. RPS: Rock-Paper-Scissors. TP: teleport.</p>']];
+/* ---- LE DUNGEON TIMER ----  `SPEC 4.1` (run 1, la pioche suit le de depuis le tour 7) et `4.1bis` (run 2). La garde `garde_regles_natives`
+   relit chaque ligne contre `timer.ts` : une regle qui bouge fait rougir la page. */
+const TIMER_DES_REGLES={
+  run1:[['1\u20132',0,'\u2014',[['Common','']]],['3\u20134',4,'4',[['Uncommon','']]],['5\u20136',6,'4+',[['Rare','']]],
+        ['7\u20138',10,'4+',[['Rare',''],['Epic','8\u201310']]],['9',12,'4+',[['Epic',''],['Legendary','11\u201312']]],['10+',20,'every Tile',[['Epic',''],['Legendary','17\u201320']]]],
+  run2:[['7\u20138',6,'4+',[['Rare',''],['Epic','5\u20136']]],['9',10,'4+',[['Epic',''],['Legendary','9\u201310']]],
+        ['10\u201311',12,'4+',[['Epic',''],['Legendary','11\u201312']]],['12+',20,'every Tile',[['Epic',''],['Legendary','17\u201320']]]]};
+window.LLTimerDesRegles=TIMER_DES_REGLES;
+function tableDuTimer(titre,sous,lignes){
+  const ruines=(k)=>titre==='Run 2'||k==='10+';
+  return '<section class="rg-timer"><h4>'+titre+'<small>'+sous+'</small></h4><table><thead><tr><th>Turn</th><th>Collapse</th><th>Portal opens on</th><th>You draw</th></tr></thead><tbody>'
+    +lignes.map(l=>'<tr class="'+(ruines(l[0])?'ruines':'')+'"><td class="t">'+l[0]+'</td><td class="d">'+(l[1]===0?'<em>none</em>':'1d'+l[1])+'</td><td class="p">'+l[2]+'</td><td>'
+      +l[3].map(r=>'<span class="r '+r[0].toLowerCase()+'">'+r[0]+(r[1]===''?'':' <u>on '+r[1]+'</u>')+'</span>').join('')+'</td></tr>').join('')+'</tbody></table></section>';
+}
+/* ---- LES 20 CLASSES ----  la meme liste que le choix du personnage (`CHARS`), rangee par difficulte. */
+function tableDesClasses(){
+  return [1,2,3,4,5].map(d=>{
+    const g=CHARS.filter(c=>c.diff===d); if(!g.length) return '';
+    return '<section class="rg-classes" style="--dc:'+['','#4a4338','#2f6b31','#8a6a08','#a8480e','#9b1a13'][d]+'"><h4>'+DLB2[d]+'</h4><div>'+g.map(c=>'<article><img alt="" src="/art/personnages/grand/'+idDuPerso(c.name)+'.webp"><span><b>'+c.name+'</b><i>'+c.read+'</i><small>'+(c.quests||'')+'</small></span></article>').join('')+'</div></section>';
+  }).join('');
+}
+const PAGES_NATIVES={
+  cheat:()=>'<div class="rg-cheat">'+CHEAT.map(c=>'<section><h4>'+c[0]+'</h4>'+c[1]+'</section>').join('')+'</div>',
+  timer:()=>'<p class="rg-tete">One die does three things: its number is the damage you take, it can open a Portal on your Tile, and from turn 7 it decides the card you draw.</p><div class="rg-timers">'
+    +tableDuTimer('Run 1','the Ruins replace the dungeon on turn 10',TIMER_DES_REGLES.run1)+tableDuTimer('Run 2','starts on turn 7, in the Ruins',TIMER_DES_REGLES.run2)+'</div>',
+  classes:()=>tableDesClasses()};
 window.LLRegles={ ouvre:function(k){ reglesOuverte=k||'cheat'; go('rules'); } };
 const PATCH_NOTES=[
   ['v0.999 — the 20 character sheets (09/10/2026)',[
@@ -3306,6 +3403,7 @@ function peinsLesRegles(){
     const n=document.createElement('div');
     n.className='notes';
     let h='<h3>Patch notes</h3>';
+    if(PAGES_NATIVES[r[0]]){ n.className='notes rg-native'; n.innerHTML=PAGES_NATIVES[r[0]](); page.appendChild(n); box.appendChild(page); return; }
     if(r[0]==='tour'){
       h='<h3>Your turn</h3>'+TON_TOUR.map(([tete,ls])=>'<h4>'+tete+'</h4><ul>'+ls.map(l=>'<li>'+l+'</li>').join('')+'</ul>').join('');
       n.innerHTML=h; page.appendChild(n); box.appendChild(page); return;
@@ -4138,7 +4236,7 @@ TABS.forEach(([label,key],i)=>{
   b.className='tab'+(i===0?' on':'')+(RAYONS_COSMETIQUES.indexOf(key)>=0?' sub':''); b.dataset.key=key;
   /* S1408 - IC-1 : chaque rayon porte son icone */
   /* note 449 (4) : CHARMS -> SUPPLIES (tout ce qu'on achete pour son donjon) : un sac, pas un bocal. */
-  const ICO_RAYON={loadout:'perso',chars:'perso',dice:'des',trays:'tapis',cols:'colonne',curs:'curseur',backs:'dos',tick:'sac',blood:'fiole',inv:'coffre',grade:'medaille'};
+  const ICO_RAYON={loadout:'perso',chars:'perso',dice:'des',trays:'tapis',cols:'colonne',curs:'curseur',backs:'dos',tick:'sac',blood:'fiole',inv:'coffre',grade:'medaille',runes:'rune'};
   b.innerHTML='<svg class="besace-sil tab-ic" viewBox="0 0 48 48" aria-hidden="true">'+(ICONES[ICO_RAYON[key]]||'')/* S1552 : le rayon GRADE n'a pas d'icone - rien, jamais « undefined » */+'</svg>'+
     label+'<i></i><span class="rule"></span>';
   b.querySelector('.rule').style.backgroundImage='url('+A.bar+')';
@@ -5534,7 +5632,13 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
 (function(){
   /* S1636 - notes 469 (2) et 471 (2) (a) : le CARROUSEL du HOME - la nouvelle piste 1re, la musique
      d'avant 2e, en boucle alternee, fondu croise a chaque couture. Lues par leur sound_id. */
-  var FICHIERS = ['sombra_humida', 'menu_home_1'];
+  /* note 754 (10) - Croze, 24/12 : « l une a mettre HOME pour qques jours pour variee un peu et ensuite a partir du 28 on
+     la met en run 1 » : 1re du carrousel tant que son lieu (sons.csv, `HOME>RUN1@2026-12-28`) dit HOME aujourd'hui. */
+  var FICHIERS = ['cruising_through_the_dungeon', 'sombra_humida', 'menu_home_1'];
+  function pasEncorePartie(lieu){
+    var m = /^HOME>[A-Z0-9_]+@(\d{4})-(\d{2})-(\d{2})$/.exec(lieu);
+    return m === null || Date.now() < new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+  }
   var DEMI = 0.5;                    /* S1636 - note 469 (3) : le maitre divise par deux, comme en jeu (gainMaitre) */
   var FONDU   = 2.0;                 /* secondes, de chaque cote de la couture */
   var CLE     = 'll.options.son';
@@ -5646,12 +5750,13 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
        */
       var lignes = t.split(/\r?\n/).filter(function(l){ return l.trim() !== ''; });
       var entete = (lignes.shift() || '').split(',').map(function(s){ return s.trim(); });
-      var iId = entete.indexOf('sound_id'), iF = entete.indexOf('fichier'), iG = entete.indexOf('gain_db');
+      var iId = entete.indexOf('sound_id'), iF = entete.indexOf('fichier'), iG = entete.indexOf('gain_db'), iL = entete.indexOf('lieu');
       if (iId < 0 || iF < 0 || iG < 0) return;
       for (var w = 0; w < FICHIERS.length; w++) {
         for (var k = 0; k < lignes.length; k++) {
           var c = lignes[k].split(',');
           if ((c[iId] || '').trim() !== FICHIERS[w]) continue;
+          if (iL >= 0 && !pasEncorePartie((c[iL] || '').trim())) break;
           var gk = parseFloat((c[iG] || '0').trim());
           pistes.push({ id: FICHIERS[w], chemin: '/snd/' + (c[iF] || '').trim(), vol: isFinite(gk) ? gainVersVolume(gk) : 1 });
           break;
