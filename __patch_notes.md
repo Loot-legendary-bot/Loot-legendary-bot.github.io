@@ -3,6 +3,10 @@
 
 ## 24 Dec 2026
 
+- **22:41** — **Toxic Bomb, facing death: the dice settle first.** The heal is counted before the game asks again whether you accept your death; if it saves you, no more question.
+- **22:41** — **Two escapes in the same hit** (Used to Run, twice): the first one decides where you go, and you leave once.
+- **22:41** — **Bots, The Whiff**: he keeps Spectral Roulette for a hit worth half his HP or more. **Bots, The Boltwright**: he puts a Plate item on his victim, for double Lightning damage.
+- **22:41** — A weapon with two attacks now asks its question in English to the end.
 - **19:28** — **All your characters are taken? The table lends you one.** When every character you own has been picked before you, the one drawn for your seat opens, for this game only.
 - **19:28** — **Vault, MY VAULT**: every item now fits its box; the marble column no longer stretches the whole row.
 - **19:11** — **The ManBearPig starts with 55 HP** (he had 80), and still never heals during a run.
