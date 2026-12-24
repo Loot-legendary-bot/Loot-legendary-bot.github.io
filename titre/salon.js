@@ -362,6 +362,9 @@
             tab.onerror = function () { this.remove(); };
             nom.insertBefore(tab, nom.firstChild);
           }
+          /* note 760 (3) - la mention sous MON pseudo, la plus ancienne */
+          var pa = moi && moi.seat === x.seat && window.LLCompte && window.LLCompte.prealpha ? window.LLCompte.prealpha() : [];
+          if (pa.length > 0) { nom.appendChild(el('small', 'prealpha', 'PRE-ALPHA ' + pa[0])); }
           li.appendChild(nom);
           li.appendChild(el('span', x.connected ? (x.ready ? 'pret' : 'attend') : 'horsligne',
             x.connected ? (x.ready ? 'ready' : 'not ready') : 'away'));

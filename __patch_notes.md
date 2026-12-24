@@ -3,6 +3,8 @@
 
 ## 24 Dec 2026
 
+- **19:28** — **All your characters are taken? The table lends you one.** When every character you own has been picked before you, the one drawn for your seat opens, for this game only.
+- **19:28** — **Vault, MY VAULT**: every item now fits its box; the marble column no longer stretches the whole row.
 - **19:11** — **The ManBearPig starts with 55 HP** (he had 80), and still never heals during a run.
 - **19:11** — **The Arena in the Ruins**: when The Gladiator is dead, you move on to a random tile, as printed on the tile. It replaces this morning's rule, where you stayed.
 - **19:11** — **Dungeon Pro Tour: losing costs less below grade 25.** Last of four at grade 5: 27 GP lost.

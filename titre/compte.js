@@ -117,6 +117,22 @@
       if (brut !== null) { lsSet(CLE_COPIE, brut); }
     }
   }
+  /* note 760 (2) - LES PAQUETS PRE-ALPHA : le droit vient du serveur seul (`prealpha` de `GET /profile` : 1, 2, les deux
+     ou rien), garde a part du profil, pour CE compte. Champ absent (serveur d'avant) ou pas de compte : rien. */
+  var CLE_PREALPHA = 'll.prealpha.v1';
+  function gardePrealpha(pseudo, liste) {
+    var l = Array.isArray(liste) ? [1, 2].filter(function (n) { return liste.indexOf(n) >= 0; }) : [];
+    var avant = prealpha().join();
+    lsSet(CLE_PREALPHA, JSON.stringify({ pseudo: pseudo, liste: l }));
+    if (l.join() !== avant) { window.dispatchEvent(new Event('ll-prealpha')); }
+  }
+  function prealpha() {
+    var s = session(); if (!s) { return []; }
+    try {
+      var g = JSON.parse(lsGet(CLE_PREALPHA) || 'null');
+      return g && g.pseudo === s.pseudo && Array.isArray(g.liste) ? g.liste : [];
+    } catch (e) { return []; }
+  }
   function adopte(p, pseudo) {
     if (!window.LLProfil) { return; }
     metDeCote();
@@ -336,6 +352,7 @@
       b0.appendChild(el('h2', '', 'Welcome back'));
       b0.appendChild(el('p', 'err', ''));
       attends(b0, appel('GET', '/profile'), function (c) {
+        gardePrealpha(pseudo, c.prealpha);
         if (c.profile) { adopte(c.profile, pseudo); window.location.reload(); }
         else { apresConnexion(pseudo, false); }
       });
@@ -468,6 +485,7 @@
       try { window.sessionStorage.setItem('ll.compte.lu', '1'); } catch (e) { /* idem */ }
       appel('GET', '/profile', undefined, s.base).then(function (r) {
         if (r.statut === 401) { lsDel(CLE_SESSION); accueil(phrase('UNAUTHORIZED')); return; }
+        if (r.ok && r.corps) { gardePrealpha(s.pseudo, r.corps.prealpha); }
         if (!r.ok || !r.corps.profile || !window.LLProfil) { return; }
         var ici = lsGet(window.LLProfil.CLE);
         r.corps.profile.pseudo = s.pseudo;
@@ -487,5 +505,5 @@
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', auLancement); }
   else { auLancement(); }
 
-  window.LLCompte = { appel: appel, session: session, serveur: serveur, accueil: accueil, blocDuProfil: blocDuProfil, changeDeProfil: changeDeProfil, phrase: phrase, sansReponse: sansReponse, DEFAUT: SERVEUR_DEFAUT };
+  window.LLCompte = { prealpha: prealpha, appel: appel, session: session, serveur: serveur, accueil: accueil, blocDuProfil: blocDuProfil, changeDeProfil: changeDeProfil, phrase: phrase, sansReponse: sansReponse, DEFAUT: SERVEUR_DEFAUT };
 })();

@@ -183,7 +183,7 @@
   #bboard .bb-sceau img.donjon{width:6.4cqh;height:6.4cqh;filter:grayscale(1)}
   #bboard .bb-sous{font:400 max(14px, 1.25cqh)/1.2 "Alegreya",Georgia,serif;letter-spacing:.04em;text-transform:none;color:#b9b0a0}
   /* (d) le grade : l'icone seule, collee au pseudo */
-  .hud #who + .hbar{display:none}
+  .hud .who-boite + .hbar{display:none}
   .hud .rank #rank{display:none}
   .hud .rank{margin-right:.7cqw}
   /* S1461 - note 341 (1) : l'embleme a la hauteur du texte du pseudo (28 px a 1080), teinte du metal du grade */
@@ -765,7 +765,7 @@
   .colmark::after{content:"";position:absolute;left:50%;top:calc(-319*var(--Sc));width:calc(207*var(--Sc));height:calc(215*var(--Sc));transform:translateX(-50%);
     background:var(--colc) center/contain no-repeat}
   .dshot .colmark{top:4%;height:92%;--Sc:.024cqw}
-  .grid.inv .slot .colmark{position:relative;left:auto;top:auto;transform:none;height:88%;margin:6% auto 0;--Sc:.03cqw}
+  .grid.inv .slot .colmark{position:relative;left:auto;top:auto;transform:none;height:88%;margin:6% auto 0;--Sc:.0053cqw}
   .lo-case .colmark{top:3%;height:94%;--Sc:.0125cqw}
   .grid.cols{grid-template-columns:repeat(3,1fr);grid-auto-rows:26cqw}
   .grid.cols .cell{height:100%}
@@ -892,6 +892,12 @@
   .grid.inv .slot.zero{opacity:.35}
   /* note 277 - le BETA VERSION GIFT PACK : l'icone qui appelle, puis la revelation */
   .grid.inv .slot .pack-icone svg{color:#d9b25a}
+  /* note 760 (2) - une case ne s'elargit jamais a son image (la colonne de marbre tirait toute sa file) */
+  .grid.inv .slot{min-width:0;min-height:0;overflow:hidden}
+  .pack-lots:has(> .pack-lot:only-child){display:flex;justify-content:center}
+  .pack-lots > .pack-lot:only-child{width:min(26cqh,30cqw)}
+  /* le nom du paquet, sur la case : trois cadeaux au meme dessin ne se distinguent pas */
+  .grid.inv .slot .pack-nom{position:absolute;z-index:3;left:0;right:0;top:.5cqh;text-align:center;font:900 max(12px, 1.2cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.03em;white-space:nowrap;color:#d9b65a;text-shadow:0 0 .4cqh #000,0 0 .4cqh #000}
   .pack-voile{position:absolute;inset:0;z-index:80;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center}
   .pack-boite{width:78%;text-align:center;color:#e9e4d8}
   .pack-boite h2{font:900 max(14px, 4.2cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#d9b25a;margin:0 0 1cqh}
@@ -1109,6 +1115,12 @@
   .hud .who,.hud .rank{pointer-events:auto;cursor:pointer}
   .hud .who{font:400 max(14px, 1.9cqh)/1 "Alegreya",Georgia,serif;letter-spacing:.26em;
     text-transform:uppercase;color:var(--dust)}
+  /* note 760 (3) - la mention PRE-ALPHA, sous le pseudo */
+  .hud .who-boite{position:relative;display:inline-flex}
+  .hud .who-pa{position:absolute;left:50%;top:calc(100% + .75cqh);transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+    font:700 max(13px, 1.35cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.2em;color:#d9b65a;text-shadow:0 1px 3px #000,0 0 6px #000}
+  .hud .who-pa:empty{display:none}
+  #salon li .nom .prealpha{display:block;font:700 max(13px, 1.3cqh)/1.3 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.16em;color:#d9b65a}
   .hud .hbar{width:1px;height:2.2cqh;background:#2a2a31}
   .hud .hud-logout{pointer-events:auto;cursor:pointer;background:transparent;color:var(--dust);
     border:0;padding:.3cqh;display:inline-flex;align-items:center;justify-content:center}
@@ -1733,7 +1745,7 @@
         stroke="var(--rang,#c8894f)" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M12 6.2 13.9 10.4 18.4 10.8 15 13.8 16 18.3 12 15.9 8 18.3 9 13.8 5.6 10.8 10.1 10.4z"
         fill="var(--rang,#c8894f)"/></svg><span id="rank"></span></span>
-    <span class="who" id="who"></span>
+    <span class="who-boite"><span class="who" id="who"></span><small class="who-pa" id="who-pa"></small></span>
     <!-- S1472 - note 360 (11) : LOG OUT / SWITCH PROFILE, sur le HOME a cote du pseudo -->
     <button type="button" class="hud-logout" id="hud-logout" title="LOG OUT / SWITCH PROFILE"
       aria-label="LOG OUT / SWITCH PROFILE"
@@ -2185,6 +2197,12 @@ const BACKS=[["Lick Floor","lick_floor",1,0],
 /* note 271 (6) - le pool season_reward : remis en fin de saison, jamais vendu. Les 2 des 9
    *backcards qui y passent sont designes par le classeur (ajouter l'id ici, prix -> null). */
 const DOS_SAISON=new Set(["alt","alt_legendary"]);
+/* note 761 (2) - LES DEUX DOS DES PAQUETS PRE-ALPHA, dedies a Jaxtella et a Benoit : jamais vendus, jamais repris. Batis, ils
+   attendent le « ok » de Croze sur les images (276) : garde `ll.dev.unlock.prealpha`. A son « ok », `prealphaPrets` rend true. */
+const DOS_PREALPHA={1:"prealpha_1",2:"prealpha_2"};
+const prealphaPrets=()=>{ try{ return localStorage.getItem('ll.dev.unlock.prealpha')==='1'; }catch(e){ return false; } };
+if(prealphaPrets()) BACKS.push(["Jaxtella","prealpha_1",0,null],["Benoit","prealpha_2",0,null]);
+const estDosPrealpha=id=>id===DOS_PREALPHA[1]||id===DOS_PREALPHA[2];
 function gardeLesDos(){
   try{window.LLProfil.modifie(p=>{p.possede.dos=BACKS.filter(b=>b[2]&&b[1]!=='lick_floor').map(b=>b[1])
     .concat((p.possede.dos||[]).filter(id=>!BACKS.some(b=>b[1]===id)));});}catch(e){}
@@ -2349,7 +2367,7 @@ function tireLePackBeta(){
     /* note 285 (2) - le PORTRAIT NORMAL, pleine resolution (jamais l'icone 200 px agrandie). */
     img:'/art/personnages/grand/'+idDuPerso(c.name)+'.webp'}));
   const des=pioche(DICE.filter(d=>!d[2]&&PEAUX_HORS_VENTE.indexOf(d[1])<0),1).map(d=>({k:'de',id:d[1],nom:d[0],img:IMG_PEAU(d[1])[0]}));
-  const dos=pioche(BACKS.filter(b=>!b[2]&&b[1]!=='lick_floor'&&!DOS_SAISON.has(b[1])),1).map(b=>({k:'dos',id:b[1],nom:b[0]+' card back',img:'/art/dos/'+b[1]+'.webp'}));
+  const dos=pioche(BACKS.filter(b=>!b[2]&&b[1]!=='lick_floor'&&!DOS_SAISON.has(b[1])&&!estDosPrealpha(b[1])),1).map(b=>({k:'dos',id:b[1],nom:b[0]+' card back',img:'/art/dos/'+b[1]+'.webp'}));
   const curs=pioche(CURSORS.filter(c=>!c[2]),1).map(c=>({k:'curseur',id:c[1],nom:c[0]+' cursor',img:IMG_CURSEUR(c[1])}));
   return persos.concat(des,dos,curs);
 }
@@ -2377,12 +2395,24 @@ function ouvreLePackBeta(){
   });
   return lots;
 }
+/* note 760 (2) - PRE-ALPHA 1 et PRE-ALPHA 2 : un paquet par compte et par numero, un dos dedans, rien d'autre. Le droit
+   est celui du serveur (`LLCompte.prealpha()`), l'ouverture se garde au profil (`prealpha.ouverts`). */
+function droitsPrealpha(){ try{ return window.LLCompte.prealpha(); }catch(e){ return []; } }
+const paquetsPrealpha=()=>prealphaPrets()?droitsPrealpha():[];
+function prealphaOuvert(n){ try{ const o=window.LLProfil.lis().prealpha; return !!(o&&Array.isArray(o.ouverts)&&o.ouverts.indexOf(n)>=0); }catch(e){ return true; } }
+function ouvreLePackPrealpha(n){
+  if(paquetsPrealpha().indexOf(n)<0||prealphaOuvert(n)) return null;
+  const b=BACKS.find(x=>x[1]===DOS_PREALPHA[n]); if(!b) return null;
+  b[2]=1; gardeLesDos();
+  window.LLProfil.modifie(p=>{ const o=p.prealpha&&Array.isArray(p.prealpha.ouverts)?p.prealpha.ouverts:[]; p.prealpha={ouverts:o.concat([n])}; });
+  return [{k:'dos',id:b[1],nom:b[0],img:'/art/dos/'+b[1]+'.webp'}];
+}
 const NOM_DU_LOT={perso:'Character',de:'Dice set',dos:'Card back',curseur:'Cursor'};
 /* L'ecran de revelation : les six lots, un par un, nommes, avec leur visuel. */
-function reveleLePackBeta(lots){
+function reveleLePackBeta(lots,titre='Beta Version Gift Pack',dit='Six gifts — each one is yours, unlocked and ready to equip.'){
   const v=document.createElement('div'); v.className='pack-voile';
-  v.innerHTML='<div class="pack-boite"><h2>Beta Version Gift Pack</h2><p class="pack-dit">Six gifts — each one is yours, unlocked and ready to equip.</p>'+
-    '<div class="pack-lots"></div><button type="button" class="pack-ok" disabled>Take them</button></div>';
+  v.innerHTML='<div class="pack-boite"><h2>'+titre+'</h2><p class="pack-dit">'+dit+'</p>'+
+    '<div class="pack-lots"></div><button type="button" class="pack-ok" disabled>'+(lots.length===1?'Take it':'Take them')+'</button></div>';
   const zone=v.querySelector('.pack-lots'), ok=v.querySelector('.pack-ok');
   lots.forEach(l=>{
     const c=document.createElement('div'); c.className='pack-lot pack-'+l.k;
@@ -4276,7 +4306,12 @@ function inventaire(){
     });
   }
   /* note 277 - le BETA VERSION GIFT PACK, tant qu'il n'est pas ouvert */
-  if(!packBetaOuvert()) conso.push({nom:'Beta Version Gift Pack — click to OPEN',q:1,html:'<div class="plate besace-shot pack-icone"><svg class="besace-sil" viewBox="0 0 48 48">'+ICONE_PACK+'</svg></div>',ouvre:()=>{ const lots=ouvreLePackBeta(); if(lots!==null) reveleLePackBeta(lots); }});
+  if(!packBetaOuvert()) conso.push({nom:'Beta Version Gift Pack — click to OPEN',q:1,html:'<div class="plate besace-shot pack-icone"><svg class="besace-sil" viewBox="0 0 48 48">'+ICONE_PACK+'</svg></div><b class="pack-nom">BETA</b>',ouvre:()=>{ const lots=ouvreLePackBeta(); if(lots!==null) reveleLePackBeta(lots); }});
+  /* note 760 (2) - les paquets PRE-ALPHA, tant qu'ils ne sont pas ouverts */
+  paquetsPrealpha().filter(n=>!prealphaOuvert(n)).forEach(n=>{
+    conso.push({nom:'Pre-Alpha '+n+' — click to OPEN',q:1,html:'<div class="plate besace-shot pack-icone"><svg class="besace-sil" viewBox="0 0 48 48">'+ICONE_PACK+'</svg></div><b class="pack-nom">PRE-ALPHA '+n+'</b>',
+      ouvre:()=>{ const lots=ouvreLePackPrealpha(n); if(lots!==null) reveleLePackBeta(lots,'Pre-Alpha '+n,'A card back — yours, ready to equip.'); }});
+  });
   /* S1487 · note 367 ① — UNE case par charm (le stock + l'état « running »), et elle ouvre le panneau
      de l'objet POSSÉDÉ (USE / RUNNING), jamais celui du rayon (BUY). */
   const ch=BW&&BW.chance?BW.chance(p):null;
@@ -4557,6 +4592,7 @@ function etatVault(kind,i){
     const id=BACKS[i][1], owned=BACKS[i][2], prix=BACKS[i][3];
     if(owned) return {e:equipped.backs===i?'eq':'own'};
     if(DOS_SAISON.has(id)) return {e:'season'};
+    if(estDosPrealpha(id)) return {e:'season',mot:'PRE-ALPHA'};
     if(prix===null){ const v=verrouDuMur(id,'k'); return {e:'ex',prix:null,ex:v!==null?v:'Earned in the Bounty Wall'}; }
     if(SANG_SEULEMENT[id]!==undefined) return {e:'buy',prix:SANG_SEULEMENT[id],sang:true};
     return {e:'buy',prix:prix};
@@ -4585,7 +4621,7 @@ function badgeVault(st){
     (st.e==='ex'?exploitmark(st.ex):'')+
     (st.sang?'<div class="own vprix vsang">'+GOUTTE_SANG+fmt(st.prix)+'</div>'
       :(st.e==='buy'||st.e==='ex')&&st.prix!==null&&st.prix!==undefined?'<div class="own vprix">'+fmt(st.prix)+'</div>':'')+
-    (st.e==='season'?'<div class="own vseason">SEASON</div>':'')+
+    (st.e==='season'?'<div class="own vseason">'+(st.mot||'SEASON')+'</div>':'')+
     (st.e==='own'?'<div class="own vowned">OWNED</div>':'')+
     (st.e==='ex'?'<div class="exhint">'+st.ex+'</div>':'');
 }
@@ -5000,10 +5036,12 @@ function fillGrid(key){
 }
 
 const fmt=n=>n.toLocaleString('en-US');
+window.addEventListener('ll-prealpha',()=>{ paintHUD(); });
 function paintHUD(flash){
   document.getElementById('who').textContent=PROFILE.pseudo;
   /* note 270 (1) - la player banner de Croze sous le pseudo (calque leger, /titre/bannieres.js) */
   if(window.LLBannieres) window.LLBannieres.pose(document.getElementById('who'));
+  { const pa=droitsPrealpha(); document.getElementById('who-pa').textContent=pa.length>0?'PRE-ALPHA '+pa[0]:''; }
   document.getElementById('rank').textContent=PROFILE.rank;
   /* note 275 (6), MONNAIE 25 - le buff actif pres du pseudo : chaque branche qui compte plus que x1. */
   (function(){ const wb=document.getElementById('whobuff'), BW=window.LLBountyWall; if(!wb||!BW) return;
@@ -5232,6 +5270,7 @@ function openSheet(kind,i){
     const vc = kind==='curs' ? verrouDuMur(CURSORS[i][1],'u') : null;
     if(vc!==null){ cta='<button class="cta" id="dbtn" disabled>Locked · Bounty Wall · '+fmt(prix)+' teeth</button>'; note='In the Bounty Wall: '+vc+'. Reach it, then unlock it here or on the wall.'; warn=false; }
     if(kind==='backs' && DOS_SAISON.has(BACKS[i][1])){ cta='<button class="cta" id="dbtn" disabled>Locked · Season reward</button>'; note='A Season reward: given at the end of a season, by the tier you reach. Never sold.'; warn=false; }
+    else if(kind==='backs' && estDosPrealpha(BACKS[i][1])){ cta='<button class="cta" id="dbtn" disabled>Locked · Pre-Alpha</button>'; note='A gift to the players of the pre-alpha. Never sold.'; warn=false; }
     else if(kind==='backs' && prix===null){ cta='<button class="cta" id="dbtn" disabled>Locked · Bounty Wall</button>'; note='Earned in the Bounty Wall, at the end of its spirit’s branch.'; warn=false; }
     const ex = kind==='dice' ? exploitDeLaPeau(DICE[i][1]) : null;
     if(ex!==null && !ex.ouverte){
