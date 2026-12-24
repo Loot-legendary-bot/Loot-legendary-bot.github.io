@@ -3,6 +3,7 @@
 
 ## 24 Dec 2026
 
+- **06:36** — **Shackles and other player-versus-player rolls, in the middle of a monster fight**: the tray now shows both dice and both totals (6 against 22), not only yours, so you see who won.
 - **04:07** — **Brain cards work on your own attacks.** With Wizard Intern’s Brain or Pre Burnout Brain in hand, the game stops before your hit leaves and offers the card: change the attack type (or its school with Pre Burnout Brain) until the end of your turn, or press ATTACK AS IT IS.
 - **04:07** — **Razor Loop rolls on its own**: no more question between two dice.
 - **04:07** — **LICK THE FLOOR in the Ruins**: the dice roll together and you take one hit, their sum.
