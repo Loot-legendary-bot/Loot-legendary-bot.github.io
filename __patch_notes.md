@@ -3,6 +3,9 @@
 
 ## 24 Dec 2026
 
+- **19:11** — **The ManBearPig starts with 55 HP** (he had 80), and still never heals during a run.
+- **19:11** — **The Arena in the Ruins**: when The Gladiator is dead, you move on to a random tile, as printed on the tile. It replaces this morning's rule, where you stayed.
+- **19:11** — **Dungeon Pro Tour: losing costs less below grade 25.** Last of four at grade 5: 27 GP lost.
 - **18:23** — **A chat is ready: TABLE, TEAM, EVERYONE, or one player in private.** On the home screen you will see who is online under the moon; in a game, CHAT sits next to FOLLOW. It lights up by itself with the next server update.
 - **18:23** — **Tables of five and six**: while you choose your character, the pick order no longer runs under your two quests.
 - **18:23** — **Fixed: at the end of an Arcade run that reaches turn 20**, the score display covered FINISHED and the GAME, REWARDS and BOUNTY WALL tabs. It now leaves when the run ends.

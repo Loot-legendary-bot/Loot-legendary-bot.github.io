@@ -141,7 +141,7 @@
     '#llc-jeu .llc-onglets{margin:0;cursor:grab;touch-action:none}#llc-jeu.pris .llc-onglets{cursor:grabbing}' +
     '.llc-onglets button{--c:#cfd8ea;font:800 calc(20*var(--u))/1 "Big Shoulders Display",sans-serif;letter-spacing:.06em;padding:calc(9*var(--u)) calc(11*var(--u)) calc(8*var(--u));color:#a9a392;border-bottom:calc(3*var(--u)) solid transparent;white-space:nowrap;max-width:calc(150*var(--u));overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}.llc-onglets button[data-brut]{flex:0 1 auto;min-width:0}' +
     /* en partie, les joueurs à qui j'écris ont leur rangée : TABLE, TEAM et EVERYONE se lisent toujours en entier */
-    '#llc-jeu .llc-onglets{flex-wrap:wrap}.llc-mps{flex:0 0 100%;display:flex;min-width:0;border-top:1px solid rgba(200,212,235,.14)}' +
+    '#llc-jeu.court .llc-tetes{display:none!important}#llc-jeu .llc-onglets{flex-wrap:wrap}.llc-mps{flex:0 0 100%;display:flex;min-width:0;border-top:1px solid rgba(200,212,235,.14)}' +
     '.llc-onglets button:hover{color:#fff}.llc-onglets button.on{color:var(--c);border-color:var(--c)}' +
     '.llc-onglets s{text-decoration:none;display:inline-block;min-width:calc(20*var(--u));text-align:center;margin-left:calc(7*var(--u));padding:calc(2*var(--u)) calc(5*var(--u));border-radius:calc(10*var(--u));background:#a4231c;color:#fff;font-size:.8em}' +
     '.llc-onglets .f{margin-left:auto;flex:0 0 auto;color:#cfd8ea}.llc-onglets .f+.f{margin-left:0}' +
@@ -165,7 +165,7 @@
     '.llc-gens .j{display:flex;align-items:baseline;padding:calc(5*var(--u)) calc(6*var(--u))}.llc-gens .j:hover{background:rgba(224,180,90,.16)}.llc-gens .j i{margin-left:auto;font-style:normal;font-size:.8em;color:#b9b2a2}.llc-gens .j.muet{opacity:.5}' +
     '#llc-porte{position:fixed;left:1312px;bottom:3px;z-index:48;height:34px;padding:0 14px;font:800 17px/34px "Big Shoulders Display",sans-serif;letter-spacing:.14em;color:#e9e4d8;background:rgba(10,10,10,.86);border:1px solid rgba(233,228,216,.45)}#llc-porte:hover{border-color:#e9e4d8}#composition:has(.tv2-vues) #llc-porte{display:none}' +
     '#llc-porte s{text-decoration:none;margin-left:8px;padding:1px 7px;border-radius:10px;background:#c22a20;color:#fff;font-size:15px;letter-spacing:0}' +
-    '#llc-passe{position:fixed;right:250px;bottom:32px;z-index:72;max-width:330px;padding:7px 14px;background:rgba(6,7,10,.92);border-left:3px solid var(--c);cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;animation:llcPasse 5s ease both}' +
+    '#llc-passe{position:fixed;right:364px;bottom:248px;z-index:47;max-width:516px;padding:7px 14px;background:rgba(6,7,10,.92);border-left:3px solid var(--c);cursor:pointer;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;animation:llcPasse 5s ease both}' +
     '#composition:not(:has(.tv2-vues)) #llc-passe{right:640px;bottom:272px;max-width:560px}' +
     '@keyframes llcPasse{0%{opacity:0;transform:translateX(20px)}5%,90%{opacity:1;transform:none}100%{opacity:0}}' +
     '#llc-passe b{color:var(--t);font-weight:800}#llc-passe u{text-decoration:none;color:var(--c);font:800 16px/1 "Big Shoulders Display",sans-serif;letter-spacing:.06em;margin-right:8px}';
@@ -354,7 +354,17 @@
     p = el('div', 'llc'); p.id = 'llc-passe'; p.dataset.canal = k; p.setAttribute('data-brut', ''); p.style.setProperty('--c', couleurDe(k)); p.style.setProperty('--t', teinte(m.de));
     p.appendChild(el('u', '', CANAUX[k] ? CANAUX[k][0] : 'PRIVATE')); p.appendChild(el('b', '', m.de)); p.appendChild(document.createTextNode(': ' + m.texte));
     p.addEventListener('click', function () { ouvre(); champ.focus(); }); p.addEventListener('animationend', function () { p.remove(); });
-    hote().appendChild(p);
+    hote().appendChild(p); placeLaLigne(p);
+  }
+  /* la ligne se pose là où le panneau s'ouvre, au-dessus de ma main : jamais sur une carte, ni sur une question */
+  function placeLaLigne(p) {
+    if (!document.querySelector('#composition .tv2-vues')) { return; }
+    var l = p.offsetWidth, h = p.offsetHeight, Q = obstacles(), x = 1556 - l, y = MAIN - 30 - h;
+    if (!seLoge([x, y, h], l, Q)) {
+      var libre = Q.map(function (q) { return [x, q.b, h]; }).concat(Q.map(function (q) { return [x, q.h - h, h]; })).filter(function (t) { return t[1] + h <= MAIN && seLoge(t, l, Q); })[0];
+      if (libre) { y = libre[1]; }
+    }
+    p.style.right = 'auto'; p.style.bottom = 'auto'; p.style.left = x + 'px'; p.style.top = y + 'px';
   }
   function placeLaBoite() {
     var l = null; try { l = JSON.parse(lsGet('ll.chat.place') || 'null'); } catch (e) { l = null; }
@@ -373,16 +383,29 @@
     var d = Math.max.apply(null, L.map(function (r) { return r.right; })), s = Math.max.apply(null, L.map(function (r) { return r.bottom; }));
     return { left: g, top: h, right: d, bottom: s, width: d - g, height: s - h };
   }
+  /* ce que le chat ne couvre pas : une question, et à mon tour les actions de la tuile (note 760 ④) ; END TURN avec elles */
+  var MAIN = 862, HAUT = 438, HAUT_MIN = 200;   /* au-dessus de ma main ; la hauteur du panneau, et la plus petite qui se lise */
+  function obstacles() {
+    var H = hote().getBoundingClientRect(), k = H.width / 1920 || 1;
+    return Array.prototype.map.call(document.querySelectorAll('.les-choix.est-question, .pit-reponse, .tv2-liste, .fin-autonome-bouton'), cadreDe)
+      .filter(function (r) { return r.width > 0 && r.height > 0; })
+      .map(function (r) { return { g: (r.left - H.left) / k - 8, h: (r.top - H.top) / k - 8, d: (r.right - H.left) / k + 8, b: (r.bottom - H.top) / k + 8 }; });
+  }
+  function seLoge(p, l, Q) { return p[0] >= 0 && p[1] >= 0 && p[0] <= 1920 - l && p[1] <= 1080 - p[2] && Q.every(function (q) { return p[0] >= q.d || p[0] + l <= q.g || p[1] >= q.b || p[1] + p[2] <= q.h; }); }
   function sEcarte() {
     if (!boite || !voulu || prisEnMain) { return; }
-    var x = voulu.x, y = voulu.y, H = hote().getBoundingClientRect(), k = H.width / 1920 || 1;
-    var Q = Array.prototype.map.call(document.querySelectorAll('.les-choix.est-question, .pit-reponse, .tv2-liste.tv2-entree'), cadreDe)
-      .filter(function (r) { return r.width > 0 && r.height > 0; }).map(function (r) { return { g: (r.left - H.left) / k - 8, h: (r.top - H.top) / k - 38, d: (r.right - H.left) / k + 8, b: (r.bottom - H.top) / k + 8 }; });
-    var libre = function (p) { return p[0] >= 0 && p[1] >= 0 && p[0] <= 1920 - 516 && p[1] <= 1080 - 438 && Q.every(function (q) { return p[0] >= q.d || p[0] + 516 <= q.g || p[1] >= q.b || p[1] + 438 <= q.h; }); };
-    if (Q.length > 0 && !libre([x, y])) {
-      var q = Q[0], place = [[x, q.h - 438], [x, q.b], [q.d, y], [q.g - 516, y]].filter(libre)[0];
-      if (place) { x = place[0]; y = place[1]; }
+    var x = voulu.x, y = voulu.y, h = HAUT, Q = obstacles();
+    if (Q.length > 0 && !seLoge([x, y, h], 516, Q)) {
+      var place = null;
+      Q.some(function (q) {
+        /* au-dessus ; dessous, plus bas de taille s'il le faut pour rester au-dessus de ma main ; à droite ; à gauche */
+        place = [[x, q.h - HAUT - 30, HAUT], [x, q.b, Math.min(HAUT, MAIN - q.b)], [q.d, y, HAUT], [q.g - 516, y, HAUT]].filter(function (p) { return p[2] >= HAUT_MIN && seLoge(p, 516, Q); })[0]
+          || [[x, q.b, HAUT]].filter(function (p) { return seLoge(p, 516, Q); })[0] || null;
+        return place !== null;
+      });
+      if (place) { x = place[0]; y = place[1]; h = place[2]; }
     }
+    if (boite.offsetHeight !== h) { boite.style.height = h + 'px'; boite.classList.toggle('court', h < 330); fil.scrollTop = fil.scrollHeight; }
     boite.style.left = x + 'px'; boite.style.top = y + 'px';
   }
   setInterval(function () { if (JEU && ouvert) { sEcarte(); } }, 250);
