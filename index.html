@@ -7054,6 +7054,10 @@
       .les-choix.est-question .fen-reagir-sous::before { content: "ASSIST"; display: inline-block; margin-right: 10px;
         padding: 2px 6px; vertical-align: 2px; border: 1px solid #b98f3e; border-radius: 2px; color: #d9b25f;
         font: 700 12px/1.2 var(--display); letter-spacing: .14em; }
+      /* S2146 · 765 ① — « je lis combien il me manque pour vivre » : le nombre en or, sans l'étiquette ASSIST */
+      .les-choix.est-question .fen-reagir-sous.fen-manque { font: 700 26px/1.1 var(--display); padding-bottom: 6px; letter-spacing: .05em; color: #f0ece2; }
+      .les-choix.est-question .fen-reagir-sous.fen-manque::before { content: none; }
+      .fen-reagir-sous.fen-manque b { font-size: 1.35em; color: #f3c969; }
       .fen-recois-visuel.die { flex: 0 0 auto; }
       .fen-recois-visuel.fen-mob-art { width: 96px; }
       .fen-reagir { font-family: var(--display); font-weight: 800; font-size: 18px;
@@ -18082,6 +18086,12 @@
       .pit-resultat .pit-resultat-n b { font: 800 112px var(--display), sans-serif; color: #ff6b5a;
         text-shadow: 0 4px 0 rgba(0,0,0,.7), 0 0 22px rgba(255, 80, 60, .35); }
       .pit-resultat .pit-resultat-n span { font: 800 40px var(--display), sans-serif; letter-spacing: .06em; color: #f0ece2; }
+      /* S2146 · 765 ③ — « 29, la dague et la fiole côte à côte » : les pictos du coup ne passent jamais à la ligne */
+      .pit-resultat .pit-resultat-n { white-space: nowrap; }
+      .pit-resultat .pit-resultat-n .pit-pictos { font-size: 34px; letter-spacing: 0; white-space: nowrap; }
+      /* la ligne de ce qui a réduit le coup vit au bas du tapis : le résultat remonte et se resserre au-dessus d'elle */
+      .pit-tapis:has(> .pit-pourquoi) > .pit-resultat { top: calc(50% - 19px); gap: 0; }
+      .pit-tapis:has(> .pit-pourquoi) > .pit-resultat .pit-resultat-n b { line-height: .88; }
       /* S2099 · 735 ⓪ (2) — le jet du mob sur une ligne (`combat_scene_2112/1920/4_coupmob.jpg`) : sa tuile de dé (84, la face
          et « D4 » dessous), « + 5 WIS = » en 30, puis le nombre ; le jet prend la place du texte de la ligne. */
       .pit-tapis .pit-resultat.pit-resultat-jet { left: 14px; flex-direction: row; justify-content: center; gap: 14px; }
@@ -18554,7 +18564,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-C0VT7yXX.js"></script>
+    <script type="module" crossorigin src="./assets/index-D3DY9mql.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
@@ -18566,6 +18576,6 @@
     -->
     <div id="composition">
       <div id="app"></div>
-    </div>
+    </div>
   </body>
 </html>

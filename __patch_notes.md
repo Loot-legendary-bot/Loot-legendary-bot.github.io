@@ -1,6 +1,15 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 25 Dec 2026
+
+- **10:15** — **Facing death, your answers no longer vanish.** Eat a French White Bread first: Shatterback, your Reaction and your Signature are still offered while the hit would kill you. One case is still open: after a Valiant Rooster or a Parry that misses.
+- **10:15** — **Fixed: Bulwark, facing death.** Its dice are counted before the game asks again; if they save you, it no longer says that you are about to die.
+- **04:57** — **Facing death, the box tells you what you need: YOU NEED 23 MORE TO LIVE.** Drink a Heal Potion and the number goes down. It no longer guesses which card saves you.
+- **04:57** — **Fixed: the dice box** hid part of the damage type. When a hit has a type and a school, both icons now sit side by side, above the line that says what reduced the hit.
+- **01:58** — **Fixed: your answer failed and you were still dying, but the game did not say so.** When Valiant Rooster or another answer misses, the box now comes back with YOU ARE ABOUT TO DIE, the damage, the cards you can still play, and ACCEPT DEATH.
+- **01:58** — **Bots, facing death**: a bot that holds a protection card big enough to save him now plays it.
+
 ## 24 Dec 2026
 
 - **22:41** — **Toxic Bomb, facing death: the dice settle first.** The heal is counted before the game asks again whether you accept your death; if it saves you, no more question.

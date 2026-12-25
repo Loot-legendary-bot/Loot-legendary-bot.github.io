@@ -2198,7 +2198,7 @@ const BACKS=[["Lick Floor","lick_floor",1,0],
    *backcards qui y passent sont designes par le classeur (ajouter l'id ici, prix -> null). */
 const DOS_SAISON=new Set(["alt","alt_legendary"]);
 /* note 761 (2) - LES DEUX DOS DES PAQUETS PRE-ALPHA, dedies a Jaxtella et a Benoit : jamais vendus, jamais repris. Batis, ils
-   attendent le « ok » de Croze sur les images (276) : garde `ll.dev.unlock.prealpha`. A son « ok », `prealphaPrets` rend true. */
+   attendent le « ok » de Croze sur les images (276) : garde `ll.dev.unlock.prealpha`. A son « ok », `const prealphaPrets=()=>true;` (cette forme : `publie.mjs` la lit avant d'envoyer les images). */
 const DOS_PREALPHA={1:"prealpha_1",2:"prealpha_2"};
 const prealphaPrets=()=>{ try{ return localStorage.getItem('ll.dev.unlock.prealpha')==='1'; }catch(e){ return false; } };
 if(prealphaPrets()) BACKS.push(["Jaxtella","prealpha_1",0,null],["Benoit","prealpha_2",0,null]);
