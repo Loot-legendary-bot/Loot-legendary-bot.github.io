@@ -3931,10 +3931,9 @@ function placesFFA(n){
    montrait une table qui n'etait pas celle qu'on allait jouer. */
 let siegesFFA=4;
 /* S2069 - note 715 (2) (moteur 1614, SPEC 5.3) : « Timer : Relax / Punitive » au lancement d'une Classique, Relax par
-   defaut ; il part dans l'adresse (`?chrono=punitive`) et la partie le pose a sa naissance. Derriere la garde
-   `LLDevUnlock 'punitif'` jusqu'au « vu » de Croze. */
+   defaut ; il part dans l'adresse (`?chrono=punitive`) et la partie le pose a sa naissance. Ouvert
+   a tous depuis la note 766 (1) (155). */
 let chronoClassic='RELAX';
-const punitifOuvert=()=>{ try{ return !!(window.LLDevUnlock&&window.LLDevUnlock.lit('punitif')); }catch(e){ return false; } };
 const tireLesSieges=()=>{};
 const P2V2=[[21,26],[21,74],[79,26],[79,74]];
 const P2V2V2=[[16,26],[16,74],[50,22],[50,78],[84,26],[84,74]];
@@ -4218,7 +4217,7 @@ function paintMatch(ctx){
   }
   const msieges=document.getElementById('msieges');
   msieges.innerHTML='';
-  const choixChrono = (ctx==='bots'||ctx==='exp') && punitifOuvert();
+  const choixChrono = ctx==='bots'||ctx==='exp';
   msieges.style.display = choixSieges || choixChrono ? '' : 'none';
   if(!choixSieges) siegesFFA = tableDuJour ? tableDuJour.sieges : matchMode==='ffa6' ? 6 : 4;
   if(choixSieges){
@@ -5705,7 +5704,7 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
     /* S2069 - note 715 (2) : le mode du chrono voyage dans l'adresse ; toutes les branches ci-dessous la relisent. */
     try {
       var qc = new URLSearchParams(window.location.search);
-      var c = typeof chronoClassic === 'string' && punitifOuvert() && chronoClassic === 'PUNITIF' ? 'punitive' : null;
+      var c = typeof chronoClassic === 'string' && chronoClassic === 'PUNITIF' ? 'punitive' : null;
       if (c) { qc.set('chrono', c); } else { qc.delete('chrono'); }
       var sq = qc.toString();
       window.history.replaceState(null, '', window.location.pathname + (sq ? '?' + sq : '') + window.location.hash);

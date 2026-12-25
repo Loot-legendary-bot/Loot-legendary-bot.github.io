@@ -3,6 +3,13 @@
 
 ## 25 Dec 2026
 
+- **15:19** — **Facing death: one bar instead of the big box.** Your HP in red, what your answers absorb in gold, what is still missing, hatched. Drink a potion and it rises. Your Reaction works: it fills up, YOU LIVE, and your cards go dark, so you waste nothing more. Your answers are played straight from your hand, and a Signature is paid there too. Above an answer that rolls a die, your chance in blue: 15 % on Valiant Rooster, 40 % after a Gorma Juice.
+- **15:19** — **Your skills say their chance and their damage on the same line.** V.I.T.R.I.O.L: 20 % to hit, 30 damage. A chance is now always blue, a damage never is.
+- **15:19** — **Aim at someone and read what your hit will do to them**, after their defences: over Yoda, 0 and IMMUNE; over another, your number, and CAN KILL when it is enough.
+- **15:19** — **A new timer, PUNITIVE.** In a Classic game or a room, choose Relax or Punitive. Punitive never ends your turn: past the timer you lose 1 HP, then 2, then 3, every 10 seconds until you act. Dungeon Pro Tour uses it.
+- **15:19** — **Draft: your cards first.** After the last pick you go straight to KEEP 20, and the CHARACTER tab lets you change character until you lock your deck.
+- **15:19** — **A card that rolls and misses now says NO EFFECT** under its die (Fart-in-a-Bottle on a 1).
+- **15:19** — **Sacrificial Turtle** now protects you until your next action, for every hit you take before it.
 - **10:00** — **Facing death, your answers no longer vanish.** Eat a French White Bread first: Shatterback, your Reaction and your Signature are still offered while the hit would kill you. One case is still open: after a Valiant Rooster or a Parry that misses.
 - **10:00** — **Fixed: Bulwark, facing death.** Its dice are counted before the game asks again; if they save you, it no longer says that you are about to die.
 - **04:57** — **Facing death, the box tells you what you need: YOU NEED 23 MORE TO LIVE.** Drink a Heal Potion and the number goes down. It no longer guesses which card saves you.
