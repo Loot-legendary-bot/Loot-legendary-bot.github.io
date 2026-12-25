@@ -3,8 +3,8 @@
 
 ## 25 Dec 2026
 
-- **10:15** — **Facing death, your answers no longer vanish.** Eat a French White Bread first: Shatterback, your Reaction and your Signature are still offered while the hit would kill you. One case is still open: after a Valiant Rooster or a Parry that misses.
-- **10:15** — **Fixed: Bulwark, facing death.** Its dice are counted before the game asks again; if they save you, it no longer says that you are about to die.
+- **10:00** — **Facing death, your answers no longer vanish.** Eat a French White Bread first: Shatterback, your Reaction and your Signature are still offered while the hit would kill you. One case is still open: after a Valiant Rooster or a Parry that misses.
+- **10:00** — **Fixed: Bulwark, facing death.** Its dice are counted before the game asks again; if they save you, it no longer says that you are about to die.
 - **04:57** — **Facing death, the box tells you what you need: YOU NEED 23 MORE TO LIVE.** Drink a Heal Potion and the number goes down. It no longer guesses which card saves you.
 - **04:57** — **Fixed: the dice box** hid part of the damage type. When a hit has a type and a school, both icons now sit side by side, above the line that says what reduced the hit.
 - **01:58** — **Fixed: your answer failed and you were still dying, but the game did not say so.** When Valiant Rooster or another answer misses, the box now comes back with YOU ARE ABOUT TO DIE, the damage, the cards you can still play, and ACCEPT DEATH.
