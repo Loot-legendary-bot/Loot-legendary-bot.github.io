@@ -126,6 +126,21 @@
     lsSet(CLE_PREALPHA, JSON.stringify({ pseudo: pseudo, liste: l }));
     if (l.join() !== avant) { window.dispatchEvent(new Event('ll-prealpha')); }
   }
+  /* note 768 (1) - LE DOS REAPER : meme regle, le droit est `closedbeta` de `GET /profile` ([2] : la closed beta 2). */
+  var CLE_CLOSEDBETA = 'll.closedbeta.v1';
+  function gardeClosedbeta(pseudo, liste) {
+    var l = Array.isArray(liste) && liste.indexOf(2) >= 0 ? [2] : [];
+    var avant = closedbeta().join();
+    lsSet(CLE_CLOSEDBETA, JSON.stringify({ pseudo: pseudo, liste: l }));
+    if (l.join() !== avant) { window.dispatchEvent(new Event('ll-closedbeta')); }
+  }
+  function closedbeta() {
+    var s = session(); if (!s) { return []; }
+    try {
+      var g = JSON.parse(lsGet(CLE_CLOSEDBETA) || 'null');
+      return g && g.pseudo === s.pseudo && Array.isArray(g.liste) ? g.liste : [];
+    } catch (e) { return []; }
+  }
   function prealpha() {
     var s = session(); if (!s) { return []; }
     try {
@@ -352,7 +367,7 @@
       b0.appendChild(el('h2', '', 'Welcome back'));
       b0.appendChild(el('p', 'err', ''));
       attends(b0, appel('GET', '/profile'), function (c) {
-        gardePrealpha(pseudo, c.prealpha);
+        gardePrealpha(pseudo, c.prealpha); gardeClosedbeta(pseudo, c.closedbeta);
         if (c.profile) { adopte(c.profile, pseudo); window.location.reload(); }
         else { apresConnexion(pseudo, false); }
       });
@@ -485,7 +500,7 @@
       try { window.sessionStorage.setItem('ll.compte.lu', '1'); } catch (e) { /* idem */ }
       appel('GET', '/profile', undefined, s.base).then(function (r) {
         if (r.statut === 401) { lsDel(CLE_SESSION); accueil(phrase('UNAUTHORIZED')); return; }
-        if (r.ok && r.corps) { gardePrealpha(s.pseudo, r.corps.prealpha); }
+        if (r.ok && r.corps) { gardePrealpha(s.pseudo, r.corps.prealpha); gardeClosedbeta(s.pseudo, r.corps.closedbeta); }
         if (!r.ok || !r.corps.profile || !window.LLProfil) { return; }
         var ici = lsGet(window.LLProfil.CLE);
         r.corps.profile.pseudo = s.pseudo;
@@ -505,5 +520,5 @@
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', auLancement); }
   else { auLancement(); }
 
-  window.LLCompte = { prealpha: prealpha, appel: appel, session: session, serveur: serveur, accueil: accueil, blocDuProfil: blocDuProfil, changeDeProfil: changeDeProfil, phrase: phrase, sansReponse: sansReponse, DEFAUT: SERVEUR_DEFAUT };
+  window.LLCompte = { prealpha: prealpha, closedbeta: closedbeta, appel: appel, session: session, serveur: serveur, accueil: accueil, blocDuProfil: blocDuProfil, changeDeProfil: changeDeProfil, phrase: phrase, sansReponse: sansReponse, DEFAUT: SERVEUR_DEFAUT };
 })();
