@@ -3,6 +3,7 @@
 
 ## 25 Dec 2026
 
+- **16:53** — **Fixed: a weapon now wakes up the Reactions that answer to it.** Someone shoots The Robert with a bow: Dents du Bonheur is offered. Someone strikes The Necromancer with a sword: Doom Aura is offered. Before, only skills did.
 - **15:52** — **Facing death, a missed roll no longer takes your other answers away.** Your Parry misses? Valiant Rooster and Shatterback are still there: play one, then the other. Each die rolls in front of you before the question comes back.
 - **15:19** — **Facing death: one bar instead of the big box.** Your HP in red, what your answers absorb in gold, what is still missing, hatched. Drink a potion and it rises. Your Reaction works: it fills up, YOU LIVE, and your cards go dark, so you waste nothing more. Your answers are played straight from your hand, and a Signature is paid there too. Above an answer that rolls a die, your chance in blue: 15 % on Valiant Rooster, 40 % after a Gorma Juice.
 - **15:19** — **Your skills say their chance and their damage on the same line.** V.I.T.R.I.O.L: 20 % to hit, 30 damage. A chance is now always blue, a damage never is.
