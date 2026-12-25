@@ -3,6 +3,7 @@
 
 ## 25 Dec 2026
 
+- **23:57** — **Arcade: Blood Altar is gone from the tiles.** It opens with a duel between everyone on the tile, and alone it waited for nobody. It is still in every Classic game.
 - **21:54** — **The Cleric is no longer asked to save the player he is killing.** Divine Intervention is still offered for himself, for a teammate, and for a player on his tile he is not fighting.
 - **21:13** — **The chat is open.** The server is updated: under the moon you see who is online, and in a game CHAT sits next to FOLLOW. TABLE, TEAM, EVERYONE, or one player in private.
 - **21:13** — **A card that changes a die now counts everywhere.** Your Powder of Perlinpinpin rolls a 1, you play Patak Philope and set it to 6: you escape. Same for WafWaf Bite, Wild Swing, Emergency OnCall, Unstable Rampage, Psylocibine, Fart-in-a-Bottle, Devouring Moths and Frost Bomb.
