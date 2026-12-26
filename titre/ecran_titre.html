@@ -678,6 +678,21 @@
   .rv2-tampon{display:inline-block;font:700 max(11px,1.45cqh)/1 "Alegreya",serif;letter-spacing:.16em;padding:.55cqh .55cqw .4cqh .7cqw;
     color:#08170c;background:#8fe3a0;border:2px solid #d3f7da;border-radius:5px;transform:rotate(-3deg);
     box-shadow:0 0 1.9cqh rgba(127,208,143,.55),0 3px 8px rgba(0,0,0,.6)}
+  /* S2162 - moteur 1734 : l'ecole de Rune of the School, six pastilles, celle choisie en or */
+  .rv2-ecoles{display:grid;grid-template-columns:repeat(3,auto);gap:.35cqh;justify-items:center}
+  .rv2-ecoles .rv2-manque{grid-column:1/-1;font:700 max(9px,1.15cqh)/1 "Alegreya",serif;letter-spacing:.12em;color:#f6e3a0;white-space:nowrap}
+  .rv2-ecole{width:3.1cqh;height:3.1cqh;padding:0;border-radius:50%;border:1px solid #5a5142;background:rgba(0,0,0,.55);
+    font-size:1.65cqh;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;filter:grayscale(.4) brightness(.95)}
+  .rv2-ecole:hover,.rv2-ecole:focus-visible{border-color:#e3c455;filter:none;outline:none}
+  .rv2-ecole.on{border:2px solid #e3c455;background:rgba(227,196,85,.28);filter:none;box-shadow:0 0 1.2cqh rgba(227,196,85,.7)}
+  /* son texte entier tient a cote des pastilles, aux trois tailles */
+  .rv2-carte.a-ecoles{grid-template-columns:6cqh minmax(0,1fr) auto;column-gap:.6cqw;row-gap:.3cqh;padding:.7cqh .5cqw .4cqh}
+  .rv2-carte.a-ecoles .rv2-pin{width:6cqh;height:6cqh}
+  .rv2-carte.a-ecoles .rv2-d{font-size:max(10px,1.38cqh);line-height:1.1}
+  .rv2-carte.a-ecoles .rv2-ecole{width:2.8cqh;height:2.8cqh;font-size:1.5cqh}
+  .lo-eff .rv2-ecoles{grid-template-columns:repeat(6,auto);justify-content:start;gap:.7cqh;margin-top:.9cqh}
+  .lo-eff .rv2-ecole{width:3.7cqh;height:3.7cqh;font-size:2cqh}
+  .lo-eff .rv2-manque{font-size:max(11px,1.5cqh)}
   /* S2078 - note 717 (3) : chez Croze (2446 px) les cases carrees debordent, la grille defile et l'en-tete passait sous
      le cadre (`border-image` en surplomb, da_fonds.css). Il colle en haut, sur un fond, sous le cadre : toujours entier. */
   #v-collection .grid.runes .rayon-sect{position:sticky;top:0;z-index:20;margin-top:-.6cqh;padding-top:2.4cqh;
@@ -4426,6 +4441,26 @@ function droitsDesRunes(table,gMax,possedees,equipeesBrutes){
   equipeesBrutes.forEach(id=>{ const r=parId[id]; if(r&&peutEquiper(r)&&equipees.indexOf(id)<0&&equipees.length<slots) equipees.push(id); });
   return {beta:beta!==null,slots,plafond,gradeDuSlot,etat,peutEquiper,equipees,parId};
 }
+/* S2162 - moteur 1734 (631 (7)), RUNES A.3 : L'ECOLE DE RUNE OF THE SCHOOL se choisit au Vault, jamais en partie :
+   `rune_school_choice` du profil. Un clic choisit (et equipe la rune s'il reste un emplacement libre) ; sans ecole la rune
+   ne fait rien, la carte le demande. Memes icones que la rosace du jeu (main.ts, ICONE_D_ECOLE). */
+const ECOLES_DE_RUNE=[['fire','🔥'],['frost','❄️'],['lightning','⚡'],['poison','🧪'],['arcane','🔮'],['chaos','🌀']];
+function ecoleDeRune(pl,srv){
+  const bonne=v=>typeof v==='string'&&ECOLES_DE_RUNE.some(e=>e[0]===v)?v:null;
+  return bonne(pl&&pl.rune_school_choice)||bonne(srv&&srv.rune_school_choice);
+}
+function pastillesDEcole(choisie,equipee,auClic){
+  const d=document.createElement('div'); d.className='rv2-ecoles';
+  if(equipee&&choisie===null){ const m=document.createElement('div'); m.className='rv2-manque'; m.textContent='PICK A SCHOOL'; d.appendChild(m); }
+  ECOLES_DE_RUNE.forEach(([id,ic])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='rv2-ecole'+(id===choisie?' on':''); b.dataset.ecole=id;
+    b.textContent=ic; b.title=id.toUpperCase(); b.setAttribute('aria-label',id.toUpperCase()); b.setAttribute('aria-pressed',String(id===choisie));
+    b.addEventListener('click',ev=>{ ev.stopPropagation(); auClic(id); });
+    b.addEventListener('keydown',ev=>{ if(ev.key==='Enter') ev.stopPropagation(); });
+    d.appendChild(b);
+  });
+  return d;
+}
 const tabsEl=document.getElementById('tabs'), grid=document.getElementById('grid');
 /* note 449 (3) (Croze, 01/11 : « Oui, code-le » sur la maquette `maquettes/vault_rail.html`) - LE RAIL :
    les rayons en colonne a gauche, regroupes (MY VAULT · COSMETICS · SUPPLIES · BLOOD · GRADE),
@@ -4812,6 +4847,9 @@ function fillGrid(key){
           '</div>';
       }
       dalle.innerHTML=html;
+      { const kE=eqs.indexOf('rune_school'), eff=kE<0?null:dalle.querySelector('.lo-alv-bloc[data-k="'+kE+'"] .lo-eff');
+        if(eff) eff.appendChild(pastillesDEcole(ecoleDeRune(pl,srv),true,id=>{
+          window.LLProfil.modifie(p=>{ p.rune_school_choice=id; }); peinsL(table,srv); })); }
       dalle.querySelectorAll('.lo-alv').forEach(b=>{
         const k=+b.dataset.k;
         b.addEventListener('click',ev=>{
@@ -4976,6 +5014,11 @@ function fillGrid(key){
             :own?'<span class="rv2-chip own">OWNED</span>'
             :aVendre?'<span class="rv2-chip prix">'+fmt(r.price)+'</span>'
             :'<span class="rv2-chip">PRICE SOON</span>')+'</div>';
+        /* S2162 - les six ecoles a la place du tampon : le bord d'or et le numero disent deja qu'elle est equipee */
+        if(r.id==='rune_school'&&own){ c.classList.add('a-ecoles'); const e=c.querySelector('.rv2-e'); e.innerHTML='';
+          e.appendChild(pastillesDEcole(ecoleDeRune(pl,srv),eq,id=>{
+            window.LLProfil.modifie(p=>{ p.rune_school_choice=id; if(!eq&&equipees.length<slots) p.runes_equipped=equipees.concat([r.id]); });
+            peins(table,srv); })); }
         grid.appendChild(c);
       });
     };

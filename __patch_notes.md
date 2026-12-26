@@ -3,6 +3,8 @@
 
 ## 26 Dec 2026
 
+- **17:53** — **Rune of the School is in the Vault**: pick one of the six magic schools on its card, or in MY LOADOUT, and your character starts each run with +2 in it. The school is picked in the Vault, never in game. In online rooms it does nothing yet: it needs a server update.
+- **16:36** — **Rune of the Hunter is in the Vault**: teeth from the Bosses you kill count twice. Your end screen shows its line, with its pin; Rune of the Tooth gets the same. In online rooms it starts working at the next server update; until then the room ignores it.
 - **15:36** — **Your first character has a new host.** The Professor, a goblin in a borrowed moustache, shows you three adventurers in jars: The Cook, The Poisoner, The Necromancer. The MailMan is now earned on the Bounty Wall. If you already own a character, you will not see him.
 - **15:36** — **Whose kill is it?** If a hit was already going to kill you and your own answer goes wrong, the kill, the point and your gear go to the attacker.
 - **15:36** — **The Moonlit Chapel**: with nobody to guess, you take the Coffin.

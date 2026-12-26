@@ -26,7 +26,9 @@
    "rune_grave",
    "rune_horseshoe",
    "rune_altar",
-   "rune_powder"
+   "rune_powder",
+   "rune_hunter",
+   "rune_school"
   ]
  },
  "runes": [
