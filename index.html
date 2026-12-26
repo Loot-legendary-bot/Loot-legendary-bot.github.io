@@ -1098,6 +1098,13 @@
       .hand.en-glisse > .handslot:not(.tiree):hover, .hand.en-glisse > .handslot:not(.tiree):focus-within {
         z-index: auto !important;
         transform: translateX(var(--pousse, 0px)) translateY(var(--dy, 0px)) rotate(var(--rot, 0deg)); }
+      /* Note 769 - la carte que je viens de poser reste a sa taille, a sa place, tant que le pointeur ne l'a pas quittee ;
+         ses voisines ne s'ecartent pas non plus. */
+      .hand > .handslot.posee:is(:hover, :focus-within) { z-index: auto !important;
+        transform: translateX(var(--pousse, 0px)) translateY(var(--dy, 0px)) rotate(var(--rot, 0deg)) !important; }
+      .main-basse.mb-a-onglets:not(.hd-rangee) .hand > .handslot.posee:is(:hover, :focus-within) { transform: none !important; }
+      .hand > .handslot.posee:is(:hover, :focus-within) + .handslot,
+      .hand > .handslot:has(+ .handslot.posee:is(:hover, :focus-within)) { --pousse: 0px; }
       /*
        * **AU SURVOL, LA CARTE SE LÈVE** — `translateY` + léger `scale`, et elle
        * se redresse (`rotate(0)`) : on la lit à plat, comme on la lirait en
@@ -7251,6 +7258,12 @@
       .q-mort .mm-phrase { position: absolute; left: 34px; top: 42px; font-size: 30px; letter-spacing: .8px; line-height: 36px; white-space: nowrap; }
       .q-mort .mm-phrase b { color: #ffcf5a; font-size: 44px; line-height: 36px; vertical-align: -3px; margin: 0 9px; font-weight: 800; }
       .q-mort .mm-phrase b.mm-tete { margin-left: 0; }
+      /* Note 769 (12) - Croze, 26/12 : la vie qui manque en blanc qui clignote, le nombre et le morceau vide ensemble (1 s). */
+      .q-mort .mm-phrase b.mm-bat, .fen-manque b.mm-bat { color: #fff; text-shadow: 0 0 12px rgba(255,255,255,.55); animation: mm-bat-nombre 1s linear infinite; }
+      .q-mort .mm-manque { position: absolute; top: 0; bottom: 0; background: #fff; animation: mm-bat-trou 1s linear infinite; }
+      @keyframes mm-bat-nombre { 0%, 48% { opacity: 1 } 58%, 90% { opacity: .38 } 100% { opacity: 1 } }
+      @keyframes mm-bat-trou { 0%, 48% { opacity: .96 } 58%, 90% { opacity: .10 } 100% { opacity: .96 } }
+      @media (prefers-reduced-motion: reduce) { .q-mort .mm-phrase b.mm-bat, .fen-manque b.mm-bat { animation: none; } .q-mort .mm-manque { animation: none; opacity: .72; } }
       .q-mort .mm-jauge { position: absolute; left: 34px; right: 138px; top: 89px; height: 33px; background: #0b0808; border: 2px solid #6a5f55; box-sizing: border-box; }
       .q-mort.q-vie .mm-jauge { border-color: #c9983a; }
       .q-mort .mm-piste { position: absolute; inset: 0; overflow: hidden;
@@ -13316,6 +13329,14 @@
       .sv5 .sv1-siege { border: 0; border-radius: 2px; min-width: calc(238 * var(--sv)); height: calc(54 * var(--sv)); background: rgba(3,3,4,.72);
                         box-shadow: inset 0 3px 8px rgba(0,0,0,.95), inset 0 -1px 0 rgba(255,244,222,.12), 0 0 0 1px rgba(0,0,0,.85); }
       .sv5 .sv1-siege .de { background: var(--os); color: #141416; border-radius: calc(5 * var(--sv)); box-shadow: 0 2px 0 rgba(0,0,0,.7); }
+      /* Note 769 - le resultat du tirage est un d20 (dix facettes, le nombre sur la face du dessus), plus un carre qui se lisait
+         comme un de de 6. Il deborde un peu de la bande : c'est un de pose la, pas une case. */
+      .sv5 .sv1-sieges { --d20-os: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%235a5140' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M50 17 L50 2 L7 26Z' fill='%23EAE2CD'/%3E%3Cpath d='M50 17 L50 2 L93 26Z' fill='%23DAD1BA'/%3E%3Cpath d='M19 69 L7 26 L7 74Z' fill='%23C2B89F'/%3E%3Cpath d='M81 69 L93 26 L93 74Z' fill='%23ADA288'/%3E%3Cpath d='M19 69 L7 74 L50 98Z' fill='%23AEA489'/%3E%3Cpath d='M81 69 L93 74 L50 98Z' fill='%23978C72'/%3E%3Cpath d='M50 17 L19 69 L7 26Z' fill='%23DDD4BE'/%3E%3Cpath d='M50 17 L81 69 L93 26Z' fill='%23CBC1A8'/%3E%3Cpath d='M19 69 L81 69 L50 98Z' fill='%23BDB299'/%3E%3Cpath d='M50 17 L19 69 L81 69Z' fill='%23F6F0E0'/%3E%3C/g%3E%3Cpolygon points='50,2 93,26 93,74 50,98 7,74 7,26' fill='none' stroke='%23141416' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+      .sv5 .sv1-siege > .de { flex: 0 0 auto; width: calc(60 * var(--sv)); height: calc(60 * var(--sv));
+        margin: calc(-5 * var(--sv)) calc(-4 * var(--sv)) calc(-5 * var(--sv)) calc(-6 * var(--sv));
+        background: var(--d20-os) center / contain no-repeat; border-radius: 0; box-shadow: none;
+        font-size: calc(23 * var(--sv)); padding-top: calc(3 * var(--sv)); text-shadow: 0 0 calc(3 * var(--sv)) #F6F0E0, 0 0 calc(2 * var(--sv)) #F6F0E0;
+        filter: drop-shadow(0 calc(3 * var(--sv)) calc(3 * var(--sv)) rgba(0,0,0,.8)); }
       .sv5 .sv1-siege .etat { color: var(--dim); }
       /* S2140 - a cinq et six joueurs, l'ordre du choix passait sous mes deux quetes : les cases se serrent, sans la vignette */
       .sv5 .sv1-sieges:has(> :nth-child(5)) { gap: calc(8 * var(--sv)); width: calc(1108 * var(--sv)); }
@@ -13329,7 +13350,7 @@
       .sv5 .sv1-sieges:has(> :nth-child(6)) .sv1-siege .etat { font-size: calc(13 * var(--sv)); }
       .sv5 .sv1-siege.attend { opacity: .55; }
       .sv5 .sv1-siege.choisit { background: rgba(3,3,4,.82); color: var(--os); }
-      .sv5 .sv1-siege.choisit .de { background: var(--os); color: #141416; }
+      .sv5 .sv1-siege.choisit > .de { background: var(--d20-os) center / contain no-repeat; color: #141416; }
       .sv5 .sv1-siege.choisit .etat { color: var(--vif); font-weight: 700; }
       .sv5 .sv1-siege.pris .etat { color: var(--os); }
       .sv5 .sv1-rebours { font-size: calc(38 * var(--sv)); letter-spacing: .08em; color: var(--blanc); text-shadow: 0 -1px 0 rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.8); }
@@ -18637,7 +18658,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DjIuFNpO.js"></script>
+    <script type="module" crossorigin src="./assets/index-DLNcNBrk.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
@@ -18649,6 +18670,6 @@
     -->
     <div id="composition">
       <div id="app"></div>
-    </div>
+    </div>
   </body>
 </html>

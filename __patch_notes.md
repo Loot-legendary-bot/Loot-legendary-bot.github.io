@@ -3,6 +3,13 @@
 
 ## 26 Dec 2026
 
+- **06:00** — **Arcade has its sounds.** Thirteen of them: each kill, quest and chest rings, combos climb the scale, and a record has its own tune.
+- **06:00** — **A new grade is celebrated.** At the end of the game the old apron bursts and the new one drops, with its name. One click skips it.
+- **06:00** — **Opposed rolls show both dice.** On Pickpocket, Shackles and the like you see your d20 and theirs, with both totals. The dungeon rolls a stone die.
+- **06:00** — **Facing death: the HP you are missing blinks in white**, on the number and on the bar.
+- **06:00** — **The snowy HOME is back for everyone**, and it snows until 14 February. The classic menu now has a NEW HOME button. The calm music is back at HOME.
+- **06:00** — **Pick order:** your roll is drawn on a real d20.
+- **06:00** — **Fixed: a KEEP window that could not be confirmed** (it said 5 / 1). Emotes open above your portrait in combat too. A card you move in your hand no longer pops up large. In Pro Tour, another player's timer keeps running while they choose.
 - **02:00** — **Facing death: the right chance on Guard's Parry.** After a Gorma Juice the Parry always works, and the bar now says 100 % (it said 75 %).
 - **00:31** — **Fixed: Divine Intervention saves you, and the game now says so.** The death bar kept asking for more HP after The Cleric had already saved herself. It reads YOU LIVE and how many HP are left.
 - **00:31** — **Copy Cats and Confused Parrot** now say they COPY the card (they said REDIRECTS), and leave your hand as soon as you confirm.

@@ -44,7 +44,9 @@
   var CLE_SCENE = 'll.home.neige', CLE_SCENE_DEV = 'll.dev.home.scene', CLE_ISSUE = 'll.home.issue';
   function parCle(cle) { return SCENES.filter(function (s) { return s.cle === cle; })[0] || null; }
   function hiver(d) { return entre(d, 12, 1, 2, 29); }
-  function chanceDeNeige(d) { return entre(d, 12, 24, 12, 25) ? 1 : hiver(d) ? 1 / 3 : 0; }
+  /* Note 769 (15) - Croze, 26/12 : « tu peux laiser la neige juska 14 fevrier stp ». Du 24/12 au 14/02 : a chaque lancement ;
+     du 1er au 23/12 : un lancement sur trois ; le reste de l'annee : jamais. */
+  function chanceDeNeige(d) { return entre(d, 12, 24, 2, 14) ? 1 : entre(d, 12, 1, 12, 23) ? 1 / 3 : 0; }
   /* l'hiver : jour 8 h - 17 h, crepuscule 17 h - 19 h ; le reste de l'annee : jour 6 h - 18 h, crepuscule 18 h - 21 h */
   function moment(d) {
     var h = d.getHours(), b = hiver(d) ? [8, 17, 19] : [6, 18, 21];
@@ -95,7 +97,11 @@
       p.options.home[k] = v;
     });
   }
-  function classique() { return opts().classique === true; }
+  /* Note 769 — Croze, 25/12 : « les joueurs ca affiche pas chez tout le monde, y en a qui ont la old interface ». CLASSIC MENU
+     se garde au PROFIL (il suit le joueur sur tous ses PC), et rien, dans ce menu, ne ramenait a la scene : un clic l'enlevait
+     pour toujours. La cle change (`classique` -> `menuClassique`) : les anciens clics ne comptent plus, tout le monde revoit la
+     scene ; qui choisit CLASSIC MENU desormais le garde, avec un bouton pour en revenir (`poseLeRetour`). */
+  function classique() { return opts().menuClassique === true; }
   function hauteQualite() { return opts().hq === true; }
   function animationsReduites() {
     if (opts().reduit === true) return true;
@@ -129,6 +135,8 @@
       '.screen.pnc-on .bgw,.screen.pnc-on .scrim,.screen.pnc-on #bboard,.screen.pnc-on #gdenbtn{display:none!important}',
       /* S1646 — l'aide de l'ancien HOME (« esc goes back · backgrounds cycle ») ment sur la scène : Échap y ouvre le panneau */
       'body:has(.screen.pnc-on) .hint{visibility:hidden}',
+      '#pnc-retour{pointer-events:auto;background:none;border:1px solid rgba(233,228,216,.45);color:#e9e4d8;font:600 max(14px,1.35cqh)/1 "Alegreya SC",Georgia,serif;letter-spacing:.12em;padding:.7cqh 1.4cqh;margin-right:2cqh;cursor:pointer}',
+      '#pnc-retour:hover,#pnc-retour:focus-visible{border-color:#c9a227;color:#fff}',
       '#pnc .pnc-fond{position:absolute;inset:0;opacity:1;transition:opacity 2.5s ease}',
       '#pnc .pnc-fond.vient,#pnc .pnc-gob img.vient{opacity:0}',
       '#pnc .pnc-poster,#pnc video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}',
@@ -347,7 +355,7 @@
     panneau = document.createElement('div'); panneau.id = 'pnc-esc';
     var bx = document.createElement('div'); bx.className = 'pnc-esc-box';
     [['OPTIONS', function () { fermeLePanneau(); window.go('stub', 'Options', null, false); }],
-     ['CLASSIC MENU', function () { fermeLePanneau(); poseOpt('classique', true); surLaVue('title'); }],
+     ['CLASSIC MENU', function () { fermeLePanneau(); poseOpt('menuClassique', true); surLaVue('title'); }],
      ['QUIT', function () { fermeLePanneau(); action('quit'); }]].forEach(function (x) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = x[0];
       b.addEventListener('click', x[1]); bx.appendChild(b);
@@ -522,6 +530,16 @@
     return !!(s && s.classList.contains('pnc-on'));
   }
 
+  /* Note 769 — le menu classique porte son retour a la scene, sous ses lignes */
+  function poseLeRetour(la) {
+    var m = document.querySelector('#v-title .foot'), b = document.getElementById('pnc-retour');
+    if (!la) { if (b) b.remove(); return; }
+    if (!m || b) return;
+    b = document.createElement('button'); b.type = 'button'; b.id = 'pnc-retour'; b.textContent = '\u25C2 NEW HOME';
+    b.addEventListener('click', function () { poseOpt('menuClassique', false); surLaVue('title'); });
+    m.insertBefore(b, m.firstChild);
+  }
+
   /* appele par `set(v)` de l'ecran titre, a chaque changement de vue */
   function surLaVue(v) {
     if (!ZONES) return;
@@ -530,6 +548,7 @@
     var s = document.getElementById('screen');
     var etait = s.classList.contains('pnc-on');
     s.classList.toggle('pnc-on', on);
+    poseLeRetour(v === 'title' && !on);
     if (!on) { fermeLePanneau(); if (video) video.pause(); return; }
     suisLHeure();
     if (video) { try { var p = video.play(); if (p && p.catch) p.catch(function () {}); } catch (e) { /* */ } }
@@ -565,7 +584,7 @@
   /* les trois lignes d'OPTIONS (§9), posees par `peinsLaLangue` */
   function lignesOptions(box) {
     var t = document.createElement('div'); t.className = 'langue-titre'; t.textContent = 'HOME'; t.style.marginTop = '2.4cqh'; box.appendChild(t);
-    [['classique', 'CLASSIC MENU'], ['hq', 'HIGH QUALITY BACKGROUND (4K)'], ['reduit', 'REDUCED ANIMATIONS (still image)']].forEach(function (x) {
+    [['menuClassique', 'CLASSIC MENU'], ['hq', 'HIGH QUALITY BACKGROUND (4K)'], ['reduit', 'REDUCED ANIMATIONS (still image)']].forEach(function (x) {
       var on = opts()[x[0]] === true;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'langue-btn' + (on ? ' on' : '');
       b.textContent = (on ? '■  ' : '□  ') + x[1];
@@ -581,9 +600,12 @@
   var api = { SCENES: SCENES, scenePour: scenePour, chanceDeNeige: chanceDeNeige, suisLHeure: suisLHeure, CLE_ISSUE: CLE_ISSUE, scene: function () { return SCENE.cle; }, CLE_SCENE_DEV: CLE_SCENE_DEV, surLaVue: surLaVue, lignesOptions: lignesOptions, relis: relis, espritDemande: null, actif: actif };
   window.LLHomePnc = api;
   style();
-  fetch(ART + 'home_zones.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (z) {
-    if (!z || !z.zones) return;
-    ZONES = z;
-    surLaVue(typeof window.__llVue === 'function' ? window.__llVue() : 'title');
-  }).catch(function () { /* sans zones, l'ancien HOME reste */ });
+  /* Note 769 — un seul essai : une coupure d'une seconde au lancement laissait l'ancien HOME toute la partie. Cinq essais. */
+  (function charge(n) {
+    fetch(ART + 'home_zones.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (z) {
+      if (!z || !z.zones) { if (n < 5) setTimeout(function () { charge(n + 1); }, 1000 * n * n); return; }
+      ZONES = z;
+      surLaVue(typeof window.__llVue === 'function' ? window.__llVue() : 'title');
+    });
+  }(1));
 }());

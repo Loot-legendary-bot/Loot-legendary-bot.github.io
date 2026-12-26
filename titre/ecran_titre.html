@@ -5837,7 +5837,8 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
      d'avant 2e, en boucle alternee, fondu croise a chaque couture. Lues par leur sound_id. */
   /* note 754 (10) - Croze, 24/12 : « l une a mettre HOME pour qques jours pour variee un peu et ensuite a partir du 28 on
      la met en run 1 » : 1re du carrousel tant que son lieu (sons.csv, `HOME>RUN1@2026-12-28`) dit HOME aujourd'hui. */
-  var FICHIERS = ['cruising_through_the_dungeon', 'sombra_humida', 'menu_home_1'];
+  /* note 769 (13) - Croze, 26/12 : « la musique du home on remet la musique calme stp » : les deux d'avant, et elles seules. */
+  var FICHIERS = ['sombra_humida', 'menu_home_1'];
   function pasEncorePartie(lieu){
     var m = /^HOME>[A-Z0-9_]+@(\d{4})-(\d{2})-(\d{2})$/.exec(lieu);
     return m === null || Date.now() < new Date(+m[1], +m[2] - 1, +m[3]).getTime();
