@@ -1,6 +1,11 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 26 Dec 2026
+
+- **00:31** — **Fixed: Divine Intervention saves you, and the game now says so.** The death bar kept asking for more HP after The Cleric had already saved herself. It reads YOU LIVE and how many HP are left.
+- **00:31** — **Copy Cats and Confused Parrot** now say they COPY the card (they said REDIRECTS), and leave your hand as soon as you confirm.
+
 ## 25 Dec 2026
 
 - **23:57** — **Arcade: Blood Altar is gone from the tiles.** It opens with a duel between everyone on the tile, and alone it waited for nobody. It is still in every Classic game.
