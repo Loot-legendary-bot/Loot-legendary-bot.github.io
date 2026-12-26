@@ -3,6 +3,7 @@
 
 ## 26 Dec 2026
 
+- **02:00** — **Facing death: the right chance on Guard's Parry.** After a Gorma Juice the Parry always works, and the bar now says 100 % (it said 75 %).
 - **00:31** — **Fixed: Divine Intervention saves you, and the game now says so.** The death bar kept asking for more HP after The Cleric had already saved herself. It reads YOU LIVE and how many HP are left.
 - **00:31** — **Copy Cats and Confused Parrot** now say they COPY the card (they said REDIRECTS), and leave your hand as soon as you confirm.
 
