@@ -181,6 +181,12 @@
     ['tiles', 'traps', 'mobs', 'chests', 'loots', 'quests'].forEach(function (f) {
       out[f] = new Set(Array.isArray(s[f]) ? s[f] : []);
     });
+    /* 770 (v285) — UN BOSS CACHÉ RESTE CACHÉ : la Frost Wyvern de l'Invitation n'a ni nom, ni case vide, ni place dans
+       le compte tant qu'on ne l'a pas rencontrée ; rencontrée, elle entre dans la boîte et dans le total. */
+    if (DONNEE) DONNEE.boites.forEach(function (b) {
+      if (!b.tous) b.tous = b.items;
+      b.items = b.tous.filter(function (it) { return !it.cache || out[b.famille].has(it.id); });
+    });
     return out;
   }
 

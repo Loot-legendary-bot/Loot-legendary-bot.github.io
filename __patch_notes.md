@@ -3,6 +3,12 @@
 
 ## 26 Dec 2026
 
+- **07:21** — **Sixteen cards updated**, eight character sheets among them.
+- **07:21** — **A hidden Boss.** Play Cold Invitation when the Frost Wyvern is already dead.
+- **07:21** — **Tiles.** Hidden Swamp is a Merchant tile. The Squire Spa in the Ruins offers a Hot Bath and a Cold Bath. The Trigger Hall traps you on 1-14. The Cell in the Ruins gives plate armor on 1-3, a Legendary on 4-6.
+- **07:21** — **The Rogue** — Pickpocket works twice: twice per monster, twice per player in a fight. **The Vampire** — STR 3, Mist Form draws four tiles at most, and a natural 1 on Bat Swarm deals you your own Chaos.
+- **07:21** — **The Whiff** starts at 60 HP, **The Wizard** at 40 HP, **The Boltwright** at STR 2. The Whiff no longer gets the Sneakers Addict quest.
+- **07:21** — **"Reset run 2" now means it**: Bloodlust, Sky Help, Serotiny and the two baths go back to zero at run 2.
 - **06:35** — **A gain shows before your turn ends.** You meditate: your school swells with its +6, and only then does the turn close. True for every stat and school, in every game.
 - **06:35** — **Lessons: where your passives are.** Lesson 1 opens your sheet and frames PASSIVES; your portrait answers during all three lessons. Lesson 3 explains what the Bone is for.
 - **06:35** — **A tile that numbers its choices reads like its card** (Squire Spa, Black Velvet, The Arena): the name, then what it does to you.
