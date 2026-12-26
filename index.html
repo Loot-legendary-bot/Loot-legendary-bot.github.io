@@ -31,6 +31,8 @@
       /* note 755 (4) - LES ICONES PEINTES : la police LL Icons ne contient que ces signes (fabrique : docs/outils_classeur/fais_la_police.py) ;
          en tete de chaque famille, elle remplace les emojis du systeme, les memes partout, sans toucher aux textes */
       @font-face { font-family: "LL Icons"; src: url(/art/ui/ll_icons.woff2) format("woff2"); font-display: block; unicode-range: U+1F300, U+1F381, U+1F3AF, U+1F3B2, U+1F3B4, U+1F3C3, U+1F3C6, U+1F3F9, U+1F441, U+1F451, U+1F479, U+1F480, U+1F4A5, U+1F4A8, U+1F4AB, U+1F4DC, U+1F525, U+1F52E, U+1F575, U+1F5DD, U+1F5E1, U+1F6AA, U+1F6E1, U+1F91D, U+1F9B7, U+1F9EA, U+1F9ED, U+1F9F0, U+1FA78, U+2316, U+2620, U+2694, U+2699, U+26A1, U+2744; }
+      /* note 773 — le japonais des paroles, réduit aux signes chantés (`tools/police_des_paroles.py`, OFL) */
+      @font-face { font-family: "Borne"; src: url(/snd/paroles/borne.woff2) format("woff2"); unicode-range: U+3000-30FF, U+4E00-9FFF, U+FF00-FFEF; }
       :root { --lisible: 1.15; }
 
       /*
@@ -2580,6 +2582,16 @@
                    font-size: clamp(16px, calc(var(--uvh) * 2.6), 40px);
                    color: var(--rouge-vif); margin-top: 2px; }
 
+      /* Note 775 — Frost, Poison, Arcane : la toile prend la couche entière, la fiche est dessinée par elle ; le nombre s'efface quand la
+         carte arrive, puis le bandeau et la dépouille se posent au milieu (la vidéo que Croze a validée). */
+      .mam-toile { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      .mam-dessinee .mam-fiche { display: none; }
+      .mam-dessinee .mam-fatal, .mam-dessinee .mam-bandeau, .mam-dessinee .mam-depouille { position: absolute; left: 0; right: 0; z-index: 1; }
+      .mam-dessinee .mam-fatal { top: 50%; translate: 0 -50%; }
+      .mise-a-mort.mam-dessinee.t2 .mam-fatal { opacity: 0; transition: none; }
+      .mam-dessinee .mam-bandeau { top: 47%; translate: 0 -50%; }
+      .mam-dessinee .mam-depouille { top: 57%; justify-content: center; }
+
       /* ④ LA DÉPOUILLE — ce qui tombe se pose devant. */
       .mam-depouille { display: flex; gap: 8px; align-items: baseline;
                        opacity: 0; transform: translateY(6px);
@@ -3328,6 +3340,8 @@
       .bv-couche { position: fixed; inset: 0; z-index: var(--z-butin-vol); pointer-events: none; }
       .bv-vol { position: fixed; pointer-events: none; transform-origin: top left;
                 transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .4s ease; }
+      .bv-vol .cz { width: 120px; aspect-ratio: 5 / 7; border-radius: 6px; background: #0c0a09; box-shadow: 0 8px 26px rgba(0, 0, 0, .7); }
+      .bv-vol .cz .cz-vignette { width: 120px; height: auto; display: block; }
       @media (prefers-reduced-motion: reduce) {
         .bv-vol { transition: opacity .12s linear; }
       }
@@ -16290,6 +16304,70 @@
       @keyframes tv2-autopass { 0%, 100% { box-shadow: 0 0 6px 1px rgba(224, 168, 58, .35); }
         50% { box-shadow: 0 0 16px 4px rgba(224, 168, 58, .75); } }
       @media (prefers-reduced-motion: reduce) { .tv2-vue-autopass.on { animation: none; } }
+      /* ═══ note 773 (Croze, 26/12) — LA MUSIQUE DANS LE COIN DU LOG : « faut qu elle s affiche dans le coin ou t as log follow etc pour
+         qu on ait le titre ET la possibilité de skip ou juste géré le volume ». Le coin garde sa place et sa taille au pixel (222 × 130) : ses
+         deux rangées de boutons perdent 14 px chacune, la musique prend la troisième. Une chanson de moment fait monter le disque au-dessus. */
+      .platine-place { grid-column: 1 / -1; height: 26px; }
+      .tv2-vues:has(.platine-place) .tv2-vue { height: 44px; gap: 1px; padding: 1px 2px; }
+      .tv2-vues:has(.platine-place) .tv2-vue-ico { font-size: 22px; line-height: 23px; }
+      .tv2-vues:has(.platine-place) .tv2-vue-nom { line-height: 1; }
+      .tv2-vues:has(.platine-place) .tv2-vue-autopass { height: auto; gap: 4px; }
+      .tv2-vues:has(.platine-place):has(.tv2-vue-chat) .tv2-vue-autopass { height: 44px; gap: 0; }
+      .tv2-vues:has(.platine-place):has(.tv2-vue-chat) .tv2-vue-autopass .tv2-vue-ico { font-size: 13px; line-height: 14px; }
+      .tv2-vues:has(.platine-place) .tv2-vue-chat .tv2-vue-ico svg { height: 20px; margin: 1px auto 2px; }
+      .platine { position: fixed; right: 12px; bottom: 30px; z-index: calc(var(--z-question-main) + 1); display: none; box-sizing: border-box;
+        width: 222px; height: 26px; align-items: center; gap: 6px; padding: 0 2px; color: var(--stock); font-family: var(--display);
+        background: rgba(10, 10, 10, .82); border: 1px solid rgba(233, 228, 216, .45); border-radius: 4px; }
+      body:has(.tv2-vues) .platine { display: flex; }
+      body.fin-de-mission .platine { visibility: hidden; }
+      .pl-disque { position: relative; flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1px #4a443b;
+        background: conic-gradient(from 20deg, transparent 0 12%, rgba(255, 255, 255, .2) 17%, transparent 24% 62%, rgba(255, 255, 255, .14) 67%, transparent 74%),
+          repeating-radial-gradient(circle, #0b0b0c 0 1px, #232226 1px 2px); animation: pl-tourne 1.8s linear infinite; }
+      .pl-disque i { position: absolute; inset: 29%; border-radius: 50%; background: #c22a20 center 28% / 190% no-repeat; }
+      .pl-disque::after { content: ''; position: absolute; inset: 46%; border-radius: 50%; background: #0b0b0c; }
+      @keyframes pl-tourne { to { transform: rotate(1turn); } }
+      .platine.muette .pl-disque { animation-play-state: paused; opacity: .55; }
+      .pl-titre { all: unset; flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; font: 800 16px/20px var(--display); letter-spacing: .07em; text-transform: uppercase; }
+      .platine.muette .pl-titre { color: #9a917f; }
+      .pl-titre > span { display: inline-block; }
+      .pl-titre > span.defile { animation: pl-defile 6.5s ease-in-out infinite alternate; }
+      @keyframes pl-defile { 0%, 22% { transform: none; } 78%, 100% { transform: translateX(var(--trop)); } }
+      .pl-son, .pl-passe { all: unset; flex: none; width: 23px; height: 24px; display: grid; place-items: center; cursor: pointer; color: #cfc6b4; border-radius: 3px; }
+      .pl-son { margin-right: -4px; }
+      .pl-son svg, .pl-passe svg { width: 17px; height: 17px; display: block; }
+      .pl-son:hover, .pl-passe:hover, .pl-son:focus-visible, .pl-passe:focus-visible { color: #fff; background: rgba(233, 228, 216, .16); }
+      .pl-son .off, .platine.muette .pl-son .on { display: none; } .platine.muette .pl-son .off { display: inline; }
+      /* le volume : la jauge prend la place du titre quand la souris est sur le haut-parleur (ou au clavier) ; la molette marche partout */
+      .pl-jauge { display: none; appearance: none; -webkit-appearance: none; flex: 1 1 0; min-width: 0; height: 24px; margin: 0 -6px 0 0; padding: 0 8px 0 0; background: none; cursor: pointer; }
+      .platine:has(.pl-son:hover, .pl-son:focus-visible, .pl-jauge:hover, .pl-jauge:active, .pl-jauge:focus-visible) .pl-jauge { display: block; }
+      .platine:has(.pl-son:hover, .pl-son:focus-visible, .pl-jauge:hover, .pl-jauge:active, .pl-jauge:focus-visible) .pl-titre { display: none; }
+      .pl-jauge::-webkit-slider-runnable-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #e8c46a var(--v, 100%), #4a443b var(--v, 100%)); }
+      .pl-jauge::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; margin-top: -4px; border-radius: 50%; background: #f4ecda; box-shadow: 0 0 0 1px #000; }
+      .pl-jauge::-moz-range-track { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #e8c46a var(--v, 100%), #4a443b var(--v, 100%)); }
+      .pl-jauge::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: #f4ecda; box-shadow: 0 0 0 1px #000; }
+      .platine.moment { border-color: #e0a83a; } .platine.moment .pl-titre { color: #ffe0a0; }
+      /* le disque monte : une chanson de moment part, ou m'appelle (la musique est coupée) */
+      .platine.levee { bottom: 168px; width: 312px; height: 54px; gap: 10px; padding: 0 6px; background: rgba(14, 10, 7, .96); border: 2px solid #e0a83a; border-radius: 6px;
+        box-shadow: 0 0 22px 3px rgba(224, 168, 58, .5), 0 8px 22px rgba(0, 0, 0, .8); animation: pl-monte .42s cubic-bezier(.2, 1.3, .4, 1) both; }
+      @keyframes pl-monte { from { transform: translateY(56px) scale(.72); opacity: 0; } to { transform: none; opacity: 1; } }
+      .platine.levee .pl-disque { width: 42px; height: 42px; } .platine.levee .pl-titre { font-size: 25px; line-height: 34px; }
+      .platine.levee :is(.pl-son, .pl-passe) { width: 30px; height: 34px; } .platine.levee :is(.pl-son, .pl-passe) svg { width: 23px; height: 23px; }
+      .pl-ecoute { all: unset; display: none; flex: none; cursor: pointer; padding: 0 12px; border-radius: 4px; font: 900 20px/34px var(--display); letter-spacing: .08em; color: #1a1206; background: #e0a83a; animation: pl-appelle 1.5s ease-in-out infinite; }
+      .pl-ecoute:hover, .pl-ecoute:focus-visible { background: #ffd070; }
+      .platine.invite .pl-ecoute { display: block; } .platine.invite :is(.pl-son, .pl-passe, .pl-jauge) { display: none !important; }
+      .platine.invite .pl-titre { color: #ffe0a0; }
+      @keyframes pl-appelle { 0%, 100% { box-shadow: 0 0 0 0 rgba(224, 168, 58, 0); } 50% { box-shadow: 0 0 14px 3px rgba(255, 208, 112, .75); } }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .platine-place { display: none; }
+      html.table-v2.hud-compact:has(.nouvelle-table):not(:has(.pit-arene)) .platine { top: 98px; bottom: auto; right: 34px; }
+      /* LES PAROLES : au pied de l'écran, sur le bas des cartes (leur nom reste lisible) ; elles s'effacent dès que je lis une carte. */
+      /* THE BOLTWRIGHT SURVOLTÉ : la foudre est une toile (`orage.ts`) ; ici, sa fiche s'électrise. */
+      .orage { position: fixed; inset: 0; width: 100%; height: 100%; z-index: calc(var(--z-question-main) + 2); pointer-events: none; mix-blend-mode: screen; }
+      html.survolte .nouvelle-table .ntt-toi { animation: survolte-doux 3.4s ease-in-out infinite alternate; }
+      html.survolte-fort .nouvelle-table .ntt-toi { animation: survolte 1.25s ease-in-out infinite alternate; }
+      @keyframes survolte-doux { from { box-shadow: 0 0 8px 1px rgba(80, 170, 255, .18), inset 0 0 16px rgba(80, 170, 255, .08); } to { box-shadow: 0 0 16px 3px rgba(100, 190, 255, .4), inset 0 0 30px rgba(100, 190, 255, .16); } }
+      @keyframes survolte { from { box-shadow: 0 0 14px 2px rgba(80, 170, 255, .35), inset 0 0 24px rgba(80, 170, 255, .16); } to { box-shadow: 0 0 38px 8px rgba(110, 200, 255, .75), inset 0 0 60px rgba(110, 200, 255, .34); } }
+      @media (prefers-reduced-motion: reduce) { .pl-disque, .platine.levee, .pl-ecoute, .pl-titre > span.defile, html.survolte .nouvelle-table .ntt-toi { animation: none; }
+        html.survolte .nouvelle-table .ntt-toi { box-shadow: 0 0 14px 2px rgba(100, 190, 255, .34); } }
       /* S1435 · note 282 ③ — END TURN, posé quand tout est résolu : grand, tampon encré,
          pulsé doucement. « Quand je le vois, il est impossible à rater. » */
       button.fin-de-tour-prete { font-size: calc(18px * var(--lisible, 1)) !important; letter-spacing: .16em;
@@ -18488,6 +18566,11 @@
       .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible.fin-de-tour-prete { background: transparent !important;
         color: #1b1510 !important; text-shadow: none; }
       .ntt-table.pit-v2 .ntt-axe > .cf-dues > .rail > .fin-combat-visible.fin-de-tour-prete::before { background: #ece3d2; }
+      /* S2157 · M-S2156 — le chrono de mon tour de combat, écrit sur END TURN (les mots du tour de donjon : TIMER). */
+      .fin-combat-visible[data-filet] { display: flex; align-items: center; justify-content: center; gap: 16px; }
+      .fin-combat-visible[data-filet]::after { content: 'TIMER ' attr(data-filet); font-size: calc(15px * var(--lisible, 1));
+        letter-spacing: .08em; font-weight: 700; opacity: .85; font-variant-numeric: tabular-nums; }
+      .fin-combat-visible.filet-urgent[data-filet]::after { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
       /* S1926 · note 651 ② (4) — LA STÈLE DE MA FICHE : la deuxième pièce, la même pierre (sa part du mur : `fixed`),
          sous tout le contenu de la fiche (−1 dans sa boîte isolée) ; ce qui s'y lit garde ses creux sombres. */
       /* S1926 · note 651 ② (4) — LA MARGELLE DE LA FOSSE : la troisième pièce, la même pierre en anneau (26 px partout : une ellipse SVG
@@ -18679,7 +18762,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-BGkSYkhT.js"></script>
+    <script type="module" crossorigin src="./assets/index-B39v4zgC.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

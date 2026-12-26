@@ -127,8 +127,10 @@
     '.llc{--u:' + U + ';box-sizing:border-box;font:500 calc(20*var(--u))/1.28 "Alegreya",Georgia,serif;color:#e9e4d8;text-align:left;letter-spacing:0;text-transform:none;text-shadow:0 1px 2px #000}' +
     '.llc *{box-sizing:border-box}.llc [hidden]{display:none!important}.llc button{all:unset;box-sizing:border-box;cursor:pointer}.llc button:focus-visible{outline:calc(2*var(--u)) solid #f0d79a;outline-offset:calc(2*var(--u))}' +
     '.llc-boite{position:absolute;display:flex;flex-direction:column;background:rgba(6,7,11,.8);border-left:calc(2*var(--u)) solid rgba(200,212,235,.45);padding:calc(12*var(--u)) calc(16*var(--u)) calc(13*var(--u)) calc(18*var(--u))}' +
-    '#llc-home{left:calc(31*var(--u));top:25.4cqh;width:calc(542*var(--u));height:calc(364*var(--u));z-index:40;display:none}' +
-    '.screen.pnc-on>#llc-home{display:flex}.screen:has(>#salon)>#llc-home{display:flex;z-index:90;left:calc(14*var(--u));width:calc(428*var(--u));height:calc(520*var(--u));background:rgba(6,7,11,.95)}' +
+    /* note 773 (Croze, 26/12) : « un peu trop grande et les typo un peu trop grosse », et CODEX passait derriere. Un cinquieme de moins, et le bas
+       s'arrete au-dessus de cette etiquette (63,1 % de la video, quelle que soit la fenetre). Le salon garde sa taille. */
+    '#llc-home{--u:max(.66px,calc(100cqw / 1858 * .8));left:calc(100cqw / 1858 * 31);top:25.4cqh;width:calc(542*var(--u));height:min(calc(364*var(--u)),calc(20.2cqh + 7.37cqw));z-index:40;display:none}' +
+    '.screen.pnc-on>#llc-home{display:flex}.screen:has(>#salon)>#llc-home{--u:calc(100cqw / 1858);display:flex;z-index:90;left:calc(14*var(--u));width:calc(428*var(--u));height:calc(520*var(--u));background:rgba(6,7,11,.95)}' +
     /* 72 : au-dessus d'une carte levée de la main (71), sous toute question du jeu (300) */
     '#llc-jeu{position:fixed;width:516px;height:438px;z-index:72;background:rgba(6,7,10,.985);border:1px solid rgba(224,180,90,.5);box-shadow:0 10px 40px #000;padding:8px 16px 14px}' +
     '.llc-tete{display:flex;align-items:baseline;gap:calc(14*var(--u));padding-bottom:calc(9*var(--u));border-bottom:calc(1*var(--u)) solid rgba(200,212,235,.22);white-space:nowrap}' +

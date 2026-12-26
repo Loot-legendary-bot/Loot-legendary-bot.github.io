@@ -131,7 +131,8 @@
     return String(id || '').replace(/^the_/, 'the ').replace(/_/g, ' ').toUpperCase();
   }
   /* note 769 (14) - Croze, 26/12 : « arcade faut desormais qu on finisse a la fin du run 15 » (`hiscore.ts::HI_SCORE_TOURS_MAX`).
-     Une run d'avant, jouee au-dela du tour 15, reste au tableau et le dit. */
+     note 773 - « les anciens record fait sur 20 tours+ […] filtre pour quils n apparaissent plus » : une run jouee au-dela du
+     tour 15 est gardee par le serveur et ne se montre plus, dans aucun des trois tableaux. */
   var TOURS = 15;
   function ligne(x, i, estMoi) {
     var l = el('div', 'bn-l p' + (i + 1) + (estMoi ? ' moi' : ''));
@@ -141,7 +142,7 @@
     img.onerror = function () { img.style.visibility = 'hidden'; };
     l.appendChild(img);
     l.appendChild(el('span', 'ps', x.pseudo || '?'));
-    l.appendChild(el('span', 'pe', etat.tri === 'coup' && (x.detail || {}).coupAvec ? sansEtiquette(x.detail.coupAvec) : nomDuPerso(x.personnage).replace(/\w\S*/g, function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); }) + (x.tours > TOURS ? ' · 20 turns' : '')));
+    l.appendChild(el('span', 'pe', etat.tri === 'coup' && (x.detail || {}).coupAvec ? sansEtiquette(x.detail.coupAvec) : nomDuPerso(x.personnage).replace(/\w\S*/g, function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); })));
     l.appendChild(el('span', 'sc', tableauOuvert()[2](x)));
     /* S2117 - note 726 (6) (d) (« faut pouvoir cliquer pour voir le detail de la run du type ») */
     if (x.detail && typeof x.detail === 'object') {
@@ -333,7 +334,7 @@
       if (demande !== etat.periode + etat.tri || !b.isConnected) { return; }   /* un autre onglet a ete ouvert entre-temps */
       if (!r.ok) { peinsLaListe(b, r.statut === 0 ? 'The server does not answer.' : 'The scores could not be loaded (' + r.statut + ').'); return; }
       var valeur = tableauOuvert()[2];
-      var l = (r.corps && Array.isArray(r.corps.hiscore) ? r.corps.hiscore : []).filter(function (x) { return etat.tri === 'score' || valeur(x) > 0; });
+      var l = (r.corps && Array.isArray(r.corps.hiscore) ? r.corps.hiscore : []).filter(function (x) { return !(x.tours > TOURS) && (etat.tri === 'score' || valeur(x) > 0); });
       /* un serveur d'avant `tri` rend l'ordre du score : l'ordre se refait ici sur le nombre publie, le meme resultat */
       if (etat.tri !== 'score') { l = l.slice().sort(function (x, y) { return valeur(y) - valeur(x); }); }
       if (l.length === 0) { peinsLaListe(b, etat.tri === 'score' ? 'No score yet. Be the first.' : 'No record yet. Be the first.'); return; }

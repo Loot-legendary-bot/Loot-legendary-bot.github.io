@@ -1263,6 +1263,8 @@
     'Dice sets': 'Dés',
     'Cursors': 'Curseurs',
     'Card backs': 'Dos de cartes',
+    /* note 773 : le rayon MUSIC du Vault (les rayons de `snd/album.json`) */
+    'Music': 'Musique', 'SONGS OF THE FLOOR': 'LES CHANSONS DU SOL', 'EXPLORING': 'EXPLORATION', 'CALM': 'CALME', 'RUINS': 'RUINES', 'FIGHT': 'COMBAT', 'FINAL DUEL': 'DUEL FINAL',
     'Offerings': 'Offrandes',
     'Pact': 'Pacte',
     'Awake spirits': 'Esprits éveillés',
@@ -1355,6 +1357,7 @@
       '⏱ le dé est encore montré — le compte à rebours n’a pas commencé, et rien ne passera pour toi d’ici là',
     '⊘ used this Dungeon Turn — back at the end of the Dungeon Turn':
       '⊘ utilisée ce Tour de donjon — revient à la fin du Tour de donjon',
+    'LISTEN': 'ÉCOUTER',   /* note 773 : la platine */
     'DUNGEON': 'DONJON', 'LOG': 'JOURNAL', 'FOLLOW': 'SUIVRE', 'FOLLOWING': 'SUIVI', 'OPTIONS': 'OPTIONS',
     'GRAVEYARD': 'CIMETIÈRE', 'No card played from a hand yet.': 'Aucune carte jouée de la main pour l’instant.',
     'no collapse': 'pas de Collapse', 'no portal': 'pas de portail', 'portal everywhere': 'portail partout',
@@ -2014,7 +2017,6 @@
     /* S1679 · 497 ② — les lignes du Pro Tour (moteur 1205) */
     [/^Speed — turn ended with (\d+) s left$/, 'Vitesse — tour fini avec $1 s d’avance'],
     [/^rolled (\d+) on 1d20 — the highest picks first$/, '$1 au 1d20 — le plus haut choisit en premier'],   /* note 769 */
-    [/^(.+) · 20 turns$/, '$1 · 20 tours'],   /* note 769 (14) - une run d'Arcade d'avant le 26/12 */
     [/^Slacker — the turn timer ran out$/, 'Traînard — le chrono du tour est tombé à zéro'],
     [/^arcane (\d+) · chaos (\d+) · fire (\d+) · frost (\d+) · lightning (\d+) · poison (\d+)$/, 'arcane $1 · chaos $2 · feu $3 · givre $4 · foudre $5 · poison $6'],
     [/^(.+) — your target: your attack goes at them$/, '$1 — ta cible : ton attaque va sur lui'],

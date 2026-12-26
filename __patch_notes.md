@@ -3,6 +3,23 @@
 
 ## 26 Dec 2026
 
+- **14:49** — **Kill with Frost, Poison or Arcane**: the card freezes and shatters, melts away, or folds in on itself, each with its own sound. The other schools keep their scene for now.
+- **14:49** — **Seven Bosses make an entrance**: Slugatha, Moth Baron, Bzzurtle, Waxface everywhere; Gladiator and Frost Wyvern outside the Ruins, which keep their own; and the Frost Wyvern you call back from the dead.
+- **14:49** — **Songs with a moment.** Tempest Axe starts for the whole table when The Boltwright equips it, with twenty seconds of lightning on their screen; in Arcade, the cabinet writes the Japanese lines as they are sung. Salmon Cloak plays when you put the cloak on. Comment s'en sortir ? plays at exactly 1 HP and stops when you heal.
+- **14:49** — **A record player** under DUNGEON, LOG, FOLLOW and OPTIONS: the title, the volume, next song. **The Vault has a MUSIC shelf**: 39 tracks, and the lyrics.
+- **14:49** — **Frost spells have a new sound.** Two new songs: No Answer in the menu, I Said No for Bosses.
+- **14:49** — **Arcade**: scores from the old 20-turn runs are no longer shown. **Menu**: the cat is smaller, and its words no longer hide CODEX.
+- **14:49** — **Fixed**: reloading the page in a fight left it without music; a looted card flew to your hand as a column of text.
+- **12:04** — **Every card was read again next to its printed text**; what the game did not play yet, it plays now.
+- **12:04** — **Traps you can send away.** The Cook in front of a Fire Trap, The Dredger in front of a Snare Trap: challenge anyone at Rock Paper Scissors. Win, and the trap is theirs. Or take it.
+- **12:04** — **Traps.** Arcane Curse makes you discard 1d6 cards if it hurts you; if it does not, everyone else takes your Arcane. Fire Trap burns a cape for 5 more. Plate boots cancel the Spike Floor.
+- **12:04** — **The MailMan can refuse** the four Invitations. **The Robert** may answer a player's killing blow with Rock Paper Scissors when he plays Valiant Rooster, instead of the d20.
+- **12:04** — **The Whiff** poisons everyone on the tile he walks into. Ring of Lava works the same way.
+- **12:04** — **Monsters.** The Trapdoor Creeper attacks twice in the first round. The Gutter Ratlord rolls a d6 when it dies: on a 6 it stands back up with 1 HP. The Skeleton Archer takes 5 more from bows and crossbows.
+- **12:04** — **Cards.** Golden Hand Crossbow: no Reaction against its Weapon Attack. Saiya-Jin Ring doubles your STR for good the first time you fall to 3 HP or less. Overclocked Brain also works on your own attack. Magic Leeches wakes The Golmon's Rage. Candle deals 2 Fire, not 4.
+- **12:04** — **Fixed: one hit, one question.** A hit made heavier while you were answering was asked twice.
+- **10:04** — **In combat, your turn has a timer.** It is written on END TURN: 30 seconds in Pro Tour, one minute in a normal game, where moving the mouse resets it. At zero your combat turn ends and the fight goes on. In Pro Tour, the others see your ring count down.
+- **10:04** — **Fixed: one player could freeze a table** by not playing in combat, or stop their own timer by looking at someone else's board.
 - **07:21** — **Sixteen cards updated**, eight character sheets among them.
 - **07:21** — **A hidden Boss.** Play Cold Invitation when the Frost Wyvern is already dead.
 - **07:21** — **Tiles.** Hidden Swamp is a Merchant tile. The Squire Spa in the Ruins offers a Hot Bath and a Cold Bath. The Trigger Hall traps you on 1-14. The Cell in the Ruins gives plate armor on 1-3, a Legendary on 4-6.

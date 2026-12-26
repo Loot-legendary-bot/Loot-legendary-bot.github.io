@@ -61,6 +61,7 @@ equip_ring_ding,SFX,sfx/magic_heal_chime_01.ogg,EQUIPPED:target.slot=RING,EQUIP 
 item_equip_01,SFX,sfx/item_equip_01.ogg,EQUIPPED,,0,non,1,-18.4,-1.2,freesound_community-item-equip-6904.mp3,
 item_equip_02,SFX,sfx/item_equip_02.ogg,UNEQUIPPED,,0,non,0,-15.0,-0.6,homemade_sfx-equip-sound-272428.mp3,
 magic_fire_impact_01,SFX,sfx/magic_fire_impact_01.ogg,ABILITY_DAMAGE,FIRE BALL AND FIRE ATTACK,0,non,6,-6.4,1.3,dragon-studio-fire-spell-impact-FIRE BALL AND FIRE ATTACK 448565.mp3,
+degat_ecole_frost,SFX,sfx/sfx_ecole_frost_v3_1.ogg,ABILITY_DAMAGE:schools=frost,un coup Frost : le froid explose - gele - eclate (note 774 - Croze « pour le frost c est top »),0,non,2,,,,
 degat_arme_lame,SFX,sfx/melee_sword_slash_01.ogg,ABILITY_DAMAGE:type=WEAPON,une attaque d arme = la lame - jamais le feu (note 293 2),0,non,1,,,,
 degat_melee,SFX,sfx/melee_combo_01.ogg,ABILITY_DAMAGE:type=MELEE,une attaque de melee = le combo (note 293 2),0,non,1,,,,
 degat_distance,SFX,sfx/ranged_arrow_impact_01.ogg,ABILITY_DAMAGE:type=RANGED,une attaque a distance = la fleche (note 293 2),0,non,1,,,,
@@ -118,3 +119,8 @@ le_masque_du_pouvoir,MUSIC,music/le_masque_du_pouvoir.mp3,PHASE_TODO,,0,TODO_BOU
 cape_schling_01,SFX,sfx/sfx_cape_schling_1.mp3,FISH_SKIPPED,SALMON CLOAK bloque - le schling entendu de toute la table (note 716 1 - 694 7),0,non,1,,,sfx_cape_schling_1.mp3 (Higgsfield 18/12),
 cruising_through_the_dungeon,MUSIC,music/cruising_through_the_dungeon.mp3,PHASE_TODO,mise de cote par Croze le 26/12 a 03 h 48 (note 770 (6)) - avant : RUN 1 et HOME,-0.9,TODO_BOUCLE,206,-15.1,-3.8,Cruising_Through_the_Dungeon_-_HOME_et_run1.mp3,INACTIVE
 maze_cruzing,MUSIC,music/maze_cruzing.mp3,PHASE_TODO,RUINS (note 754 (10)),-0.7,TODO_BOUCLE,164,-15.3,-4.2,Maze_Cruzing_-_RUINS.mp3,RUINS
+tempest_axe,MUSIC,music/tempest_axe.mp3,PHASE_TODO,The Boltwright met la hache - chez tous (note 773),-0.2,non,139,-15.8,-3.3,Tempest Axe.mp3,ANTHEM:tempest_axe_legendary:the_boltwright
+salmon_cloak_2,MUSIC,music/salmon_cloak_2.mp3,PHASE_TODO,je mets la cape (note 773),-0.4,non,240,-15.6,-3.1,Salmon Cloak 2.mp3,EQUIP:salmon_cloak_legendary
+comment_s_en_sortir,MUSIC,music/comment_s_en_sortir.mp3,PHASE_TODO,1 PV pile (note 773),-0.9,non,182,-15.1,-3.4,comment s en sortir _.mp3,HP:1
+no_answer,MUSIC,music/no_answer.mp3,PHASE_TODO,HOME - carrousel avec les deux autres (note 773),-0.3,TODO_BOUCLE,157,-15.7,-4.3,No Answer.mp3,HOME
+i_said_no,MUSIC,music/i_said_no.mp3,PHASE_TODO,BOSS - tourne avec les quatre autres (note 773),-1.1,TODO_BOUCLE,176,-14.9,-3.1,I said NO.mp3,BOSS
