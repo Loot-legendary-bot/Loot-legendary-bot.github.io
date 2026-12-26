@@ -48,7 +48,9 @@
   var PERSOS_DE_DEPART = [];
   /* S1514 - note 379 (verdict Croze 25/10) : « the cook, the mailman ou the necromancer, dans cet ordre » ;
      The Green sort du trio et se gagne au mur comme les autres. Un profil qui l'a deja le garde. */
-  var TRIO_DE_DEPART = ['the_cook', 'the_mailman', 'the_necromancer'];
+  /* Note 776 (Croze, 26/12) : The Poisoner prend la place de The Mailman — feu, poison, givre, trois façons de jouer ; c'est elle
+     que les leçons apprennent. L'ordre est celui des bocaux peints de `professeur.js`. The Mailman se gagne au mur. */
+  var TRIO_DE_DEPART = ['the_cook', 'the_poisoner', 'the_necromancer'];
 
   function neuf() {
     return {

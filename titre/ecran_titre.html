@@ -7648,108 +7648,34 @@ paintHUD(); fillGrid(ongletDOuverture); refreshTabs();
   /* S1627 - note 467 : un esprit clique sur le HOME ouvre le mur SUR sa branche (les six visages, pas SEE ALL) */
   window.LLMurOuvre = function (id) { page.classList.remove('bw-tout'); peinsLaBascule(); ouvert = id; peins(); };
 }());
-
+</script>
+<script src="/titre/professeur.js"></script>
+<script>
 /*
- * ═══ S1348 · BW-6 — LE PREMIER LANCEMENT : UN PERSONNAGE PARMI TROIS (notes 196 · 199) ═══
+ * ═══ LE PREMIER LANCEMENT : UN PERSONNAGE PARMI TROIS (S1348, notes 196 et 199 ; la scène est à la note 776) ═══
  *
- * *« La première fois, je choisis un des trois — Green, Necromancer ou Mailman
- * — et les deux autres arrivent en jouant. »* (verdict #45 A : les deux autres
- * se gagnent par leur exploit sur le Bounty Wall, puis s'achètent.)
- *
- * Il ne paraît QUE si le profil ne porte aucun personnage (un profil neuf) :
- * un profil qui en a déjà — celui de Croze, six — ne le voit jamais. Trois
- * cartes en grand : le portrait du character select (l'atlas, première image),
- * en noir et blanc au repos et en couleur au survol (CS-1), le nom, sa ligne du
- * roster. Le clic demande « This one? » — le choix est DÉFINITIF — puis le
- * personnage passe par le chemin du Vault (`CHARS[..].owned` +
- * `gardeLesPossessions`) et le HOME est là.
+ * *« Première ouverture du jeu : le gobelin, déguisé en professeur, me présente trois aventuriers en bocal ; j'en prends un, et je
+ * suis au HOME. »* La scène vit dans `professeur.js`, le trio dans `profil.js` (`TRIO_DE_DEPART`). Il ne paraît QUE si le profil ne
+ * porte aucun personnage : un profil qui en a déjà ne le voit jamais. Le choix passe par le chemin du Vault (`CHARS[..].owned` +
+ * `gardeLesPossessions`) ; les deux autres se gagnent au Bounty Wall (verdict #45 A).
  */
 (function lePremierLancement() {
   var ecran = document.getElementById('screen');
-  if (ecran === null || !window.LLProfil) { return; }
+  if (ecran === null || !window.LLProfil || !window.LLProfesseur) { return; }
   var persos = [];
   try { persos = window.LLProfil.lis().possede.persos || []; } catch (e) { persos = []; }
   if (persos.length > 0) { return; }
-  var trio = window.LLProfil.TRIO_DE_DEPART || [];
-  /* S1514 - note 379 : la phrase du Cook au premier choix (la nourriture : il encaisse, il nourrit sa tuile) ;
-     le Mailman et le Necromancer gardent la leur. */
-  var PHRASE_DU_PREMIER_CHOIX = { 'The Cook': 'Food is your weapon. You take the hits and you feed your tile.' };
-  var cartes = trio.map(function (id) {
-    for (var k = 0; k < CHARS.length; k++) { if (idDuPerso(CHARS[k].name) === id) { return CHARS[k]; } }
-    return null;
-  }).filter(function (c) { return c !== null; });
-  if (cartes.length === 0) { return; }
-
-  var s = document.createElement('style');
-  s.textContent =
-    '#premier-choix{position:absolute;inset:0;z-index:70;background:radial-gradient(90% 80% at 50% 40%,#17120f 0%,#070605 80%);' +
-    'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh}' +
-    '#premier-choix h2{margin:0;font:900 max(14px, 5cqh)/1 "Big Shoulders Display","Arial Black",Impact,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e9e4d8}' +
-    '#premier-choix p.sous{margin:-1.6cqh 0 0;font:400 max(14px, 1.9cqh)/1.3 "Alegreya",Georgia,serif;color:#8d8578}' +
-    '#premier-choix .trio{display:grid;grid-template-columns:repeat(3,26cqw);gap:2.4cqw}' +
-    '#premier-choix .pc{all:unset;cursor:pointer;display:block;background:#0e0c0a;border:.25cqh solid rgba(233,228,216,.18);' +
-    'transition:transform .18s,border-color .18s}' +
-    '#premier-choix .pc:hover,#premier-choix .pc:focus-visible{transform:translateY(-1cqh);border-color:#a3231d}' +
-    '#premier-choix .pc .vp{width:100%;aspect-ratio:16/9;background-size:800% 600%;background-position:0 0;' +
-    'filter:grayscale(1) brightness(.8);transition:filter .4s ease}' +
-    '#premier-choix .pc:hover .vp,#premier-choix .pc:focus-visible .vp{filter:none}' +
-    '#premier-choix .pc b{display:block;padding:1.6cqh 1.4cqw .4cqh;font:900 max(14px, 3.2cqh)/1 "Big Shoulders Display","Arial Black",sans-serif;' +
-    'text-transform:uppercase;color:#e9e4d8}' +
-    '#premier-choix .pc i{display:block;padding:0 1.4cqw 1.8cqh;font:400 max(14px, 1.8cqh)/1.35 "Alegreya",Georgia,serif;font-style:normal;color:#cfc6b4}' +
-    '#premier-choix .ok{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.72)}' +
-    '#premier-choix .ok.on{display:grid}' +
-    '#premier-choix .ok div{padding:3.4cqh 3cqw;background:#0e0c0a;border:.25cqh solid #a3231d;text-align:center}' +
-    '#premier-choix .ok h3{margin:0 0 1cqh;font:900 max(14px, 3.6cqh)/1 "Big Shoulders Display","Arial Black",sans-serif;text-transform:uppercase;color:#e9e4d8}' +
-    '#premier-choix .ok p{margin:0 0 2.6cqh;font:400 max(14px, 1.8cqh)/1.3 "Alegreya",Georgia,serif;color:#8d8578}' +
-    '#premier-choix .ok button{all:unset;cursor:pointer;margin:0 .8cqw;padding:1.1cqh 1.8cqw;font:900 max(14px, 1.9cqh)/1 "Big Shoulders Display","Arial Black",sans-serif;' +
-    'text-transform:uppercase;letter-spacing:.05em}' +
-    '#premier-choix .ok .oui{background:#a3231d;color:#f4ecda}#premier-choix .ok .non{color:#cfc6b4;border:.2cqh solid rgba(233,228,216,.3)}';
-  document.head.appendChild(s);
-
-  var v = document.createElement('div');
-  v.id = 'premier-choix';
-  v.innerHTML = '<h2>Choose your first character</h2>' +
-    '<p class="sous">One of three. The other two wait for you in the Bounty Wall.</p><div class="trio"></div>' +
-    '<div class="ok"><div><h3></h3><p>This one? The choice is final.</p>' +
-    '<button type="button" class="oui">Yes, this one</button><button type="button" class="non">Back</button></div></div>';
-  var trioEl = v.querySelector('.trio');
-  var ok = v.querySelector('.ok');
-  var choisi = null;
-  cartes.forEach(function (c) {
-    var id = idDuPerso(c.name);
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pc';
-    b.dataset.perso = id;
-    b.innerHTML = '<div class="vp" style="background-image:url(/art/personnages/atlas/' + id + '.webp)"></div>' +
-      '<b>' + c.name + '</b><i>' + (PHRASE_DU_PREMIER_CHOIX[c.name] || c.read) + '</i>';
-    b.addEventListener('click', function () {
-      choisi = c;
-      ok.querySelector('h3').textContent = c.name;
-      ok.classList.add('on');
-    });
-    trioEl.appendChild(b);
-  });
-  ok.querySelector('.non').addEventListener('click', function () { choisi = null; ok.classList.remove('on'); });
-  ok.querySelector('.oui').addEventListener('click', function () {
-    if (choisi === null) { return; }
-    choisi.owned = true;
+  function perso(id) { for (var k = 0; k < CHARS.length; k++) { if (idDuPerso(CHARS[k].name) === id) { return CHARS[k]; } } return null; }
+  var trio = (window.LLProfil.TRIO_DE_DEPART || []).filter(function (id) { return perso(id) !== null && window.LLProfesseur.TEXTES.persos[id]; });
+  if (trio.length !== 3) { console.error('[premier lancement] le trio de départ doit nommer trois personnages connus du professeur', trio); return; }
+  window.LLProfesseur.joue(ecran, trio.map(function (id) { var c = perso(id); return { id: id, nom: c.name, diff: c.diff, read: c.read }; }), function (id) {
+    var c = perso(id);
+    c.owned = true;
     gardeLesPossessions();
-    /* S1384 · PR-3 (note 213 ②) — la grille du Vault est BÂTIE AU CHARGEMENT
-       (profil vide) : sans ce redessin, le premier choix était possédé dans le
-       profil et dans `CHARS`, mais le Vault montrait ses vingt cases sous
-       hachures et « 0/19 » jusqu'au rechargement. Même geste qu'un achat. */
-    try { pinned = ALPHA.indexOf(choisi); buildRoster(); refreshTabs(); showHero(pinned); } catch (e) { /* le Vault se refera au prochain rendu */ }
-    v.remove();
+    /* S1384 · PR-3 (note 213 ②) — la grille du Vault est BÂTIE AU CHARGEMENT (profil vide) : sans ce redessin, elle montrait
+       ses vingt cases sous hachures et « 0/19 » jusqu'au rechargement. Même geste qu'un achat. */
+    try { pinned = ALPHA.indexOf(c); buildRoster(); refreshTabs(); showHero(pinned); } catch (e) { /* le Vault se refera au prochain rendu */ }
   });
-  /* Échap ne passe pas au HOME par-dessous : le choix se fait d'abord. */
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && v.isConnected) {
-      e.preventDefault(); e.stopImmediatePropagation();
-      if (ok.classList.contains('on')) { choisi = null; ok.classList.remove('on'); }
-    }
-  }, true);
-  ecran.appendChild(v);
 }());
 </script>
 <script>

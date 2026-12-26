@@ -3,6 +3,11 @@
 
 ## 26 Dec 2026
 
+- **15:36** — **Your first character has a new host.** The Professor, a goblin in a borrowed moustache, shows you three adventurers in jars: The Cook, The Poisoner, The Necromancer. The MailMan is now earned on the Bounty Wall. If you already own a character, you will not see him.
+- **15:36** — **Whose kill is it?** If a hit was already going to kill you and your own answer goes wrong, the kill, the point and your gear go to the attacker.
+- **15:36** — **The Moonlit Chapel**: with nobody to guess, you take the Coffin.
+- **15:36** — **A card played between two players, sent back to its caster, swaps sides**: send Shackles back, and you are the one rolling against them.
+- **15:36** — **V.I.T.R.I.O.L** on a natural 20 stuns everyone else, never The Poisoner.
 - **14:49** — **Kill with Frost, Poison or Arcane**: the card freezes and shatters, melts away, or folds in on itself, each with its own sound. The other schools keep their scene for now.
 - **14:49** — **Seven Bosses make an entrance**: Slugatha, Moth Baron, Bzzurtle, Waxface everywhere; Gladiator and Frost Wyvern outside the Ruins, which keep their own; and the Frost Wyvern you call back from the dead.
 - **14:49** — **Songs with a moment.** Tempest Axe starts for the whole table when The Boltwright equips it, with twenty seconds of lightning on their screen; in Arcade, the cabinet writes the Japanese lines as they are sung. Salmon Cloak plays when you put the cloak on. Comment s'en sortir ? plays at exactly 1 HP and stops when you heal.
