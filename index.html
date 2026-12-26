@@ -5975,6 +5975,12 @@
       .tuiles-tirees { display: flex; gap: 12px; align-items: flex-start;
                        overflow-x: auto; padding: 6px 0 2px; }
       /* Note 756 (10) - plus de cinq tuiles tirees : une grille, toute la largeur */
+      /* 770 ⑤ — QUATRE TUILES TIENNENT DANS LA BOÎTE. Mist Form en propose quatre au plus (fiche du 26/12), donc quatre presque toujours : la
+         rangée faisait 700 px pour 688, la quatrième était rognée. À cinq (The Nexus Gate), elles rétrécissent ensemble. */
+      .tuiles-tirees:has(> :nth-child(4):last-child) { gap: 6px; }
+      .tuiles-tirees:has(> :nth-child(5):last-child) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+      .tuiles-tirees:has(> :nth-child(5):last-child) .tuile-tiree { padding: 0; min-width: 0; }
+      .tuiles-tirees:has(> :nth-child(5):last-child) .tuile-tiree .cz-vignette { width: 100% !important; height: auto !important; }
       .les-choix.est-question:has(.tuiles-tirees.beaucoup) { position: fixed !important; left: 400px !important; top: 60px !important; width: 1490px !important; max-width: none !important; max-height: none !important;
         height: auto !important; margin: 0 !important; z-index: 90; translate: none !important; transform: none !important; zoom: 1 !important; box-sizing: border-box; }
       .les-choix:has(.tuiles-tirees.beaucoup) .decision { display: block !important; max-height: none !important; overflow: visible !important; }
@@ -16665,6 +16671,16 @@
         box-shadow: inset 0 3px 6px rgb(0 0 0 / .55), 0 0 0 2px var(--ros-c), 0 0 12px color-mix(in srgb, var(--ros-c) 80%, transparent); }
       .rosace-ecoles .ros .ros-x2 { position: absolute; right: -5px; top: -4px; z-index: 3; font-style: normal; font-weight: 700;
         font-size: 9px; line-height: 10px; color: #fff; background: #0a0807; border: 1px solid #fff; border-radius: 6px; padding: 0 2px; }
+      /* 770 ① — l'école monte : le pétale gonfle, « +N » s'élève au-dessus */
+      .rosace-ecoles .ros.ros-gain { z-index: 4; animation: ros-gonfle var(--gain-t, 1.7s) ease-out var(--gain-delai, 0ms) both; }
+      .rosace-ecoles .ros .ros-plus { position: absolute; left: 50%; bottom: 78%; z-index: 5; pointer-events: none; white-space: nowrap;
+        font-family: var(--display); font-weight: 900; font-size: calc(26px * var(--lisible, 1)); line-height: 1; color: #fff;
+        text-shadow: 0 0 10px var(--ros-c), 0 0 4px var(--ros-c), 0 2px 3px #000; transform: translate(-50%, 0);
+        animation: ros-plus var(--gain-t, 1.7s) ease-out var(--gain-delai, 0ms) both; }
+      @keyframes ros-gonfle { 0% { transform: scale(1); } 14% { transform: scale(1.5); filter: brightness(1.5); } 45% { transform: scale(1.22); } 100% { transform: scale(1); filter: none; } }
+      @keyframes ros-plus { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.6); } 14% { opacity: 1; transform: translate(-50%, 0) scale(1.1); }
+        75% { opacity: 1; transform: translate(-50%, -14px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -26px) scale(1); } }
+      @media (prefers-reduced-motion: reduce) { .rosace-ecoles .ros.ros-gain { animation: none; } }
       .rosace-ecoles .ros .reflet { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; pointer-events: none; }
       .rosace-ecoles .ros .reflet::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 42%;
         background: linear-gradient(100deg, rgb(255 255 255 / 0), rgb(255 255 255 / .55) 50%, rgb(255 255 255 / 0));
@@ -17307,6 +17323,11 @@
       .tuto-volet { position: fixed; background: rgba(0,0,0,.3); pointer-events: auto; }   /* 392 ① : 30 %, pas 70 */
       .tuto-voile { position: fixed; inset: 0; background: rgba(0,0,0,.3); pointer-events: auto; }
       .tuto-voile.sans-verrou { pointer-events: none; }
+      /* 770 ② — en leçon : mon portrait reste vivant (il ouvre ma fiche), la fiche ouverte se ferme d'un clic */
+      .tuto-portrait { position: fixed; pointer-events: auto; cursor: zoom-in; border-radius: 4px; }
+      .tuto-portrait:hover { box-shadow: inset 0 0 0 2px rgba(232,200,114,.7); }
+      .tuto-fiche-lue { position: fixed; inset: 0; pointer-events: auto; cursor: zoom-out; }
+      .fc-repere-passives { position: absolute; left: 1.2%; width: 79%; pointer-events: none; }
       /* S1675 · 494 ② (b) — le verrou entre deux pas : tout est muet, sauf la fenêtre qui m'interroge (le trou) */
       .tuto-verrou { position: fixed; inset: 0; background: rgba(0,0,0,.18); pointer-events: auto; cursor: not-allowed; }
       /* note 755 (1) : la sortie de la lecon, la meme du premier au dernier carton, au-dessus du verrou (99000) */
@@ -18658,7 +18679,7 @@
     <script src="/titre/deux_fiches.js"></script>
     <!-- S1420 - DA-2 (notes 244, 245) : la pierre, le bois, le parchemin. -->
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-DYSWycF8.js"></script>
+    <script type="module" crossorigin src="./assets/index-IO0MO7nm.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-BmmzxjIU.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>

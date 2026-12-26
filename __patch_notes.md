@@ -3,6 +3,10 @@
 
 ## 26 Dec 2026
 
+- **06:35** — **A gain shows before your turn ends.** You meditate: your school swells with its +6, and only then does the turn close. True for every stat and school, in every game.
+- **06:35** — **Lessons: where your passives are.** Lesson 1 opens your sheet and frames PASSIVES; your portrait answers during all three lessons. Lesson 3 explains what the Bone is for.
+- **06:35** — **A tile that numbers its choices reads like its card** (Squire Spa, Black Velvet, The Arena): the name, then what it does to you.
+- **06:35** — **Four tiles to choose from fit in the box**; the fourth was cut. Cruising Through the Dungeon is set aside for now.
 - **06:11** — **Arcade is now 15 turns.** Runs played before today stay on the board, marked 20 turns.
 - **06:11** — **Eleven cards.** New: Spare Heart, Nail Pillow, Fly Jar Rare, and Confused Parrot Epic, which lets you choose who gets the copy. Mirror of Reversal Epic becomes Legendary. New text or art on six others.
 - **06:11** — **The Trigger Hall in the Ruins can be explored.**
