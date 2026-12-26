@@ -137,10 +137,10 @@
       "THE DUNGEON — ARCADE",
     "ARCADE — LES RÈGLES DE CE MODE":
       "ARCADE — THE RULES OF THIS MODE",
-    "1. Tu joues seul, avec n'importe quel personnage. Une run, 20 tours de donjon.":
-      "1. You play alone, with any character. One run, 20 dungeon turns.",
-    "2. Pas de portail. La run finit à ta mort ou à la fin du tour 20 — mourir garde ton score.":
-      "2. No portal. The run ends when you die or when turn 20 ends — dying keeps your score.",
+    "1. Tu joues seul, avec n'importe quel personnage. Une run, 15 tours de donjon.":
+      "1. You play alone, with any character. One run, 15 dungeon turns.",
+    "2. Pas de portail. La run finit à ta mort ou à la fin du tour 15 — mourir garde ton score.":
+      "2. No portal. The run ends when you die or when turn 15 ends — dying keeps your score.",
     "3. Toujours deux quêtes à chasser : une quête réussie vaut 15 points, et une nouvelle la remplace.":
       "3. Two quests to chase at all times: a quest done is worth 15 points, and a new one takes its place.",
     "4. Dès le tour 10, LA BRÈCHE : à chaque Upkeep, le mob le plus faible du paquet vient à toi.":
@@ -1155,7 +1155,7 @@
     /* S1584 - note 426 : la borne HI-SCORE (borne.js). */
     'All time': 'Depuis toujours',
     'This week': 'Cette semaine',
-    'ALONE · 20 TURNS · THE BEST RUNS': 'SEUL · 20 TOURS · LES MEILLEURES PARTIES',
+    'ALONE · 15 TURNS · THE BEST RUNS': 'SEUL · 15 TOURS · LES MEILLEURES PARTIES',
     'RANK': 'RANG',
     'NAME': 'NOM',
     'CHARACTER': 'PERSONNAGE',
@@ -1701,8 +1701,8 @@
     'Write one line first.': 'Écris d’abord une ligne.', 'Sending…': 'Envoi…', 'Sent, thank you.': 'Envoyé, merci.',
     'No connection — kept here, it will be sent at the next launch.': 'Pas de connexion — gardé ici, il partira au prochain lancement.',
     /* S1568 - 400 (12) la porte HI-SCORE */
-    'Alone · 20 turns': 'Seul · 20 tours', 'Alone against the dungeon for twenty turns. Score as much as you can.':
-      'Seul contre le donjon pendant vingt tours. Marque le plus de points possible.',
+    'Alone · 15 turns': 'Seul · 15 tours', 'Alone against the dungeon for fifteen turns. Score as much as you can.':
+      'Seul contre le donjon pendant quinze tours. Marque le plus de points possible.',
     'CHOOSE THE DIE': 'CHOISIS LE DÉ', 'PASS': 'PASSER', 'USE IT NOW': 'L’UTILISER MAINTENANT', 'EQUIP IT NOW': 'L’ÉQUIPER MAINTENANT', 'KEEP IT IN HAND': 'LA GARDER EN MAIN',
     /* S1663 - 487 (3) l'option du Casino qui nomme le barreau vise */
     'ROLL FOR UNCOMMON': 'TENTE LE PEU COMMUN', 'ROLL FOR RARE': 'TENTE LE RARE', 'ROLL FOR EPIC': 'TENTE L’ÉPIQUE',
@@ -2008,6 +2008,7 @@
     /* S1679 · 497 ② — les lignes du Pro Tour (moteur 1205) */
     [/^Speed — turn ended with (\d+) s left$/, 'Vitesse — tour fini avec $1 s d’avance'],
     [/^rolled (\d+) on 1d20 — the highest picks first$/, '$1 au 1d20 — le plus haut choisit en premier'],   /* note 769 */
+    [/^(.+) · 20 turns$/, '$1 · 20 tours'],   /* note 769 (14) - une run d'Arcade d'avant le 26/12 */
     [/^Slacker — the turn timer ran out$/, 'Traînard — le chrono du tour est tombé à zéro'],
     [/^arcane (\d+) · chaos (\d+) · fire (\d+) · frost (\d+) · lightning (\d+) · poison (\d+)$/, 'arcane $1 · chaos $2 · feu $3 · givre $4 · foudre $5 · poison $6'],
     [/^(.+) — your target: your attack goes at them$/, '$1 — ta cible : ton attaque va sur lui'],

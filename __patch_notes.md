@@ -3,6 +3,13 @@
 
 ## 26 Dec 2026
 
+- **06:11** — **Arcade is now 15 turns.** Runs played before today stay on the board, marked 20 turns.
+- **06:11** — **Eleven cards.** New: Spare Heart, Nail Pillow, Fly Jar Rare, and Confused Parrot Epic, which lets you choose who gets the copy. Mirror of Reversal Epic becomes Legendary. New text or art on six others.
+- **06:11** — **The Trigger Hall in the Ruins can be explored.**
+- **06:11** — **Watching a player, you see their chances**: V.I.T.R.I.O.L says 20 % HIT, Fear says 76 %.
+- **06:11** — **Fire Pot rolls one die for everyone** (mobs take double). In Arcade, you no longer discard at the end of the last turn. In Pro Tour, a turn is 30 seconds.
+- **06:11** — **You are no longer asked about a death that a heal prevents** in the same exchange. The deck carries on in run 2: a card played in run 1 is not back in your hand.
+- **06:11** — **Fixed: PAUSE THE GAME really stops the clock.** Your turn could still end by itself while the game was paused.
 - **06:00** — **Arcade has its sounds.** Thirteen of them: each kill, quest and chest rings, combos climb the scale, and a record has its own tune.
 - **06:00** — **A new grade is celebrated.** At the end of the game the old apron bursts and the new one drops, with its name. One click skips it.
 - **06:00** — **Opposed rolls show both dice.** On Pickpocket, Shackles and the like you see your d20 and theirs, with both totals. The dungeon rolls a stone die.

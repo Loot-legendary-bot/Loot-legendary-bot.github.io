@@ -3782,7 +3782,7 @@ const DOORS=[
      la porte HI-SCORE revient TELLE QU'ELLE ETAIT (S1568 + S1584, retiree au S1621) - la borne d'abord (borne.js,
      GET /hiscore), PRESS START tire la graine et pose ?hiscore= (main.ts), la run part au serveur a la fin. */
   /* S2078 - note 717 (1) : « HI-SCORE ca doit etre appeler ARCADE STP » - le nom lu ; ?hiscore=, d-hiscore ne bougent pas */
-  ["Alone · 20 turns","Arcade","Alone against the dungeon for twenty turns. Score as much as you can.",13,()=>setTimeout(()=>{
+  ["Alone · 15 turns","Arcade","Alone against the dungeon for fifteen turns. Score as much as you can.",13,()=>setTimeout(()=>{
     const lancer=()=>{
       const q=new URLSearchParams(window.location.search);
       q.delete('daily'); q.delete('seed'); q.delete('joueurs');

@@ -130,6 +130,9 @@
   function nomDuPerso(id) {
     return String(id || '').replace(/^the_/, 'the ').replace(/_/g, ' ').toUpperCase();
   }
+  /* note 769 (14) - Croze, 26/12 : « arcade faut desormais qu on finisse a la fin du run 15 » (`hiscore.ts::HI_SCORE_TOURS_MAX`).
+     Une run d'avant, jouee au-dela du tour 15, reste au tableau et le dit. */
+  var TOURS = 15;
   function ligne(x, i, estMoi) {
     var l = el('div', 'bn-l p' + (i + 1) + (estMoi ? ' moi' : ''));
     l.style.setProperty('--i', i % PAR_PAGE);
@@ -138,7 +141,7 @@
     img.onerror = function () { img.style.visibility = 'hidden'; };
     l.appendChild(img);
     l.appendChild(el('span', 'ps', x.pseudo || '?'));
-    l.appendChild(el('span', 'pe', etat.tri === 'coup' && (x.detail || {}).coupAvec ? sansEtiquette(x.detail.coupAvec) : nomDuPerso(x.personnage).replace(/\w\S*/g, function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); })));
+    l.appendChild(el('span', 'pe', etat.tri === 'coup' && (x.detail || {}).coupAvec ? sansEtiquette(x.detail.coupAvec) : nomDuPerso(x.personnage).replace(/\w\S*/g, function (m) { return m.charAt(0) + m.slice(1).toLowerCase(); }) + (x.tours > TOURS ? ' · 20 turns' : '')));
     l.appendChild(el('span', 'sc', tableauOuvert()[2](x)));
     /* S2117 - note 726 (6) (d) (« faut pouvoir cliquer pour voir le detail de la run du type ») */
     if (x.detail && typeof x.detail === 'object') {
@@ -169,8 +172,8 @@
   /* docs/HI_SCORE.md 8.3, mot pour mot : le texte du panneau THE DUNGEON en Arcade (main.ts, REGLES_DE_L_ARCADE) ; le
      francais vit dans langue.js. */
   var REGLES = [
-    '1. You play alone, with any character. One run, 20 dungeon turns.',
-    '2. No portal. The run ends when you die or when turn 20 ends — dying keeps your score.',
+    '1. You play alone, with any character. One run, 15 dungeon turns.',
+    '2. No portal. The run ends when you die or when turn 15 ends — dying keeps your score.',
     '3. Two quests to chase at all times: a quest done is worth 15 points, and a new one takes its place.',
     '4. From turn 10, THE BREACH: at every Upkeep, the weakest mob left in the deck comes for you.',
     '5. The Collapse is the same as in every run — a d20 from turn 10.',
