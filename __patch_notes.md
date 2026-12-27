@@ -3,6 +3,12 @@
 
 ## 27 Dec 2026
 
+- **17:55** — **The room’s menu is easier to read.** What you can do sits in a dark plate with a gold edge, what you can’t do fades. EXPLORE shows dice and words; icons and pictures are in OPTIONS. The painting now reaches down behind your hand.
+- **17:55** — **Leaving a room never steps back.** You walk forward, the room goes dark, the next one lights up.
+- **17:55** — **A click in the painting asks twice**: the first one marks the place, the second one goes. The buttons at the bottom still answer at once.
+- **17:55** — **OPTIONS is tidied up**, and TILE MENU brings back the old list if you prefer it.
+- **17:55** — **Weapon and magic kill together.** Shoot with Frost: the arrows stick in, and the card freezes. Swing a burning axe: the card splits, then turns to ash.
+
 - **16:53** — **Rock, Paper, Scissors is played by hand.** The room goes dark and the hands come down: theirs hesitates in the shadow while a fuse burns, you pick yours, and they fall together. Rock smashes, scissors cut, paper covers. What you win and what you lose is in the middle. From two to four players.
 - **16:53** — **Two candles count your actions**, in the corner of your portrait. Play one and a candle is blown out; they light up again on your turn.
 - **16:53** — **Big weapons hit once.** An axe or a mace splits the Mob’s card in two, a sword or a spear strikes twice, a dagger three times.
