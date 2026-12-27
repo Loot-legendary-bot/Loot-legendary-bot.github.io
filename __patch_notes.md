@@ -3,6 +3,11 @@
 
 ## 27 Dec 2026
 
+- **14:01** — **The room is sharp at your screen’s size**, up to 4K, instead of a 1080p picture stretched to fit. If your graphics card can’t keep up, it lowers the detail by itself.
+- **14:01** — **The HOME plays in 4K by default** on screens wider than 1920. Your own choice in OPTIONS still wins.
+- **14:01** — **A tucked-away hand comes back up** when the game asks you for a card.
+- **14:01** — **A card you play or equip leaves your hand at once**, even while a scene is playing, and one click too many no longer gets a red message.
+
 - **11:49** — **The Collapse hurts when it lands**: your HP drops as the block hits, before the next monster shows up. And it stays there: the sheet no longer goes back to your old HP, even on YOU ARE ABOUT TO DIE.
 - **11:49** — **Arcade: the Tile card opens in front of the score display** when you point at it.
 - **11:49** — **French**: “choose one equipped item” is translated.
