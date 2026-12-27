@@ -3,12 +3,16 @@
 
 ## 27 Dec 2026
 
-- **02:15** — **Hex Egg and Seal of Unbinding can answer in time**: when a card is played during another question, you are asked before it acts, not after.
-- **02:15** — **Gorma Juice also boosts healing and absorption**: +5 to the next Happy Hour, Apple or Bulwark roll. The Whiff's column shows the raised range.
-- **02:15** — **The Whiff**: Drunken Master Tunic goes to ALL SCHOOLS, no school to pick.
+- **04:27** — **The Final Duel: your hand is drawn, not chosen.** Before each duel you set your gear; everything you do not wear is your draw pile. READY, and 7 cards rise into your hand, then 1 at the start of each of your turns. Same in Classic, Pro Tour, teams and Draft.
+- **04:27** — **Your draw pile sits next to your hand** during the duel: point at it to see what is left, never the order. Your opponent's count is on their panel.
+- **04:27** — **Drag a piece of gear from your hand onto its slot** to wear it, in and out of combat. The slot lights up and says when it costs your skill.
+
+- **02:20** — **Hex Egg and Seal of Unbinding can answer in time**: when a card is played during another question, you are asked before it acts, not after.
+- **02:20** — **Gorma Juice also boosts healing and absorption**: +5 to the next Happy Hour, Apple or Bulwark roll. The Whiff's column shows the raised range.
+- **02:20** — **The Whiff**: Drunken Master Tunic goes to ALL SCHOOLS, no school to pick.
 
 - **00:25** — **The stone around your character is alive.** Torchlight moves on it, the skull flares when your mouse comes near, a snake climbs a pillar, the skull catches a roach with its tongue. Click them. At 15 Fire the stone cracks and burns; at 15 Frost it freezes.
-- **00:25** — **Look at another player and you see their column**, with its fire or its ice. In online rooms their stone shows at the next server update; until then it is marble.
+- **00:25** — **Look at another player and you see their column**, with its fire or its ice. In online rooms you see the stone they equipped.
 - **00:25** — **Songs light up syllable by syllable**, in the Vault and on the Arcade screen: Tempest Axe, Salmon Cloak, Comment s'en sortir? Every song now spins on the same black and red record.
 
 ## 26 Dec 2026
@@ -31,8 +35,8 @@
 - **23:44** — **The Whiff**: the three Shots of Drunken Bet drop once, together, with the drinker's own dice. **The Arena**: you see what you won before you discard. **Goblin Casino in the Ruins** says what you win.
 - **23:44** — **Thirteen new pictures** for Signatures and Reactions: The Boltwright (both), The Dredger, The Tamarin, The Robert, The Cook, The Guard, The Guru, The MailMan, The Vampire, The Cleric, The Rogue, The Turd.
 - **23:44** — **Fixed**: a Boss entrance is never a black screen; ARCADE goes straight to the character choice.
-- **18:20** — **Rune of the School is in the Vault**: pick one of the six magic schools on its card, or in MY LOADOUT, and your character starts each run with +2 in it. The school is picked in the Vault, never in game. In online rooms it does nothing yet: it needs a server update.
-- **18:20** — **Rune of the Hunter is in the Vault**: teeth from the Bosses you kill count twice. Your end screen shows its line, with its pin; Rune of the Tooth gets the same. In online rooms it starts working at the next server update; until then the room ignores it.
+- **18:20** — **Rune of the School is in the Vault**: pick one of the six magic schools on its card, or in MY LOADOUT, and your character starts each run with +2 in it. The school is picked in the Vault, never in game. In online rooms it works since 27 Dec, 02:20.
+- **18:20** — **Rune of the Hunter is in the Vault**: teeth from the Bosses you kill count twice. Your end screen shows its line, with its pin; Rune of the Tooth gets the same. In online rooms it works since 27 Dec, 02:20.
 - **15:36** — **Your first character has a new host.** The Professor, a goblin in a borrowed moustache, shows you three adventurers in jars: The Cook, The Poisoner, The Necromancer. The MailMan is now earned on the Bounty Wall. If you already own a character, you will not see him.
 - **15:36** — **Whose kill is it?** If a hit was already going to kill you and your own answer goes wrong, the kill, the point and your gear go to the attacker.
 - **15:36** — **The Moonlit Chapel**: with nobody to guess, you take the Coffin.
