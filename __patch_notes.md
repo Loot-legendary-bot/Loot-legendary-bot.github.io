@@ -3,6 +3,11 @@
 
 ## 27 Dec 2026
 
+- **20:49** — **Rooms come alive when you INTERACT.** The Sealed Vault swings open onto the light, a face appears in the mirror of the Whispering Room, the Doom Compass opens its eyes: fifteen rooms, each with its sound. A click skips it, and everyone in the room sees it.
+- **20:49** — **MOVE shows what it does**: the next Tile comes to cover yours, turns over, and takes its place at the top right. New back for the Tiles.
+- **20:49** — **Fixed: EXPLORE, LICK THE FLOOR and MOVE stayed lit but did nothing** while a scene was playing. What you can no longer do goes dark as soon as you click.
+- **20:49** — **Rune of the Eye works**: your exploration die is read one higher. A natural 1 stays a 1.
+
 - **18:55** — **Read a card while the game asks you something.** Point at it: its picture folds away and its whole text shows, bigger, without covering the question.
 - **18:55** — **A bell replaces the eye on your cards.** Gold: the card asks you. Crossed out in red: it stays quiet. Point at the bell to change it.
 - **18:55** — **The card you read comes in front of the goblin** when it takes your cards.
