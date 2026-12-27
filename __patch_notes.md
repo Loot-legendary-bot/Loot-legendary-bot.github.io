@@ -3,6 +3,10 @@
 
 ## 27 Dec 2026
 
+- **14:25** — **Every weapon kills its own way.** A blade slices the Mob’s card, arrows riddle it, a splash blows it apart, anything else peels its paint off. The six schools of magic keep theirs.
+- **14:25** — **A Mob that flees runs for it**: its card grows legs and bolts in a cloud of dust.
+- **14:25** — **The stone around your character makes noise.** Click the snake, the skull, the stars or your school of magic: sixteen sounds.
+
 - **14:01** — **The room is sharp at your screen’s size**, up to 4K, instead of a 1080p picture stretched to fit. If your graphics card can’t keep up, it lowers the detail by itself.
 - **14:01** — **The HOME plays in 4K by default** on screens wider than 1920. Your own choice in OPTIONS still wins.
 - **14:01** — **A tucked-away hand comes back up** when the game asks you for a card.
