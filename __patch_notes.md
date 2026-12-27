@@ -3,6 +3,10 @@
 
 ## 27 Dec 2026
 
+- **18:55** — **Read a card while the game asks you something.** Point at it: its picture folds away and its whole text shows, bigger, without covering the question.
+- **18:55** — **A bell replaces the eye on your cards.** Gold: the card asks you. Crossed out in red: it stays quiet. Point at the bell to change it.
+- **18:55** — **The card you read comes in front of the goblin** when it takes your cards.
+
 - **17:55** — **The room’s menu is easier to read.** What you can do sits in a dark plate with a gold edge, what you can’t do fades. EXPLORE shows dice and words; icons and pictures are in OPTIONS. The painting now reaches down behind your hand.
 - **17:55** — **Leaving a room never steps back.** You walk forward, the room goes dark, the next one lights up.
 - **17:55** — **A click in the painting asks twice**: the first one marks the place, the second one goes. The buttons at the bottom still answer at once.
