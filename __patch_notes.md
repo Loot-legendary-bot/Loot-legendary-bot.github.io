@@ -3,6 +3,10 @@
 
 ## 27 Dec 2026
 
+- **21:43** — **Fixed: sound could die for the rest of the game.** After about a thousand noises, the browser refused every new one, and the next song too. All noises now share one player: click as fast as you like, the music keeps coming.
+- **21:43** — **Eight more rooms come alive**: Fountain of Grace, Unstables Pillars, The Arena, La Table Ronde, Secret Garden, The Black Velvet, and one film for each bath of The Squire Spa.
+- **21:43** — **A piece of Gear or your Signature you can’t use right now goes dark at once**, instead of staying lit on EQUIP and doing nothing.
+
 - **20:49** — **Rooms come alive when you INTERACT.** The Sealed Vault swings open onto the light, a face appears in the mirror of the Whispering Room, the Doom Compass opens its eyes: fifteen rooms, each with its sound. A click skips it, and everyone in the room sees it.
 - **20:49** — **MOVE shows what it does**: the next Tile comes to cover yours, turns over, and takes its place at the top right. New back for the Tiles.
 - **20:49** — **Fixed: EXPLORE, LICK THE FLOOR and MOVE stayed lit but did nothing** while a scene was playing. What you can no longer do goes dark as soon as you click.
