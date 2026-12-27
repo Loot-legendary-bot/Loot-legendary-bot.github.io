@@ -3,6 +3,10 @@
 
 ## 27 Dec 2026
 
+- **11:49** — **The Collapse hurts when it lands**: your HP drops as the block hits, before the next monster shows up. And it stays there: the sheet no longer goes back to your old HP, even on YOU ARE ABOUT TO DIE.
+- **11:49** — **Arcade: the Tile card opens in front of the score display** when you point at it.
+- **11:49** — **French**: “choose one equipped item” is translated.
+
 - **11:20** — **Fixed: the room's actions could vanish for good.** After paying with cards out of combat (The Cook's Fire Camp, for one), EXPLORE, INTERACT, LICK THE FLOOR and MOVE stayed invisible until the end of the run. They come back as soon as the goblin leaves.
 - **11:20** — **Clicking through scenes no longer starts an action by accident.** A place in the painting only answers once you have seen it light up. The buttons at the bottom still answer at once.
 
