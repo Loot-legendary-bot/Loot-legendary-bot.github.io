@@ -3,6 +3,12 @@
 
 ## 27 Dec 2026
 
+- **09:20** — **The ManBearPig has a new sheet**: 100 HP, 5 STR. Ground Pound: discard 2, two d20 against one, and if you win the target’s next roll loses 1d6. He destroys Fountain of Grace when he walks in, and every piece of Gear he draws makes him stronger and more fragile. New Reaction: Acrobatics.
+- **09:20** — **A roll that is cursed looks cursed.** A black hand slaps the portrait and leaves its mark there until the next roll; then it grabs the die, and you see the face that fell and what it loses.
+- **09:20** — **The Black Velvet has three services**, each a place in the room: discard 1d6 for Rare Gear, take the Collapse for Max HP, or lose 1d20 HP to insure one piece you wear. An insured piece carries a golden umbrella: it can’t be stolen or destroyed while you wear it.
+- **09:20** — **New card: Tailor Bell**, Uncommon and Rare. In combat, your gear changes are free for the turn, or for the whole fight. FREE GEAR is written next to you.
+- **09:20** — **The Cell, The Razor Bridge, First Strike Potion, Dungeon Party Mask, The Vampire and The Turd** play as their new cards say. First Strike Potion now exists in Epic.
+
 - **08:30** — **French, for real.** Set the game to French and the Tiles, cards, Mobs, Traps and quests are painted in French, in the game and in the Codex, 508 of them. So are the choices of a room. Back to English, everything is English again. Names and rarities stay as they are.
 - **08:30** — **A card you win stays in your hand** as soon as it lands there, even when the Tile sends you away right after.
 - **08:30** — **NEW SONG no longer covers your dice tray**, nor the character you are picking.
