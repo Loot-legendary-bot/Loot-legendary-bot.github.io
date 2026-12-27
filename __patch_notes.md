@@ -1,10 +1,38 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 27 Dec 2026
+
+- **02:15** — **Hex Egg and Seal of Unbinding can answer in time**: when a card is played during another question, you are asked before it acts, not after.
+- **02:15** — **Gorma Juice also boosts healing and absorption**: +5 to the next Happy Hour, Apple or Bulwark roll. The Whiff's column shows the raised range.
+- **02:15** — **The Whiff**: Drunken Master Tunic goes to ALL SCHOOLS, no school to pick.
+
+- **00:25** — **The stone around your character is alive.** Torchlight moves on it, the skull flares when your mouse comes near, a snake climbs a pillar, the skull catches a roach with its tongue. Click them. At 15 Fire the stone cracks and burns; at 15 Frost it freezes.
+- **00:25** — **Look at another player and you see their column**, with its fire or its ice. In online rooms their stone shows at the next server update; until then it is marble.
+- **00:25** — **Songs light up syllable by syllable**, in the Vault and on the Arcade screen: Tempest Axe, Salmon Cloak, Comment s'en sortir? Every song now spins on the same black and red record.
+
 ## 26 Dec 2026
 
-- **17:53** — **Rune of the School is in the Vault**: pick one of the six magic schools on its card, or in MY LOADOUT, and your character starts each run with +2 in it. The school is picked in the Vault, never in game. In online rooms it does nothing yet: it needs a server update.
-- **16:36** — **Rune of the Hunter is in the Vault**: teeth from the Bosses you kill count twice. Your end screen shows its line, with its pin; Rune of the Tooth gets the same. In online rooms it starts working at the next server update; until then the room ignores it.
+- **23:44** — **The fight comes to you.** After FIGHT, the monster's card flies to its place while the arena opens around it. A Boss makes its entrance first. The old COMBAT screen is gone; who starts is written under the dice tray.
+- **23:44** — **Between two fights, no more flashes.** After a kill, the picture stays dark until what comes next is ready: the loot, or the next duel. Your last hit shows its number before the death, never on the next opponent.
+- **23:44** — **Kill with Fire, Lightning or Chaos**: the card burns to ashes, bursts into golden shards, or something with eyes tears it open. All six schools now have their own.
+- **23:44** — **Your attacks say what they cost you.** The Whiff: Burp shows in red what you take, Drunken Bet shows both chances, House Special goes from its worst school to its best against who is in front of you. A heal says HEAL.
+- **23:44** — **Three new cards**: Light Gloves (The Rogue pickpockets one extra time), Abracadabrac, Gorma Juice Uncommon (+2 to your next roll).
+- **23:44** — **Six cards changed**: Hex Egg also counters a Signature or a Reaction. Jester Ring heals 1d8, not 10. Ring of Fisdeputry adds 1d20 Poison, not 1d8. Lucky Thief's Gloves work outside combat only. The three Sacred Tunics share their stats differently and give Chaos.
+- **23:44** — **House Special strikes with the school you pick**: resistances and weaknesses count. **Gorma Juice** adds to the damage in full.
+- **23:44** — **Arcade, turn 10**: you can throw a potion at the monster that falls on you. **A card you play in answer asks for its target first**, and you can cancel.
+- **23:44** — **A gift button on the menu**, top right: type a code from our Discord and the crate opens. Gifts sent to you wait in front of the dungeon.
+- **23:44** — **Your deaths can go to our Discord.** Turn it off in OPTIONS → MY DEATHS ON DISCORD. It starts when the channel opens.
+- **23:44** — **Chat during a game**: the button glows when someone writes to you, and each channel has a bell to mute it. EVERYONE starts muted.
+- **23:44** — **The Whiff's inventory**: click a school to see its pieces, and take them off there.
+- **23:44** — **When you die, the music ends.** Nothing else plays before the end screen in Arcade. The music restarts by itself if it stalls.
+- **23:44** — **Draft picks**: AUTO finishes the booster for you, bots never make you wait, a green tick shows who has picked, and your cards sit in piles that open under the mouse.
+- **23:44** — **A roll with several dice: click the one you want to change**, then play your card.
+- **23:44** — **The Whiff**: the three Shots of Drunken Bet drop once, together, with the drinker's own dice. **The Arena**: you see what you won before you discard. **Goblin Casino in the Ruins** says what you win.
+- **23:44** — **Thirteen new pictures** for Signatures and Reactions: The Boltwright (both), The Dredger, The Tamarin, The Robert, The Cook, The Guard, The Guru, The MailMan, The Vampire, The Cleric, The Rogue, The Turd.
+- **23:44** — **Fixed**: a Boss entrance is never a black screen; ARCADE goes straight to the character choice.
+- **18:20** — **Rune of the School is in the Vault**: pick one of the six magic schools on its card, or in MY LOADOUT, and your character starts each run with +2 in it. The school is picked in the Vault, never in game. In online rooms it does nothing yet: it needs a server update.
+- **18:20** — **Rune of the Hunter is in the Vault**: teeth from the Bosses you kill count twice. Your end screen shows its line, with its pin; Rune of the Tooth gets the same. In online rooms it starts working at the next server update; until then the room ignores it.
 - **15:36** — **Your first character has a new host.** The Professor, a goblin in a borrowed moustache, shows you three adventurers in jars: The Cook, The Poisoner, The Necromancer. The MailMan is now earned on the Bounty Wall. If you already own a character, you will not see him.
 - **15:36** — **Whose kill is it?** If a hit was already going to kill you and your own answer goes wrong, the kill, the point and your gear go to the attacker.
 - **15:36** — **The Moonlit Chapel**: with nobody to guess, you take the Coffin.
