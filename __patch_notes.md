@@ -3,6 +3,9 @@
 
 ## 27 Dec 2026
 
+- **11:20** — **Fixed: the room's actions could vanish for good.** After paying with cards out of combat (The Cook's Fire Camp, for one), EXPLORE, INTERACT, LICK THE FLOOR and MOVE stayed invisible until the end of the run. They come back as soon as the goblin leaves.
+- **11:20** — **Clicking through scenes no longer starts an action by accident.** A place in the painting only answers once you have seen it light up. The buttons at the bottom still answer at once.
+
 - **09:20** — **The ManBearPig has a new sheet**: 100 HP, 5 STR. Ground Pound: discard 2, two d20 against one, and if you win the target’s next roll loses 1d6. He destroys Fountain of Grace when he walks in, and every piece of Gear he draws makes him stronger and more fragile. New Reaction: Acrobatics.
 - **09:20** — **A roll that is cursed looks cursed.** A black hand slaps the portrait and leaves its mark there until the next roll; then it grabs the die, and you see the face that fell and what it loses.
 - **09:20** — **The Black Velvet has three services**, each a place in the room: discard 1d6 for Rare Gear, take the Collapse for Max HP, or lose 1d20 HP to insure one piece you wear. An insured piece carries a golden umbrella: it can’t be stolen or destroyed while you wear it.
