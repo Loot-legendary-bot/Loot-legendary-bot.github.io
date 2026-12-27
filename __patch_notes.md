@@ -3,6 +3,10 @@
 
 ## 27 Dec 2026
 
+- **08:30** — **French, for real.** Set the game to French and the Tiles, cards, Mobs, Traps and quests are painted in French, in the game and in the Codex, 508 of them. So are the choices of a room. Back to English, everything is English again. Names and rarities stay as they are.
+- **08:30** — **A card you win stays in your hand** as soon as it lands there, even when the Tile sends you away right after.
+- **08:30** — **NEW SONG no longer covers your dice tray**, nor the character you are picking.
+
 - **06:54** — **Your hand moves like real cards.** Sweep the mouse across it and every card lifts, one after the other. Hold a card and it follows you, the others make room. Drag it up until it glows gold and let go: it is played.
 - **06:54** — **The room is the menu.** Point at a place in the painting and it lights up with its action: EXPLORE, INTERACT, LICK THE FLOOR, MOVE. Click the painting or the action. The six faces of your exploration die light up while it rolls.
 - **06:54** — **The Squire Spa and The Black Velvet**: your two choices are places in the room.
