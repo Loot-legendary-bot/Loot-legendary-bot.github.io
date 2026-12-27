@@ -3,6 +3,10 @@
 
 ## 27 Dec 2026
 
+- **16:53** — **Rock, Paper, Scissors is played by hand.** The room goes dark and the hands come down: theirs hesitates in the shadow while a fuse burns, you pick yours, and they fall together. Rock smashes, scissors cut, paper covers. What you win and what you lose is in the middle. From two to four players.
+- **16:53** — **Two candles count your actions**, in the corner of your portrait. Play one and a candle is blown out; they light up again on your turn.
+- **16:53** — **Big weapons hit once.** An axe or a mace splits the Mob’s card in two, a sword or a spear strikes twice, a dagger three times.
+
 - **16:22** — **The card that lifts is the one you point at**, even when you hold two copies of the same card.
 - **16:22** — **A click that comes too early stays silent.** If the game really can’t do what you asked, you see a ⊘ where you clicked, and nothing to read.
 
