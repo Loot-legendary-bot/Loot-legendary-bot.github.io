@@ -3,6 +3,17 @@
 
 ## 27 Dec 2026
 
+- **06:54** — **Your hand moves like real cards.** Sweep the mouse across it and every card lifts, one after the other. Hold a card and it follows you, the others make room. Drag it up until it glows gold and let go: it is played.
+- **06:54** — **The room is the menu.** Point at a place in the painting and it lights up with its action: EXPLORE, INTERACT, LICK THE FLOOR, MOVE. Click the painting or the action. The six faces of your exploration die light up while it rolls.
+- **06:54** — **The Squire Spa and The Black Velvet**: your two choices are places in the room.
+- **06:54** — **The Collapse hits as hard as it hurts**: sand for 1 or 2, a stone, a block, a column, the vault, and at 20 a giant skull. The numbers have not changed.
+- **06:54** — **Potions are poured on whoever drinks them**, fifteen of them, each with its own effect. A blue glow stays around your HP while a Protection Potion holds.
+- **06:54** — **A tile that leaves the game is destroyed in front of you**: The Coffin Lounge is shot down, Fountain of Grace floods the room, the others fall into the dark.
+- **06:54** — **Counters hit the card**: Hex Egg, Seal of Unbinding, Mirror of Reversal, Umbrella, Le Croissant, Astragor Poo, Flying Crabs Swarm.
+- **06:54** — **Songs are yours once you have heard them** for ten seconds, in the dungeon or in the menu. A banner tells you, the end screen shows them, the Vault keeps them. Everybody starts at zero.
+- **06:54** — **The stone around your character** reacts at 15 in any of the six schools, to Ancient Overgrowth and to Blood Pact.
+- **06:54** — **Forty new sounds** for all of this.
+
 - **06:24** — **Too many cards at the end of your turn? The goblin takes them.** He leans on your hand, then grabs what you would miss least. Click a card to give it instead, click one in his claws to take it back, BACK to keep playing.
 - **06:24** — **Questions have their own frame**, with the picture of what is asking. Each answer says what you gain, then what it costs in red. The dice tray is for dice only.
 - **06:24** — **Your hand no longer shakes** when the mouse crosses it, and every card can be read.
