@@ -3,6 +3,9 @@
 
 ## 27 Dec 2026
 
+- **16:22** — **The card that lifts is the one you point at**, even when you hold two copies of the same card.
+- **16:22** — **A click that comes too early stays silent.** If the game really can’t do what you asked, you see a ⊘ where you clicked, and nothing to read.
+
 - **14:25** — **Every weapon kills its own way.** A blade slices the Mob’s card, arrows riddle it, a splash blows it apart, anything else peels its paint off. The six schools of magic keep theirs.
 - **14:25** — **A Mob that flees runs for it**: its card grows legs and bolts in a cloud of dust.
 - **14:25** — **The stone around your character makes noise.** Click the snake, the skull, the stars or your school of magic: sixteen sounds.
