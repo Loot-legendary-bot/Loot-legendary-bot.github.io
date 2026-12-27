@@ -22,6 +22,7 @@
   {"id": "slashers_theme", "rayon": "EXPLORING", "titre": "Slasher's Theme", "dit": "You hear his steps. He heard yours first.", "duree": 195},
   {"id": "warmth_in_the_rain__a", "rayon": "EXPLORING", "titre": "Warmth in the Rain", "dit": "Someone left a fire burning. One turn, then we go.", "duree": 274},
   {"id": "echoes_in_the_static", "rayon": "EXPLORING", "titre": "Static", "dit": "You heard your name in it.", "duree": 49},
+  {"id": "calm_home_03", "rayon": "CALM", "titre": "Vigil at the Well", "dit": "Somebody has to watch the rope.", "duree": 180},
   {"id": "calm_explore_05", "rayon": "CALM", "titre": "Caravanserai", "dit": "Goblins rest here too. Nobody draws first.", "duree": 180},
   {"id": "calm_explore_06", "rayon": "CALM", "titre": "Under the Sand", "dit": "This dungeon is older than its door.", "duree": 180},
   {"id": "calm_explore_08", "rayon": "CALM", "titre": "The Caravan", "dit": "Twelve camels went in. One goblin came out, rich.", "duree": 180},

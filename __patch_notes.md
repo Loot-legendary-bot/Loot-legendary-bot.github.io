@@ -3,6 +3,16 @@
 
 ## 27 Dec 2026
 
+- **06:24** — **Too many cards at the end of your turn? The goblin takes them.** He leans on your hand, then grabs what you would miss least. Click a card to give it instead, click one in his claws to take it back, BACK to keep playing.
+- **06:24** — **Questions have their own frame**, with the picture of what is asking. Each answer says what you gain, then what it costs in red. The dice tray is for dice only.
+- **06:24** — **Your hand no longer shakes** when the mouse crosses it, and every card can be read.
+- **06:24** — **Arcade: no more countdown** (Speedrun keeps its own), and no discard asked on the last turn. The attack line shows the damage the monster really takes.
+- **06:24** — **Keep 1 of 3: one click is enough.** Clicking the text of an interaction plays it.
+- **06:24** — **A useless question is gone**: when your Protection Potion absorbs the whole hit, you are not asked anything.
+- **06:24** — **GEAR UP shows your stats and your sheet**, gear included, before a duel.
+- **06:24** — **Music**: the Final Duel has more songs, the Draft has its own slow ones, and the 1 HP song stays until you are back at 20 HP.
+- **06:24** — **The Arcade door shows the new machine.**
+
 - **04:27** — **The Final Duel: your hand is drawn, not chosen.** Before each duel you set your gear; everything you do not wear is your draw pile. READY, and 7 cards rise into your hand, then 1 at the start of each of your turns. Same in Classic, Pro Tour, teams and Draft.
 - **04:27** — **Your draw pile sits next to your hand** during the duel: point at it to see what is left, never the order. Your opponent's count is on their panel.
 - **04:27** — **Drag a piece of gear from your hand onto its slot** to wear it, in and out of combat. The slot lights up and says when it costs your skill.
