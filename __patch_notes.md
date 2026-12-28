@@ -3,6 +3,14 @@
 
 ## 28 Dec 2026
 
+- **22:09** — **Fixed: two Magpies in a row no longer stop the game.** Play the second one while the first is still opening its chests: you get the loot of both.
+
+- **22:09** — **Smoke Stick freezes the cards.** Until it is resolved, nobody plays, equips or removes anything. The only thing still lit in your hand is what can counter it, like your Seal.
+
+- **22:09** — **Cold Invitation joins the fight.** Play it during a combat and the Frost Wyvern comes in, with the player it brings along.
+
+- **22:09** — **The Turd: Astragor Poo can destroy a Golden piece of your choice.** Don't want to? DESTROY NOTHING.
+
 - **19:48** — **Arcade is closed for a rework.** Click its door to see what is coming.
 
 - **18:44** — When everyone rolls, the title now stays right above the plates in any window, and the tie line is smaller.
