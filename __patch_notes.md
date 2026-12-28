@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **18:39** — **When everyone rolls, you only see the dice.** The screen goes black, the plates sit higher, the dice are bigger and the rest is gone. In combat your die stays where it landed, and the maths is written next to it. The candles have no black square any more, The Sealed Vault opens without a ghost door, and the picture holds still while you watch another player.
+
 - **17:49** — **When the whole table rolls, everyone gets a plate.** The Collapse, who goes first, the start of a turn, the Signatures: your portrait on top, your die, what you lose in red, and your life going down. Yours is always on the left, framed in gold. Prefer the old screen? OPTIONS, EVERYONE ROLLS: BEFORE.
 
 - **17:49** — **Fled the hit that was going to kill you? You live, and that's it.** The Mailman plays Used to Run and leaves the Tile: the bar says YOU LIVE, FLED, 0 DMG. No more question about a hit that can't reach you.
