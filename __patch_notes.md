@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **16:45** — **The dice really roll.** They are thrown on the felt, bounce off the wood, knock into each other and stop on the number the game rolled. All the skins do it. Prefer the old ones? OPTIONS, DICE: BEFORE, right in the middle of a game.
+
 - **16:28** — **Combat is easier to read.** On your turn the red brush sits above your attacks: that is where you click, and END TURN stays grey while you can still hit. The tray says what your own move does to you: The Golmon rolls a 1 on Wild Swing, you read 0 DMG and, in red, YOU −5. Moody Flee says ESCAPED or CAUGHT, and its price. The Mob card loses its HP at the same moment as the Mob.
 
 - **16:20** — **Fixed: the menu stopped answering after RULES.** Open the book, come back: DIVE, CODEX, VAULT and the others all work again. Sorry about that one.
