@@ -3,6 +3,12 @@
 
 ## 28 Dec 2026
 
+- **02:23** — **Fixed: the three lessons could not be finished.** USE PORTAL, the last step, showed nothing and locked the table. They all end now, and the first one teaches you to hold ALT on a card to read it full screen.
+- **02:23** — **On a big screen, the room stays put.** It fills the whole window and no longer slides around with your mouse.
+- **02:23** — **Paying with cards in a fight reads at a glance**: how many, of what, what it gives you, and one empty slot per card. Click a card, it goes in its slot, then DISCARD.
+- **02:23** — **The card you point at always shows whole**, even while the game asks you something. Move back up and it gets out of the way.
+- **02:23** — **The goblin comes every time you give cards away**: at the Merchant, the Offrande Pit and the Goblin Casino too. The rest of the time, he no longer stands in the corner.
+
 - **01:01** — **Sharper walls on big screens.** Above 1080p, the wall behind the game and the Dungeon Pro Tour page load in 4K. On a 4K screen, so does the big portrait when you pick your character.
 
 - **00:28** — **Fixed: the end of a fight played after the next room.** The fight closes first, then the new Tile arrives, then it is your turn. When you flee, both dice roll in the tray, it says ESCAPED, and you leave.
