@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **09:44** — **Rune of the Magpie works**, in solo for now: every Common you loot rolls a d6, and on a 6 it becomes an Uncommon. Chests, Tiles and Mobs. With other players online, it waits for the next server update.
+
 - **06:11** — **Quests that count show how far you are.** Kill 2 Mobs: 0/2, then 1/2, right under your portrait.
 - **06:11** — **Arcade: the mob that comes for you at the start of a turn is drawn at random.** It used to be the weakest one left, so often the same one.
 - **06:11** — **Arcade: no more quests you can’t do.** You only get quests your character can finish, and Sneakers Addict and Master of the Bargain are out.
