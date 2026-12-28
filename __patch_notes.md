@@ -1,6 +1,15 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 28 Dec 2026
+
+- **00:28** — **Fixed: the end of a fight played after the next room.** The fight closes first, then the new Tile arrives, then it is your turn. When you flee, both dice roll in the tray, it says ESCAPED, and you leave.
+- **00:28** — **Pickpocket with a Dice-Eating Goose reads at a glance**: your dice roll together, the one that counts stays lit, and the tray says STOLEN or FAILED.
+- **00:28** — **Full-screen karaoke.** In the Vault, MUSIC, click the microphone: the song takes the whole screen. Click the little skull and the singer goes quiet: your turn.
+- **00:28** — **The Arcade tells you its rules.** RULES on the cabinet: the fifteen turns, how you score, and what changed, with dates.
+- **00:28** — **Your Arcade run ends on the cabinet**: the screen shuts like an old tube, your points roll by, and your name is written on the leaderboard. Every player wears their apron next to their name.
+- **00:28** — **Rock, Paper, Scissors: WIN or LOSE fills the screen**, hands come off their arms, and up to six can play. With five or six players you get two minutes to choose.
+
 ## 27 Dec 2026
 
 - **21:43** — **Fixed: sound could die for the rest of the game.** After about a thousand noises, the browser refused every new one, and the next song too. All noises now share one player: click as fast as you like, the music keeps coming.

@@ -2,9 +2,9 @@
  "artiste": "LICK FLOOR",
  "titre": "LAST OUT",
  "morceaux": [
-  {"id": "tempest_axe", "rayon": "SONGS OF THE FLOOR", "titre": "Tempest Axe", "dit": "The Boltwright found the axe. So did everyone in the room.", "duree": 139, "paroles": true},
-  {"id": "salmon_cloak_2", "rayon": "SONGS OF THE FLOOR", "titre": "Salmon Cloak", "dit": "You are not a Player. You are a Fish. It hurts less.", "duree": 240, "paroles": true},
-  {"id": "comment_s_en_sortir", "rayon": "SONGS OF THE FLOOR", "titre": "Comment s'en sortir ?", "dit": "1 HP. No cards, no sword. There is still the floor.", "duree": 182, "paroles": true},
+  {"id": "tempest_axe", "rayon": "SONGS OF THE FLOOR", "titre": "Tempest Axe", "dit": "The Boltwright found the axe. So did everyone in the room.", "duree": 139, "lumiere": ["#3b6cff", "#cdbcff"], "paroles": true, "sansVoix": true},
+  {"id": "salmon_cloak_2", "rayon": "SONGS OF THE FLOOR", "titre": "Salmon Cloak", "dit": "You are not a Player. You are a Fish. It hurts less.", "duree": 240, "lumiere": ["#ff6a58", "#ffc0a4"], "paroles": true, "sansVoix": true},
+  {"id": "comment_s_en_sortir", "rayon": "SONGS OF THE FLOOR", "titre": "Comment s'en sortir ?", "dit": "1 HP. No cards, no sword. There is still the floor.", "duree": 182, "lumiere": ["#d6261a", "#ff8c4a"], "paroles": true, "sansVoix": true},
   {"id": "menu_home_1", "rayon": "HOME", "titre": "Peaceful Dungeon", "dit": "Nothing is trying to kill you. Enjoy it.", "duree": 189},
   {"id": "sombra_humida", "rayon": "HOME", "titre": "Sombra Humida", "dit": "Something wet is breathing under the tile.", "duree": 199},
   {"id": "no_answer", "rayon": "HOME", "titre": "No Answer", "dit": "Nobody picks up this far down.", "duree": 157},
