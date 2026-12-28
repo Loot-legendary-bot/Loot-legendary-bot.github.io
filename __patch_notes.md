@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **14:00** — **RULES is a book now.** An old book opens and you turn the pages by hand: the corner, the arrows, the wheel, the keyboard, or pull the edge. Eight ribbons jump to the chapters, every character has two pages with the real card, and nothing is cut off any more. In French, the whole book is in French. Want the old page back? OPTIONS, RULES: PAGES.
+
 - **12:28** — **Your candles get blown out when you spend an Action.** One candle stands in front of everything that costs an Action. Click EXPLORE: its candle goes out, and one goes out on your portrait and at the top of the screen too. Last Action? The wind takes them all.
 
 - **10:48** — **When a hit would kill you, the bar shows what each answer gave you.** Drink a Protection Potion: its picture and +10. Then a Heal Potion, then your Reaction: one piece each, until the bar is full and says YOU LIVE.
