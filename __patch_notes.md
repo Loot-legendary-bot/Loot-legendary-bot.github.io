@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **16:20** — **Fixed: the menu stopped answering after RULES.** Open the book, come back: DIVE, CODEX, VAULT and the others all work again. Sorry about that one.
+
 - **16:00** — **The menu is sharp in 4K.** The trees, the caravan, the armour: every line is crisp now, in the snow by day and by night, and in the day, dusk, victory and defeat scenes too. The snow still falls the same way.
 
 - **14:24** — **Five more rooms come alive.** The Razor Bridge: click Descend, you run and you jump, the die rolls while you fall, and you see where you land: the Squire Spa, nothing, or a Marvelous Chest stuck between the spikes. Cosy Studio: pick your school on the same six tiles as in the menu, and the whole room takes its colour. The Cell: free yourself and the gate really goes up. Messenger's Alcove: the quill writes and signs by itself. Umbral Guest Room: the shadow holds out its hand. In the Ruins, look under the bridge.
