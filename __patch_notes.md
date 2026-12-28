@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **12:28** — **Your candles get blown out when you spend an Action.** One candle stands in front of everything that costs an Action. Click EXPLORE: its candle goes out, and one goes out on your portrait and at the top of the screen too. Last Action? The wind takes them all.
+
 - **10:48** — **When a hit would kill you, the bar shows what each answer gave you.** Drink a Protection Potion: its picture and +10. Then a Heal Potion, then your Reaction: one piece each, until the bar is full and says YOU LIVE.
 
 - **09:44** — **Rune of the Magpie works**, in solo for now: every Common you loot rolls a d6, and on a 6 it becomes an Uncommon. Chests, Tiles and Mobs. With other players online, it waits for the next server update.
