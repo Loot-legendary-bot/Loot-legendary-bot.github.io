@@ -3,6 +3,10 @@
 
 ## 28 Dec 2026
 
+- **16:56** — **The Final Duel is fought in The Arena.** The crowd and the torches are all around you, and the blood circle is under the table. In Draft duels too.
+
+- **16:56** — **Fixed: gifts, The Doom Compass, your portrait.** The card backs in a gift open in full light, even one you already own. Spit at The Doom Compass: Astragor arrives once, not twice. In combat your portrait is never cut by the dice tray any more.
+
 - **16:45** — **The dice really roll.** They are thrown on the felt, bounce off the wood, knock into each other and stop on the number the game rolled. All the skins do it. Prefer the old ones? OPTIONS, DICE: BEFORE, right in the middle of a game.
 
 - **16:28** — **Combat is easier to read.** On your turn the red brush sits above your attacks: that is where you click, and END TURN stays grey while you can still hit. The tray says what your own move does to you: The Golmon rolls a 1 on Wild Swing, you read 0 DMG and, in red, YOU −5. Moody Flee says ESCAPED or CAUGHT, and its price. The Mob card loses its HP at the same moment as the Mob.
