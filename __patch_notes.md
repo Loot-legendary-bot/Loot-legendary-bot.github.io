@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **01:01** — **Sharper walls on big screens.** Above 1080p, the wall behind the game and the Dungeon Pro Tour page load in 4K. On a 4K screen, so does the big portrait when you pick your character.
+
 - **00:28** — **Fixed: the end of a fight played after the next room.** The fight closes first, then the new Tile arrives, then it is your turn. When you flee, both dice roll in the tray, it says ESCAPED, and you leave.
 - **00:28** — **Pickpocket with a Dice-Eating Goose reads at a glance**: your dice roll together, the one that counts stays lit, and the tray says STOLEN or FAILED.
 - **00:28** — **Full-screen karaoke.** In the Vault, MUSIC, click the microphone: the song takes the whole screen. Click the little skull and the singer goes quiet: your turn.
