@@ -3,6 +3,12 @@
 
 ## 28 Dec 2026
 
+- **03:26** — **What you play against a hit shows.** Drink a Protection Potion against 20 damage: the 20 is crossed out, 10 takes its place, and the bar says ANYTHING ELSE? with what you already played.
+- **03:26** — **Cheater’s Gloves show everything you drew**, whole: click the card or the Tile you want to change, or keep them all. Primal Path shows its Tile the same way.
+- **03:26** — **Pickpocket counts its steals**: STEAL 1/2 after the first, then 2/2 and it goes dark.
+- **03:26** — **A new welcome.** The first time you play: three characters, one click to look, one click to take. The professor goblin is gone.
+- **03:26** — **Fixed: Razor Loop** stops on a natural 1, 2 or 3 and keeps the hits you already landed.
+
 - **02:23** — **Fixed: the three lessons could not be finished.** USE PORTAL, the last step, showed nothing and locked the table. They all end now, and the first one teaches you to hold ALT on a card to read it full screen.
 - **02:23** — **On a big screen, the room stays put.** It fills the whole window and no longer slides around with your mouse.
 - **02:23** — **Paying with cards in a fight reads at a glance**: how many, of what, what it gives you, and one empty slot per card. Click a card, it goes in its slot, then DISCARD.
