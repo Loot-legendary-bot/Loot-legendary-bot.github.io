@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **14:24** — **Five more rooms come alive.** The Razor Bridge: click Descend, you run and you jump, the die rolls while you fall, and you see where you land: the Squire Spa, nothing, or a Marvelous Chest stuck between the spikes. Cosy Studio: pick your school on the same six tiles as in the menu, and the whole room takes its colour. The Cell: free yourself and the gate really goes up. Messenger's Alcove: the quill writes and signs by itself. Umbral Guest Room: the shadow holds out its hand. In the Ruins, look under the bridge.
+
 - **14:00** — **RULES is a book now.** An old book opens and you turn the pages by hand: the corner, the arrows, the wheel, the keyboard, or pull the edge. Eight ribbons jump to the chapters, every character has two pages with the real card, and nothing is cut off any more. In French, the whole book is in French. Want the old page back? OPTIONS, RULES: PAGES.
 
 - **12:28** — **Your candles get blown out when you spend an Action.** One candle stands in front of everything that costs an Action. Click EXPLORE: its candle goes out, and one goes out on your portrait and at the top of the screen too. Last Action? The wind takes them all.
