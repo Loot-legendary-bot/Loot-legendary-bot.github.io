@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **03:31** — **Fixed: in the Arcade, the way back to your fight was hidden under the score** in the Ruins. After THE TABLE, COMBAT now sits where END TURN was.
+
 - **03:26** — **What you play against a hit shows.** Drink a Protection Potion against 20 damage: the 20 is crossed out, 10 takes its place, and the bar says ANYTHING ELSE? with what you already played.
 - **03:26** — **Cheater’s Gloves show everything you drew**, whole: click the card or the Tile you want to change, or keep them all. Primal Path shows its Tile the same way.
 - **03:26** — **Pickpocket counts its steals**: STEAL 1/2 after the first, then 2/2 and it goes dark.
