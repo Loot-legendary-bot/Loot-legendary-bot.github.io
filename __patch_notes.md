@@ -3,6 +3,11 @@
 
 ## 28 Dec 2026
 
+- **06:11** — **Quests that count show how far you are.** Kill 2 Mobs: 0/2, then 1/2, right under your portrait.
+- **06:11** — **Arcade: the mob that comes for you at the start of a turn is drawn at random.** It used to be the weakest one left, so often the same one.
+- **06:11** — **Arcade: no more quests you can’t do.** You only get quests your character can finish, and Sneakers Addict and Master of the Bargain are out.
+- **06:11** — **Arcade: more Bosses to find.** The Doom Compass, The Arena and The Nexus Gate come up as often as any other Tile. RULES and WHAT CHANGED on the cabinet say it all.
+
 - **03:31** — **Fixed: in the Arcade, the way back to your fight was hidden under the score** in the Ruins. After THE TABLE, COMBAT now sits where END TURN was.
 
 - **03:26** — **What you play against a hit shows.** Drink a Protection Potion against 20 damage: the 20 is crossed out, 10 takes its place, and the bar says ANYTHING ELSE? with what you already played.
