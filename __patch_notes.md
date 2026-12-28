@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **16:28** — **Combat is easier to read.** On your turn the red brush sits above your attacks: that is where you click, and END TURN stays grey while you can still hit. The tray says what your own move does to you: The Golmon rolls a 1 on Wild Swing, you read 0 DMG and, in red, YOU −5. Moody Flee says ESCAPED or CAUGHT, and its price. The Mob card loses its HP at the same moment as the Mob.
+
 - **16:20** — **Fixed: the menu stopped answering after RULES.** Open the book, come back: DIVE, CODEX, VAULT and the others all work again. Sorry about that one.
 
 - **16:00** — **The menu is sharp in 4K.** The trees, the caravan, the armour: every line is crisp now, in the snow by day and by night, and in the day, dusk, victory and defeat scenes too. The snow still falls the same way.
