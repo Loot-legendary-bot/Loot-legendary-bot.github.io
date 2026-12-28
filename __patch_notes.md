@@ -3,6 +3,10 @@
 
 ## 28 Dec 2026
 
+- **17:49** — **When the whole table rolls, everyone gets a plate.** The Collapse, who goes first, the start of a turn, the Signatures: your portrait on top, your die, what you lose in red, and your life going down. Yours is always on the left, framed in gold. Prefer the old screen? OPTIONS, EVERYONE ROLLS: BEFORE.
+
+- **17:49** — **Fled the hit that was going to kill you? You live, and that's it.** The Mailman plays Used to Run and leaves the Tile: the bar says YOU LIVE, FLED, 0 DMG. No more question about a hit that can't reach you.
+
 - **16:56** — **The Final Duel is fought in The Arena.** The crowd and the torches are all around you, and the blood circle is under the table. In Draft duels too.
 
 - **16:56** — **Fixed: gifts, The Doom Compass, your portrait.** The card backs in a gift open in full light, even one you already own. Spit at The Doom Compass: Astragor arrives once, not twice. In combat your portrait is never cut by the dice tray any more.
