@@ -3,6 +3,8 @@
 
 ## 28 Dec 2026
 
+- **19:48** — **Arcade is closed for a rework.** Click its door to see what is coming.
+
 - **18:44** — When everyone rolls, the title now stays right above the plates in any window, and the tie line is smaller.
 
 - **18:39** — **When everyone rolls, you only see the dice.** The screen goes black, the plates sit higher, the dice are bigger and the rest is gone. In combat your die stays where it landed, and the maths is written next to it. The candles have no black square any more, The Sealed Vault opens without a ghost door, and the picture holds still while you watch another player.
