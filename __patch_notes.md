@@ -3,6 +3,14 @@
 
 ## 29 Dec 2026
 
+- **08:00** — **A new way in.** Opening the game for the first time, you queue with the other souls. The Shadow Merchant hands you a knife: kill two strangers, the third one is yours. Then the same for your companion, who waits for you at HOME.
+
+- **08:00** — **The players hang from the dungeon ceiling.** The bar at the top is now part of the room, and whoever is playing comes down. Prefer the old one? OPTIONS, TOP BANNER, PORTRAITS.
+
+- **08:00** — **The portal is painted, and EXPLORE is folded.** Click it to see what it gives.
+
+- **08:00** — **Your companion helps you discard.** The one you kept at the start is there when your hand is too full.
+
 - **07:53** — **Ten character sheets redone.** Same faces, new numbers. The big ones are below, the full text is on the sheets.
 
 - **07:53** — **Up.** The Golmon: 6 STR (was 3), and a kill with Wild Swing heals 10 plus Fire. The Turd: 4 WIS, and a natural 6 on Tuffies Spray adds 3d6. The Boltwright: 3 STR. The Dredger: 55 HP. The Green: 60 HP. The Robert: a 10 on Baldbutt stuns, a 1 on Bald-Jitsu deals three times their STR.
