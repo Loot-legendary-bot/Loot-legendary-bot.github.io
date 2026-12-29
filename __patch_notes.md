@@ -3,6 +3,12 @@
 
 ## 29 Dec 2026
 
+- **04:14** — **The Deal pays when you call your partner.** In teams, with the Deal signed: call them into your fight, they arrive, you both get +10 MAX HP.
+
+- **04:14** — **In teams, dying undoes the quests of that run only.** The ones you finished in the run you die in go back to not done, and your team loses their points. The rest of the score stays.
+
+- **04:14** — **Emergency OnCall shows both numbers.** With 5 DEX, The Mailman now reads 5–10, not 5.
+
 - **03:14** — **A fight stopped by Birthday Cake says so.** COMBAT OVER, NO PVP: no more line in French under it.
 
 - **02:44** — **Two Reactions that never asked you now do.** Static Electricity (The Boltwright) and Backlash (The Green): when a die in your fight calls for them, you are asked, like for any other Reaction.
