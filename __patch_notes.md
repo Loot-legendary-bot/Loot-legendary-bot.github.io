@@ -3,6 +3,10 @@
 
 ## 29 Dec 2026
 
+- **08:54** — **A mob's die lands before you are asked.** Static Electricity, Backlash, a card that changes a die: you see the roll fall in the tray, then you choose.
+
+- **08:54** — **A hit on several targets lands on all of them at once.** Static Electricity takes its HP from you and from the mob at the same moment, then the mob strikes.
+
 - **08:08** — **The dead come back.** Unlock, at the Vault, a character you killed on your way in: someone knocks. It is them, your knife still in their back, and they hand it back to you.
 
 - **08:00** — **A new way in.** Opening the game for the first time, you queue with the other souls. The Shadow Merchant hands you a knife: kill two strangers, the third one is yours. Then the same for your companion, who waits for you at HOME.
