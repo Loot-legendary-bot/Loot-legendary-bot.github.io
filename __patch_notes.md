@@ -3,6 +3,18 @@
 
 ## 29 Dec 2026
 
+- **07:53** — **Ten character sheets redone.** Same faces, new numbers. The big ones are below, the full text is on the sheets.
+
+- **07:53** — **Up.** The Golmon: 6 STR (was 3), and a kill with Wild Swing heals 10 plus Fire. The Turd: 4 WIS, and a natural 6 on Tuffies Spray adds 3d6. The Boltwright: 3 STR. The Dredger: 55 HP. The Green: 60 HP. The Robert: a 10 on Baldbutt stuns, a 1 on Bald-Jitsu deals three times their STR.
+
+- **07:53** — **Down.** The ManBearPig: 80 HP (was 100). The Necromancer and The Golmon: 45 HP. The Whiff: 55 HP. The Green: Ancient Wood blocks 30 Lightning (was 40). The Poisoner: Toxic Bomb saves you once per fight.
+
+- **07:53** — **Changed.** The Green, Serotiny: the first Fire hit costs 1d20 more damage and gives +6 Fire, instead of a d12 for both.
+
+- **07:53** — **The Dredger's Critical counts three times.** A 4 on your d4 deals 12, plus your DEX. The tray writes it: 4 ×3 + 3 DEX = 15, and your line announces 4–15.
+
+- **07:53** — **Fewer stops.** Shitty Slope and Prismatic Ring no longer pause the game when they hit you, unless the hit would kill you.
+
 - **06:29** — **Run 2: READY works on the first click.** Pick a card to set aside, then wear it: the button goes back to READY, and it answers right away.
 
 - **04:14** — **The Deal pays when you call your partner.** In teams, with the Deal signed: call them into your fight, they arrive, you both get +10 MAX HP.
