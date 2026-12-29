@@ -1,6 +1,20 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 29 Dec 2026
+
+- **00:22** — **The Ruins come alive.** Click INTERACT and the room plays its scene, with its own sound. When a room sends you away, you leave with the camera and arrive in the next one.
+
+- **00:22** — **Your first pact.** The first time you click the Bounty Wall, it is dark. Bring the candle, look for the eyes, and put your hand in.
+
+- **00:22** — **Your dice really roll, all of them.** With your own dice skin too: each die rolls across the felt and stays where it stops, with its math next to it. The mobs' damage dice roll as well.
+
+- **00:22** — **When the whole table rolls, every die is thrown.** Collapse, WHO GOES FIRST, Signatures: your die comes up into your plate, hits the edge and settles, in your skin.
+
+- **00:22** — **Less lightning.** No more orange bolts on the Collapse, no more red cracks on the edges of the screen late in a game.
+
+- **00:22** — **The Ruins: the right Razor Bridge, and a new Fountain of Grace.** Thirteen other rooms were cleaned up.
+
 ## 28 Dec 2026
 
 - **22:09** — **Fixed: two Magpies in a row no longer stop the game.** Play the second one while the first is still opening its chests: you get the loot of both.
