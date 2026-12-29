@@ -3,6 +3,12 @@
 
 ## 29 Dec 2026
 
+- **02:44** — **Two Reactions that never asked you now do.** Static Electricity (The Boltwright) and Backlash (The Green): when a die in your fight calls for them, you are asked, like for any other Reaction.
+
+- **02:44** — **Give a card to someone else, by their face.** Lift a Plate with The Boltwright, or Ring of the Snake with anyone: the players who can wear it show up above the card. Click a face, they wear it.
+
+- **02:44** — **Birthday Cake takes the whole screen.** Someone plays it: the lights go out for everyone, the candles come on, NO PVP is written in icing, and they blow.
+
 - **01:43** — **Your elements share the column.** 15 or more in several of them? Each takes its part of the stone on your left: one side burns, the other freezes.
 
 - **01:43** — **Dice trays: the leather is in one piece.** No more seam in the middle, and the studs are evenly spaced.
