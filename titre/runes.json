@@ -30,7 +30,9 @@
    "rune_hunter",
    "rune_school",
    "rune_eye",
-   "rune_magpie"
+   "rune_magpie",
+   "rune_compass",
+   "rune_blood"
   ]
  },
  "runes": [
@@ -169,6 +171,22 @@
    "price": 2500,
    "valeur": null,
    "text": "A natural 19 counts as a natural 20 (never on Collapse)"
+  },
+  {
+   "id": "rune_compass",
+   "name": "Rune of the Compass",
+   "grade": 12,
+   "price": 2500,
+   "valeur": 2,
+   "text": "In the Ruins, a Unique Tile is twice as likely when you draw a Tile"
+  },
+  {
+   "id": "rune_blood",
+   "name": "Rune of the Blood",
+   "grade": 14,
+   "price": 2500,
+   "valeur": 10,
+   "text": "Blood Altar is 10 times more likely when you draw a Tile"
   }
  ]
 }

@@ -3,6 +3,24 @@
 
 ## 29 Dec 2026
 
+- **16:37** — **OPTIONS: GRAPHICS.** FULL, MEDIUM or LOW, for a computer that runs hot. It applies right away, without leaving your game. FULL is the game as it was, and it already asks less of your machine.
+
+- **16:37** — **OPTIONS, tidied up.** One line per setting, and the old versions nobody used are gone.
+
+- **16:37** — **In 2v2, your partner's ticket stays off the tile menu.** On your turn it is a small badge in the corner of your Signature; in a fight it unfolds.
+
+- **16:37** — **Play with friends: the timer is PUNITIVE by default.** Moving your mouse no longer resets it: past the time, you lose HP. The host can still pick RELAX.
+
+- **16:37** — **Online, bots play FAST for everyone.** Nobody waits for the slowest setting at the table.
+
+- **16:37** — **Razor Loop tells the truth.** The line shows the chance that your hits land, and in red the chance that it turns on you. From 13 AGI: 0 % HIT, 0 DAMAGE, YOU 100 %.
+
+- **16:37** — **Two new Runes.** Rune of the Compass: in the Ruins, a Unique Tile is twice as likely when you draw one. Rune of the Blood: Blood Altar is ten times more likely.
+
+- **16:37** — **Rune of the Magpie rolls all at once.** Three Commons in your chest, three dice together in the tray, like the chest's own.
+
+- **16:37** — **PUNITIVE lasts 30 seconds everywhere.** Against bots and with friends, like the Pro Tour. After that you lose 1 HP, then 2, then 3, until you act.
+
 - **10:57** — **Caltrops works on a neighbour's fight.** Someone flees a combat on your tile, even one you are not in: you are asked, you throw your Caltrops, and they stay. A fleeing mob too.
 
 - **08:54** — **A mob's die lands before you are asked.** Static Electricity, Backlash, a card that changes a die: you see the roll fall in the tray, then you choose.
