@@ -3,6 +3,8 @@
 
 ## 29 Dec 2026
 
+- **06:29** — **Run 2: READY works on the first click.** Pick a card to set aside, then wear it: the button goes back to READY, and it answers right away.
+
 - **04:14** — **The Deal pays when you call your partner.** In teams, with the Deal signed: call them into your fight, they arrive, you both get +10 MAX HP.
 
 - **04:14** — **In teams, dying undoes the quests of that run only.** The ones you finished in the run you die in go back to not done, and your team loses their points. The rest of the score stays.
