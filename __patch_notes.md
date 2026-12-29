@@ -3,6 +3,10 @@
 
 ## 29 Dec 2026
 
+- **01:43** — **Your elements share the column.** 15 or more in several of them? Each takes its part of the stone on your left: one side burns, the other freezes.
+
+- **01:43** — **Dice trays: the leather is in one piece.** No more seam in the middle, and the studs are evenly spaced.
+
 - **01:28** — **Pick your discard from your hand, in every fight.** Against another player too: your Signature asks for a card, you click it in your hand, DISCARD.
 
 - **01:28** — **A mob's hit lands once.** Its attack flies from it to you, then your HP, the number and the shake all come at the same moment. When YOUR MOVE shows, it is over.
