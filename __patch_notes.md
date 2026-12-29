@@ -3,6 +3,8 @@
 
 ## 29 Dec 2026
 
+- **10:57** — **Caltrops works on a neighbour's fight.** Someone flees a combat on your tile, even one you are not in: you are asked, you throw your Caltrops, and they stay. A fleeing mob too.
+
 - **08:54** — **A mob's die lands before you are asked.** Static Electricity, Backlash, a card that changes a die: you see the roll fall in the tray, then you choose.
 
 - **08:54** — **A hit on several targets lands on all of them at once.** Static Electricity takes its HP from you and from the mob at the same moment, then the mob strikes.
