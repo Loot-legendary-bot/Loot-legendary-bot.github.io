@@ -3,6 +3,18 @@
 
 ## 29 Dec 2026
 
+- **01:28** — **Pick your discard from your hand, in every fight.** Against another player too: your Signature asks for a card, you click it in your hand, DISCARD.
+
+- **01:28** — **A mob's hit lands once.** Its attack flies from it to you, then your HP, the number and the shake all come at the same moment. When YOUR MOVE shows, it is over.
+
+- **01:28** — **A smaller chat.** About half the size in game, it stays off your buttons, and there are no more emojis in it.
+
+- **01:28** — **Your room moves again.** It leans with your mouse and gets closer when you explore. It stays still when you watch someone else.
+
+- **01:28** — **Picking your character: you see your time.** In the Dungeon Pro Tour, your seconds are up in big, with who you will play if you do nothing. Under ten seconds, it turns red and the clock ticks.
+
+- **01:28** — **Smaller dice when the whole table rolls.**
+
 - **00:22** — **The Ruins come alive.** Click INTERACT and the room plays its scene, with its own sound. When a room sends you away, you leave with the camera and arrive in the next one.
 
 - **00:22** — **Your first pact.** The first time you click the Bounty Wall, it is dark. Bring the candle, look for the eyes, and put your hand in.
