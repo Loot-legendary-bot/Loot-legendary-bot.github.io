@@ -3,6 +3,8 @@
 
 ## 29 Dec 2026
 
+- **08:08** — **The dead come back.** Unlock, at the Vault, a character you killed on your way in: someone knocks. It is them, your knife still in their back, and they hand it back to you.
+
 - **08:00** — **A new way in.** Opening the game for the first time, you queue with the other souls. The Shadow Merchant hands you a knife: kill two strangers, the third one is yours. Then the same for your companion, who waits for you at HOME.
 
 - **08:00** — **The players hang from the dungeon ceiling.** The bar at the top is now part of the room, and whoever is playing comes down. Prefer the old one? OPTIONS, TOP BANNER, PORTRAITS.
