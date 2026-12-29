@@ -3,6 +3,8 @@
 
 ## 29 Dec 2026
 
+- **03:14** — **A fight stopped by Birthday Cake says so.** COMBAT OVER, NO PVP: no more line in French under it.
+
 - **02:44** — **Two Reactions that never asked you now do.** Static Electricity (The Boltwright) and Backlash (The Green): when a die in your fight calls for them, you are asked, like for any other Reaction.
 
 - **02:44** — **Give a card to someone else, by their face.** Lift a Plate with The Boltwright, or Ring of the Snake with anyone: the players who can wear it show up above the card. Click a face, they wear it.
