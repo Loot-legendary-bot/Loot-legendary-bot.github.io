@@ -3,6 +3,8 @@
 
 ## 29 Dec 2026
 
+- **18:12** — **Your odds follow your cards.** Play Gorma Juice, Dungeon Clover or Dead Man's Coin before a roll: the percentage on V.I.T.R.I.O.L, on an opposed roll and on FLEE moves with it.
+
 - **16:37** — **OPTIONS: GRAPHICS.** FULL, MEDIUM or LOW, for a computer that runs hot. It applies right away, without leaving your game. FULL is the game as it was, and it already asks less of your machine.
 
 - **16:37** — **OPTIONS, tidied up.** One line per setting, and the old versions nobody used are gone.
