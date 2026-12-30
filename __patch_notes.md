@@ -3,6 +3,10 @@
 
 ## 30 Dec 2026
 
+- **17:54** — **The table no longer freezes before run 2.** Setting a card aside at the READY box, then equipping it while the others answer, used to block everyone.
+
+- **17:54** — **"Killed by the curse"**, in English, on the end screen.
+
 - **16:45** — **Your weapon attack now lands the moment your dice stop.** Then END TURN comes back. And the total stays in the tray until the move is over.
 
 - **16:45** — **END TURN waits while your trade is open.**
