@@ -3,6 +3,8 @@
 
 ## 30 Dec 2026
 
+- **12:30** — **The stone around your sheet is dark by default.** The marble is still yours, in the Vault.
+
 - **06:45** — **Eight character sheets updated.** The Rogue, The Aristocrat (Make It Rain now rolls d10s), The Vampire, The Boltwright, The Whiff, The ManBearPig and The Wizard (front and back).
 
 - **03:40** — **Dice bump into each other.** Three d20 no longer pass over one another, and a d6 lands flat instead of spinning on the spot.
