@@ -3,6 +3,18 @@
 
 ## 30 Dec 2026
 
+- **16:45** — **Your weapon attack now lands the moment your dice stop.** Then END TURN comes back. And the total stays in the tray until the move is over.
+
+- **16:45** — **END TURN waits while your trade is open.**
+
+- **16:45** — **Hot Stuff no longer asks you to discard nothing.**
+
+- **16:45** — **No more "PAY WITH CARDS" after you have paid.** And when Make It Rain breaks a piece of gear, the scene names it.
+
+- **15:10** — **The Arcade is open to everyone.** DIVE, then ARCADE: no more padlock, and your very first run is free.
+
+- **15:10** — **Arcade: new curses, new records.** On turns 5 and 10, three curses are dealt and you take one: it plugs into a speaker of the top banner. Beat a damage record and the banner shouts NEW RECORD, then YABAI MODE for the rest of the run. Scores are now divided by ten.
+
 - **12:30** — **The stone around your sheet is dark by default.** The marble is still yours, in the Vault.
 
 - **06:45** — **Eight character sheets updated.** The Rogue, The Aristocrat (Make It Rain now rolls d10s), The Vampire, The Boltwright, The Whiff, The ManBearPig and The Wizard (front and back).
