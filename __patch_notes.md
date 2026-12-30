@@ -1,6 +1,24 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 30 Dec 2026
+
+- **06:45** — **Eight character sheets updated.** The Rogue, The Aristocrat (Make It Rain now rolls d10s), The Vampire, The Boltwright, The Whiff, The ManBearPig and The Wizard (front and back).
+
+- **03:40** — **Dice bump into each other.** Three d20 no longer pass over one another, and a d6 lands flat instead of spinning on the spot.
+
+- **03:40** — **Dead Man's Coin shows its 6.** On EXPLORE, FLEE and every opposed roll, the die lands on the face the coin gives it, and the line says "6 · DEAD MAN'S COIN" (same for The Cook's +1).
+
+- **03:40** — **The LOG speaks English.** "(curse)", and every exploration result gets its own sentence ("explores and finds a large chest").
+
+- **03:40** — **Tutorial: OPTIONS, CHAT and the music stay usable.** And clearer words: the trap at the Bone room is one chance in six, some rooms and some cards teach magic, the Collapse die keeps growing, and lesson 1 ends on how you win.
+
+- **03:40** — **New cursors in the Vault.** Fifteen cursors, each with its click animation.
+
+- **03:20** — **Your hit lands first.** Your dice stop, your target loses its HP, then what your hit triggers (a quest, a card). The cards you pay with leave your hand as soon as you pay.
+
+- **02:40** — **The trailer now plays on your first launch, then once every 25.** The logo, then the HOME.
+
 ## 29 Dec 2026
 
 - **23:44** — **The dungeon is open: no password.**
@@ -10,8 +28,6 @@
 - **23:44** — **A spell that asks for a card shows its dice.** Answer NO to Arcane Missiles: your dice still roll, and the total is written under them.
 
 - **23:44** — **A monster's miss has its moment.** A missed or zero-damage hit gets its own animation, a MISS, and a silly sound.
-
-- **23:44** — **RUN 1 and RUN 2 open the run** instead of a banner over its opening animation.
 
 - **23:44** — **Who goes first and the Collapse hit a real health bar.** The damage falls onto your HP, and you read what is left.
 

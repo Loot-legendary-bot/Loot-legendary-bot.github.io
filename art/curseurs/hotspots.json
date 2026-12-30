@@ -16,52 +16,52 @@
   4
  ],
  "torch.png": [
-  16,
-  1
+  3,
+  3
  ],
  "torch_hover.png": [
-  9,
-  11
+  3,
+  3
  ],
  "wizard.png": [
-  2,
-  1
+  4,
+  5
  ],
  "wizard_hover.png": [
-  3,
-  2
+  4,
+  5
  ],
  "collapse.png": [
-  4,
-  1
+  6,
+  3
  ],
  "collapse_hover.png": [
-  11,
-  5
+  6,
+  3
  ],
  "fiole.png": [
-  50,
-  5
+  4,
+  3
  ],
  "fiole_hover.png": [
-  45,
-  5
+  4,
+  3
  ],
  "faille.png": [
-  2,
-  2
+  3,
+  3
  ],
  "faille_hover.png": [
-  2,
-  1
+  3,
+  3
  ],
  "eclair.png": [
-  1,
-  62
+  3,
+  3
  ],
  "eclair_hover.png": [
   3,
-  62
+  3
  ],
  "glace.png": [
   1,
@@ -70,5 +70,53 @@
  "glace_hover.png": [
   1,
   1
+ ],
+ "finger.png": [
+  4,
+  2
+ ],
+ "finger_hover.png": [
+  4,
+  2
+ ],
+ "tongue.png": [
+  3,
+  3
+ ],
+ "tongue_hover.png": [
+  3,
+  3
+ ],
+ "tooth.png": [
+  4,
+  3
+ ],
+ "tooth_hover.png": [
+  4,
+  3
+ ],
+ "tonearm.png": [
+  7,
+  3
+ ],
+ "tonearm_hover.png": [
+  7,
+  3
+ ],
+ "gladius.png": [
+  3,
+  3
+ ],
+ "gladius_hover.png": [
+  3,
+  3
+ ],
+ "key.png": [
+  10,
+  3
+ ],
+ "key_hover.png": [
+  10,
+  3
  ]
 }
