@@ -3,6 +3,24 @@
 
 ## 29 Dec 2026
 
+- **23:44** — **The dungeon is open: no password.**
+
+- **23:44** — **A cancelled Kit shows it.** Hit before it heals: its badge is struck through in red, and the log says the Kit is cancelled.
+
+- **23:44** — **A spell that asks for a card shows its dice.** Answer NO to Arcane Missiles: your dice still roll, and the total is written under them.
+
+- **23:44** — **A monster's miss has its moment.** A missed or zero-damage hit gets its own animation, a MISS, and a silly sound.
+
+- **23:44** — **RUN 1 and RUN 2 open the run** instead of a banner over its opening animation.
+
+- **23:44** — **Who goes first and the Collapse hit a real health bar.** The damage falls onto your HP, and you read what is left.
+
+- **23:44** — **Rerolled dice stay on the mat.** Your first roll, the new one on top, then the verdict.
+
+- **23:44** — **The death screen, redone.** And a new character select: one slice per character with its equipped die; the old one stays in OPTIONS.
+
+- **23:44** — **The log writes −1 max HP**, not "+-1", when Opportunistic Feeder bites.
+
 - **18:12** — **Your odds follow your cards.** Play Gorma Juice, Dungeon Clover or Dead Man's Coin before a roll: the percentage on V.I.T.R.I.O.L, on an opposed roll and on FLEE moves with it.
 
 - **16:37** — **OPTIONS: GRAPHICS.** FULL, MEDIUM or LOW, for a computer that runs hot. It applies right away, without leaving your game. FULL is the game as it was, and it already asks less of your machine.
