@@ -3,6 +3,14 @@
 
 ## 30 Dec 2026
 
+- **19:02** — **The game stays smooth during animations.** It redrew the page more and more often as scenes played; now it does so once at a time.
+
+- **19:02** — **Your cursor is twice as big**, and OPTIONS has a new line, CURSOR SIZE: SMALL, MEDIUM or LARGE.
+
+- **19:02** — **RUN 1 in white, RUN 2 in red**, readable on any background.
+
+- **19:02** — **In combat, everyone's HP is back under their portrait.**
+
 - **17:54** — **The table no longer freezes before run 2.** Setting a card aside at the READY box, then equipping it while the others answer, used to block everyone.
 
 - **17:54** — **"Killed by the curse"**, in English, on the end screen.
