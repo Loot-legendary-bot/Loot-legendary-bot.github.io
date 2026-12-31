@@ -3,7 +3,7 @@
 
 ## 31 Dec 2026
 
-- **07:44** — **The Whiff: new sheet.** 60 HP. His starting Chaos is now a 1d6, rolled in front of everyone; he keeps it in run 2 if he is alive, and rerolls it if he comes back from the dead. Poison 1. House Special is 1d6. Happy Hour and Spectral Roulette now ask for 2 Shots, one after the other.
+- **07:44** — **The Whiff: new sheet.** 60 HP. His starting Chaos is now a 1d6, rolled in front of everyone; he keeps it in run 2 if he is alive, and rerolls it if he comes back from the dead. Poison 1. House Special is 1d6 + the school's value. Happy Hour and Spectral Roulette now ask for 2 Shots, one after the other.
 
 - **07:44** — **The Wizard: Modify Reality costs 1 card** instead of 3. **The Cleric: WIS 2** instead of 3.
 
