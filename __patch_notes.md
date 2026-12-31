@@ -3,6 +3,16 @@
 
 ## 31 Dec 2026
 
+- **15:58** — **Dungeon Pro Tour: bans.** After the order dice, you have 15 seconds to ban one character, one per team in duos. Nobody sees yours until all bans show at once, and a banned character is out for that game. If all of yours are banned, every free character opens to you for that game.
+
+- **15:58** — **Arcade: The ManBearPig and The Whiff can attack as a Boss.** BOSS ATTACK now works in the body of a Boss, whatever character you play.
+
+- **13:44** — **New tutorial, first door: THE RUN.** Your companion walks you through a whole run, one line at a time, with the character you kept. Nothing is locked: equip when you like. THE CABINET is the fight lesson; THE TABLE opens later.
+
+- **11:45** — **Hoarder no longer blocks your Arcade run.** No hand limit means no discard: END TURN ends your turn, whatever you hold.
+
+- **11:45** — **French: a card no longer shows up half erased.** The Arena reads in full. The tabs above your hand are in French too.
+
 - **07:44** — **The Whiff: new sheet.** 60 HP. His starting Chaos is now a 1d6, rolled in front of everyone; he keeps it in run 2 if he is alive, and rerolls it if he comes back from the dead. Poison 1. House Special is 1d6 + the school's value. Happy Hour and Spectral Roulette now ask for 2 Shots, one after the other.
 
 - **07:44** — **The Wizard: Modify Reality costs 1 card** instead of 3. **The Cleric: WIS 2** instead of 3.

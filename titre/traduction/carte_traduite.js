@@ -209,7 +209,7 @@
   /* Une icône : son rectangle dans la carte, opaque là où elle diffère du parchemin. */
   function decoupe(img, bande, z, l, h) {
     var x0 = borne(Math.floor(z[0]) - 2, 0, l), y0 = borne(Math.floor(z[1]) - 2, 0, h), x1 = borne(Math.ceil(z[0] + z[2]) + 2, 0, l), y1 = borne(Math.ceil(z[1] + z[3]) + 2, 0, h), w = x1 - x0, k = y1 - y0;
-    var t = toile(w, k), c = t.getContext('2d'), o = c.createImageData(w, k), x, y, i, p, j;
+    var t = toile(w, k), c = t.getContext('2d', { willReadFrequently: true }), o = c.createImageData(w, k), x, y, i, p, j;
     for (y = 0; y < k; y += 1) for (x = 0; x < w; x += 1) {
       i = (y + y0) * l + x + x0; p = (y * w + x) * 4; for (j = 0; j < 3; j += 1) o.data[p + j] = img.data[i * 4 + j];
       o.data[p + 3] = 255 * borne((bande.ecart[i] - 14) / 26, 0, 1);
@@ -235,6 +235,20 @@
   }
   function melange(a, b, k) { return 'rgb(' + a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(',') + ')'; }
 
+  /* 953 — chaque ligne a-t-elle toute son encre ? Par lettre et par cadratin carré, les 511 cartes en posent au moins 0,064 ; une ligne à moitié perdue tombe dessous. */
+  var ENCRE_MIN = 0.05;
+  function encre(D, L, lg, icones, z, o, oy) {
+    var lettre = lg[5] === undefined ? LETTRE : lg[5], w = largeur(lg[4], lg[2], lettre, icones), n = lis(lg[4]).filter(function (c) { return !c.ico && c.c !== ' '; }).length;
+    var x0 = Math.max(0, Math.floor((lg[0] - (lg[3] === 'c' ? w / 2 : 0) - o) * z)), x1 = Math.min(L, Math.ceil(x0 + w * z)), y0 = Math.floor((lg[1] - 0.75 * lg[2] - o) * z - oy), y1 = Math.ceil((lg[1] + 0.25 * lg[2] - o) * z - oy), a = 0, x, y;
+    if (n === 0) return 1;
+    for (y = Math.max(0, y0); y < y1; y += 1) for (x = x0; x < x1; x += 1) a += D[(y * L + x) * 4 + 3] || 0;
+    return a / 255 / n / (lg[2] * z * lg[2] * z);
+  }
+  function toutesLà(g, haut, tracees, z, o, oy) {
+    var D = g.getImageData(0, 0, haut.width, haut.height).data;
+    return tracees.every(function (t) { return encre(D, haut.width, t[0], t[1], z, o, oy) >= ENCRE_MIN; });
+  }
+
   function sousLePlat(z) { return z[1] + z[3] / 2 > 1408; }     // la ligne du bas, sur le noir du cadre
 
   function peindre(canevas, image, entrees, sorte) {
@@ -244,7 +258,7 @@
     canevas.width = W; canevas.height = H; var ctx = canevas.getContext('2d', { willReadFrequently: true }); ctx.drawImage(image, 0, 0, W, H);
     var R = function (z) { return [(z[0] - o) * k, (z[1] - o) * k, z[2] * k, z[3] * k]; };
     var X = Math.round((PARCHEMIN.x - o) * k), Y = Math.round((PARCHEMIN.y - o) * k), l = Math.round(PARCHEMIN.l * k), h = Math.round(PARCHEMIN.h * k);
-    var t = toile(l, h).getContext('2d'); t.imageSmoothingQuality = 'high'; t.drawImage(vierge, 0, 0, l, h);
+    var t = toile(l, h).getContext('2d', { willReadFrequently: true }); t.imageSmoothingQuality = 'high'; t.drawImage(vierge, 0, 0, l, h);
     var img = ctx.getImageData(X, Y, l, h), bande = accorde(img, t.getImageData(0, 0, l, h), l, h), local = function (z) { z = R(z); return [z[0] - X, z[1] - Y, z[2], z[3]]; };
     var poses = entrees.map(function (e) { return e.pose; }), sprites = [];
     poses.forEach(function (p) { sprites.push((p.icones || []).map(function (z) { return decoupe(img, bande, local(z), l, h); })); });
@@ -252,14 +266,17 @@
     ctx.putImageData(img, X, Y);
     poses.forEach(function (p) { (p.efface || []).forEach(function (z) { if (sousLePlat(z)) effaceNoir(ctx, R(z)); }); });
     // le texte est tracé deux fois plus grand puis réduit : les lettres tombent juste, même entre deux pixels
-    var S = 2, haut = toile(W * S, Math.ceil(H * 0.42) * S), oy = H - Math.ceil(H * 0.42), g = haut.getContext('2d'), vus = {};
+    // 953 : dans la mémoire du processeur (`willReadFrequently`), jamais sur la carte graphique, qui a perdu des lettres chez Croze (« bug the arena FR pas traduite »)
+    var S = 2, haut = toile(W * S, Math.ceil(H * 0.42) * S), oy = H - Math.ceil(H * 0.42), g = haut.getContext('2d', { willReadFrequently: true }), vus = {}, tracees = [];
     g.setTransform(k * S, 0, 0, k * S, -o * k * S, (-o * k - oy) * S);
     poses.forEach(function (p, n) {
       (p.lignes || []).forEach(function (lg) {
         var cle = lg.join('|'); if (vus[cle]) return; vus[cle] = 1;
+        tracees.push([lg, p.icones || []]);
         ligne(g, lg, p.icones || [], function (i, x, y) { var s = sprites[n][i]; ctx.drawImage(s.t, Math.round((x - o) * k + s.dx), Math.round((y - o) * k + s.dy)); });
       });
     });
+    if (!toutesLà(g, haut, tracees, k * S, o, oy * S)) return false;                      // une ligne a perdu ses lettres : la carte anglaise reste, et rien n’est rangé
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(haut, 0, 0, haut.width, haut.height, 0, oy, W, haut.height / S);
     return true;
   }
