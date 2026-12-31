@@ -1,6 +1,16 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 31 Dec 2026
+
+- **01:17** — **In combat too, your servant comes to take the cards you discard.** Big slots, how many and of what in plain words, and your timer next to them. NO CARD strikes without discarding.
+
+- **01:17** — **Leaving a game is no longer a win.** The end screen and your last runs say ABANDONED.
+
+- **01:17** — **Your Signature shows the die you will really roll.** With Galeplume, Overcharge says 1d8, and names the card that changes it.
+
+- **01:17** — **Lighter screens**: each redraw costs a fifth to a third less, so scenes stay smoother in long games.
+
 ## 30 Dec 2026
 
 - **19:02** — **The game stays smooth during animations.** It redrew the page more and more often as scenes played; now it does so once at a time.
