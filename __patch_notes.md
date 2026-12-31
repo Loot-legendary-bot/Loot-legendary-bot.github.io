@@ -3,6 +3,18 @@
 
 ## 31 Dec 2026
 
+- **04:01** — **Watching a fight no longer goes black.** Each hit shows once, in the pit, and you keep seeing the table while they loot.
+
+- **04:01** — **Run 2 Collapse: the right HP.** Every bar now drops from your real life, with the die you really rolled.
+
+- **04:01** — **You can abandon between the two runs.** On the END OF RUN 1 screen and in the RUN 2 ready box. And that screen no longer shows your opponents’ cards.
+
+- **04:01** — **Arcade: curses are solid cartridges.** They slam into the console, the one you take flies up and plugs into the banner. New sounds.
+
+- **04:01** — **Arcade: see who is playing.** A light on the ARCADE door, and their turn and score live on the cabinet. It switches on with the next server update.
+
+- **04:01** — **Character select: the sheet no longer zooms when you hover it.**
+
 - **01:17** — **In combat too, your servant comes to take the cards you discard.** Big slots, how many and of what in plain words, and your timer next to them. NO CARD strikes without discarding.
 
 - **01:17** — **Leaving a game is no longer a win.** The end screen and your last runs say ABANDONED.
