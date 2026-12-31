@@ -3,6 +3,12 @@
 
 ## 31 Dec 2026
 
+- **17:56** — **The end of a run now happens in the room where it ended.** One portrait per player, their points, and what happened to them. POINT DETAILS shows where the points come from. Only you and your team see your cards. The old screen is in OPTIONS, END OF RUN.
+
+- **17:56** — **Pickpocket: you see your loot dice roll.** After STOLEN, the dice of each chest roll in the tray, with no more long pause.
+
+- **17:56** — **THE RUN ends cleanly.** The victory screen no longer flashes before your companion's last words.
+
 - **15:58** — **Dungeon Pro Tour: bans.** After the order dice, you have 15 seconds to ban one character, one per team in duos. Nobody sees yours until all bans show at once, and a banned character is out for that game. If all of yours are banned, every free character opens to you for that game.
 
 - **15:58** — **Arcade: The ManBearPig and The Whiff can attack as a Boss.** BOSS ATTACK now works in the body of a Boss, whatever character you play.
