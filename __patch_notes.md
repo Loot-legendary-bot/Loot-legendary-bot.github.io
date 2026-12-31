@@ -3,6 +3,16 @@
 
 ## 31 Dec 2026
 
+- **07:44** — **The Whiff: new sheet.** 60 HP. His starting Chaos is now a 1d6, rolled in front of everyone; he keeps it in run 2 if he is alive, and rerolls it if he comes back from the dead. Poison 1. House Special is 1d6. Happy Hour and Spectral Roulette now ask for 2 Shots, one after the other.
+
+- **07:44** — **The Wizard: Modify Reality costs 1 card** instead of 3. **The Cleric: WIS 2** instead of 3.
+
+- **07:44** — **If you abandon and scores are tied, someone else wins.** You still leave with the teeth you earned.
+
+- **07:44** — **Take off a piece of gear while you are asked to discard, and you can give it.** It used to stay greyed out.
+
+- **07:44** — **You can't end your turn while a trade is open.** Your end-of-turn effects no longer play several times.
+
 - **04:01** — **Watching a fight no longer goes black.** Each hit shows once, in the pit, and you keep seeing the table while they loot.
 
 - **04:01** — **Run 2 Collapse: the right HP.** Every bar now drops from your real life, with the die you really rolled.
