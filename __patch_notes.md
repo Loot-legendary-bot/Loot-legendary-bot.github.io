@@ -3,6 +3,18 @@
 
 ## 1 Jan 2027
 
+- **04:21** — **The LOG shows the card of every mob you fought.** Hold ALT over it to read it full screen. ALT also works on the tiles, traps, signatures and cards of the LOG.
+
+- **04:21** — **Copy Cats works on a card that targets nobody**, like Patak Philope, Fire Pot or Umbrella. CONFIRM did nothing; the card is now played right away.
+
+- **04:21** — **Dead, you watch the game to the end.** A question asked to another player no longer sends you back to your empty table. You also see the hit that kills the player you are watching, before the death.
+
+- **04:21** — **A weakness now shows on the ability button even against several enemies.** Against Lizards and a Slime, Tomahkhan says ×2 ON LIZARDS. The damage was already right; only the text was missing.
+
+- **04:21** — **A card you are reading drops back** when YOU ARE ABOUT TO DIE opens, when you take a hit outside a fight, and when you die.
+
+- **04:21** — **Arcade: no more YABAI MODE.** NEW RECORD plays once, then you only see your score.
+
 - **02:13** — **The LOG shows your starting weapon's picture** when you hit with it. In French, three lines of the end-of-game rewards are now translated.
 
 ## 31 Dec 2026
