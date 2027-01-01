@@ -3,6 +3,12 @@
 
 ## 1 Jan 2027
 
+- **23:08** — **A question on your turn always has its timer, and PAUSE.** At Shadow Merchant on turn 1, it had neither: a player who never answered froze the whole table.
+
+- **23:08** — **PAUSE stops every clock.** The ring on your portrait, and the countdown the others see.
+
+- **23:08** — **Shackles: the whole table sees it.** The card, who it is on, both dice, who wins. Players who were only watching saw no dice.
+
 - **22:20** — **Playing in French: the account and the online room are in French too.** Log in, create an account, recovery key, room, READY.
 
 - **21:20** — **A question about your die fits on one line.** YOU ROLL 18 — DAMAGED IRON DOOR, and you answer.
