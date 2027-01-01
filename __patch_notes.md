@@ -3,6 +3,14 @@
 
 ## 1 Jan 2027
 
+- **23:36** — **FIRST LICK.** That is how Run 1 opens now. Run 2 opens on LAST LICK.
+
+- **23:36** — **A new Dungeon Turn goes faster.** Over two seconds less between the last END TURN and the next player. Your dice, your HP and your card are still there to read.
+
+- **23:36** — **Character select opens faster.**
+
+- **23:36** — **Arcade, Sudden Death:** the three candles count your actions, and nothing else does.
+
 - **23:08** — **A question on your turn always has its timer, and PAUSE.** At Shadow Merchant on turn 1, it had neither: a player who never answered froze the whole table.
 
 - **23:08** — **PAUSE stops every clock.** The ring on your portrait, and the countdown the others see.
