@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 1 Jan 2027
+
+- **02:13** — **The LOG shows your starting weapon's picture** when you hit with it. In French, three lines of the end-of-game rewards are now translated.
+
 ## 31 Dec 2026
 
 - **23:51** — **The LOG is easier to read.** One block per turn, one block per fight with its outcome as the title. Each card or spell is one line: who, its picture, what it did, to whom. Click a portrait to see only that player. The page stays where you are reading while the others play. The old one is in OPTIONS, GAME LOG.
