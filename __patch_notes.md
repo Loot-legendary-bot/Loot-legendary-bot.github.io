@@ -3,6 +3,22 @@
 
 ## 1 Jan 2027
 
+- **21:20** — **A question about your die fits on one line.** YOU ROLL 18 — DAMAGED IRON DOOR, and you answer.
+
+- **21:20** — **Trades look like the rest of the game.** Your cards and theirs, full size, face to face, each under its portrait. VALIDATE, done.
+
+- **21:20** — **PAUSE works online.** Your timer stops, your reserve drains, RESUME hands the turn back. It never closed before: everyone else lost their PAUSE button for the rest of the game.
+
+- **21:20** — **Reload the page and you are back where you were.** No old pause coming back, no END OF RUN 1 over your Run 2 or your Final Duel.
+
+- **21:20** — **An ally kills the mob and takes everything: the screen says so.** THE COOK TAKES THE LOOT, instead of a VICTORY — LOOT that gave you nothing.
+
+- **21:20** — **Goblin Casino: busting is short.** YOU BUST, your dice, what you lose.
+
+- **21:20** — **Dying to Antimonium** no longer blames an old hit. NEW SONG steps aside when something is happening.
+
+- **21:20** — **Vault: “Open it on the Bounty Wall” opens it.** The link did nothing.
+
 - **20:25** — **Play it? YES or NO.** When your Reaction or your Signature is offered, the box asks the question with its cost, and one click answers. No more “Are you sure?” on every hit. ACCEPT DEATH still asks twice.
 
 - **20:25** — **Your die stays in the tray.** A Tile, a card or a Signature rolls in your tray, with what you are testing next to it. The total is written under the die, the right line lights up, and the damage lands on your column.
