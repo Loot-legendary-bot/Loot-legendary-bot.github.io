@@ -3,6 +3,12 @@
 
 ## 1 Jan 2027
 
+- **20:25** — **Play it? YES or NO.** When your Reaction or your Signature is offered, the box asks the question with its cost, and one click answers. No more “Are you sure?” on every hit. ACCEPT DEATH still asks twice.
+
+- **20:25** — **Your die stays in the tray.** A Tile, a card or a Signature rolls in your tray, with what you are testing next to it. The total is written under the die, the right line lights up, and the damage lands on your column.
+
+- **20:25** — **When someone rolls against you, you see it.** Shackles, Modify Reality: both dice roll side by side, with both totals and NAT 20 or NAT 1.
+
 - **20:10** — **A player loses connection: the table sees it.** Under their portrait: LOST CONNECTION and a one-minute countdown. Then KICK lights up: everyone clicks, they are out and the game goes on. If someone refuses, they leave on their own two minutes later. They come back in time: everything clears.
 
 - **20:10** — **Clicking END TURN twice no longer skips the next player.** The second click could end their turn.
