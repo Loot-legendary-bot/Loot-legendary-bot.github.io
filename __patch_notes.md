@@ -3,6 +3,18 @@
 
 ## 1 Jan 2027
 
+- **06:05** — **Two other players fight: you see it from the first hit.** Your screen used to stay frozen for up to fifteen seconds. You also see the hit that kills, then the death, and the death is told once.
+
+- **06:05** — **Accepting a duel starts it in four seconds**, down from twelve.
+
+- **06:05** — **Refusing Ring the Bells tells you the price.** The button says REFUSE · GIVE YOUR 3 CARDS, and you watch your cards leave. A stolen card is now shown too, not just named.
+
+- **06:05** — **CHOOSE A FACE shows real dice.** Patak Philope and Dice-Eating Goose: click the face you want, in your own dice skin.
+
+- **06:05** — **Hits sound like what they are.** The fireball is for Fire only. Poison, Lightning, Arcane and Chaos each have their own sound, and an area hit is a heavy thud. Another player killed by a trap or the Collapse is now heard.
+
+- **06:05** — **Losing the Final Duel no longer takes your run 2 points.** You keep your points, your place and your teeth.
+
 - **04:21** — **The LOG shows the card of every mob you fought.** Hold ALT over it to read it full screen. ALT also works on the tiles, traps, signatures and cards of the LOG.
 
 - **04:21** — **Copy Cats works on a card that targets nobody**, like Patak Philope, Fire Pot or Umbrella. CONFIRM did nothing; the card is now played right away.
