@@ -3,6 +3,10 @@
 
 ## 1 Jan 2027
 
+- **20:10** — **A player loses connection: the table sees it.** Under their portrait: LOST CONNECTION and a one-minute countdown. Then KICK lights up: everyone clicks, they are out and the game goes on. If someone refuses, they leave on their own two minutes later. They come back in time: everything clears.
+
+- **20:10** — **Clicking END TURN twice no longer skips the next player.** The second click could end their turn.
+
 - **19:52** — **Slugatha kills herself: you see the loot roll.** Her dice used to roll behind a black screen for up to 24 seconds. They now roll in the tray: LOOT, chest 1 of 3, then VICTORY.
 
 - **19:52** — **OPTIONS scrolls.** On a small screen, the last lines could not be reached.
