@@ -3,6 +3,8 @@
 
 ## 1 Jan 2027
 
+- **22:20** — **Playing in French: the account and the online room are in French too.** Log in, create an account, recovery key, room, READY.
+
 - **21:20** — **A question about your die fits on one line.** YOU ROLL 18 — DAMAGED IRON DOOR, and you answer.
 
 - **21:20** — **Trades look like the rest of the game.** Your cards and theirs, full size, face to face, each under its portrait. VALIDATE, done.
