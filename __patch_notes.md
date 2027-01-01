@@ -3,6 +3,22 @@
 
 ## 31 Dec 2026
 
+- **23:51** — **The LOG is easier to read.** One block per turn, one block per fight with its outcome as the title. Each card or spell is one line: who, its picture, what it did, to whom. Click a portrait to see only that player. The page stays where you are reading while the others play. The old one is in OPTIONS, GAME LOG.
+
+- **23:51** — **Dissimulation Bush rolls every die twice**, including your weapon's dice in Razor Loop and every chest a Boss leaves.
+
+- **21:58** — **Reloading the page no longer loses your game.** In Classic against bots, you come back exactly where you were, final included.
+
+- **21:58** — **Your finished games are kept**: the moves and the dice, never the chat. They help fix bugs and train the bots. OPTIONS, KEEP MY GAMES shows how many, and one click turns it off.
+
+- **21:58** — **Killing a big Boss shows everything.** Your hit, its death with its sound, the die that says how many chests it leaves, then each chest rolling in the light: MARVELOUS CHEST 1/6, 2/6…
+
+- **20:11** — **Razor Loop with Dissimulation Bush no longer stalls.** Both d20s roll together, then your weapon's dice, then the hit is written. The enemy loses its HP once, with the last die.
+
+- **19:10** — **When you die, the button says GO ON** instead of WATCH, in every mode. In the Arcade it takes you straight to your score.
+
+- **18:57** — **Tutorial: one open door at a time.** LESSON 1, 2 and 3 now read from left to right. Only the next one has a START button; finish it and the next gate opens in front of you. A lesson you already finished stays open.
+
 - **17:56** — **The end of a run now happens in the room where it ended.** One portrait per player, their points, and what happened to them. POINT DETAILS shows where the points come from. Only you and your team see your cards. The old screen is in OPTIONS, END OF RUN.
 
 - **17:56** — **Pickpocket: you see your loot dice roll.** After STOLEN, the dice of each chest roll in the tray, with no more long pause.
