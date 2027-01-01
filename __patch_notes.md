@@ -3,6 +3,8 @@
 
 ## 1 Jan 2027
 
+- **18:37** — **Arcade: three actions, three candles.** With Sudden Death, a third candle burns next to your portrait, and each action blows one out the moment you click.
+
 - **17:27** — **Your card stays on screen while its die rolls.** Its lines are written next to it, and the one the die picked lights up. Same for Signatures and Reactions outside combat.
 
 - **17:27** — **A die rolls once.** Psylocibine, the casino and Horseborn Rush no longer roll a second time in the tray.
