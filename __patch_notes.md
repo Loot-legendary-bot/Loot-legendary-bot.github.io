@@ -3,6 +3,10 @@
 
 ## 1 Jan 2027
 
+- **19:52** — **Slugatha kills herself: you see the loot roll.** Her dice used to roll behind a black screen for up to 24 seconds. They now roll in the tray: LOOT, chest 1 of 3, then VICTORY.
+
+- **19:52** — **OPTIONS scrolls.** On a small screen, the last lines could not be reached.
+
 - **18:37** — **Arcade: three actions, three candles.** With Sudden Death, a third candle burns next to your portrait, and each action blows one out the moment you click.
 
 - **17:27** — **Your card stays on screen while its die rolls.** Its lines are written next to it, and the one the die picked lights up. Same for Signatures and Reactions outside combat.
