@@ -3,6 +3,18 @@
 
 ## 1 Jan 2027
 
+- **17:27** — **Your card stays on screen while its die rolls.** Its lines are written next to it, and the one the die picked lights up. Same for Signatures and Reactions outside combat.
+
+- **17:27** — **A die rolls once.** Psylocibine, the casino and Horseborn Rush no longer roll a second time in the tray.
+
+- **17:27** — **Shadow Merchant tells you the price.** Each choice says what you loot and how much HP you pay.
+
+- **17:27** — **Questions show what is at stake.** Invitations show the card and who is calling you, The Razor Bridge and The Trigger Hall show what you risk, and Fake Coop shows the mob you would face together.
+
+- **17:27** — **Grave Step no longer opens under your hand** when you are watching a fight.
+
+- **17:27** — **PICK A TARGET in combat only shows who you can target.**
+
 - **06:05** — **Two other players fight: you see it from the first hit.** Your screen used to stay frozen for up to fifteen seconds. You also see the hit that kills, then the death, and the death is told once.
 
 - **06:05** — **Accepting a duel starts it in four seconds**, down from twelve.
