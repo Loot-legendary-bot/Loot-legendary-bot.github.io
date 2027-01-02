@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **10:56** — **Two more cards in French.** Smoke Stick and Cold Invitation.
+
 - **09:49** — **Bots that pass no longer slow the fight down.** Less waiting when several players can answer a card.
 
 - **09:49** — **Arcade: the extra Collapse die has a proper name.** From Turn 13 it read like code. Now it says THE COLLAPSE.
