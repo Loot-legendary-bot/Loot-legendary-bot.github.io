@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **18:54** — **Tutorial: clicks go through again.** Once your servant had finished talking, his bubble could still swallow your clicks. And the end of a fight no longer says the same thing three times.
+
 - **16:34** — **Cards you queue come into the fight with you.** Click a card while a Tile asks its question: it is played before the first hit.
 
 - **16:02** — **The BUG button is now BUG REPORT, in grey.** Same place, same use.
