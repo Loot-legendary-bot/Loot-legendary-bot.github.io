@@ -3,6 +3,14 @@
 
 ## 2 Jan 2027
 
+- **02:22** — **The game no longer freezes on its way in.** Character select and FIRST LICK run smooth.
+
+- **02:22** — **Your dice skin is yours from character select**, not only after LOCK IN.
+
+- **02:22** — **Tutorial, THE RUN:** your guide follows you. Go anywhere, skip a step: he always has the next thing you can do. He also reminds you of the gear sleeping in your hand.
+
+- **02:22** — **HOME:** a music note next to the gift turns the music off, here only. The goblin in the corner is the one from the tutorial. And the black cat has a name: **Queda**.
+
 - **01:09** — **Arcade, Rent-a-Boss:** your damage no longer shows before your die has rolled.
 
 - **00:56** — **Killing a Boss gives 100 HP back** to everyone on the Tile, up to their MAX HP. It used to heal to full.
