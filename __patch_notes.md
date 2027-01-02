@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **16:34** — **Cards you queue come into the fight with you.** Click a card while a Tile asks its question: it is played before the first hit.
+
 - **16:02** — **The BUG button is now BUG REPORT, in grey.** Same place, same use.
 
 - **15:55** — **No more loot spoilers.** A chest keeps its secret until its dice stop. And a quest you finish with the killing blow shows right on VICTORY.
