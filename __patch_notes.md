@@ -3,6 +3,18 @@
 
 ## 2 Jan 2027
 
+- **05:26** — **New Arcade rules, new ranking.** Everyone starts from zero. The best run of every older version stays under CHAMPIONS.
+
+- **05:26** — **Arcade: combos.** Every mob you kill in the same turn pays more: ×1, ×2, ×3, no limit. Quests pay more each time too, and they come back when you have done them all.
+
+- **05:26** — **Arcade: two curses at once.** The one from turn 5 stays when you take the one at turn 10. Seven new ones.
+
+- **05:26** — **Arcade: break the cabinet, and its heart comes out.** 5,000 HP, one point each.
+
+- **05:26** — **Arcade: from turn 13, the Collapse rolls 1d10 more.**
+
+- **05:26** — **Powder of Perlinpinpin:** the player you choose flees, not you.
+
 - **04:17** — **Two new songs in the dungeon:** I Have a Plan, and Dodging the World. Find them, and they are yours.
 
 - **04:17** — **Karaoke is easier to find.** In the VAULT, under MUSIC: one big button, and a microphone next to every song you can sing.
