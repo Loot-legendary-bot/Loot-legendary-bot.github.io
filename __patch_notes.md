@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **16:02** — **The BUG button is now BUG REPORT, in grey.** Same place, same use.
+
 - **15:55** — **No more loot spoilers.** A chest keeps its secret until its dice stop. And a quest you finish with the killing blow shows right on VICTORY.
 
 - **15:25** — **One enemy, one click.** With a single enemy in front of you, your ability goes straight at them. ACCEPT DEATH only warns you when something in your hand can still save you.
