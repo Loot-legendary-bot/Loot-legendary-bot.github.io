@@ -1,7 +1,7 @@
 /*
  * ouvre.js — LE MUR DES ESPRITS, BRANCHÉ SUR LE VRAI PROFIL (note 935 ②, dépôt VFX 878 §3).
  *
- *   LLMurDesEsprits.allume()              — OPTIONS → BOUNTY WALL : NEW ? (éteint par défaut tant que ses étapes 1 à 4 ne sont pas toutes là)
+ *   LLMurDesEsprits.allume()              — OPTIONS → BOUNTY WALL : NEW ? (à tout le monde depuis la 980 ⑦ ; BEFORE, à l'atelier, rend le mur d'avant)
  *   LLMurDesEsprits.ouvre(hote, { esprit, fini, secours })
  *
  * TOUT ce que la page montre vient de `LLBountyWall.etat(profil)` ; tout ce qu'elle prend passe par la porte du mur d'avant (`LLMurAchete`).
@@ -105,5 +105,5 @@ async function ouvre(hote, { esprit, fini, secours }) {
 
 window.LLMurDesEsprits = {
   CLE, ouvre, primes, ferme: () => { if (page) page.ferme(); }, ouverte: () => page !== null, get vue() { return page && page.vue; },
-  allume: () => { try { return localStorage.getItem(CLE) === 'NEW'; } catch { return false; } },
+  allume: () => { try { return localStorage.getItem(CLE) !== 'BEFORE'; } catch { return true; } },
 };

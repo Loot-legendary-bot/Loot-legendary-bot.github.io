@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **08:02** — **The Bounty Wall is now a place.** Click a spirit on the HOME: you go to them. They have a song, a jukebox, and a deal to offer. Essences, charms and two runes are gone: you got teeth back for every one you had.
+
 - **07:39** — **The start of a Dungeon Turn was silent. Fixed.** Stone, your card, the Collapse die, the portal: each has its sound, in its place.
 
 - **07:39** — **Playing in French:** why a card cannot be played is now in French, forty-four reasons.
