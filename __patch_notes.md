@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **15:55** — **No more loot spoilers.** A chest keeps its secret until its dice stop. And a quest you finish with the killing blow shows right on VICTORY.
+
 - **15:25** — **One enemy, one click.** With a single enemy in front of you, your ability goes straight at them. ACCEPT DEATH only warns you when something in your hand can still save you.
 
 - **13:05** — **The Arena, fixed.** Pick a fight and you’re in it. The killing blow on Gladiator now plays in full, before anything else. And a Mob’s die stops before its attack is named.
