@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **12:47** — **Squire Spa Convocation stays out of the Final Duel.** Played between two fights, it sent you to a Tile that isn’t there.
+
 - **10:56** — **Two more cards in French.** Smoke Stick and Cold Invitation.
 
 - **09:49** — **Bots that pass no longer slow the fight down.** Less waiting when several players can answer a card.
