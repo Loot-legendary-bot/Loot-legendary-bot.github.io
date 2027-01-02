@@ -3,6 +3,10 @@
 
 ## 2 Jan 2027
 
+- **04:17** — **Two new songs in the dungeon:** I Have a Plan, and Dodging the World. Find them, and they are yours.
+
+- **04:17** — **Karaoke is easier to find.** In the VAULT, under MUSIC: one big button, and a microphone next to every song you can sing.
+
 - **02:22** — **The game no longer freezes on its way in.** Character select and FIRST LICK run smooth.
 
 - **02:22** — **Your dice skin is yours from character select**, not only after LOCK IN.

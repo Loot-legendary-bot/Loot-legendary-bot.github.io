@@ -10,7 +10,7 @@
 import { STYLE, PAGE } from './page.js';
 import { monte } from './esprits.js';
 
-const CLE = 'll.options.murDesEsprits';
+const CLE = 'll.options.murDesEsprits', CLE_VISITES = 'll.esprits.visites';
 const BW = () => window.LLBountyWall, profil = () => window.LLProfil.lis();
 const francais = () => !!window.LLLangue && window.LLLangue.cible() === 'FR';
 const tr = (s) => { try { return s ? window.LLLangue.traduis(s) : ''; } catch { return s; } };
@@ -88,7 +88,11 @@ async function ouvre(hote, { esprit, fini, secours }) {
       prends: (x) => window.LLMurAchete(x.noeud) === true,
       runes: async (grade) => { runes ||= (await (await fetch('/titre/runes.json')).json()).runes || []; return runes.filter((q) => q.grade === grade && !BW().runeRetiree(q.id)); },
       prendsLaRune: (id) => window.LLProfil.modifie((p) => { if (!Array.isArray(p.runes_owned)) p.runes_owned = []; if (!p.runes_owned.includes(id)) p.runes_owned.push(id); if (typeof p.mur !== 'object' || p.mur === null) p.mur = {}; p.mur.rune_offerte = id; }),
-      chansons: () => (window.LLChansons ? window.LLChansons.trouvees() : []), morceau: (id) => (window.LLRayonMusique ? window.LLRayonMusique.interne.morceaux().find((m) => m.id === id) : undefined),
+      /* note 991 : le juke-box EST le rayon MUSIC du Vault, ses titres, son disque et son karaoké ; rien n'est rejoué ici */
+      disque: window.LLRayonMusique ? { ...window.LLRayonMusique.interne, quitte: () => window.LLRayonMusique.quitte(), micro: window.LLKaraoke ? window.LLKaraoke.MICRO : '', crane: window.LLKaraoke ? window.LLKaraoke.CRANE : '' } : null,
+      chante: () => !!window.LLKaraoke && window.LLKaraoke.ouvert(),
+      /* *« une zik qui sera joué quand on y arrive la 1ere fois puis toutes les 12 fois. puis une autre zik qui sera en loop apres cette zik rare »* (`sons.csv`, lieux `MUR:12` et `MUR`) */
+      theme: () => { const q = window.LLRayonMusique && window.LLRayonMusique.interne.duMur(); if (!q) return null; let n = 0; try { n = Number(localStorage.getItem(CLE_VISITES)) || 0; localStorage.setItem(CLE_VISITES, String(n + 1)); } catch { /* sans mémoire, chaque visite est la première */ } return { rare: q.rare && n % q.tous === 0 ? q.rare : null, boucle: q.boucle }; },
       part: () => { /* il s'en va : le HOME attend dessous */ },
       fini: () => { fini(); boite.style.pointerEvents = 'none'; boite.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' }).finished.then(ferme, ferme); },
     });
