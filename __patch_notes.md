@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **08:15** — **You see the answer before your hit lands.** When another player reacts, their card and their die come first.
+
 - **08:02** — **The Bounty Wall is now a place.** Click a spirit on the HOME: you go to them. They have a song, a jukebox, and a deal to offer. Essences, charms and two runes are gone: you got teeth back for every one you had.
 
 - **07:39** — **The start of a Dungeon Turn was silent. Fixed.** Stone, your card, the Collapse die, the portal: each has its sound, in its place.
