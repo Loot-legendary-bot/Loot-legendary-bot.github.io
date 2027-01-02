@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **13:05** — **The Arena, fixed.** Pick a fight and you’re in it. The killing blow on Gladiator now plays in full, before anything else. And a Mob’s die stops before its attack is named.
+
 - **12:47** — **Squire Spa Convocation stays out of the Final Duel.** Played between two fights, it sent you to a Tile that isn’t there.
 
 - **10:56** — **Two more cards in French.** Smoke Stick and Cold Invitation.
