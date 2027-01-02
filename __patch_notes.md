@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **01:09** — **Arcade, Rent-a-Boss:** your damage no longer shows before your die has rolled.
+
 - **00:56** — **Killing a Boss gives 100 HP back** to everyone on the Tile, up to their MAX HP. It used to heal to full.
 
 - **00:50** — **Loot flies from the right place.** On any window that is not 1920 wide, 4K included, the cards you win leave from where they are shown.
