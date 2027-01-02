@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <script src="/titre/regime.js"></script>   
-    <script>(function(){try{var q=new URLSearchParams(location.search),autres=0;q.forEach(function(v,n){if(n!=="debug")autres++});if(autres===0&&sessionStorage.getItem("ll.home.vu")!=="1"){location.replace("/titre/ecran_titre.html"+location.search)}}catch(e){}})();</script>
+    <script>(function(){try{var q=new URLSearchParams(location.search),autres=0;q.forEach(function(v,n){if(n!=="debug")autres++});if(autres===0&&sessionStorage.getItem("ll.home.vu")!=="1"){location.replace("/titre/ecran_titre.html"+location.search)}}catch(e){}})();(function(){try{if(location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname)&&!/[?&]porte=essai(&|$)/.test(location.search))return;var s=JSON.parse(localStorage.getItem("ll.compte.v1")||"null");if(s&&typeof s.token==="string"&&typeof s.pseudo==="string")return;var base=new URLSearchParams(location.search).get("serveur")||sessionStorage.getItem("ll.serveur")||localStorage.getItem("ll.serveur")||"https://lootlegendary-api.fly.dev";fetch(base.replace(/\/+$/,"")+"/health",{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){if(j&&j.door==="CODE")location.replace("/titre/ecran_titre.html"+(/[?&]porte=essai(&|$)/.test(location.search)?"?porte=essai":""))}).catch(function(){})}catch(e){}})();</script>
     <title>Loot Legendary</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,7 +38,7 @@
     <script src="/titre/deux_fiches.js"></script>
     
     <link rel="stylesheet" href="/titre/da_fonds.css" />
-    <script type="module" crossorigin src="./assets/index-Uaj0NUSi.js"></script>
+    <script type="module" crossorigin src="./assets/index-DPcyAATR.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/vfx-DL78tlVz.js">
     <link rel="modulepreload" crossorigin href="./titre/defi.js">
   </head>
