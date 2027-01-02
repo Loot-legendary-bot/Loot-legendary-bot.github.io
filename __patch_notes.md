@@ -3,6 +3,10 @@
 
 ## 2 Jan 2027
 
+- **09:49** — **Bots that pass no longer slow the fight down.** Less waiting when several players can answer a card.
+
+- **09:49** — **Arcade: the extra Collapse die has a proper name.** From Turn 13 it read like code. Now it says THE COLLAPSE.
+
 - **09:00** — **The end of the game is a show.** The whole game redraws, the killing blow plays again, then the winner walks in. NUMBERS has the details.
 
 - **08:15** — **You see the answer before your hit lands.** When another player reacts, their card and their die come first.
