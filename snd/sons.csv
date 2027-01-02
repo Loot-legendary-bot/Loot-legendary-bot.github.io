@@ -135,3 +135,9 @@ i_said_no,MUSIC,music/i_said_no.mp3,PHASE_TODO,BOSS - tourne avec les quatre aut
 i_have_a_plan,MUSIC,music/i_have_a_plan.mp3,PHASE_TODO,les runs (note 991 - Croze 02/01/2027),-1,TODO_BOUCLE,90,-15.0,-4.3,I have a plan.mp3,DONJON
 dodging_the_world,MUSIC,music/dodging_the_world.mp3,PHASE_TODO,les runs (note 991 - Croze 02/01/2027),-0.1,TODO_BOUCLE,70,-15.9,-4.4,Dodging the World.mp3,DONJON
 sept_trous_dans_le_ciel,MUSIC,music/sept_trous_dans_le_ciel.mp3,PHASE_TODO,le mur des esprits : la premiere visite puis toutes les douze (note 991),-0.2,non,118,-15.8,-3.6,Sept trous dans le ciel.mp3,MUR:12
+tour_a_moi,SFX,sfx/tour_a_moi_01.ogg,TURN_BEGAN:playerId=@moi,YOUR TURN = une cloche basse - une seule note (note 994 - son oui du 01/01 a 22 h 27),9,non,2,-26.0,-2.6,mirelo sfx 2 (Higgsfield 02/01/2027),
+tour_de_donjon,SFX,sfx/tour_de_donjon_01.ogg,DUNGEON_TURN_ENDED,NEW DUNGEON TURN = la pierre avance d un cran (note 994),8,non,2,-23.3,-2.3,mirelo sfx 2 (Higgsfield 02/01/2027),
+portail_ouvert,SFX,sfx/portail_ouvert_01.ogg,UPKEEP_PORTAL_OPENED,le portail s ouvre (note 994),0,non,3,-21.7,-3.1,mirelo sfx 2 (Higgsfield 02/01/2027),
+duel_final,SFX,sfx/duel_final_01.ogg,FINAL_DUEL_STARTED,le Final Duel : la grille de fer tombe (note 994),0,non,3,-21.3,-1.6,mirelo sfx 2 (Higgsfield 02/01/2027),
+stun,SFX,sfx/stun_01.ogg,ABILITY_STUN,un stun = l os qui sonne (note 994),2,non,1,-24.1,-2.6,mirelo sfx 2 (Higgsfield 02/01/2027),
+armure_casse,SFX,sfx/armure_casse_01.ogg,GEAR_DESTROYED,une piece detruite = le metal qui casse (note 994),0,non,1,-17.6,-2.1,mirelo sfx 2 (Higgsfield 02/01/2027),

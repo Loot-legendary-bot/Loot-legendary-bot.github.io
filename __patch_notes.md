@@ -3,6 +3,8 @@
 
 ## 2 Jan 2027
 
+- **06:27** — **New sounds.** A low bell when your turn comes. A portal opening, a stun, a piece of gear breaking.
+
 - **05:26** — **New Arcade rules, new ranking.** Everyone starts from zero. The best run of every older version stays under CHAMPIONS.
 
 - **05:26** — **Arcade: combos.** Every mob you kill in the same turn pays more: ×1, ×2, ×3, no limit. Quests pay more each time too, and they come back when you have done them all.
