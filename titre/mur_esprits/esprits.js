@@ -221,6 +221,8 @@ function rack(vite) {
 function joue(m) { if (!DQ) return; if (DQ.choisi() === m && DQ.joue()) DQ.bascule(); else DQ.lance(m); }
 /** Qui joue a changé : la ligne, le titre, et les nappes du lieu qui lui laissent la place. */
 function disque() { if (!DQ) return; const m = DQ.choisi(), va2 = DQ.joue(), t = $('.enjeu', S); for (const [id, p] of LIGNES) p.classList.toggle('joue', va2 && !!m && m.id === id); if (t) { t.children[0].textContent = m && DQ.trouvee(m) ? m.titre : ''; t.children[1].textContent = m && DQ.trouvee(m) ? tr(m.dit || '') : ''; } if (NAPPE) NAPPE.gain.setTargetAtTime(va2 ? .0001 : 1, AC.currentTime, va2 ? .3 : .9); }
+/* 993 — dix secondes d'écoute et la chanson du mur est à moi (797 ④) : son titre s'écrit tout de suite, juke-box ouvert */
+addEventListener('ll-chanson', (e) => { const p = LIGNES.get(e.detail?.id), k = $('.enjeu .kara', S); if (p) { p.children[0].textContent = e.detail.titre; p.children[0].removeAttribute('aria-label'); for (const b of p.querySelectorAll('button')) b.disabled = false; } if (k && DQ) k.disabled = DQ.chantables().length === 0; disque(); });
 addEventListener('ll-disque', disque); $('#disque').addEventListener('click', (e) => { e.stopPropagation(); eveil(); if (DQ) DQ.bascule(); });
 /** Pendant la chanson du mur, celui qui chante s'éclaire sur l'île : `voix` de ses paroles, [de, à, esprit]. */
 function quiChante() { const m = DQ && DQ.joue() ? DQ.choisi() : null, V2 = m && DQ.details(m.id)?.voix; if (!V2) return null; const t = DQ.son().currentTime; return V2.find((x) => t >= x[0] && t < x[1])?.[2] ?? null; }
