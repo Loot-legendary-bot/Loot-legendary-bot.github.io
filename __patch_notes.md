@@ -1,6 +1,10 @@
 # LICK FLOOR — Patch notes
 *Player-facing, condensed, newest first. **From 29 Oct 2026 20:30 UTC, written by the SCREEN at every publication** (it knows what goes online and when) — the CLASSEUR only checks it. Times are UTC (GMT+0), the moment the change was pushed. The screen shows this file when you click the version number at the bottom right of the HOME menu.*
 
+## 2 Jan 2027
+
+- **00:50** — **Loot flies from the right place.** On any window that is not 1920 wide, 4K included, the cards you win leave from where they are shown.
+
 ## 1 Jan 2027
 
 - **23:36** — **FIRST LICK.** That is how Run 1 opens now. Run 2 opens on LAST LICK.
