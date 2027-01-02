@@ -3,6 +3,10 @@
 
 ## 2 Jan 2027
 
+- **07:39** — **The start of a Dungeon Turn was silent. Fixed.** Stone, your card, the Collapse die, the portal: each has its sound, in its place.
+
+- **07:39** — **Playing in French:** why a card cannot be played is now in French, forty-four reasons.
+
 - **06:27** — **New sounds.** A low bell when your turn comes. A portal opening, a stun, a piece of gear breaking.
 
 - **05:26** — **New Arcade rules, new ranking.** Everyone starts from zero. The best run of every older version stays under CHAMPIONS.
